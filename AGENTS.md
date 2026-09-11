@@ -1,0 +1,18 @@
+# Project maintenance instructions
+
+## Context and scope
+
+- Read `PROJECT_MEMORY.md` before research analysis or code changes in this project.
+- The primary implementation is the root-level `scann_indexing.py`, `gemini_quantize.py`, and `integration_copy.py`; plotting is in `draw/`, baseline runners in `baseline/`, and current experiment results in `V100/`.
+- Current GPU baselines use cuVS: IVF-Flat, IVF-PQ (`pq_bits=8`), and IVF-RaBitQ. Google ScaNN is a separate official implementation. Existing Faiss scripts are not the current main comparison.
+- Preserve the dataset/cache mapping documented in the memory file. Do not upload original datasets, `.pt` index caches, unrelated home-directory files, or the full `cuvs_rabitq/` tree.
+
+## Git workflow requested by the user
+
+- Remote repository: `https://github.com/WENxinlai/ScaNN_RabitQ_Server.git`.
+- For each completed task that changes core code, plotting, baseline runners, experiment results, or project documentation, run checks appropriate to the change and create a Git commit. Include the purpose and validation in the commit message.
+- Review the diff and stage only files belonging to the task. Preserve other in-progress work and do not commit it implicitly.
+- Push completed commits to the configured upstream. The user has authorized this recurring synchronization workflow; do not ask for routine confirmation again. Required sandbox approval and authentication still apply.
+- If authentication or network access blocks a push, keep the local commit and report the commit hash plus the unsynchronized state accurately.
+- Never force push, rewrite published history, or discard uncommitted changes without explicit authorization.
+- Keep `PROJECT_MEMORY.md` current when implementation behavior, experimental conclusions, or important user decisions change. Distinguish observed results from untested hypotheses.

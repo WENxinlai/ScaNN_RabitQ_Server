@@ -1,0 +1,183 @@
+# GPU ANNS 项目记忆
+
+更新日期：2026-09-11。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
+
+证据约定：**用户确认**指本次提供的研究背景与数据集定位；**代码核对**指当前磁盘实现；**日志核对**指已有 JSON，不代表本次重新运行；**图示观察**指用户提供的两张图，数值仅作近似；**待验证**不作为已证明结论。
+
+## 1. 研究定位与核心结论
+
+- 用户确认：实现了 **ScaNN 思路的 IVF 分区 + RaBitQ 8-bit 量化 + CUDA 优化 GPU 搜索**。分区建索引以纯 PyTorch 实现；纯 PyTorch 不等于 CPU 建索引，当前实现使用 CUDA 张量。
+- 主要研究现象：大 batch 查询下具有明显的 QPS–Recall 优势。当前重点是 batch=1,000、10,000，评价指标为 Recall@10 与 QPS。
+- 主要对标：cuVS IVF-RaBitQ，图中名称为 `cuVS-RaBitQ-lut16`。用户补充确认：当前 GPU baseline 统一使用 cuVS 框架，包括 IVF-Flat、IVF-PQ（也设置为 8-bit）和 IVF-RaBitQ；另外比较 Google 官方 ScaNN，当前结果标签为 `ScaNN_CPU_parallel`。Google ScaNN 是独立实现，不属于 cuVS。
+- IVF-PQ 的 8-bit 对应代码中的 `pq_bits=8`（每个 PQ 子量化器的编码位数）；RaBitQ 的 8-bit 是每维位数。比较内存占用时还要核对 `pq_dim`、补齐维度与辅助存储，不能仅凭都叫 8-bit 就认定总存储完全相同。
+- 数据集分工：Text2Image/T2I 为 OOD；SIFT 为非 OOD。这是用户对实验的定位，本次未另外进行分布差异检验。
+- 已有结果支持“在所测数据、batch 和一定召回区间具有吞吐优势”。不能扩展为所有召回区间、所有 batch 或所有数据集均占优；现有曲线在约 0.982 附近开始表现出明显的召回饱和。
+- 当前实现是将各向异性聚类用于粗分区，再结合 Extended RaBitQ 与自定义 GPU 搜索；不应直接称为完整复现官方 ScaNN 系统，也不应未经验证就宣称完整继承论文的全部理论保证。
+
+## 2. 文献锚点
+
+1. **ScaNN / AVQ**：Ruiqi Guo 等，*Accelerating Large-Scale Inference with Anisotropic Vector Quantization*，ICML 2020。各向异性损失对残差平行分量与正交分量施加不同权重，是当前聚类实现的背景。[PMLR 论文页](https://proceedings.mlr.press/v119/guo20h.html)。
+2. **Extended RaBitQ**：Jianyang Gao 等，*Practical and Asymptotically Optimal Quantization of High-Dimensional Vectors in Euclidean Space for Approximate Nearest Neighbor Search*，SIGMOD 2025；预印本于 2024 年发布。它扩展 RaBitQ 以支持更多存储空间与更高精度之间的权衡。[预印本](https://arxiv.org/abs/2409.09913)、[作者代码库与 SIGMOD 2025 标注](https://github.com/VectorDB-NTU/Extended-RaBitQ)。
+3. **主要 baseline**：Jifan Shi 等，*GPU-Native Approximate Nearest Neighbor Search with IVF-RaBitQ: Fast Index Build and Search*，arXiv:2602.23999，2026。论文面向 GPU 上的 IVF-RaBitQ 建索引与搜索，并集成 cuVS。[论文页](https://arxiv.org/abs/2602.23999)。本次核对时论文有 2026-08-28 的 v2；本地 benchmark 的版本以日志为准，不能用论文最新版替代本地版本记录。
+
+## 3. 优先阅读的文件与数据
+
+以下路径均相对 `/home/lwx/`；用户指定根目录文件为主要实现，不要优先使用同名副本。
+
+| 路径 | 角色 / 已知事实 |
+|---|---|
+| `scann_indexing.py` | 各向异性 k-means / IVF 分区，包含旧的 PyTorch 搜索辅助函数 |
+| `gemini_quantize.py` | `ExtendedRaBitQQuantizer`，旋转、残差归一化、8-bit 编码及校正参数 |
+| `integration_copy.py` | 当前 GPU 搜索主入口，内嵌 CUDA/C++、调度器、计时与 Recall 评估 |
+| `draw/` | 读取 JSON 绘制 QPS–Recall 曲线 |
+| `baseline/` | 当前 baseline 入口为 cuVS IVF-Flat / IVF-PQ（8-bit）与 Google 官方 ScaNN CPU；目录中的 Faiss IVF / IVF-PQ 脚本是已有文件，不代表当前主对比采用 Faiss |
+| `V100/` | 用户指定的当前实验结果目录；包含主结果、`log1` 版本及 batch=100 的变体和消融 |
+| `Text2Image/` | OOD 数据集；`base.1M.fbin`、`query.public.100K.fbin`、`my_groundtruth.ibin` |
+| `kmeans_cache.pt` | 用户确认对应 Text2Image 的分区缓存，约 7.47 GiB |
+| `SIFT/` | 非 OOD 数据集；原始 fvecs/ivecs 和转换后的 fbin/ibin 均存在 |
+| `kmeans_cache_sift.pt` | 用户确认对应 SIFT 的分区缓存，约 20.21 MiB |
+| `cuvs_rabitq/` | 为追溯主要 baseline 补充定位到的 cuVS 源码、配置及原始 benchmark JSON |
+
+`mysrc/`、`rabitq/` 等有同名或近似实现，当前不作为主版本。其他代码暂时降低优先级。
+
+**数据规模（读取文件头 / fvecs 文件大小核对）：**
+
+| 数据集 | 数据库 | 完整查询集 | ground truth | 量化补齐维度 |
+|---|---|---|---|---|
+| Text2Image | 1,000,000 × 200 | 100,000 × 200 | 100,000 × 100 | 256 |
+| SIFT | 1,000,000 × 128 | 10,000 × 128 | 10,000 × 100 | 128 |
+
+SIFT 另有 `sift_query_1k.fbin` 与 `sift_groundtruth_1k.ibin`，分别为 1,000×128、1,000×100。本次仅核对尺寸，未逐元素验证格式转换文件的一致性。
+
+## 4. 实现架构与数据流
+
+```text
+数据库向量 → 逐行 L2 归一化
+  → PyTorch 各向异性 k-means → centers / assignments / inverted_index
+  → 补齐维度 + 正交旋转 + 簇残差归一化
+  → RaBitQ uint8 codes + scales + residual norms
+  → 按 assignments 排序，使同簇编码连续存放，并保留原始 ID
+
+查询 → 查询预处理 / 补齐 / 旋转
+  → 与旋转后中心计算内积，选择 top_c 个簇
+  → 按簇聚合 query–cluster 任务
+  → CUDA 批量评分 + 簇内 top-k
+  → PyTorch 跨簇 top-k 合并 → 原始数据库 ID → Recall@10
+```
+
+### 4.1 IVF 分区：`scann_indexing.py`
+
+- 主函数：`kmeans_anisotropic_memory_efficient`。
+- `compute_eta` 计算 `eta = (T² / ||x||²) / ((1 - T² / ||x||²) / (d - 1))`。
+- `compute_anisotropic_loss_batch_optim_chunked` 用内积展开残差平方范数和平行损失，最小化 `eta * parallel_loss + perpendicular_loss`，不显式构造完整 N×C×D 残差。
+- 数据 batch=1,000、簇 chunk=500；仍有 N×cluster_chunk 大小的中间 loss 张量。
+- `update_cluster_centers` 按簇求解线性系统，优先 Cholesky，失败时回退 `torch.linalg.solve`，使用 `1e-8` 正则项。代码取 `eta_tensor[0]` 作为更新阶段的共同 eta；这与主流程先归一化数据库的假设有关，后续改为未归一化数据时需重新检查。
+- 当前主程序选用 T2I，`num_clusters=2000, max_iters=100, T=0.1`，随机种子 100。缓存读取/保存示例目前是注释，直接运行将重新聚类，不能假定会自动写出用户指定缓存。
+- 函数返回 `centers, assignments, inverted_index, losses`。缓存序列化元数据已核对有 `centers / assignments / inverted_index`，并含 `cuda:0` 存储标记；本次未把完整缓存加载到 GPU，也未验证缓存训练参数和张量内容。当前脚本参数不能倒推为既有缓存的生成参数。
+
+### 4.2 量化：`gemini_quantize.py`
+
+- `ExtendedRaBitQQuantizer(dim, ex_bits=8, device='cuda', rounding_mode='floor')`。
+- `D = ceil(dim / 64) * 64`；用随机高斯矩阵 QR 分解生成正交矩阵 `P=Q.T`，种子 100。
+- 对每条向量：旋转后残差 `r=(x-c)P`，保存 `norm=||r||₂`，对单位残差进行编码。
+- `find_optimal_t_grid_search` 默认每向量 128 个候选 t，以与单位残差方向的对齐程度选取缩放；`quantize_batch` 默认 chunk=5,000。
+- 8-bit Offset Binary：正分量编码为 `128+k`，负分量为 `127-k`，`k∈[0,127]`；中心化恢复值是 `code-127.5`。
+- `scale = 1 / Σ((k+0.5) * |单位残差|)`；返回 `(codes, scales, norms)`，编码类型 uint8。
+- 当前默认 `floor`，可选 `round`；搜索入口通过 `RABITQ_ROUNDING_MODE` 与 `RABITQ_NUM_CANDIDATES` 配置。t 的候选评估本身仍使用 floor。
+- 实现中 `128/127/255` 映射写死，不能仅修改 `ex_bits` 就认为任意 bit-width 已受支持。
+- 此处 8-bit 是每维 8 bit，并非每向量 8 bit。仅编码主体为 T2I 256 bytes/vector、SIFT 128 bytes/vector，此外还有 scales、norms、ID、中心及旋转矩阵等开销。
+
+### 4.3 GPU 搜索：`integration_copy.py`
+
+- `torch.utils.cpp_extension.load_inline` 在模块加载时编译内嵌 CUDA，扩展名 `custom_rabitq_kernel_adaptive`。
+- 数据按 `argsort(assignments)` 重排；`bincount(..., minlength=num_clusters)` 与前缀和生成包括空簇的偏移，`original_indices_reordered` 用于恢复原始 ID。
+- `full_pipeline_search` 负责粗排、query bias、调用搜索及最终合并；`search_with_precomputed_inputs` 是粗排结果已准备好的搜索子流程。
+- `optimized_search` 将 query–cluster 对按簇排序，使同簇的多个查询共同访问编码。
+- `kernel_fused_topk`：每 block 128 threads / 4 warps；每轮最多 64 个查询、16 条数据库编码；uint8 编码转为 shared-memory FP16，使用 16×16×16 WMMA，FP32 累加。融合校正评分与簇内 top-k，再写出 `Nq × (top_c*k)` 的候选供最终合并。
+- `kernel_dense_offset`：较大 k 的备用路径，输出紧凑候选评分后合并。Python 在 `k<=32` 时走 fused，但 C++ 仅实例化 k=10、20、30；不要按注释推断所有小 k 均支持。
+- 评分公式（实数理想形式）：
+
+  `score(q,x) ≈ <qP,cP> + norm(x-c) * scale(x) * (<qP,code(x)> - 127.5*Σ(qP))`。
+
+  实际 queries、旋转矩阵、scales、norms、bias 等使用 FP16，WMMA 累加与部分输出为 FP32；这些精度选择可能影响高召回，尚未做归因。
+- 主搜索路径未看到原始向量 rerank；最后合并的是量化估计分数。
+- 大 batch 下按簇共享编码读取和 WMMA 计算是合理的性能解释，属于基于代码的推断；尚无本次 profiling 或消融证明各部分贡献。
+
+## 5. 运行配置与计时口径
+
+- 当前 `integration_copy.py` 主入口：SIFT 全库、前 10,000 queries、逐行归一化 database 与 queries、`TARGET_K=10`、读取 `kmeans_cache_sift.pt`、8-bit/floor/128 candidates，输出 `V100/QPS_recall_SIFT_recall10_batch10000_log/Ours.json`。
+- benchmark 默认 `topc` 扫描：`20,24,28,32,40,48,56,64,80,96,112,128,160,192,224,256,320,384,448,512,768,1024`。主入口的 `TOP_C=60` 不控制这个自动扫描。
+- `benchmark_qps_recall_cuda_manual` 默认 M=3、N=3，warm-up 后以 `perf_counter` 配合 CUDA 同步测量。
+- `avg_time_gpu_s / qps_gpu`：已提供粗排结果和 bias 的搜索调度、kernel 与最终合并。它是同步墙钟测量，不是纯 CUDA kernel event 时间。
+- `avg_time_search_pipeline_s`：旋转后查询的粗排 + bias + 搜索 + 最终合并。
+- `avg_time_query_preprocess_s`：FP16 转换 / padding / rotation，独立测量后复用于各 topc。
+- `avg_time_e2e_s = avg_time_query_preprocess_s + avg_time_search_pipeline_s`；`qps = qps_e2e = Nq / avg_time_e2e_s`。这是分段计时相加的端到端口径；不包括文件读取、CPU→GPU 搬运、数据库建索引、量化，也不包括主入口提前完成的查询归一化。
+- SIFT 主日志保存上述细分字段。T2I 主 `*_log/Ours.json` 只有 `topc / avg_time_s / qps / recall@10`；`*_log1/Ours.json` 有细分字段。旧结果不能仅凭当前代码认定计时边界完全一致。
+- 当前代码写死 `-arch=sm_86`，且 `CUDA_VISIBLE_DEVICES='6'` 位于部分 CUDA 初始化之后。baseline 日志确认设备是 Tesla V100-SXM2-32GB；复现实验前需核对实际编译目标和设备选择，不能把当前文件直接视为已验证的 V100 可运行快照。
+
+## 6. 当前实验事实
+
+### 6.1 用户图示
+
+- ![alt text](3267473a227d97b2d6de0b0a8d67f7f0.png)
+![alt text](image.png)
+- ![alt text](32e11c3218a013c68a931471b632a1f9.png)
+
+### 6.2 V100 主日志中的代表点
+
+来源：`V100/QPS_recall_{T2I|SIFT}_recall10_batch{1000|10000}_log/` 下各方法 JSON。
+
+下表对每个召回阈值，从各方法**已有离散点**中选取满足 Recall≥阈值的最高 QPS；没有插值。括号内为实际 Recall，QPS 四舍五入。不同方法括号中的 Recall 不完全相同，不能把这些行称为严格等召回实验。
+
+| 数据集 | batch | Recall 阈值 | Ours QPS（Recall） | IVF-Flat cuVS QPS（Recall） | ScaNN CPU parallel QPS（Recall） |
+|---|---:|---:|---:|---:|---:|
+| T2I | 1,000 | 0.95 | 136,368（0.9535） | 35,014（0.9532） | 20,182（0.9528） |
+| T2I | 1,000 | 0.97 | 98,189（0.9701） | 21,753（0.9718） | 10,620（0.9812） |
+| T2I | 1,000 | 0.98 | 35,235（0.9802） | 14,491（0.9810） | 10,620（0.9812） |
+| T2I | 10,000 | 0.95 | 235,942（0.95172） | 38,747（0.95000） | 37,359（0.95495） |
+| T2I | 10,000 | 0.97 | 130,437（0.97004） | 23,871（0.97008） | 31,925（0.97258） |
+| T2I | 10,000 | 0.98 | 47,104（0.98005） | 15,278（0.98282） | 26,729（0.98252） |
+| SIFT | 1,000 | 0.95 | 250,326（0.9559） | 53,871（0.9560） | 44,145（0.9516） |
+| SIFT | 1,000 | 0.97 | 209,015（0.9736） | 38,490（0.9733） | 36,512（0.9741） |
+| SIFT | 1,000 | 0.98 | 151,127（0.9807） | 30,342（0.9819） | 33,448（0.9801） |
+| SIFT | 10,000 | 0.95 | 453,683（0.95890） | 59,463（0.95660） | 76,541（0.95557） |
+| SIFT | 10,000 | 0.97 | 309,953（0.97328） | 42,274（0.97424） | 71,815（0.97139） |
+| SIFT | 10,000 | 0.98 | 192,860（0.98033） | 33,248（0.98184） | 62,563（0.98192） |
+
+Ours 在 topc=1,024 的最后记录：T2I batch=1,000 / 10,000 分别为 Recall 0.98200 / 0.98191；SIFT 分别为 0.98270 / 0.98279。四组主日志均没有达到 0.99 的点。这是已测扫描范围的结果，不能直接当作算法理论召回上限。
+
+IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.96373；SIFT 约 0.9204 / 0.91392。不能在其未覆盖的召回段计算直接速度比。
+
+### 6.3 cuVS IVF-RaBitQ 的来源追溯
+
+`V100/` 的四个主要对比目录中目前没有独立的 cuVS-RaBitQ JSON。补充定位到：
+
+- `cuvs_rabitq/results_SIFT1k_search_throughput.json`：包含 quant4 与 lut16；筛选 `label=mode="lut16"`、k=10、n_queries=1,000。约 Recall 0.8942 时 236,531 QPS，与图中棕线相符。Recall≥0.98 的最佳已测点为 0.9824 / 139,954 QPS。
+- `cuvs_rabitq/debug_batch10000_results.json`：SIFT、lut16、n_queries=10,000；约 0.88314 / 444,988 QPS，与图中棕线相符。Recall≥0.98 的最佳已测点为 0.98246 / 205,999 QPS；Recall≥0.99 为 0.99087 / 145,866 QPS。
+- 上述两份是与图形相符的候选来源；尚未找到生成用户附图的完整脚本，故不声称已经证明图与日志的一一绑定。
+- `cuvs_rabitq/sift.json`、`sift1k.json` 当前配置：euclidean、nlist=2,000、niter=100、bits_per_dim=8、no_refine、fast_quantize_flag=false，扫描 quant4/lut16。读取历史日志时仍应核对其自己的配置记录。
+- `cuvs_rabitq/results_T2I1w_search_throughput.json`：T2I、inner_product、lut16、batch=10,000；最后记录 Recall=0.8159，未覆盖图 1 的高召回区间。这只是该次运行结果，原因未查明，不能推论为 cuVS-RaBitQ 在 OOD 上的固有上限。
+- `results_SIFT_search_lantency0.json` 属于另一历史配置，记录包含 nlist4096，不能按相近文件名混用。
+- baseline 原始 JSON 使用 Google Benchmark 格式：`context` 存环境与命令；`benchmarks` 的每行有 `Recall / items_per_second / n_queries / k / nprobe / label` 等。绘图前要筛选 mode、batch、k 与配置，不能把 quant4/lut16 混成一条曲线。
+- `results_SIFT1k_search_throughput.json` 明确记录 Tesla V100-SXM2-32GB、cuVS `v26.02.00a-346-g52793fc8-dirty`、CUDA runtime 12.4。这只直接证明对应 baseline 的环境；其他结果需各自追溯。
+
+## 7. 后续解释结果时必须保留的边界
+
+1. **SIFT 度量存在差异。** Ours 使用归一化内积；cuVS-RaBitQ SIFT 配置使用原始向量 euclidean。归一化后 L2 与内积排序的等价性，不能用于声称与原始 SIFT L2 排序完全等价。
+2. **精确检索诊断与 ANN 饱和是两个现象。** SIFT 主日志 `exact_baseline.metric=exact_normalized_ip_cosine`，相对提供的 GT，batch=1,000 时 Recall=0.9918，batch=10,000 时 0.9921；对应 Ours 末点约 0.9827 / 0.98279。函数名虽然含 upper_bound，该值应理解为该度量下精确结果与现有 GT 的一致率，不是所有近似算法对原 GT 的数学上界。
+3. **尚未分解召回损失来源。** 可能涉及度量/GT、粗分区覆盖、量化估计与 FP16 运算，但没有证据把差距全部归因于某项。topc 扫描最多 1,024，也不是默认 2,000 簇的全探测。
+4. **batch 与查询集合同时变化。** 当前主入口取前 N 条查询；1,000 与 10,000 的对比未固定为同一完整查询集上仅改变分批方式。吞吐扩大现象已观察到，精确扩展比仍需控制变量。
+5. **图与脚本版本要核对。** 当前 `draw/drawpic_T2I_1000.py`、`drawpic_T2I_10000.py` 指向 `../224/...`，而非 `V100/`；目录内还包含 webvid 与 batch=100 脚本，未定位到专用 SIFT 作图脚本。不要直接运行旧绘图脚本后声称重现了这两张图。
+6. **区分结果版本。** `*_log1` 与 `*_log` 数值/字段可能不同；batch=100 下有 dualpath、dynamic_topc、workspace 等多种变体与消融。本次没有分析这些变体，不能与大 batch 主线混用。
+7. **归因与论文主张仍待后续实验。** 当前没有在本次任务中验证建索引速度优势、内存总体优势、统计显著性，或分区/量化/kernel 各自贡献。
+
+## 8. 后续工作约定
+
+- 用户已指定 GitHub 仓库：`https://github.com/WENxinlai/ScaNN_RabitQ_Server.git`。版本管理范围为三个核心 Python 文件、`draw/`、`baseline/`、`V100/`，以及项目记忆和维护说明；不纳入原始数据集、`.pt` 缓存或整个 cuVS 源码目录。
+- 用户要求：之后每次修改关键代码，都要在完成相应检查后提交 Git，以便回溯。按一次完整任务组织提交，提交说明记录修改目的与验证方式。完成提交后同步到上述远端；遇到认证或网络阻塞时保留本地提交并明确报告，不能声称远端已同步。不自动 force push 或改写已发布历史。
+- 本地维护规则写入根目录 `AGENTS.md`，仓库范围由根目录白名单式 `.gitignore` 限定；不要用 `git add -f` 纳入未授权的其他工作目录文件。
+- 恢复上下文时先读本文，再按任务读取三个核心文件及对应日志；保留用户指定的研究重点。
+- 默认沿用 T2I→`kmeans_cache.pt`、SIFT→`kmeans_cache_sift.pt` 的映射；切换数据集时同时核对维度、归一化、GT、缓存、查询数量、输出目录。
+- 对结果作精确比较时，优先引用明确路径、配置与计时口径的原始 JSON；图中估读值单独标注。
+- 在新的结论后补充证据路径、日期和验证方法；不要将候选解释改写成既定事实。
+- 本次仅创建记忆文档：读取代码、文件元数据、既有实验 JSON，并核对三篇背景文献；未修改算法、重新建索引、重新量化、编译 CUDA 或重跑 QPS benchmark。
