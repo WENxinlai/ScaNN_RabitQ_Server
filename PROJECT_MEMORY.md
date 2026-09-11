@@ -105,6 +105,16 @@ SIFT 另有 `sift_query_1k.fbin` 与 `sift_groundtruth_1k.ibin`，分别为 1,00
 
 ## 5. 运行配置与计时口径
 
+### 5.1 服务器与 Conda 环境
+
+- 用户确认：当前实验服务器配备 **8 张 NVIDIA Tesla V100 GPU**。2026-09-11 通过 `nvidia-smi` 核对到设备编号 0–7，均为 Tesla V100-SXM2-32GB。除非实验明确采用多卡实现，单次运行使用了哪张卡仍应由日志、`CUDA_VISIBLE_DEVICES` 或运行命令确认，不能仅凭服务器有 8 卡就称为 8 卡并行结果。
+- `TCR`：路径 `/home/lwx/.conda/envs/TCR`，用于运行本项目自己的 ScaNN 分区 + Extended RaBitQ + CUDA 搜索代码。当前解释器已核对为 Python 3.10.20。
+- `cuvs_env`：路径 `/home/lwx/.conda/envs/cuvs_env`，用于运行大部分 baseline，已知包括 cuVS IVF-Flat 和 cuVS IVF-PQ。当前解释器已核对为 Python 3.10.20。
+- `cuvs_bench_env`：路径 `/home/lwx/.conda/envs/cuvs_bench_env`，用户判断它应是编译和运行本地 `cuvs_rabitq/` 源码的环境。当前解释器已核对为 Python 3.12.13；具体二进制所链接的库版本仍应结合构建日志或 benchmark JSON 确认，因此暂不把“应该是”提升为完全验证的事实。
+- 后续运行时优先直接使用对应环境的绝对解释器路径，例如 `/home/lwx/.conda/envs/TCR/bin/python`，避免非交互 shell 中 `conda` 未初始化或错误调用系统 Python。新增 baseline 前先在 `cuvs_env` 检查 API；涉及本地修改版 cuVS / IVF-RaBitQ benchmark 时优先检查 `cuvs_bench_env`。
+
+### 5.2 当前搜索 benchmark
+
 - 当前 `integration_copy.py` 主入口：SIFT 全库、前 10,000 queries、逐行归一化 database 与 queries、`TARGET_K=10`、读取 `kmeans_cache_sift.pt`、8-bit/floor/128 candidates，输出 `V100/QPS_recall_SIFT_recall10_batch10000_log/Ours.json`。
 - benchmark 默认 `topc` 扫描：`20,24,28,32,40,48,56,64,80,96,112,128,160,192,224,256,320,384,448,512,768,1024`。主入口的 `TOP_C=60` 不控制这个自动扫描。
 - `benchmark_qps_recall_cuda_manual` 默认 M=3、N=3，warm-up 后以 `perf_counter` 配合 CUDA 同步测量。
