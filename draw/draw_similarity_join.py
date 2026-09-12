@@ -93,7 +93,7 @@ def main():
         plt.close(fig)
         lines.append('')
     (args.root/f'summary_batch{args.batch}.json').write_text(json.dumps(all_rows, indent=2)+'\n')
-    (args.root/f'SUMMARY_batch{args.batch}.md').write_text('\n'.join(lines)+'\n')
+    (args.root/f'SUMMARY_batch{args.batch}.md').write_text('\n'.join(lines).rstrip()+'\n')
     print(f'Wrote {len(all_rows)} selected operating points and comparison plots to {args.root}')
 
 

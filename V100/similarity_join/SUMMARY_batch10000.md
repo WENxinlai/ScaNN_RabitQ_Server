@@ -71,4 +71,3 @@ For NN-Descent, join time/rate means graph extraction and finalization only; gra
 | NN-Descent (g=64) | 0.99 | 1.00000 | 2.600 | 0.091 | 2.691 | 1,097,134 |
 | Ours (AVQ + RaBitQ) | 0.95 | 0.97339 | 36.660 | 0.161 | 36.822 | 619,330 |
 | Ours (AVQ + RaBitQ) | 0.99 | 0.99282 | 36.660 | 0.478 | 37.138 | 209,332 |
-
