@@ -1,0 +1,1407 @@
+{
+  "status": "complete",
+  "task": "independent_query_anns",
+  "protocol": "user_approved_2026_09_12",
+  "algorithm": "ours",
+  "metric": "cosine",
+  "base_shape": [
+    1000000,
+    200
+  ],
+  "query_shape": [
+    10000,
+    200
+  ],
+  "ground_truth": {
+    "task": "independent_query_anns",
+    "metric": "cosine_normalized_ip",
+    "base_shape": [
+      1000000,
+      200
+    ],
+    "query_shape": [
+      10000,
+      200
+    ],
+    "base_sha256": "c6b1b8c71c98f6ea883c68f0bf5a22e924185d903d3c7a5d38269088d5284091",
+    "query_sha256": "6f79098a3a0003310db20bbcdaf013ac8310c669a0d27faeda713a5f238a962c",
+    "torch": "2.6.0+cu124",
+    "tf32": false,
+    "gt_s": 0.6968375989235938,
+    "excludes_self": false,
+    "k": 10,
+    "fp64_check": {
+      "recall_at_10": 1.0,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    }
+  },
+  "base_sha256": "c6b1b8c71c98f6ea883c68f0bf5a22e924185d903d3c7a5d38269088d5284091",
+  "query_sha256": "6f79098a3a0003310db20bbcdaf013ac8310c669a0d27faeda713a5f238a962c",
+  "command": [
+    "baseline/benchmark_anns_confirmed.py",
+    "--dataset",
+    "Text2Image/base.1M.fbin",
+    "--queries",
+    "Text2Image/query.public.100K.fbin",
+    "--gt",
+    ".cache/anns_confirmed/T2I_cosine_gt.npz",
+    "--algorithm",
+    "ours",
+    "--output",
+    "V100/anns_confirmed/T2I/ours.json"
+  ],
+  "started_at_utc": "2026-09-12T03:49:44.796857+00:00",
+  "cuda_visible_devices": "0",
+  "python": "/home/lwx/.conda/envs/TCR/bin/python",
+  "git_commit": "e7c866a33949c53a1ff9b15bcb8e1707486de67b",
+  "source_sha256": {
+    "baseline/benchmark_anns_confirmed.py": "e0d0b6d957bb7819127dc520dca2bbece6464d42161b82255b58683acf6db9e2",
+    "baseline/benchmark_similarity_join.py": "932fd6e7db7f7774f4692d73bb16626082bea48ece2d01f83bb33c7a53ba1e6c",
+    "integration_copy.py": "2ef109625dccd9ca11bc90d90da26ce69470d14e339c52634c5a97abd8b21514",
+    "scann_indexing.py": "50c563a7c9577593da6dc24827db9e4ec532b44c23ca9050fd5d043fae3cc096",
+    "gemini_quantize.py": "042860f43ae2f2380841dbfc6c3937a7747d6fa84a30cc22c869b3646a83c877"
+  },
+  "timing": {
+    "warmups": 2,
+    "groups": 3,
+    "repeats_per_group": 3,
+    "statistic": "arithmetic_mean",
+    "excludes": [
+      "build",
+      "normalization",
+      "initial_H2D",
+      "D2H",
+      "recall",
+      "file_IO",
+      "JIT"
+    ],
+    "output": "GPU top10",
+    "build_repeats": 3,
+    "query_index": "last independent build"
+  },
+  "builds": [
+    {
+      "seconds": 367.0071752509102,
+      "details": {
+        "compile_import_s": 3.0249981130473316,
+        "partition_s": 364.21966065093875,
+        "quantize_s": 2.6846904100384563,
+        "layout_s": 0.10193553799763322,
+        "build_params": {
+          "clusters": 2000,
+          "max_iters": 100,
+          "T": 0.1,
+          "seed": 100,
+          "bits_per_dim": 8,
+          "rounding": "floor",
+          "t_candidates": 128,
+          "quantize_chunk": 1000
+        },
+        "code_storage_bytes": 256000000,
+        "auxiliary_storage_bytes": 21155072
+      }
+    },
+    {
+      "seconds": 384.6331600579433,
+      "details": {
+        "compile_import_s": 3.0249981130473316,
+        "partition_s": 381.97483225516044,
+        "quantize_s": 2.6460867191199213,
+        "layout_s": 0.011572735151275992,
+        "build_params": {
+          "clusters": 2000,
+          "max_iters": 100,
+          "T": 0.1,
+          "seed": 100,
+          "bits_per_dim": 8,
+          "rounding": "floor",
+          "t_candidates": 128,
+          "quantize_chunk": 1000
+        },
+        "code_storage_bytes": 256000000,
+        "auxiliary_storage_bytes": 21155072
+      }
+    },
+    {
+      "seconds": 354.9923833159264,
+      "details": {
+        "compile_import_s": 3.0249981130473316,
+        "partition_s": 352.380527674919,
+        "quantize_s": 2.608040414052084,
+        "layout_s": 0.003333115018904209,
+        "build_params": {
+          "clusters": 2000,
+          "max_iters": 100,
+          "T": 0.1,
+          "seed": 100,
+          "bits_per_dim": 8,
+          "rounding": "floor",
+          "t_candidates": 128,
+          "quantize_chunk": 1000
+        },
+        "code_storage_bytes": 256000000,
+        "auxiliary_storage_bytes": 21155072
+      }
+    }
+  ],
+  "measurements": [
+    {
+      "batch_size": 1000,
+      "params": {
+        "top_c": 8
+      },
+      "recall_at_10": 0.8072999999999976,
+      "qps": 186414.4083023702,
+      "seconds": 0.005364392211453782,
+      "preprocess_s": 7.121345131761498e-05,
+      "pipeline_s": 0.0052931787601361675,
+      "preprocess_group_seconds": [
+        7.698599559565385e-05,
+        7.166232292850812e-05,
+        6.499203542868297e-05
+      ],
+      "pipeline_group_seconds": [
+        0.005293581634759903,
+        0.005290245947738488,
+        0.0052957086979101104
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch1000/Ours.json"
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "top_c": 12
+      },
+      "recall_at_10": 0.8501999999999957,
+      "qps": 163975.87022080034,
+      "seconds": 0.006098458258849051,
+      "preprocess_s": 7.121345131761498e-05,
+      "pipeline_s": 0.006027244807531436,
+      "preprocess_group_seconds": [
+        7.698599559565385e-05,
+        7.166232292850812e-05,
+        6.499203542868297e-05
+      ],
+      "pipeline_group_seconds": [
+        0.006034379669775565,
+        0.0060238277073949575,
+        0.006023527045423786
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch1000/Ours.json"
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "top_c": 16
+      },
+      "recall_at_10": 0.8801999999999961,
+      "qps": 168762.07334834078,
+      "seconds": 0.005925501981336209,
+      "preprocess_s": 7.121345131761498e-05,
+      "pipeline_s": 0.005854288530018594,
+      "preprocess_group_seconds": [
+        7.698599559565385e-05,
+        7.166232292850812e-05,
+        6.499203542868297e-05
+      ],
+      "pipeline_group_seconds": [
+        0.0058574366848915815,
+        0.005860078614205122,
+        0.00584535029095908
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch1000/Ours.json"
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "top_c": 20
+      },
+      "recall_at_10": 0.8965999999999962,
+      "qps": 163686.91747069752,
+      "seconds": 0.00610922372692989,
+      "preprocess_s": 7.121345131761498e-05,
+      "pipeline_s": 0.006038010275612275,
+      "preprocess_group_seconds": [
+        7.698599559565385e-05,
+        7.166232292850812e-05,
+        6.499203542868297e-05
+      ],
+      "pipeline_group_seconds": [
+        0.006035815613965194,
+        0.006048561617111166,
+        0.006029653595760465
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch1000/Ours.json"
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "top_c": 24
+      },
+      "recall_at_10": 0.908799999999996,
+      "qps": 159856.7033847759,
+      "seconds": 0.006255602541690072,
+      "preprocess_s": 7.121345131761498e-05,
+      "pipeline_s": 0.006184389090372457,
+      "preprocess_group_seconds": [
+        7.698599559565385e-05,
+        7.166232292850812e-05,
+        6.499203542868297e-05
+      ],
+      "pipeline_group_seconds": [
+        0.006182513354967038,
+        0.006177289644256234,
+        0.006193364271894097
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch1000/Ours.json"
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "top_c": 28
+      },
+      "recall_at_10": 0.9211999999999962,
+      "qps": 156260.89780106558,
+      "seconds": 0.006399553657198946,
+      "preprocess_s": 7.121345131761498e-05,
+      "pipeline_s": 0.006328340205881331,
+      "preprocess_group_seconds": [
+        7.698599559565385e-05,
+        7.166232292850812e-05,
+        6.499203542868297e-05
+      ],
+      "pipeline_group_seconds": [
+        0.006326953647658229,
+        0.006323076318949461,
+        0.0063349906510363025
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch1000/Ours.json"
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "top_c": 32
+      },
+      "recall_at_10": 0.9296999999999962,
+      "qps": 152560.6585441972,
+      "seconds": 0.006554769817739725,
+      "preprocess_s": 7.121345131761498e-05,
+      "pipeline_s": 0.00648355636642211,
+      "preprocess_group_seconds": [
+        7.698599559565385e-05,
+        7.166232292850812e-05,
+        6.499203542868297e-05
+      ],
+      "pipeline_group_seconds": [
+        0.006541666341945529,
+        0.006453992721314232,
+        0.00645501003600657
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch1000/Ours.json"
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "top_c": 40
+      },
+      "recall_at_10": 0.9448999999999962,
+      "qps": 146727.72630248038,
+      "seconds": 0.006815344483281176,
+      "preprocess_s": 7.121345131761498e-05,
+      "pipeline_s": 0.006744131031963561,
+      "preprocess_group_seconds": [
+        7.698599559565385e-05,
+        7.166232292850812e-05,
+        6.499203542868297e-05
+      ],
+      "pipeline_group_seconds": [
+        0.006762626037622492,
+        0.006746861695622404,
+        0.006722905362645785
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch1000/Ours.json"
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "top_c": 48
+      },
+      "recall_at_10": 0.9517999999999956,
+      "qps": 141065.44795799087,
+      "seconds": 0.007088908123680286,
+      "preprocess_s": 7.121345131761498e-05,
+      "pipeline_s": 0.007017694672362671,
+      "preprocess_group_seconds": [
+        7.698599559565385e-05,
+        7.166232292850812e-05,
+        6.499203542868297e-05
+      ],
+      "pipeline_group_seconds": [
+        0.007022786031787594,
+        0.007020385004580021,
+        0.007009912980720401
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch1000/Ours.json"
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "top_c": 56
+      },
+      "recall_at_10": 0.9572999999999957,
+      "qps": 135094.7263754745,
+      "seconds": 0.007402213445554177,
+      "preprocess_s": 7.121345131761498e-05,
+      "pipeline_s": 0.007330999994236562,
+      "preprocess_group_seconds": [
+        7.698599559565385e-05,
+        7.166232292850812e-05,
+        6.499203542868297e-05
+      ],
+      "pipeline_group_seconds": [
+        0.0073170883115381,
+        0.00735777795004348,
+        0.007318133721128106
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch1000/Ours.json"
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "top_c": 64
+      },
+      "recall_at_10": 0.9617999999999959,
+      "qps": 129410.41116509907,
+      "seconds": 0.007727353549044993,
+      "preprocess_s": 7.121345131761498e-05,
+      "pipeline_s": 0.007656140097727378,
+      "preprocess_group_seconds": [
+        7.698599559565385e-05,
+        7.166232292850812e-05,
+        6.499203542868297e-05
+      ],
+      "pipeline_group_seconds": [
+        0.007667932969828446,
+        0.007671319646760821,
+        0.007629167676592867
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch1000/Ours.json"
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "top_c": 80
+      },
+      "recall_at_10": 0.9670999999999962,
+      "qps": 117989.8411545204,
+      "seconds": 0.008475305926468639,
+      "preprocess_s": 7.121345131761498e-05,
+      "pipeline_s": 0.008404092475151023,
+      "preprocess_group_seconds": [
+        7.698599559565385e-05,
+        7.166232292850812e-05,
+        6.499203542868297e-05
+      ],
+      "pipeline_group_seconds": [
+        0.008424223711093267,
+        0.008373255375772715,
+        0.008414798338587085
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch1000/Ours.json"
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "top_c": 96
+      },
+      "recall_at_10": 0.9698999999999963,
+      "qps": 106673.0070939318,
+      "seconds": 0.00937444276900755,
+      "preprocess_s": 7.121345131761498e-05,
+      "pipeline_s": 0.009303229317689935,
+      "preprocess_group_seconds": [
+        7.698599559565385e-05,
+        7.166232292850812e-05,
+        6.499203542868297e-05
+      ],
+      "pipeline_group_seconds": [
+        0.009299819978574911,
+        0.009286956318343679,
+        0.009322911656151215
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch1000/Ours.json"
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "top_c": 112
+      },
+      "recall_at_10": 0.9732999999999965,
+      "qps": 97689.07478110505,
+      "seconds": 0.01023655922876464,
+      "preprocess_s": 7.121345131761498e-05,
+      "pipeline_s": 0.010165345777447024,
+      "preprocess_group_seconds": [
+        7.698599559565385e-05,
+        7.166232292850812e-05,
+        6.499203542868297e-05
+      ],
+      "pipeline_group_seconds": [
+        0.010149311972782016,
+        0.01019678202768167,
+        0.01014994333187739
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch1000/Ours.json"
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "top_c": 128
+      },
+      "recall_at_10": 0.9753999999999969,
+      "qps": 89327.45493889539,
+      "seconds": 0.011194766499102117,
+      "preprocess_s": 7.121345131761498e-05,
+      "pipeline_s": 0.011123553047784502,
+      "preprocess_group_seconds": [
+        7.698599559565385e-05,
+        7.166232292850812e-05,
+        6.499203542868297e-05
+      ],
+      "pipeline_group_seconds": [
+        0.011162129075576862,
+        0.011110426392406225,
+        0.011098103675370416
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch1000/Ours.json"
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "top_c": 160
+      },
+      "recall_at_10": 0.9787999999999972,
+      "qps": 73605.73194582746,
+      "seconds": 0.013585898456060225,
+      "preprocess_s": 7.121345131761498e-05,
+      "pipeline_s": 0.01351468500474261,
+      "preprocess_group_seconds": [
+        7.698599559565385e-05,
+        7.166232292850812e-05,
+        6.499203542868297e-05
+      ],
+      "pipeline_group_seconds": [
+        0.01345139400412639,
+        0.01360626402311027,
+        0.013486396986991167
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch1000/Ours.json"
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "top_c": 192
+      },
+      "recall_at_10": 0.9805999999999975,
+      "qps": 64508.62234018373,
+      "seconds": 0.01550180369263722,
+      "preprocess_s": 7.121345131761498e-05,
+      "pipeline_s": 0.015430590241319604,
+      "preprocess_group_seconds": [
+        7.698599559565385e-05,
+        7.166232292850812e-05,
+        6.499203542868297e-05
+      ],
+      "pipeline_group_seconds": [
+        0.015395733062177896,
+        0.015575253637507558,
+        0.015320784024273356
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch1000/Ours.json"
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "top_c": 224
+      },
+      "recall_at_10": 0.9820999999999974,
+      "qps": 56933.618677484556,
+      "seconds": 0.017564314779722028,
+      "preprocess_s": 7.121345131761498e-05,
+      "pipeline_s": 0.017493101328404412,
+      "preprocess_group_seconds": [
+        7.698599559565385e-05,
+        7.166232292850812e-05,
+        6.499203542868297e-05
+      ],
+      "pipeline_group_seconds": [
+        0.01754848596950372,
+        0.017490778972084325,
+        0.017440039043625195
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch1000/Ours.json"
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "top_c": 256
+      },
+      "recall_at_10": 0.9833999999999975,
+      "qps": 49795.84483920682,
+      "seconds": 0.020081996865984466,
+      "preprocess_s": 7.121345131761498e-05,
+      "pipeline_s": 0.02001078341466685,
+      "preprocess_group_seconds": [
+        7.698599559565385e-05,
+        7.166232292850812e-05,
+        6.499203542868297e-05
+      ],
+      "pipeline_group_seconds": [
+        0.01993031062496205,
+        0.02013366064056754,
+        0.019968378978470962
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch1000/Ours.json"
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "top_c": 320
+      },
+      "recall_at_10": 0.9845999999999976,
+      "qps": 41919.42425386649,
+      "seconds": 0.023855289470197428,
+      "preprocess_s": 7.121345131761498e-05,
+      "pipeline_s": 0.023784076018879812,
+      "preprocess_group_seconds": [
+        7.698599559565385e-05,
+        7.166232292850812e-05,
+        6.499203542868297e-05
+      ],
+      "pipeline_group_seconds": [
+        0.023780546383932233,
+        0.023822797695174813,
+        0.023748883977532387
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch1000/Ours.json"
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "top_c": 384
+      },
+      "recall_at_10": 0.9851999999999977,
+      "qps": 35356.6467425163,
+      "seconds": 0.028283225139603015,
+      "preprocess_s": 7.121345131761498e-05,
+      "pipeline_s": 0.0282120116882854,
+      "preprocess_group_seconds": [
+        7.698599559565385e-05,
+        7.166232292850812e-05,
+        6.499203542868297e-05
+      ],
+      "pipeline_group_seconds": [
+        0.028348613375176985,
+        0.02807107102125883,
+        0.028216350668420393
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch1000/Ours.json"
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "top_c": 448
+      },
+      "recall_at_10": 0.9857999999999979,
+      "qps": 30871.422676178132,
+      "seconds": 0.03239241710657047,
+      "preprocess_s": 7.121345131761498e-05,
+      "pipeline_s": 0.03232120365525285,
+      "preprocess_group_seconds": [
+        7.698599559565385e-05,
+        7.166232292850812e-05,
+        6.499203542868297e-05
+      ],
+      "pipeline_group_seconds": [
+        0.03255931932168702,
+        0.03219723794609308,
+        0.03220705369797846
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch1000/Ours.json"
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "top_c": 512
+      },
+      "recall_at_10": 0.9862999999999981,
+      "qps": 27298.460472266594,
+      "seconds": 0.03663210242262317,
+      "preprocess_s": 7.121345131761498e-05,
+      "pipeline_s": 0.03656088897130556,
+      "preprocess_group_seconds": [
+        7.698599559565385e-05,
+        7.166232292850812e-05,
+        6.499203542868297e-05
+      ],
+      "pipeline_group_seconds": [
+        0.03679133330782255,
+        0.036450955007846154,
+        0.03644037859824797
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch1000/Ours.json"
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "top_c": 768
+      },
+      "recall_at_10": 0.9869999999999981,
+      "qps": 18923.085427995647,
+      "seconds": 0.05284550470403499,
+      "preprocess_s": 7.121345131761498e-05,
+      "pipeline_s": 0.052774291252717376,
+      "preprocess_group_seconds": [
+        7.698599559565385e-05,
+        7.166232292850812e-05,
+        6.499203542868297e-05
+      ],
+      "pipeline_group_seconds": [
+        0.05241408299965163,
+        0.052322813076898456,
+        0.05358597768160204
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch1000/Ours.json"
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "top_c": 1024
+      },
+      "recall_at_10": 0.9873999999999982,
+      "qps": 14330.910107575774,
+      "seconds": 0.06977923889644443,
+      "preprocess_s": 7.121345131761498e-05,
+      "pipeline_s": 0.06970802544512682,
+      "preprocess_group_seconds": [
+        7.698599559565385e-05,
+        7.166232292850812e-05,
+        6.499203542868297e-05
+      ],
+      "pipeline_group_seconds": [
+        0.06957776200336714,
+        0.06961191336934765,
+        0.06993440096266568
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch1000/Ours.json"
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "top_c": 8
+      },
+      "recall_at_10": 0.7997899999999796,
+      "qps": 1026712.8920385814,
+      "seconds": 0.009739821207606131,
+      "preprocess_s": 7.716245535347196e-05,
+      "pipeline_s": 0.009662658752252659,
+      "preprocess_group_seconds": [
+        7.967006725569566e-05,
+        7.926835678517818e-05,
+        7.254894201954205e-05
+      ],
+      "pipeline_group_seconds": [
+        0.009753814976041516,
+        0.009638402300576368,
+        0.00959575898014009
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch10000/Ours.json"
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "top_c": 12
+      },
+      "recall_at_10": 0.8489399999999705,
+      "qps": 798183.2196483327,
+      "seconds": 0.01252845180634823,
+      "preprocess_s": 7.716245535347196e-05,
+      "pipeline_s": 0.012451289350994758,
+      "preprocess_group_seconds": [
+        7.967006725569566e-05,
+        7.926835678517818e-05,
+        7.254894201954205e-05
+      ],
+      "pipeline_group_seconds": [
+        0.012523813328395287,
+        0.012401094349722067,
+        0.012428960374866923
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch10000/Ours.json"
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "top_c": 16
+      },
+      "recall_at_10": 0.8777199999999677,
+      "qps": 645187.065364809,
+      "seconds": 0.015499380779349143,
+      "preprocess_s": 7.716245535347196e-05,
+      "pipeline_s": 0.01542221832399567,
+      "preprocess_group_seconds": [
+        7.967006725569566e-05,
+        7.926835678517818e-05,
+        7.254894201954205e-05
+      ],
+      "pipeline_group_seconds": [
+        0.015435542988901338,
+        0.015374454980095228,
+        0.015456657002990445
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch10000/Ours.json"
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "top_c": 20
+      },
+      "recall_at_10": 0.8977099999999651,
+      "qps": 544097.2037429009,
+      "seconds": 0.018379068907557264,
+      "preprocess_s": 7.716245535347196e-05,
+      "pipeline_s": 0.01830190645220379,
+      "preprocess_group_seconds": [
+        7.967006725569566e-05,
+        7.926835678517818e-05,
+        7.254894201954205e-05
+      ],
+      "pipeline_group_seconds": [
+        0.018256409637009103,
+        0.018409680342301726,
+        0.018239629377300542
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch10000/Ours.json"
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "top_c": 24
+      },
+      "recall_at_10": 0.9110599999999629,
+      "qps": 472916.1155621653,
+      "seconds": 0.02114539909073048,
+      "preprocess_s": 7.716245535347196e-05,
+      "pipeline_s": 0.02106823663537701,
+      "preprocess_group_seconds": [
+        7.967006725569566e-05,
+        7.926835678517818e-05,
+        7.254894201954205e-05
+      ],
+      "pipeline_group_seconds": [
+        0.020921999666218955,
+        0.020953472626085084,
+        0.02132923761382699
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch10000/Ours.json"
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "top_c": 28
+      },
+      "recall_at_10": 0.9214299999999613,
+      "qps": 419106.83642519114,
+      "seconds": 0.02386026456952095,
+      "preprocess_s": 7.716245535347196e-05,
+      "pipeline_s": 0.023783102114167478,
+      "preprocess_group_seconds": [
+        7.967006725569566e-05,
+        7.926835678517818e-05,
+        7.254894201954205e-05
+      ],
+      "pipeline_group_seconds": [
+        0.023598446045070887,
+        0.024068282994752128,
+        0.02368257730267942
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch10000/Ours.json"
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "top_c": 32
+      },
+      "recall_at_10": 0.9296099999999602,
+      "qps": 371533.75079044397,
+      "seconds": 0.026915455133550696,
+      "preprocess_s": 7.716245535347196e-05,
+      "pipeline_s": 0.026838292678197224,
+      "preprocess_group_seconds": [
+        7.967006725569566e-05,
+        7.926835678517818e-05,
+        7.254894201954205e-05
+      ],
+      "pipeline_group_seconds": [
+        0.026376866347466905,
+        0.027402806328609586,
+        0.026735205358515184
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch10000/Ours.json"
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "top_c": 40
+      },
+      "recall_at_10": 0.9421099999999617,
+      "qps": 313182.9560760351,
+      "seconds": 0.03193021780397329,
+      "preprocess_s": 7.716245535347196e-05,
+      "pipeline_s": 0.03185305534861982,
+      "preprocess_group_seconds": [
+        7.967006725569566e-05,
+        7.926835678517818e-05,
+        7.254894201954205e-05
+      ],
+      "pipeline_group_seconds": [
+        0.032027524042253695,
+        0.03171023695419232,
+        0.03182140504941344
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch10000/Ours.json"
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "top_c": 48
+      },
+      "recall_at_10": 0.9498999999999609,
+      "qps": 269133.1912743006,
+      "seconds": 0.037156323798828654,
+      "preprocess_s": 7.716245535347196e-05,
+      "pipeline_s": 0.037079161343475185,
+      "preprocess_group_seconds": [
+        7.967006725569566e-05,
+        7.926835678517818e-05,
+        7.254894201954205e-05
+      ],
+      "pipeline_group_seconds": [
+        0.03669043234549463,
+        0.0372403870181491,
+        0.03730666466678182
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch10000/Ours.json"
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "top_c": 56
+      },
+      "recall_at_10": 0.9559399999999602,
+      "qps": 230478.42539814,
+      "seconds": 0.04338800901960996,
+      "preprocess_s": 7.716245535347196e-05,
+      "pipeline_s": 0.04331084656425649,
+      "preprocess_group_seconds": [
+        7.967006725569566e-05,
+        7.926835678517818e-05,
+        7.254894201954205e-05
+      ],
+      "pipeline_group_seconds": [
+        0.04241034396303197,
+        0.04199247768459221,
+        0.04552971804514527
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch10000/Ours.json"
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "top_c": 64
+      },
+      "recall_at_10": 0.9607999999999616,
+      "qps": 185675.1322567481,
+      "seconds": 0.05385750842591127,
+      "preprocess_s": 7.716245535347196e-05,
+      "pipeline_s": 0.0537803459705578,
+      "preprocess_group_seconds": [
+        7.967006725569566e-05,
+        7.926835678517818e-05,
+        7.254894201954205e-05
+      ],
+      "pipeline_group_seconds": [
+        0.049577589302013315,
+        0.06309375764491658,
+        0.048669690964743495
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch10000/Ours.json"
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "top_c": 80
+      },
+      "recall_at_10": 0.9678499999999635,
+      "qps": 164245.59702003168,
+      "seconds": 0.06088443271194894,
+      "preprocess_s": 7.716245535347196e-05,
+      "pipeline_s": 0.06080727025659547,
+      "preprocess_group_seconds": [
+        7.967006725569566e-05,
+        7.926835678517818e-05,
+        7.254894201954205e-05
+      ],
+      "pipeline_group_seconds": [
+        0.05792691302485764,
+        0.058949568696940936,
+        0.06554532904798786
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch10000/Ours.json"
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "top_c": 96
+      },
+      "recall_at_10": 0.9719199999999649,
+      "qps": 144618.309877423,
+      "seconds": 0.0691475374624133,
+      "preprocess_s": 7.716245535347196e-05,
+      "pipeline_s": 0.06907037500705983,
+      "preprocess_group_seconds": [
+        7.967006725569566e-05,
+        7.926835678517818e-05,
+        7.254894201954205e-05
+      ],
+      "pipeline_group_seconds": [
+        0.06895583968920012,
+        0.06848116467396419,
+        0.0697741206580152
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch10000/Ours.json"
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "top_c": 112
+      },
+      "recall_at_10": 0.9750799999999654,
+      "qps": 128487.53210001899,
+      "seconds": 0.0778285631030384,
+      "preprocess_s": 7.716245535347196e-05,
+      "pipeline_s": 0.07775140064768493,
+      "preprocess_group_seconds": [
+        7.967006725569566e-05,
+        7.926835678517818e-05,
+        7.254894201954205e-05
+      ],
+      "pipeline_group_seconds": [
+        0.07783242664299905,
+        0.07821664633229375,
+        0.077205128967762
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch10000/Ours.json"
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "top_c": 128
+      },
+      "recall_at_10": 0.9771999999999671,
+      "qps": 113399.01345856262,
+      "seconds": 0.08818418868920867,
+      "preprocess_s": 7.716245535347196e-05,
+      "pipeline_s": 0.0881070262338552,
+      "preprocess_group_seconds": [
+        7.967006725569566e-05,
+        7.926835678517818e-05,
+        7.254894201954205e-05
+      ],
+      "pipeline_group_seconds": [
+        0.08664136830096443,
+        0.0888612736792614,
+        0.08881843672133982
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch10000/Ours.json"
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "top_c": 160
+      },
+      "recall_at_10": 0.9806099999999695,
+      "qps": 92419.07784116724,
+      "seconds": 0.10820276758426593,
+      "preprocess_s": 7.716245535347196e-05,
+      "pipeline_s": 0.10812560512891246,
+      "preprocess_group_seconds": [
+        7.967006725569566e-05,
+        7.926835678517818e-05,
+        7.254894201954205e-05
+      ],
+      "pipeline_group_seconds": [
+        0.10800768497089545,
+        0.10737668870327373,
+        0.10899244171256821
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch10000/Ours.json"
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "top_c": 192
+      },
+      "recall_at_10": 0.9827299999999716,
+      "qps": 76809.24948114551,
+      "seconds": 0.13019265345711672,
+      "preprocess_s": 7.716245535347196e-05,
+      "pipeline_s": 0.13011549100176326,
+      "preprocess_group_seconds": [
+        7.967006725569566e-05,
+        7.926835678517818e-05,
+        7.254894201954205e-05
+      ],
+      "pipeline_group_seconds": [
+        0.13362012167150775,
+        0.12846843199804425,
+        0.12825791933573782
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch10000/Ours.json"
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "top_c": 224
+      },
+      "recall_at_10": 0.983849999999973,
+      "qps": 66391.8328620919,
+      "seconds": 0.15062093587281805,
+      "preprocess_s": 7.716245535347196e-05,
+      "pipeline_s": 0.15054377341746458,
+      "preprocess_group_seconds": [
+        7.967006725569566e-05,
+        7.926835678517818e-05,
+        7.254894201954205e-05
+      ],
+      "pipeline_group_seconds": [
+        0.15002242801710963,
+        0.15111988394831619,
+        0.15048900828696787
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch10000/Ours.json"
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "top_c": 256
+      },
+      "recall_at_10": 0.9847799999999741,
+      "qps": 40373.36534379397,
+      "seconds": 0.24768804668241903,
+      "preprocess_s": 7.716245535347196e-05,
+      "pipeline_s": 0.24761088422706556,
+      "preprocess_group_seconds": [
+        7.967006725569566e-05,
+        7.926835678517818e-05,
+        7.254894201954205e-05
+      ],
+      "pipeline_group_seconds": [
+        0.24905004569639763,
+        0.2458638890335957,
+        0.24791871795120338
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch10000/Ours.json"
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "top_c": 320
+      },
+      "recall_at_10": 0.9858699999999748,
+      "qps": 46277.00397386215,
+      "seconds": 0.21609004778373572,
+      "preprocess_s": 7.716245535347196e-05,
+      "pipeline_s": 0.21601288532838225,
+      "preprocess_group_seconds": [
+        7.967006725569566e-05,
+        7.926835678517818e-05,
+        7.254894201954205e-05
+      ],
+      "pipeline_group_seconds": [
+        0.21561088901944458,
+        0.21582264763613543,
+        0.21660511932956675
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch10000/Ours.json"
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "top_c": 384
+      },
+      "recall_at_10": 0.986639999999976,
+      "qps": 38926.49299164561,
+      "seconds": 0.25689444980687565,
+      "preprocess_s": 7.716245535347196e-05,
+      "pipeline_s": 0.25681728735152215,
+      "preprocess_group_seconds": [
+        7.967006725569566e-05,
+        7.926835678517818e-05,
+        7.254894201954205e-05
+      ],
+      "pipeline_group_seconds": [
+        0.25886205001734197,
+        0.25742710831885535,
+        0.2541627037183692
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch10000/Ours.json"
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "top_c": 448
+      },
+      "recall_at_10": 0.9870099999999765,
+      "qps": 33377.1170882225,
+      "seconds": 0.29960646312166417,
+      "preprocess_s": 7.716245535347196e-05,
+      "pipeline_s": 0.29952930066631067,
+      "preprocess_group_seconds": [
+        7.967006725569566e-05,
+        7.926835678517818e-05,
+        7.254894201954205e-05
+      ],
+      "pipeline_group_seconds": [
+        0.29920925572514534,
+        0.304143588601922,
+        0.2952350576718648
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch10000/Ours.json"
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "top_c": 512
+      },
+      "recall_at_10": 0.9872599999999766,
+      "qps": 28163.300433958702,
+      "seconds": 0.35507202088936335,
+      "preprocess_s": 7.716245535347196e-05,
+      "pipeline_s": 0.35499485843400985,
+      "preprocess_group_seconds": [
+        7.967006725569566e-05,
+        7.926835678517818e-05,
+        7.254894201954205e-05
+      ],
+      "pipeline_group_seconds": [
+        0.3417936350063731,
+        0.3591972179710865,
+        0.36399372232457
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch10000/Ours.json"
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "top_c": 768
+      },
+      "recall_at_10": 0.9877999999999775,
+      "qps": 19742.006933265442,
+      "seconds": 0.5065341144800187,
+      "preprocess_s": 7.716245535347196e-05,
+      "pipeline_s": 0.5064569520246652,
+      "preprocess_group_seconds": [
+        7.967006725569566e-05,
+        7.926835678517818e-05,
+        7.254894201954205e-05
+      ],
+      "pipeline_group_seconds": [
+        0.5046469646816453,
+        0.5079501934039096,
+        0.5067736979884406
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch10000/Ours.json"
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "top_c": 1024
+      },
+      "recall_at_10": 0.9879299999999778,
+      "qps": 14766.405846911632,
+      "seconds": 0.6772128643674983,
+      "preprocess_s": 7.716245535347196e-05,
+      "pipeline_s": 0.6771357019121448,
+      "preprocess_group_seconds": [
+        7.967006725569566e-05,
+        7.926835678517818e-05,
+        7.254894201954205e-05
+      ],
+      "pipeline_group_seconds": [
+        0.6843642226886004,
+        0.6746383780458322,
+        0.6724045050020019
+      ],
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "source": "V100/anns_confirmed/T2I/ours_manual_batch10000/Ours.json"
+    }
+  ],
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "cuda": "12.4"
+  },
+  "gpu": "Tesla V100-SXM2-32GB",
+  "build_mean_s": 368.87757287492667
+}

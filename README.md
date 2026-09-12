@@ -29,7 +29,7 @@ The approved comparison uses **Ours, CAGRA and GGNN**, 1M base vectors,
 independent batches of 1,000/10,000 queries and freshly computed cosine ground
 truth. Build time and query QPS are reported separately. See
 [`baseline/ANNS_CONFIRMED.md`](baseline/ANNS_CONFIRMED.md) for reproduction;
-new results are in `V100/anns_confirmed/`.
+final results are in `V100/anns_confirmed/`: [QPS–Recall figure](V100/anns_confirmed/QPS_RECALL.png), [build times](V100/anns_confirmed/BUILD_TIME.png), and [report](V100/anns_confirmed/REPORT.md).
 
 Earlier all-base kNN self-join experiments live in `V100/similarity_join/`. See
 [`baseline/ANNS_PROTOCOL_REVIEW.md`](baseline/ANNS_PROTOCOL_REVIEW.md) for the

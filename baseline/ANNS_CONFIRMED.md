@@ -43,12 +43,13 @@ GGNN使用作者源码commit `2d03b36362bc824e37099092eabb95172ec18b64`，Python
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 bash baseline/run_anns_confirmed_suite.sh
+CUDA_VISIBLE_DEVICES=0 bash baseline/finish_anns_confirmed.sh
 /home/lwx/.conda/envs/TCR/bin/python -m unittest discover -s baseline -p test_anns_confirmed.py
 python3 baseline/check_anns_confirmed_results.py
 /home/lwx/.conda/envs/TCR/bin/python draw/draw_anns_confirmed.py
 ```
 
-套件先生成新GT（已有则校验后复用），再SIFT/T2I分别跑CAGRA、GGNN、Ours。完整结果跳过，未完成的输出拒绝覆盖，须先检查再选择新输出文件。单方法参数见 `benchmark_anns_confirmed.py --help`。`--replay-source` 可在相同构建配置的新索引上完整复测已有设置列表，保留原结果；不按QPS挑选重测点。
+套件先生成新GT（已有则校验后复用），再SIFT/T2I分别跑CAGRA、GGNN、Ours。finish脚本接续图方法复测和已批准的T2I CAGRA扩展，写RUN_SELECTION后自动验证、绘图；独立验证/绘图命令可再次用于已完成结果。完整结果跳过，未完成的输出拒绝覆盖，须先检查再选择新输出文件。单方法参数见 `benchmark_anns_confirmed.py --help`。`--replay-source` 可在相同构建配置的新索引上完整复测已有设置列表，保留原结果；不按QPS挑选重测点。
 
 ## 结果选择与解释
 
