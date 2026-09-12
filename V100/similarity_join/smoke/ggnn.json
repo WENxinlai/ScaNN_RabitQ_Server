@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "task": "directed_knn_self_join",
+  "metric": "cosine",
+  "backend_metric": "normalized_sqeuclidean",
+  "algorithm": "ggnn",
+  "started_at_utc": "2026-09-11T13:37:43.379826+00:00",
+  "dataset": "/home/lwx/SIFT/sift_base.fbin",
+  "num_vectors": 4096,
+  "dim": 128,
+  "k": 10,
+  "sha256_normalized_data": "3e89ca47f714d045577da96a3ed61e442389209ee23faef7915748bae1fb195a",
+  "ground_truth": {
+    "schema_version": 1,
+    "metric": "cosine_normalized_fp32_ip",
+    "shape": [
+      4096,
+      128
+    ],
+    "sha256_normalized_data": "3e89ca47f714d045577da96a3ed61e442389209ee23faef7915748bae1fb195a",
+    "k": 10,
+    "seed": 100,
+    "sample_size": 256,
+    "exact_s": 0.18264722195453942,
+    "torch": "2.6.0+cu124",
+    "tf32": false,
+    "excludes_self": true
+  },
+  "command": [
+    "baseline/benchmark_ggnn_join.py",
+    "--dataset",
+    "SIFT/sift_base.fbin",
+    "--limit",
+    "4096",
+    "--gt",
+    ".cache/similarity_join/sift4096_gt.npz",
+    "--output",
+    "V100/similarity_join/smoke/ggnn.json",
+    "--batch-sizes",
+    "1000",
+    "--tau-grid",
+    "0.4",
+    "1.0"
+  ],
+  "python": "/home/lwx/.conda/envs/TCR/bin/python",
+  "cuda_visible_devices": "7",
+  "gpu": "Tesla V100-SXM2-32GB",
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "cuda": "12.4",
+    "ggnn": "0.9.0",
+    "ggnn_commit": "2d03b36362bc824e37099092eabb95172ec18b64",
+    "ggnn_build_config_sha256": "69eef4a806586538592a66ad888e266a694afff2744d2ee81ffe97573ff57b94",
+    "ggnn_build_config_changes": "-j4; CMAKE_POLICY_VERSION_MINIMUM=3.5; TORCH_CUDA_ARCH_LIST=7.0"
+  },
+  "git_commit": "4ce61da48f639e01648af77a84bf2165baf8893c",
+  "source_sha256": {
+    "baseline/benchmark_ggnn_join.py": "7c4935912fd0e00c8fc8c7b01bfff0e211b9bbaaca0525081a5486364081505a",
+    "baseline/benchmark_similarity_join.py": "932fd6e7db7f7774f4692d73bb16626082bea48ece2d01f83bb33c7a53ba1e6c"
+  },
+  "load_s": 0.0016132700257003307,
+  "normalize_s": 0.0035289220977574587,
+  "backend_init_and_transfer_s": 0.22228924906812608,
+  "build_repeats": 1,
+  "build_s": 0.07957454095594585,
+  "build_details": {
+    "build_params": {
+      "k_build": 32,
+      "tau_build": 0.5,
+      "refinement_iterations": 2
+    },
+    "max_search_iterations": 400
+  },
+  "timing_scope": "resident normalized FP32 base -> build -> all N queries -> host int32 Nxk graph; excludes GT, validation, disk IO and imports",
+  "measurements": [
+    {
+      "batch_size": 1000,
+      "knob": 0.4,
+      "knob_name": "tau_query",
+      "join_times_s": [
+        0.01702885888516903,
+        0.013691392028704286,
+        0.014207889093086123
+      ],
+      "join_s": 0.014207889093086123,
+      "build_s": 0.07957454095594585,
+      "build_plus_join_s": 0.09378243004903197,
+      "join_qps": 288290.5386693372,
+      "end_to_end_vectors_per_s": 43675.55839466413,
+      "edges": 40960,
+      "invalid_ids": 0,
+      "self_edges": 0,
+      "duplicate_edges": 0,
+      "recall_at_k": 1.0,
+      "recall_sample_standard_error": 0.0,
+      "distance_recall_at_k": 1.0,
+      "distance_recall_absolute_ip_tolerance": 2e-06,
+      "eval_queries": 256
+    },
+    {
+      "batch_size": 1000,
+      "knob": 1.0,
+      "knob_name": "tau_query",
+      "join_times_s": [
+        0.014468353940173984,
+        0.014292465057224035,
+        0.015510857803747058
+      ],
+      "join_s": 0.014468353940173984,
+      "build_s": 0.07957454095594585,
+      "build_plus_join_s": 0.09404289489611983,
+      "join_qps": 283100.6220152467,
+      "end_to_end_vectors_per_s": 43554.59287513914,
+      "edges": 40960,
+      "invalid_ids": 0,
+      "self_edges": 0,
+      "duplicate_edges": 0,
+      "recall_at_k": 1.0,
+      "recall_sample_standard_error": 0.0,
+      "distance_recall_at_k": 1.0,
+      "distance_recall_absolute_ip_tolerance": 2e-06,
+      "eval_queries": 256
+    }
+  ],
+  "status": "complete"
+}

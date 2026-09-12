@@ -19,7 +19,8 @@ device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 QUANTIZE_ROUNDING_MODE = os.environ.get("RABITQ_ROUNDING_MODE", "floor")
 QUANTIZE_NUM_CANDIDATES = int(os.environ.get("RABITQ_NUM_CANDIDATES", "128"))
 
-os.environ["CUDA_VISIBLE_DEVICES"] = "6"
+# Select the GPU before starting Python, e.g. CUDA_VISIBLE_DEVICES=0.
+# Do not override the caller's device selection after CUDA initialization.
 # ==================================================================================
 # 1. CUDA Kernel Source (包含 Fused 极速引擎 和 Dense 重装引擎)
 # ==================================================================================
@@ -276,9 +277,10 @@ std::vector<torch::Tensor> launch_fused(
 
     switch(k) {
         case 10: DISPATCH_FUSED(10);
+        case 11: DISPATCH_FUSED(11); // k=10 self-join requests one extra neighbor
         case 20: DISPATCH_FUSED(20);
         case 30: DISPATCH_FUSED(30);
-        default: throw std::runtime_error("Fused kernel only supports K=10, 20, 30.");
+        default: throw std::runtime_error("Fused kernel only supports K=10, 11, 20, 30.");
     }
     return {out_scores, out_indices};
 }
@@ -314,7 +316,8 @@ module = torch.utils.cpp_extension.load_inline(
     cpp_sources=cpp_source,
     cuda_sources=cuda_source,
     functions=["launch_fused", "launch_dense"],
-    extra_cuda_cflags=["-O3", "--use_fast_math", "-arch=sm_86"],
+    # PyTorch selects the visible GPU architecture (or TORCH_CUDA_ARCH_LIST).
+    extra_cuda_cflags=["-O3", "--use_fast_math"],
     verbose=False
 )
 print("Compilation successful.")

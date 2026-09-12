@@ -1,6 +1,8 @@
 # GPU ANNS 项目记忆
 
-更新日期：2026-09-11。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
+更新日期：2026-09-12。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
+
+**当前优先约定（2026-09-12）：** 用户要求暂停未经对齐的评测，后续性能实验必须先确认口径。当前只比较 Ours、CAGRA、GGNN；建索引耗时与查询 QPS–Recall 分开报告，查询计时参照 `benchmark_qps_recall_cuda_manual`，目标展示 Recall 0.85–0.99。第9节既有 self-join 数据为探索记录，不是此新验收口径下的结果；不能据此对目标 ANNS 工作负载下结论。审查与待确认方案见 `baseline/ANNS_PROTOCOL_REVIEW.md`。独立 query→base 与 cosine/GT 的选择仍需用户确认，确认前不启动实验。
 
 证据约定：**用户确认**指本次提供的研究背景与数据集定位；**代码核对**指当前磁盘实现；**日志核对**指已有 JSON，不代表本次重新运行；**图示观察**指用户提供的两张图，数值仅作近似；**待验证**不作为已证明结论。
 
@@ -94,7 +96,7 @@ SIFT 另有 `sift_query_1k.fbin` 与 `sift_groundtruth_1k.ibin`，分别为 1,00
 - `full_pipeline_search` 负责粗排、query bias、调用搜索及最终合并；`search_with_precomputed_inputs` 是粗排结果已准备好的搜索子流程。
 - `optimized_search` 将 query–cluster 对按簇排序，使同簇的多个查询共同访问编码。
 - `kernel_fused_topk`：每 block 128 threads / 4 warps；每轮最多 64 个查询、16 条数据库编码；uint8 编码转为 shared-memory FP16，使用 16×16×16 WMMA，FP32 累加。融合校正评分与簇内 top-k，再写出 `Nq × (top_c*k)` 的候选供最终合并。
-- `kernel_dense_offset`：较大 k 的备用路径，输出紧凑候选评分后合并。Python 在 `k<=32` 时走 fused，但 C++ 仅实例化 k=10、20、30；不要按注释推断所有小 k 均支持。
+- `kernel_dense_offset`：较大 k 的备用路径，输出紧凑候选评分后合并。Python 在 `k<=32` 时走 fused；C++ 原先仅实例化 k=10、20、30，2026-09-11 为 k=10 self-join 添加 k=11（多取一条后排除自身）。不要按注释推断所有小 k 均支持。
 - 评分公式（实数理想形式）：
 
   `score(q,x) ≈ <qP,cP> + norm(x-c) * scale(x) * (<qP,code(x)> - 127.5*Σ(qP))`。
@@ -112,6 +114,7 @@ SIFT 另有 `sift_query_1k.fbin` 与 `sift_groundtruth_1k.ibin`，分别为 1,00
 - `cuvs_env`：路径 `/home/lwx/.conda/envs/cuvs_env`，用于运行大部分 baseline，已知包括 cuVS IVF-Flat 和 cuVS IVF-PQ。当前解释器已核对为 Python 3.10.20。
 - `cuvs_bench_env`：路径 `/home/lwx/.conda/envs/cuvs_bench_env`，用户判断它应是编译和运行本地 `cuvs_rabitq/` 源码的环境。当前解释器已核对为 Python 3.12.13；具体二进制所链接的库版本仍应结合构建日志或 benchmark JSON 确认，因此暂不把“应该是”提升为完全验证的事实。
 - 后续运行时优先直接使用对应环境的绝对解释器路径，例如 `/home/lwx/.conda/envs/TCR/bin/python`，避免非交互 shell 中 `conda` 未初始化或错误调用系统 Python。新增 baseline 前先在 `cuvs_env` 检查 API；涉及本地修改版 cuVS / IVF-RaBitQ benchmark 时优先检查 `cuvs_bench_env`。
+- 实测 `cuvs_env` 中为 cuVS 26.02.000、CuPy 14.0.1；导入需使 `LD_LIBRARY_PATH` 优先包含该环境的 `lib`，否则系统 libstdc++ 缺少 RMM 所需的 `CXXABI_1.3.15`。新增 `baseline/run_similarity_join.sh` 负责选择环境、库路径、CUDA_HOME 和进程启动前的 GPU 可见性。
 
 ### 5.2 当前搜索 benchmark
 
@@ -123,7 +126,7 @@ SIFT 另有 `sift_query_1k.fbin` 与 `sift_groundtruth_1k.ibin`，分别为 1,00
 - `avg_time_query_preprocess_s`：FP16 转换 / padding / rotation，独立测量后复用于各 topc。
 - `avg_time_e2e_s = avg_time_query_preprocess_s + avg_time_search_pipeline_s`；`qps = qps_e2e = Nq / avg_time_e2e_s`。这是分段计时相加的端到端口径；不包括文件读取、CPU→GPU 搬运、数据库建索引、量化，也不包括主入口提前完成的查询归一化。
 - SIFT 主日志保存上述细分字段。T2I 主 `*_log/Ours.json` 只有 `topc / avg_time_s / qps / recall@10`；`*_log1/Ours.json` 有细分字段。旧结果不能仅凭当前代码认定计时边界完全一致。
-- 当前代码写死 `-arch=sm_86`，且 `CUDA_VISIBLE_DEVICES='6'` 位于部分 CUDA 初始化之后。baseline 日志确认设备是 Tesla V100-SXM2-32GB；复现实验前需核对实际编译目标和设备选择，不能把当前文件直接视为已验证的 V100 可运行快照。
+- 初始代码写死 `-arch=sm_86`，且在部分 CUDA 初始化后覆盖 `CUDA_VISIBLE_DEVICES='6'`。2026-09-11 的 self-join 适配已移除两处硬编码，使用进程启动前的 GPU 选择和 PyTorch 的实际架构检测；V100 编译产物已核对包含 `sm_70`，并完成小规模 GPU 验证。历史 JSON 不因此变成新代码的复现结果。
 
 ## 6. 当前实验事实
 
@@ -190,4 +193,30 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 默认沿用 T2I→`kmeans_cache.pt`、SIFT→`kmeans_cache_sift.pt` 的映射；切换数据集时同时核对维度、归一化、GT、缓存、查询数量、输出目录。
 - 对结果作精确比较时，优先引用明确路径、配置与计时口径的原始 JSON；图中估读值单独标注。
 - 在新的结论后补充证据路径、日期和验证方法；不要将候选解释改写成既定事实。
-- 本次仅创建记忆文档：读取代码、文件元数据、既有实验 JSON，并核对三篇背景文献；未修改算法、重新建索引、重新量化、编译 CUDA 或重跑 QPS benchmark。
+- 初次创建本文时仅核对既有代码、元数据、JSON 与文献；后续新增实验和代码变动以对应章节、结果路径和 Git 提交为准。
+
+## 9. 新研究方向：Similarity Join / Semantic Deduplication
+
+- 用户提出将已有 GPU kernel 用于 Similarity Join / Semantic Deduplication。近期任务是跑通 CAGRA 等 GPU 图构建方法，比较建索引＋全库查询的总成本；后续计划与 NVIDIA NeMo Curator 比较聚类到去重的总成本。
+- 用户进一步明确本阶段验收包含 **Ours、CAGRA 和其他 graph-based baseline 的 QPS–Recall 图**。因此补充接入有独立查询阶段的 GGNN；NN-Descent 只在包含建图的吞吐/耗时图中比较，不能把其图提取速率标为搜索 QPS。
+- 首轮任务是 cosine、k=10 的 directed kNN self-join，每个 base 向量查询同一 base，输出 N×10 个不同且不含自身的邻居 ID。SIFT/T2I 使用前 100k 和全 1M base；所有 batch 配置都查询全部 N 条，因此不同 batch 不改变查询集合。
+- T2I base→base 不包含原来的跨模态 OOD 查询分布；原 query→base 实验与新的 self-join 结果必须分开。原始 ground-truth 文件不能评估 self-join。
+- baseline 首选已安装的 cuVS CAGRA、NN-Descent，补充 IVF-Flat 与 100k 规模 brute-force 精确对照。CAGRA 测建导航索引后全库查询，不能把其剪枝后的导航图当成 top-k 图；NN-Descent 直接输出邻居图并计入提取/候选选择成本。
+- GGNN 作者当前实现已编译为 V100 sm_70 并完成小规模 self-join 验证；正式结果与独立查询曲线见下述记录。Tagore 仅定位了开源实现，尚未安装或测量。
+- 统一脚本：`baseline/benchmark_similarity_join.py`；环境入口：`baseline/run_similarity_join.sh`；顺序运行套件：`baseline/run_similarity_join_suite.sh`；语义检查：`baseline/test_similarity_join.py`；作图汇总：`draw/draw_similarity_join.py`。详细协议、复现命令和来源见 `baseline/SIMILARITY_JOIN.md`。
+- 结果目录：`V100/similarity_join/`。精确 GT 和可选完整图放在不入 Git 的 `.cache/similarity_join/`。GT 在全选定 base 上做 FP32 精确搜索，关闭 TF32，并随机抽样 2,048 条 base 查询评估 Recall；全图仍检查 ID 合法、排除自身和无重复边。
+- 时间口径：归一化数据已在 GPU 上之后，fresh build＋全 N self-join＋CPU 内存中的 int32 邻居图；排除 GT、验证、文件 IO、初始预处理/传输和 JIT。Ours 重新聚类＋量化，不把旧 `.pt` 缓存作为零成本索引。Build 单次测量，join 为 warm-up 后 3 次全量运行的中位数。
+- 单机使用一张 V100（默认 GPU 0），不是 8 卡并行结果。记录源代码 hash、数据 hash、环境版本与完整参数，避免把旧提交号当成运行中未提交代码的唯一版本依据。
+- 阈值 self-similarity join 和 fixed-k self-join 不等价：高密度重复簇中固定 k 可能遗漏满足阈值的边。Semantic Deduplication 还需定义保留/删除策略并评估去重决策召回；NeMo Curator 的簇内两两相似度与保留规则不能直接以 kNN graph Recall 替代。本轮尚未运行 NeMo 去重实验。
+
+### 9.1 首轮实际运行结论（2026-09-11）
+
+- cuVS/Ours 正式套件已完成 26 份 JSON：SIFT/T2I × 100k/1M，CAGRA 和 NN-Descent 各 degree32/64，加 IVF-Flat、Ours；brute-force 只在 100k 上运行。每份覆盖 batch1000/10000，join 重复3次。Recall 和全图有效性检查使用每配置最后一次的图，计时用三次中位数。
+- 百万规模、batch10000、按 Recall≥0.95 选择已测最低总耗时点：SIFT 的 Ours 为 229.144 s / Recall0.95317，CAGRA degree32 为19.318 s / 0.99189，NN-Descent degree32 为15.418 s / 0.99946；T2I 对应为242.690 s / 0.97236、21.211 s / 0.98579、19.204 s / 0.99980。实际召回不同，不是严格等召回比较。
+- Ours 的百万 SIFT/T2I 聚类分别为225.500/237.714 s，是总成本的主要部分。当前扫描最大 Recall 分别约0.98535/0.99312，不能宣称为理论上限。
+- 查询优势在部分 IVF-Flat 对比中仍存在：T2I 1M、batch10000、相近 Recall≈0.972，Ours join2.262 s，IVF-Flat8.167 s，约3.61倍。**本轮结果没有证明 Ours 对 CAGRA 的查询或一次性 self-join 端到端优势。** 原来的跨集合 OOD 结果不能替代这项新实验。
+- 100k 上 brute-force 的一次性总耗时小于本轮 CAGRA/NN-Descent/Ours；该小规模观察不能外推为任意 N 下最优。未测试 1M brute-force 全图，也未测 peak GPU memory。
+- GGNN 脚本为 `baseline/benchmark_ggnn_join.py`、`run_ggnn_join.sh`、`run_ggnn_join_suite.sh`。作者源码 commit `2d03b36362bc824e37099092eabb95172ec18b64`，Python包0.9.0，安装在忽略的 `.cache/similarity_join/ggnn-python`。仅调整构建配置兼容 CMake4 和限定4线程，未改算法代码；运行使用 TCR。不要误称为论文对应的旧 release_0.5 版本。
+- 验收图：`V100/similarity_join/GRAPH_QPS_RECALL_{100000|1000000}.png/.pdf`，由 `draw/draw_graph_qps.py` 生成。比较 Ours/CAGRA/GGNN，行=SIFT/T2I，列=batch1000/10000。`comparison_batch*.png/.pdf` 另包含 NN-Descent 的端到端构图吞吐/耗时。
+- 详细解释见 `V100/similarity_join/REPORT.md`，原始点见各数据集目录 JSON；自动汇总见 `SUMMARY_batch*.md`。测量为共享服务器上的单卡墙钟计时，build仅一次，不能声称统计显著性。
+- 调研图中的 CLOVER “RT-Cores” 标注需要修正：作者方法针对低维空间、特别是3D精确kNN，已在V100评估；它与RT-core方法比较，本身不要求RT-core。当前不优先测试它的理由是与128/200维任务不匹配。论文及作者来源在实验协议中。

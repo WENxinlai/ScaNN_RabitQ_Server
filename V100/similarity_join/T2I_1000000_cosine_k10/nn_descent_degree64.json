@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "task": "directed_knn_self_join",
+  "metric": "cosine",
+  "started_at_utc": "2026-09-11T13:49:14.429078+00:00",
+  "backend_metric": "normalized_sqeuclidean",
+  "algorithm": "nn_descent",
+  "dataset": "/home/lwx/Text2Image/base.1M.fbin",
+  "num_vectors": 1000000,
+  "dim": 200,
+  "k": 10,
+  "sha256_normalized_data": "c6b1b8c71c98f6ea883c68f0bf5a22e924185d903d3c7a5d38269088d5284091",
+  "ground_truth": {
+    "schema_version": 1,
+    "metric": "cosine_normalized_fp32_ip",
+    "shape": [
+      1000000,
+      200
+    ],
+    "sha256_normalized_data": "c6b1b8c71c98f6ea883c68f0bf5a22e924185d903d3c7a5d38269088d5284091",
+    "k": 10,
+    "seed": 100,
+    "sample_size": 2048,
+    "exact_s": 0.19998359703458846,
+    "torch": "2.6.0+cu124",
+    "tf32": false,
+    "excludes_self": true
+  },
+  "command": [
+    "baseline/benchmark_similarity_join.py",
+    "--dataset",
+    "Text2Image/base.1M.fbin",
+    "--limit",
+    "1000000",
+    "--gt",
+    ".cache/similarity_join/T2I_1000000_k10_gt.npz",
+    "--batch-sizes",
+    "1000",
+    "10000",
+    "--repeats",
+    "3",
+    "--clusters",
+    "2000",
+    "--algorithm",
+    "nn_descent",
+    "--graph-degree",
+    "64",
+    "--intermediate-degree",
+    "128",
+    "--output",
+    "V100/similarity_join/T2I_1000000_cosine_k10/nn_descent_degree64.json"
+  ],
+  "python": "/home/lwx/.conda/envs/cuvs_env/bin/python",
+  "cuda_visible_devices": "0",
+  "git_commit": "4ce61da48f639e01648af77a84bf2165baf8893c",
+  "source_sha256": {
+    "baseline/benchmark_similarity_join.py": "932fd6e7db7f7774f4692d73bb16626082bea48ece2d01f83bb33c7a53ba1e6c",
+    "integration_copy.py": "cbd1c935babbe5c68a387651f1241df2308b39a207d3d4a27b0af6d6916e7892",
+    "scann_indexing.py": "50c563a7c9577593da6dc24827db9e4ec532b44c23ca9050fd5d043fae3cc096",
+    "gemini_quantize.py": "042860f43ae2f2380841dbfc6c3937a7747d6fa84a30cc22c869b3646a83c877"
+  },
+  "load_s": 0.7380014539230615,
+  "normalize_s": 0.9097648249007761,
+  "build_repeats": 1,
+  "timing_scope": "resident normalized FP32 base -> build -> all N queries -> host int32 Nxk graph; excludes GT, validation, disk IO and JIT/import",
+  "measurements": [
+    {
+      "batch_size": 1000,
+      "knob": 0,
+      "knob_name": "none",
+      "join_times_s": [
+        1.4894415370654315,
+        1.4872431331314147,
+        1.4653209750540555
+      ],
+      "join_s": 1.4872431331314147,
+      "build_s": 21.86510330811143,
+      "build_plus_join_s": 23.352346441242844,
+      "join_qps": 672385.0174345628,
+      "end_to_end_vectors_per_s": 42822.24925517072,
+      "recall_at_k": 0.999951171875,
+      "recall_sample_standard_error": 4.882812499999999e-05,
+      "distance_recall_at_k": 0.999951171875,
+      "distance_recall_absolute_ip_tolerance": 2e-06,
+      "eval_queries": 2048,
+      "edges": 10000000,
+      "invalid_ids": 0,
+      "self_edges": 0,
+      "duplicate_edges": 0
+    },
+    {
+      "batch_size": 10000,
+      "knob": 0,
+      "knob_name": "none",
+      "join_times_s": [
+        0.9753450190182775,
+        0.9429148770868778,
+        0.9179888509679586
+      ],
+      "join_s": 0.9429148770868778,
+      "build_s": 21.86510330811143,
+      "build_plus_join_s": 22.808018185198307,
+      "join_qps": 1060541.1202011001,
+      "end_to_end_vectors_per_s": 43844.230212380695,
+      "recall_at_k": 0.999951171875,
+      "recall_sample_standard_error": 4.882812499999999e-05,
+      "distance_recall_at_k": 0.999951171875,
+      "distance_recall_absolute_ip_tolerance": 2e-06,
+      "eval_queries": 2048,
+      "edges": 10000000,
+      "invalid_ids": 0,
+      "self_edges": 0,
+      "duplicate_edges": 0
+    }
+  ],
+  "status": "complete",
+  "backend_init_and_transfer_s": 2.038821761030704,
+  "versions": {
+    "cuvs": "26.02.000",
+    "cupy": "14.0.1"
+  },
+  "gpu": "Tesla V100-SXM2-32GB",
+  "build_s": 21.86510330811143,
+  "build_details": {
+    "build_params": {
+      "metric": "sqeuclidean",
+      "graph_degree": 64,
+      "intermediate_graph_degree": 128,
+      "max_iterations": 20,
+      "return_distances": false,
+      "dist_comp_dtype": "fp32"
+    }
+  }
+}

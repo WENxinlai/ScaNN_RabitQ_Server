@@ -9,6 +9,8 @@
 
 ## Git workflow requested by the user
 
+- Before starting new performance evaluations, present the workload, metric/ground truth, timing boundaries, and search-parameter sweep for explicit user confirmation. This requirement was added on 2026-09-12; earlier pilot authorization does not authorize revised benchmarks. Current comparison scope is Ours versus CAGRA and GGNN. Read-only diagnosis and documentation may proceed while confirmation is pending.
+
 - Remote repository: `https://github.com/WENxinlai/ScaNN_RabitQ_Server.git`.
 - For each completed task that changes core code, plotting, baseline runners, experiment results, or project documentation, run checks appropriate to the change and create a Git commit. Include the purpose and validation in the commit message.
 - Review the diff and stage only files belonging to the task. Preserve other in-progress work and do not commit it implicitly.

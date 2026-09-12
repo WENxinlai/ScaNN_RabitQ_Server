@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "task": "directed_knn_self_join",
+  "metric": "cosine",
+  "started_at_utc": "2026-09-11T12:54:52.415906+00:00",
+  "backend_metric": "normalized_sqeuclidean",
+  "algorithm": "brute_force",
+  "dataset": "/home/lwx/SIFT/sift_base.fbin",
+  "num_vectors": 4096,
+  "dim": 128,
+  "k": 10,
+  "sha256_normalized_data": "3e89ca47f714d045577da96a3ed61e442389209ee23faef7915748bae1fb195a",
+  "ground_truth": {
+    "schema_version": 1,
+    "metric": "cosine_normalized_fp32_ip",
+    "shape": [
+      4096,
+      128
+    ],
+    "sha256_normalized_data": "3e89ca47f714d045577da96a3ed61e442389209ee23faef7915748bae1fb195a",
+    "k": 10,
+    "seed": 100,
+    "sample_size": 256,
+    "exact_s": 0.18264722195453942,
+    "torch": "2.6.0+cu124",
+    "tf32": false,
+    "excludes_self": true
+  },
+  "command": [
+    "baseline/benchmark_similarity_join.py",
+    "--dataset",
+    "SIFT/sift_base.fbin",
+    "--limit",
+    "4096",
+    "--algorithm",
+    "brute_force",
+    "--gt",
+    ".cache/similarity_join/sift4096_gt.npz",
+    "--output",
+    "V100/similarity_join/smoke/sift4096_brute_force_fused_output.json",
+    "--batch-sizes",
+    "1000",
+    "--repeats",
+    "1"
+  ],
+  "python": "/home/lwx/.conda/envs/cuvs_env/bin/python",
+  "cuda_visible_devices": "0",
+  "git_commit": "4ce61da48f639e01648af77a84bf2165baf8893c",
+  "source_sha256": {
+    "baseline/benchmark_similarity_join.py": "932fd6e7db7f7774f4692d73bb16626082bea48ece2d01f83bb33c7a53ba1e6c",
+    "integration_copy.py": "cbd1c935babbe5c68a387651f1241df2308b39a207d3d4a27b0af6d6916e7892",
+    "scann_indexing.py": "50c563a7c9577593da6dc24827db9e4ec532b44c23ca9050fd5d043fae3cc096",
+    "gemini_quantize.py": "042860f43ae2f2380841dbfc6c3937a7747d6fa84a30cc22c869b3646a83c877"
+  },
+  "load_s": 0.0015314470510929823,
+  "normalize_s": 0.002962253987789154,
+  "build_repeats": 1,
+  "timing_scope": "resident normalized FP32 base -> build -> all N queries -> host int32 Nxk graph; excludes GT, validation, disk IO and JIT/import",
+  "measurements": [
+    {
+      "batch_size": 1000,
+      "knob": 0,
+      "knob_name": "none",
+      "join_times_s": [
+        0.004373752977699041
+      ],
+      "join_s": 0.004373752977699041,
+      "build_s": 0.029729161178693175,
+      "build_plus_join_s": 0.03410291415639222,
+      "join_qps": 936495.5041779331,
+      "end_to_end_vectors_per_s": 120107.03780961926,
+      "recall_at_k": 1.0,
+      "recall_sample_standard_error": 0.0,
+      "distance_recall_at_k": 1.0,
+      "distance_recall_absolute_ip_tolerance": 2e-06,
+      "eval_queries": 256,
+      "edges": 40960,
+      "invalid_ids": 0,
+      "self_edges": 0,
+      "duplicate_edges": 0
+    }
+  ],
+  "status": "complete",
+  "backend_init_and_transfer_s": 0.4002784821204841,
+  "versions": {
+    "cuvs": "26.02.000",
+    "cupy": "14.0.1"
+  },
+  "gpu": "Tesla V100-SXM2-32GB",
+  "build_s": 0.029729161178693175,
+  "build_details": {
+    "build_params": {
+      "metric": "sqeuclidean"
+    }
+  }
+}

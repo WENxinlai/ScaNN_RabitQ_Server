@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "task": "directed_knn_self_join",
+  "metric": "cosine",
+  "started_at_utc": "2026-09-11T12:56:11.708591+00:00",
+  "backend_metric": "normalized_sqeuclidean",
+  "algorithm": "nn_descent",
+  "dataset": "/home/lwx/SIFT/sift_base.fbin",
+  "num_vectors": 100000,
+  "dim": 128,
+  "k": 10,
+  "sha256_normalized_data": "1cdd9dcffbe2804a3c1ea562eaecb062b4d51e764fb7f35abbae54bd2487dbc8",
+  "ground_truth": {
+    "schema_version": 1,
+    "metric": "cosine_normalized_fp32_ip",
+    "shape": [
+      100000,
+      128
+    ],
+    "sha256_normalized_data": "1cdd9dcffbe2804a3c1ea562eaecb062b4d51e764fb7f35abbae54bd2487dbc8",
+    "k": 10,
+    "seed": 100,
+    "sample_size": 2048,
+    "exact_s": 0.13221129588782787,
+    "torch": "2.6.0+cu124",
+    "tf32": false,
+    "excludes_self": true
+  },
+  "command": [
+    "baseline/benchmark_similarity_join.py",
+    "--dataset",
+    "SIFT/sift_base.fbin",
+    "--limit",
+    "100000",
+    "--gt",
+    ".cache/similarity_join/SIFT_100000_k10_gt.npz",
+    "--batch-sizes",
+    "1000",
+    "10000",
+    "--repeats",
+    "3",
+    "--clusters",
+    "512",
+    "--algorithm",
+    "nn_descent",
+    "--search-grid",
+    "32",
+    "64",
+    "128",
+    "256",
+    "--output",
+    "V100/similarity_join/SIFT_100000_cosine_k10/nn_descent.json"
+  ],
+  "python": "/home/lwx/.conda/envs/cuvs_env/bin/python",
+  "cuda_visible_devices": "0",
+  "git_commit": "4ce61da48f639e01648af77a84bf2165baf8893c",
+  "source_sha256": {
+    "baseline/benchmark_similarity_join.py": "932fd6e7db7f7774f4692d73bb16626082bea48ece2d01f83bb33c7a53ba1e6c",
+    "integration_copy.py": "cbd1c935babbe5c68a387651f1241df2308b39a207d3d4a27b0af6d6916e7892",
+    "scann_indexing.py": "50c563a7c9577593da6dc24827db9e4ec532b44c23ca9050fd5d043fae3cc096",
+    "gemini_quantize.py": "042860f43ae2f2380841dbfc6c3937a7747d6fa84a30cc22c869b3646a83c877"
+  },
+  "load_s": 0.04495868110097945,
+  "normalize_s": 0.07359365816228092,
+  "build_repeats": 1,
+  "timing_scope": "resident normalized FP32 base -> build -> all N queries -> host int32 Nxk graph; excludes GT, validation, disk IO and JIT/import",
+  "measurements": [
+    {
+      "batch_size": 1000,
+      "knob": 0,
+      "knob_name": "none",
+      "join_times_s": [
+        0.06412591086700559,
+        0.07917031482793391,
+        0.06737634702585638
+      ],
+      "join_s": 0.06737634702585638,
+      "build_s": 1.4344603600911796,
+      "build_plus_join_s": 1.501836707117036,
+      "join_qps": 1484200.3820958706,
+      "end_to_end_vectors_per_s": 66585.1350723492,
+      "recall_at_k": 1.0,
+      "recall_sample_standard_error": 0.0,
+      "distance_recall_at_k": 1.0,
+      "distance_recall_absolute_ip_tolerance": 2e-06,
+      "eval_queries": 2048,
+      "edges": 1000000,
+      "invalid_ids": 0,
+      "self_edges": 0,
+      "duplicate_edges": 0
+    },
+    {
+      "batch_size": 10000,
+      "knob": 0,
+      "knob_name": "none",
+      "join_times_s": [
+        0.034677571849897504,
+        0.033746361965313554,
+        0.03354775020852685
+      ],
+      "join_s": 0.033746361965313554,
+      "build_s": 1.4344603600911796,
+      "build_plus_join_s": 1.4682067220564932,
+      "join_qps": 2963282.3858994264,
+      "end_to_end_vectors_per_s": 68110.29979479431,
+      "recall_at_k": 1.0,
+      "recall_sample_standard_error": 0.0,
+      "distance_recall_at_k": 1.0,
+      "distance_recall_absolute_ip_tolerance": 2e-06,
+      "eval_queries": 2048,
+      "edges": 1000000,
+      "invalid_ids": 0,
+      "self_edges": 0,
+      "duplicate_edges": 0
+    }
+  ],
+  "status": "complete",
+  "backend_init_and_transfer_s": 0.5014665881171823,
+  "versions": {
+    "cuvs": "26.02.000",
+    "cupy": "14.0.1"
+  },
+  "gpu": "Tesla V100-SXM2-32GB",
+  "build_s": 1.4344603600911796,
+  "build_details": {
+    "build_params": {
+      "metric": "sqeuclidean",
+      "graph_degree": 32,
+      "intermediate_graph_degree": 64,
+      "max_iterations": 20,
+      "return_distances": false,
+      "dist_comp_dtype": "fp32"
+    }
+  }
+}

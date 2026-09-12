@@ -21,9 +21,19 @@ The main comparison also includes cuVS IVF-RaBitQ. Its source tree and raw bench
 
 The original workspace is `/home/lwx/`. Text2Image is the OOD dataset, associated with `kmeans_cache.pt`; SIFT is the non-OOD dataset, associated with `kmeans_cache_sift.pt`. Datasets and index caches are not included in Git.
 
-This repository preserves the current research snapshot. Scripts retain their existing dataset paths and device/build settings. Before running, review the memory document and configure dataset/cache paths, query count, output directory, and CUDA target for the intended machine. The current search file contains `sm_86` while the historical baseline logs identify a V100; this snapshot has not been rebuilt or benchmarked as part of repository setup.
+Scripts retain their existing dataset paths. Before running, review the memory document and configure dataset/cache paths, query count, and output directory. The search extension now detects the visible GPU architecture; choose the GPU with `CUDA_VISIBLE_DEVICES` before Python starts. Its V100 build has been exercised by the self-join smoke tests.
 
 The recorded main evaluation uses Recall@10 and batches of 1,000 or 10,000. Timing scopes and SIFT metric differences are documented in `PROJECT_MEMORY.md`; consult those details before making numerical comparisons.
+
+New all-base kNN self-join experiments live in `V100/similarity_join/`. See
+[`baseline/ANNS_PROTOCOL_REVIEW.md`](baseline/ANNS_PROTOCOL_REVIEW.md) for the
+2026-09-12 protocol review: these are exploratory records, not accepted ANNS
+comparison results. New performance runs await user confirmation. See
+[`baseline/SIMILARITY_JOIN.md`](baseline/SIMILARITY_JOIN.md) for CAGRA,
+GGNN, NN-Descent, IVF-Flat, brute-force and our method's common evaluation protocol,
+environment selection, timing boundaries and reproduction commands.
+The `GRAPH_QPS_RECALL_*.png/.pdf` figures compare our method with CAGRA and GGNN;
+companion plots also include index construction and direct NN-Descent graph generation.
 
 ## Version history
 
