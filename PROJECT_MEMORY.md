@@ -2,9 +2,11 @@
 
 更新日期：2026-09-12。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
 
-**当前优先约定（2026-09-12）：** 用户要求暂停未经对齐的评测，后续性能实验必须先确认口径。当前只比较 Ours、CAGRA、GGNN；建索引耗时与查询 QPS–Recall 分开报告，查询计时参照 `benchmark_qps_recall_cuda_manual`，目标展示 Recall 0.85–0.99。第9节既有 self-join 数据为探索记录，不是此新验收口径下的结果；不能据此对目标 ANNS 工作负载下结论。审查与待确认方案见 `baseline/ANNS_PROTOCOL_REVIEW.md`。独立 query→base 与 cosine/GT 的选择仍需用户确认，确认前不启动实验。
+**当前优先约定（2026-09-12，用户已确认开始）：** 只比较 Ours、CAGRA、GGNN；SIFT/T2I各1M base，独立query文件前1000/10000条；统一cosine并重算精确GT。建索引耗时单独报告，查询计时参照 `benchmark_qps_recall_cuda_manual`，预热2次＋3×3平均，GPU top-10，不含初始传输/结果回传，目标展示Recall 0.85–0.99。用户已明确批准该方案及参数预扫/细化，无需重复确认同一范围。改变口径仍须先确认。第9节旧self-join仅为探索记录。新入口 `baseline/benchmark_anns_confirmed.py`，启动器 `baseline/run_anns_confirmed.sh`，结果使用独立的 `V100/anns_confirmed/` 目录。
 
 证据约定：**用户确认**指本次提供的研究背景与数据集定位；**代码核对**指当前磁盘实现；**日志核对**指已有 JSON，不代表本次重新运行；**图示观察**指用户提供的两张图，数值仅作近似；**待验证**不作为已证明结论。
+
+**同日补充授权：** 首轮T2I CAGRA在itopk≤256时最高Recall约0.973–0.975，用户随后明确同意保持其余口径与构建参数不变，扩展itopk=512/1024、max_iterations=64/128/256/auto、search_width=1/2/4，寻找0.99附近的实测点。此扩展已获批准。首轮结果仍保留；SIFT初步图为 `V100/anns_confirmed/PRELIMINARY_SIFT_QPS_RECALL.png`，不是最终双数据集验收图。
 
 ## 1. 研究定位与核心结论
 
@@ -220,3 +222,11 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 验收图：`V100/similarity_join/GRAPH_QPS_RECALL_{100000|1000000}.png/.pdf`，由 `draw/draw_graph_qps.py` 生成。比较 Ours/CAGRA/GGNN，行=SIFT/T2I，列=batch1000/10000。`comparison_batch*.png/.pdf` 另包含 NN-Descent 的端到端构图吞吐/耗时。
 - 详细解释见 `V100/similarity_join/REPORT.md`，原始点见各数据集目录 JSON；自动汇总见 `SUMMARY_batch*.md`。测量为共享服务器上的单卡墙钟计时，build仅一次，不能声称统计显著性。
 - 调研图中的 CLOVER “RT-Cores” 标注需要修正：作者方法针对低维空间、特别是3D精确kNN，已在V100评估；它与RT-core方法比较，本身不要求RT-core。当前不优先测试它的理由是与128/200维任务不匹配。论文及作者来源在实验协议中。
+
+## 10. 已确认独立query ANNS的首轮进展（尚非最终验收）
+
+- 已完成SIFT三方法、T2I CAGRA/GGNN；T2I Ours原进程在首个build结果落盘前退出，原因未获得日志证实，保留中断元数据后重新执行，恢复日志为 `V100/anns_confirmed/suite_resume.log`。
+- 两数据集10k独立query的cosine GT均已重算；32条FP64抽查均与FP32 GT完全一致。新旧GT一致率：SIFT B1000=.9921、B10000=.99234，T2I均1.0。
+- SIFT首轮已能获得广泛的graph Recall范围，之前接近1的现象不是当前协议的限制。初步图中CAGRA在所测0.85–0.99区间优于Ours；Ours最高已测Recall B1000=.9856、B10000≈.9844，不据此声称理论上限。
+- 首轮部分计时存在明显波动，特别是GGNN SIFT B1000。将保留原始点，按相同口径完整复测图方法，使用整份复测结果绘图，不跨运行逐点挑最快值。T2I CAGRA另有上述明确批准的候选池扩展。
+- 当前可查看 `PRELIMINARY_SIFT_QPS_RECALL.png/.pdf`；最终 `QPS_RECALL.png/.pdf` 与build图需待全部运行和检查完成。

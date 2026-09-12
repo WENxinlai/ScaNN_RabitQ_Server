@@ -1,6 +1,6 @@
-# ANNS 评测口径审查与待确认方案
+# ANNS 评测口径审查与已确认方案
 
-日期：2026-09-12。状态：**等待用户确认；不运行新实验**。
+日期：2026-09-12。状态：**用户已明确批准独立query、统一cosine/新GT和原函数查询计时，并授权开始评测。** 下文保留此前审查和提案，执行以该已确认口径为准。新结果在 `V100/anns_confirmed/`，入口 `baseline/benchmark_anns_confirmed.py`。
 
 ## 已确认的用户要求
 
@@ -58,7 +58,7 @@ GGNN论文还区分R@k（真1-NN是否出现在返回top-k中）与C@k（两个t
 
 来源：[CAGRA论文§IV、图8](https://arxiv.org/pdf/2308.15136)，[cuVS参数](https://docs.nvidia.com/cuvs/user-guide/api-guides/indexing-guide/cagra)，[GGNN论文§IV-A2、附录Table6](https://arxiv.org/html/1912.01059v4)，[GGNN当前参数文档](https://ggnn.readthedocs.io/en/latest/ann.html)。本方案的参数网格是拟议本地扫描，不能称为论文原样配置。
 
-## 待确认的执行方案
+## 执行方案（下表已获用户确认）
 
 | 项目 | 建议 |
 |---|---|
@@ -72,8 +72,8 @@ GGNN论文还区分R@k（真1-NN是否出现在返回top-k中）与C@k（两个t
 | 图索引 | 首轮固定CAGRA degree32/intermediate64（NN-Descent builder）、GGNN k_build32/tau_build0.5/refinement2；如需调整，作为新索引单独记录构建时间与曲线 |
 | 展示 | Ours/CAGRA/GGNN QPS–Recall，重点0.85–0.99；另画build耗时。原始点全保存，不伪造/强行插值出未实测召回，不为凑低召回随意损坏索引 |
 
-需要用户确认：是否采用上述**独立query＋统一cosine/新GT＋原函数查询计时**。若仍要求base self-query，只采用相同两阶段计时，则应另写self-query协议并处理GGNN停止条件影响，不能自行切换。
+用户已确认采用上述**独立query＋统一cosine/新GT＋原函数查询计时**。今后若改为base self-query，应另写协议并确认，不能自行切换。当前执行细节见 [ANNS_CONFIRMED.md](ANNS_CONFIRMED.md)。
 
-## 运行状态
+## 此前审查时的运行状态（历史记录）
 
-本次只进行源码/论文/已有JSON审查及文档维护，没有启动新性能测试。检查进程时旧GGNN套件已退出，30份原探索JSON均标记complete；这不等于用户当前验收通过。保留旧文件用于版本追溯。
+此前审查只进行源码/论文/已有JSON核对及文档维护，没有启动新性能测试。当时旧GGNN套件已退出，30份原探索JSON均标记complete；这不等于用户当前验收通过。保留旧文件用于版本追溯。确认后的新实验使用独立目录，避免混用。

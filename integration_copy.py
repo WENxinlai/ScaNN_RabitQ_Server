@@ -769,6 +769,10 @@ def benchmark_qps_recall_cuda_manual(
         "qps": [],
         "qps_gpu": [],
         "qps_e2e": [],
+        "query_preprocess_group_times_s": [],
+        "search_pipeline_group_times_s": [],
+        "gpu_group_times_s": [],
+        "output_validation": [],
         f"recall@{target_k}": [],
     }
     num_queries = queries.shape[0]
@@ -875,6 +879,12 @@ def benchmark_qps_recall_cuda_manual(
             torch.cuda.synchronize()
 
         avg_recall, _ = compute_recall_torch(final_indices, true_neighbors)
+        # Validation is outside every timing window; keep the query protocol unchanged.
+        invalid_ids = int(((final_indices < 0) | (final_indices >= original_indices_reordered.numel())).sum().item())
+        sorted_ids = final_indices.sort(dim=1).values
+        duplicate_ids = int((sorted_ids[:, 1:] == sorted_ids[:, :-1]).sum().item())
+        output_validation = {"invalid_ids": invalid_ids, "duplicate_ids": duplicate_ids,
+                             "valid": invalid_ids == 0 and duplicate_ids == 0}
         del final_indices
         torch.cuda.empty_cache()
 
@@ -895,6 +905,10 @@ def benchmark_qps_recall_cuda_manual(
         results["qps"].append(qps_e2e)
         results["qps_gpu"].append(qps_gpu)
         results["qps_e2e"].append(qps_e2e)
+        results["query_preprocess_group_times_s"].append(query_preprocess_times.copy())
+        results["search_pipeline_group_times_s"].append(pipeline_times.copy())
+        results["gpu_group_times_s"].append(gpu_times.copy())
+        results["output_validation"].append(output_validation)
         results[f"recall@{target_k}"].append(recall_val)
 
         with open(out_path, "w", encoding="utf-8") as f:

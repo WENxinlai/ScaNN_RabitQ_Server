@@ -25,10 +25,16 @@ Scripts retain their existing dataset paths. Before running, review the memory d
 
 The recorded main evaluation uses Recall@10 and batches of 1,000 or 10,000. Timing scopes and SIFT metric differences are documented in `PROJECT_MEMORY.md`; consult those details before making numerical comparisons.
 
-New all-base kNN self-join experiments live in `V100/similarity_join/`. See
+The approved comparison uses **Ours, CAGRA and GGNN**, 1M base vectors,
+independent batches of 1,000/10,000 queries and freshly computed cosine ground
+truth. Build time and query QPS are reported separately. See
+[`baseline/ANNS_CONFIRMED.md`](baseline/ANNS_CONFIRMED.md) for reproduction;
+new results are in `V100/anns_confirmed/`.
+
+Earlier all-base kNN self-join experiments live in `V100/similarity_join/`. See
 [`baseline/ANNS_PROTOCOL_REVIEW.md`](baseline/ANNS_PROTOCOL_REVIEW.md) for the
 2026-09-12 protocol review: these are exploratory records, not accepted ANNS
-comparison results. New performance runs await user confirmation. See
+comparison results. The revised independent-query protocol was approved by the user. See
 [`baseline/SIMILARITY_JOIN.md`](baseline/SIMILARITY_JOIN.md) for CAGRA,
 GGNN, NN-Descent, IVF-Flat, brute-force and our method's common evaluation protocol,
 environment selection, timing boundaries and reproduction commands.
