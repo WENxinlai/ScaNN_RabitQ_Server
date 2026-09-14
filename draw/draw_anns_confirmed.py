@@ -28,13 +28,16 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--preview-sift',action='store_true',help='Plot completed first-run SIFT only, explicitly marked preliminary')
     parser.add_argument('--qps-only',action='store_true',help='Generate only the new QPS_RECALL_CLEAN.png figure')
+    parser.add_argument('--root',type=Path,default=ROOT)
+    parser.add_argument('--datasets',nargs='+',choices=['SIFT','T2I','LAION'],default=['SIFT','T2I'])
     args=parser.parse_args()
-    datasets=['SIFT'] if args.preview_sift else ['SIFT','T2I']
+    root=args.root
+    datasets=['SIFT'] if args.preview_sift else args.datasets
     prefix='PRELIMINARY_SIFT_' if args.preview_sift else ''
     records={}
     for ds in datasets:
         for method in COLORS:
-            source=ROOT/ds/f'{method}.json' if args.preview_sift else selected_path(ds,method)
+            source=root/ds/f'{method}.json' if args.preview_sift else selected_path(ds,method,root)
             r=json.loads(source.read_text())
             assert r['status']=='complete' and r['task']=='independent_query_anns'
             records[ds,method]=r
@@ -47,8 +50,7 @@ def main():
             ax=axes[row,col]
             for method in COLORS:
                 allpts=[p for p in records[ds,method]['measurements'] if p['batch_size']==b and p['valid']]
-                pts=[p for p in allpts if .85<=p['recall_at_10']<=.99]
-                best=frontier(pts)
+                best=[p for p in frontier(allpts) if .85<=p['recall_at_10']<=.99]
                 ax.plot([p['recall_at_10'] for p in best],[p['qps'] for p in best],'-o',color=COLORS[method],label=LABELS[method],markersize=4)
                 for target in [.85,.9,.95,.97,.99]:
                     candidates=[p for p in allpts if p['recall_at_10']>=target]
@@ -62,7 +64,7 @@ def main():
     fig.suptitle(title,fontsize=15)
     fig.text(.5,.015,'Lines: measured Pareto frontier. Build and transfers excluded; 3×3 mean timing.',ha='center',fontsize=9)
     fig.tight_layout(rect=(0,.04,1,.96))
-    fig.savefig(ROOT/f'{prefix}QPS_RECALL_CLEAN.png',dpi=180)
+    fig.savefig(root/f'{prefix}QPS_RECALL_CLEAN.png',dpi=180)
     plt.close(fig)
     if args.preview_sift:
         print('Wrote preliminary SIFT figure; this is not the final two-dataset comparison')
@@ -70,18 +72,19 @@ def main():
     if args.qps_only:
         print('Wrote QPS_RECALL_CLEAN.png')
         return
-    fig,axes=plt.subplots(1,2,figsize=(10,4))
-    for ax,ds in zip(axes,['SIFT','T2I']):
+    fig,axes=plt.subplots(1,len(datasets),figsize=(5*len(datasets),4),squeeze=False)
+    for ax,ds in zip(axes[0],datasets):
         for i,m in enumerate(COLORS):
             samples=[b['seconds'] for b in records[ds,m]['builds']]
             ax.bar(i,statistics.mean(samples),yerr=statistics.stdev(samples),color=COLORS[m],capsize=5)
             ax.scatter([i]*len(samples),samples,color='black',s=16,zorder=3)
-        ax.set_xticks(range(3),['Ours','CAGRA','GGNN'])
+            ax.text(i,max(samples)+statistics.stdev(samples),f'{statistics.mean(samples):.2f} ± {statistics.stdev(samples):.2f}s',ha='center',va='bottom',fontsize=8)
+        ax.set_xticks(range(3),['Ours','cuVS CAGRA','GGNN'])
         ax.set(title=f'{ds} 1M',ylabel='Fresh build seconds (3 repeats)')
     fig.tight_layout()
-    fig.savefig(ROOT/'BUILD_TIME.png',dpi=180)
+    fig.savefig(root/'BUILD_TIME.png',dpi=180)
     plt.close(fig)
-    (ROOT/'SELECTED_POINTS.json').write_text(json.dumps(selected,indent=2)+'\n')
+    (root/'SELECTED_POINTS.json').write_text(json.dumps(selected,indent=2)+'\n')
     lines=['# Approved ANNS measured operating points','',
            'Fastest measured valid point meeting each threshold; actual recalls differ. No numerical interpolation. Values may exceed the plot viewport.','',
            '| Dataset | Batch | Method | Target | Actual recall | QPS | Parameters |',
@@ -90,7 +93,7 @@ def main():
         p=item['best']
         tail=f"{p['recall_at_10']:.5f} | {p['qps']:,.0f} | `{json.dumps(p['params'])}`" if p else 'not reached | — | —'
         lines.append(f"| {item['dataset']} | {item['batch_size']} | {LABELS[item['method']]} | {item['target_recall']:.2f} | {tail} |")
-    (ROOT/'SUMMARY.md').write_text('\n'.join(lines)+'\n')
+    (root/'SUMMARY.md').write_text('\n'.join(lines)+'\n')
     print('Wrote QPS_RECALL_CLEAN.png, BUILD_TIME.png and selected raw-point summaries')
 
 

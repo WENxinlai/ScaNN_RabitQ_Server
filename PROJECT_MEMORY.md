@@ -237,3 +237,12 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - GT：两数据集全部10k独立query均重算，32条FP64抽查完全一致；SIFT新旧GT一致率B1000=.9921、B10000=.99234，T2I均1.0。
 - 稳定性边界：最终46/520点组间计时CV>20%，原始值全部保留。复测没有消除全部波动，短计时、共享CPU且未锁GPU时钟，接近的速度不可作显著性结论。GGNN官方GPU返回API仍含内部pinned CPU分配和事件同步，当前测的是该实现API墙钟吞吐。
 - 恢复过程：首个T2I Ours进程在记录有效build前退出，原因未知，元数据标记interrupted并保留；重新运行完整成功，日志 `suite_resume.log`。初步实现与五组结果已提交并推送为 `3b40c6c`，最终结果另行提交。
+
+## 11. LAION 独立query ANNS（2026-09-14，执行中）
+
+- 用户明确确认LAION新方案及扩展预算，详见 `baseline/LAION_CONFIRMED.md`。image前1M建库、text前10k独立query，FP32逐行归一化、cosine、新精确GT、batch1000/10000。原始数据来源/同行配对关系/旧GT生成口径未证实，保留同编号图像，不当作self-query排除。
+- 原文件均1000448×512 FP16；原GT10000×100 int64、ID最大999998。small_ground_truth_test.gt实际为500×40 int32的NPY，最大ID407274773，不用于本轮。
+- 沙箱内无GPU设备；沙箱外可见8张V100。GPU0被占用，本轮选物理GPU1（UUID GPU-952b1de7-77f8-dae7-f999-e528d88879b8）。只顺序单卡评测，Ours/GGNN用TCR、CAGRA用cuvs_env。
+- 新入口 `baseline/benchmark_laion.py`、`run_laion.sh`、`run_laion_suite.sh`；复用已有后端和Ours manual计时，只增加逐点保存callback。GT/规范化数据缓存放忽略目录 `.cache/anns_confirmed/LAION/`，结果独立放 `V100/anns_confirmed/LAION/`。目前仍在验证和执行中，不已有LAION性能结论。
+
+- LAION小规模验证发现512D搜索每block请求84KiB动态共享内存，原启动器未显式opt-in默认48KiB以上额度。已加cudaFuncSetAttribute及启动错误检查，未改kernel算术/tiling；验证全簇top10与量化参考一致，最大分数差2.0862e-7。正式查询计入新增启动配置开销。失败smoke记录保留，不计入性能。

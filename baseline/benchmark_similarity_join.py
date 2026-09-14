@@ -24,7 +24,11 @@ sys.path.insert(0, str(ROOT))
 
 def load_base(path, limit):
     path = Path(path)
-    if path.suffix == '.fbin':
+    if path.suffix == '.npy':
+        data = np.load(path, mmap_mode='r', allow_pickle=False)
+        if data.ndim != 2 or data.dtype.kind != 'f':
+            raise ValueError('Expected a two-dimensional floating-point NPY array')
+    elif path.suffix == '.fbin':
         with path.open('rb') as f:
             n, d = np.fromfile(f, dtype='<i4', count=2)
         data = np.memmap(path, mode='r', dtype='<f4', offset=8, shape=(int(n), int(d)))
@@ -37,7 +41,7 @@ def load_base(path, limit):
             raise ValueError('Inconsistent fvecs row dimensions')
         data = rows[:, 1:].view('<f4')
     else:
-        raise ValueError('Supported input formats: fbin, fvecs')
+        raise ValueError('Supported input formats: npy, fbin, fvecs')
     return np.array(data[:limit or len(data)], dtype=np.float32, order='C', copy=True)
 
 

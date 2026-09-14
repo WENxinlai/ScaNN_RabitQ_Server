@@ -28,6 +28,7 @@ cuda_source = r"""
 #include <torch/extension.h>
 #include <cuda.h>
 #include <cuda_runtime.h>
+#include <c10/cuda/CUDAException.h>
 #include <mma.h>
 #include <cuda_fp16.h>
 #include <vector>
@@ -272,7 +273,9 @@ std::vector<torch::Tensor> launch_fused(
     torch::Tensor out_indices = torch::full({num_queries, out_dim}, -1, opts_i);
     int smem_size = (16 * dim + 64 * dim) * sizeof(half) + (64 * 16) * sizeof(float);
 
+    // Volta requires explicit opt-in for dynamic shared memory above 48 KiB.
     #define DISPATCH_FUSED(K_VAL) \
+        if (smem_size > 48 * 1024) { C10_CUDA_CHECK(cudaFuncSetAttribute(kernel_fused_topk<K_VAL>, cudaFuncAttributeMaxDynamicSharedMemorySize, smem_size)); } \
         kernel_fused_topk<K_VAL><<<num_tasks, 128, smem_size>>>((uint8_t*)codes.data_ptr(), cluster_offsets.data_ptr<int>(), (half*)queries.data_ptr(), task_query_indices.data_ptr<int>(), task_rank_indices.data_ptr<int>(), task_ptrs.data_ptr<int>(), task_cluster_ids.data_ptr<int>(), (half*)scales.data_ptr(), (half*)norms.data_ptr(), (half*)query_bias.data_ptr(), (float*)coarse_scores.data_ptr(), original_indices.data_ptr<int>(), out_scores.data_ptr<float>(), out_indices.data_ptr<int>(), dim, top_c); break;
 
     switch(k) {
@@ -282,6 +285,7 @@ std::vector<torch::Tensor> launch_fused(
         case 30: DISPATCH_FUSED(30);
         default: throw std::runtime_error("Fused kernel only supports K=10, 11, 20, 30.");
     }
+    C10_CUDA_KERNEL_LAUNCH_CHECK();
     return {out_scores, out_indices};
 }
 
@@ -298,8 +302,12 @@ std::vector<torch::Tensor> launch_dense(
     torch::Tensor out_indices = torch::full({num_queries, max_hits}, -1, opts_i);
     int smem_size = (16 * dim + 64 * dim) * sizeof(half) + (64 * 16) * sizeof(float);
 
+    if (smem_size > 48 * 1024) {
+        C10_CUDA_CHECK(cudaFuncSetAttribute(kernel_dense_offset, cudaFuncAttributeMaxDynamicSharedMemorySize, smem_size));
+    }
     kernel_dense_offset<<<num_tasks, 128, smem_size>>>((uint8_t*)codes.data_ptr(), cluster_offsets.data_ptr<int>(), (half*)queries.data_ptr(), task_query_indices.data_ptr<int>(), task_local_offsets.data_ptr<int>(), task_ptrs.data_ptr<int>(), task_cluster_ids.data_ptr<int>(), (half*)scales.data_ptr(), (half*)norms.data_ptr(), (half*)query_bias.data_ptr(), (float*)coarse_scores.data_ptr(), original_indices.data_ptr<int>(), out_scores.data_ptr<float>(), out_indices.data_ptr<int>(), dim, max_hits);
 
+    C10_CUDA_KERNEL_LAUNCH_CHECK();
     return {out_scores, out_indices};
 }
 """
@@ -745,6 +753,7 @@ def benchmark_qps_recall_cuda_manual(
         N: int = 3,
         output_dir: str = "224/QPS_recall_T2I_recall10_batch100_log",
         exact_baseline: dict = None,
+        result_callback=None,
 ):
     """
     手动计时两种口径:
@@ -913,6 +922,8 @@ def benchmark_qps_recall_cuda_manual(
 
         with open(out_path, "w", encoding="utf-8") as f:
             json.dump(results, f, indent=2, ensure_ascii=False)
+        if result_callback is not None:
+            result_callback(results)
 
     print(f"\nBenchmark completed. Results saved to: {out_path}")
 
