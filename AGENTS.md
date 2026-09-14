@@ -6,6 +6,7 @@
 - The primary implementation is the root-level `scann_indexing.py`, `gemini_quantize.py`, and `integration_copy.py`; plotting is in `draw/`, baseline runners in `baseline/`, and current experiment results in `V100/`.
 - Current GPU baselines use cuVS: IVF-Flat, IVF-PQ (`pq_bits=8`), and IVF-RaBitQ. Google ScaNN is a separate official implementation. Existing Faiss scripts are not the current main comparison.
 - Preserve the dataset/cache mapping documented in the memory file. Do not upload original datasets, `.pt` index caches, unrelated home-directory files, or the full `cuvs_rabitq/` tree.
+- Figure outputs: generate PNG only, without PDF copies. For QPS–recall presentation plots, use axis labels `recall@10` and `QPS`, legend label `Ours`, and omit faint raw-point scatter. Preserve existing historical figures when making a new version.
 
 ## Git workflow requested by the user
 

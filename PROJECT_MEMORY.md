@@ -1,6 +1,8 @@
 # GPU ANNS 项目记忆
 
-更新日期：2026-09-12。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
+更新日期：2026-09-14。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
+
+**产物约定（2026-09-14）：** 后续图片仅生成PNG，不再生成PDF副本；已有历史图片/PDF保留。本轮新增 `V100/anns_confirmed/QPS_RECALL_CLEAN.png`：横轴 `recall@10`、纵轴 `QPS`、图例 `Ours`，不显示faint raw points，仅保留原有实测Pareto曲线及其标记。原 `QPS_RECALL.png` 保持不变。使用 `draw/draw_anns_confirmed.py --qps-only` 可仅生成新版图；数据、运行选择与前沿筛选规则均沿用原版，本次未重跑性能评测。
 
 **当前优先约定（2026-09-12，用户已确认开始）：** 只比较 Ours、CAGRA、GGNN；SIFT/T2I各1M base，独立query文件前1000/10000条；统一cosine并重算精确GT。建索引耗时单独报告，查询计时参照 `benchmark_qps_recall_cuda_manual`，预热2次＋3×3平均，GPU top-10，不含初始传输/结果回传，目标展示Recall 0.85–0.99。用户已明确批准该方案及参数预扫/细化，无需重复确认同一范围。改变口径仍须先确认。第9节旧self-join仅为探索记录。新入口 `baseline/benchmark_anns_confirmed.py`，启动器 `baseline/run_anns_confirmed.sh`，结果使用独立的 `V100/anns_confirmed/` 目录。
 

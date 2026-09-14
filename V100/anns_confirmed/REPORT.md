@@ -4,6 +4,7 @@
 
 ## 图与原始数据
 
+- 2026-09-14新增 [简洁版QPS–Recall图](QPS_RECALL_CLEAN.png)：坐标轴为 `recall@10` / `QPS`，图例简写 `Ours`，去除浅色散点；与原图使用相同数据及Pareto曲线。新版仅提供PNG，以下原版图及历史PDF继续保留。
 - [最终QPS–Recall图](QPS_RECALL.png) / [PDF](QPS_RECALL.pdf)：行=SIFT/T2I，列=batch1000/10000；展示0.85–0.99区间，浅点是全部实测设置，实线为同次运行的实测Pareto前沿。
 - [建索引耗时图](BUILD_TIME.png) / [PDF](BUILD_TIME.pdf)：三次原始值、均值和样本标准差。
 - [完整阈值表](SUMMARY.md)、[所选原始点](SELECTED_POINTS.json)、[检查结果](VALIDATION.json)。线段不代表插值实验，范围外数据没有删除。

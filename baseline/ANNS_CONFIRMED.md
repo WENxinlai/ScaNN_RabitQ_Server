@@ -1,5 +1,7 @@
 # 独立 query、cosine ANNS：已确认评测
 
+2026-09-14绘图更新：后续仅输出PNG。新版 `QPS_RECALL_CLEAN.png` 使用 `recall@10` / `QPS` 坐标轴和 `Ours` 图例，只显示实测Pareto曲线，不显示浅色散点。已有 `QPS_RECALL.png` 及历史PDF保留。仅重绘新版图可运行 `/home/lwx/.conda/envs/TCR/bin/python draw/draw_anns_confirmed.py --qps-only`，不触发评测或改写其他产物。
+
 用户于2026-09-12明确授权。只比较Ours、cuVS CAGRA、作者GGNN实现。目标为两阶段ANNS：单独比较从零建索引的耗时和固定索引的查询QPS–Recall；这轮没有输出1M节点的完整self-join图，也没有进行NeMo Curator去重。
 
 ## 数据与质量指标
