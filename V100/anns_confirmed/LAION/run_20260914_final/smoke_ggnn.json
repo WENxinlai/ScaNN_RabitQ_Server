@@ -1,0 +1,92 @@
+{
+  "status": "complete",
+  "protocol": "LAION_user_confirmed_2026_09_14",
+  "mode": "smoke",
+  "algorithm": "ggnn",
+  "command": [
+    "baseline/benchmark_laion.py",
+    "--mode",
+    "smoke",
+    "--algorithm",
+    "ggnn",
+    "--cache",
+    ".cache/anns_confirmed/LAION/run_20260914_final",
+    "--output",
+    "V100/anns_confirmed/LAION/run_20260914_final/smoke_ggnn.json"
+  ],
+  "started_at_utc": "2026-09-14T03:49:43.422862+00:00",
+  "python": "/home/lwx/.conda/envs/TCR/bin/python",
+  "cuda_visible_devices": "1",
+  "gpu_inventory": "index, uuid, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], driver_version\n0, GPU-b784bec4-8a6c-c644-f478-271d959a084f, Tesla V100-SXM2-32GB, 32768 MiB, 5532 MiB, 100 %, 570.211.01\n1, GPU-952b1de7-77f8-dae7-f999-e528d88879b8, Tesla V100-SXM2-32GB, 32768 MiB, 0 MiB, 3 %, 570.211.01\n2, GPU-9b172911-bc43-8e00-d748-d2d92671fd66, Tesla V100-SXM2-32GB, 32768 MiB, 0 MiB, 0 %, 570.211.01\n3, GPU-925d525d-609d-54da-4905-cedf509e1759, Tesla V100-SXM2-32GB, 32768 MiB, 0 MiB, 0 %, 570.211.01\n4, GPU-85d72c2e-2d34-6006-fc05-9c74c9bbd8c1, Tesla V100-SXM2-32GB, 32768 MiB, 0 MiB, 0 %, 570.211.01\n5, GPU-97d991d3-fa7a-5d66-231e-ed5082ecde03, Tesla V100-SXM2-32GB, 32768 MiB, 0 MiB, 0 %, 570.211.01\n6, GPU-022330b5-aa0d-d332-e9b9-37000c182b19, Tesla V100-SXM2-32GB, 32768 MiB, 0 MiB, 0 %, 570.211.01\n7, GPU-e6b436bb-a0cb-728d-ac48-6872928ab120, Tesla V100-SXM2-32GB, 32768 MiB, 0 MiB, 0 %, 570.211.01\n",
+  "git_commit": "28a820e93776800bbfcfc42df23aeeba1f0a798e",
+  "source_sha256": {
+    "baseline/benchmark_laion.py": "6f9ab0cee50bc4f3a2da29e49efb8f78d1e42e40eac96df61bd3ce79c482e23a",
+    "baseline/laion_protocol.py": "f0388d1e62a58ccc1053d6d9fcb84ade4a0f930288ba8817267dcb6dde14435d",
+    "baseline/run_laion.sh": "85a4b7c2db80c90fb851262777273c58a7ee92fd2fb3571d9029ab0f63b3d661",
+    "baseline/benchmark_anns_confirmed.py": "e0d0b6d957bb7819127dc520dca2bbece6464d42161b82255b58683acf6db9e2",
+    "baseline/benchmark_similarity_join.py": "705280e6555d62e700ea848d4d483bebb6b9da587d54c884ccf3068fda650080",
+    "integration_copy.py": "7a18ab71f9bdea6c2d7b745bc9a29ae5501f319c7e5bd4282e668b0a22a9408e",
+    "scann_indexing.py": "50c563a7c9577593da6dc24827db9e4ec532b44c23ca9050fd5d043fae3cc096",
+    "gemini_quantize.py": "042860f43ae2f2380841dbfc6c3937a7747d6fa84a30cc22c869b3646a83c877"
+  },
+  "environment": {
+    "LD_LIBRARY_PATH": "/home/lwx/.conda/envs/TCR/lib",
+    "CUDA_HOME": "/home/lwx/.conda/envs/TCR",
+    "TORCH_CUDA_ARCH_LIST": "7.0",
+    "OMP_NUM_THREADS": "8",
+    "OPENBLAS_NUM_THREADS": "8",
+    "PYTHONPATH": "/home/lwx/.cache/similarity_join/ggnn-python"
+  },
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "ggnn": "0.9.0",
+    "ggnn_commit": "2d03b36362bc824e37099092eabb95172ec18b64",
+    "ggnn_actual_source_commit": "2d03b36362bc824e37099092eabb95172ec18b64",
+    "module_path": "/home/lwx/.cache/similarity_join/ggnn-python/ggnn/__init__.py",
+    "module_sha256": "728aa672913a57d82c9f0e18789f40ef4033994ae021700bafe3c074c0f6a643"
+  },
+  "gpu": "Tesla V100-SXM2-32GB",
+  "build_details": {
+    "build_params": {
+      "k_build": 32,
+      "tau_build": 0.5,
+      "refinement_iterations": 2
+    },
+    "return_results_on_gpu": true,
+    "distance_api": "Euclidean"
+  },
+  "checks": [
+    {
+      "params": {
+        "tau_query": 0.0,
+        "max_iterations": 1
+      },
+      "recall_at_10": 1.0,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "params": {
+        "tau_query": 0.6,
+        "max_iterations": 400
+      },
+      "recall_at_10": 1.0,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "params": {
+        "tau_query": 2.0,
+        "max_iterations": 8000
+      },
+      "recall_at_10": 1.0,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    }
+  ],
+  "note": "Small API/512D ID validation only; not formal accuracy or performance data",
+  "finished_at_utc": "2026-09-14T03:49:45.833172+00:00"
+}

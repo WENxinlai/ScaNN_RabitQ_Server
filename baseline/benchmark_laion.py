@@ -193,6 +193,7 @@ def benchmark(a,r):
         if rep<2: release(backend,a.algorithm)
     r['build_mean_s']=statistics.mean(b['seconds'] for b in r['builds'])
     r['build_stdev_s']=statistics.stdev(b['seconds'] for b in r['builds'])
+    write_json(a.output,r)
     if a.algorithm=='ours':
         t=backend.torch; qq=t.from_numpy(q).cuda(); gg=t.from_numpy(gt).cuda(); backend.sync()
     for batch in [1000,10000]:
@@ -221,8 +222,28 @@ def benchmark(a,r):
                 bench_topc=budgets(),M=3,N=3,output_dir=str(folder),result_callback=save)
         else:
             for params,stage in search_budgets(a.algorithm,rows):
+                r['active_setting']=dict(batch_size=batch,params=params,stage=stage)
+                write_json(a.output,r)
                 fn=backend.search_fn(batch,params)
-                ids,groups=measure(fn,backend.sync); ids=backend.host(ids)
+                try:
+                    ids,groups=measure(fn,backend.sync); ids=backend.host(ids)
+                except Exception as error:
+                    if not any(token in str(error).lower() for token in ['out_of_memory','out of memory','bad_alloc']):
+                        raise
+                    failure=dict(r['active_setting'],error=repr(error),status='resource_limit',
+                                 note='No QPS assigned; normal API allocation limit retained')
+                    r.setdefault('failed_settings',[]).append(failure)
+                    write_json(a.output,r)
+                    print(f'Resource limit: {failure}',flush=True)
+                    gc.collect(); backend.sync()
+                    if not rows: raise
+                    # Confirm the same index still produces valid results after allocator failure.
+                    probe=backend.search_fn(batch,rows[-1]['params'])()
+                    backend.sync(); probe=backend.host(probe)
+                    failure['recovery_check']=recall(probe,gt[:batch],len(x))
+                    if not failure['recovery_check']['valid']: raise RuntimeError('Index invalid after allocation failure')
+                    write_json(a.output,r)
+                    continue
                 quality=recall(ids,gt[:batch],len(x))
                 row=dict(batch_size=batch,params=params,stage=stage,seconds=statistics.mean(groups),
                          group_seconds=groups,qps=batch/statistics.mean(groups),

@@ -1,0 +1,27 @@
+LAION start: 2026-09-14T11:44:36+08:00
+Compiling CUDA kernel (Adaptive Dual-Engine)...
+Compilation successful.
+Partition complete: 0.445s
+RaBitQ Initialized: 512->512 dim, 8-bit, rounding=floor
+Start quantization for 8192 vectors...
+Quantization finished in 0.09s
+Traceback (most recent call last):
+  File "/home/lwx/baseline/benchmark_laion.py", line 239, in <module>
+    if __name__=='__main__': main()
+  File "/home/lwx/baseline/benchmark_laion.py", line 229, in main
+    {'prepare':prepare,'smoke':smoke,'benchmark':benchmark}[a.mode](a,r)
+  File "/home/lwx/baseline/benchmark_laion.py", line 138, in smoke
+    ids,_=backend.integration.full_pipeline_search_from_raw_queries(
+  File "/home/lwx/integration_copy.py", line 598, in full_pipeline_search_from_raw_queries
+    return full_pipeline_search_with_rotation(
+  File "/home/lwx/integration_copy.py", line 578, in full_pipeline_search_with_rotation
+    return full_pipeline_search(
+  File "/home/lwx/integration_copy.py", line 524, in full_pipeline_search
+    return search_with_precomputed_inputs(
+  File "/home/lwx/integration_copy.py", line 567, in search_with_precomputed_inputs
+    final_scores, final_args = raw_scores.topk(target_k, dim=1)
+RuntimeError: CUDA error: invalid argument
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+

@@ -24,7 +24,7 @@ def main():
     report={'passed':False,'runs':[]}
     for dataset in args.datasets:
         dim={'SIFT':128,'T2I':200,'LAION':512}[dataset]
-        hashes=set(); gt_hashes=set()
+        hashes=set(); gt_hashes=set(); source_hashes=set(); devices=set()
         for method in ['ours','cagra','ggnn']:
             path=selected_path(dataset,method,root)
             r=json.loads(path.read_text())
@@ -38,6 +38,24 @@ def main():
                 gt_hashes.add(gt['neighbors_sha256'])
                 assert gt['base_tile']==65536 and gt['query_tile']==128
                 assert r['data_manifest']['direction']=='text_to_image'
+                source_hashes.add(tuple(sorted(r['source_sha256'].items())))
+                devices.add(r['cuda_visible_devices'])
+                for label in ['base','query']:
+                    info=r['data_manifest']['files'][label]
+                    assert info['nonfinite_elements']==info['zero_rows']==0
+                    assert info['normalized_sha256']==r[f'{label}_sha256']
+                expected={
+                    'ours':dict(clusters=2000,max_iters=100,T=.1,seed=100,bits_per_dim=8,
+                                rounding='floor',t_candidates=128,quantize_chunk=1000),
+                    'cagra':dict(metric='sqeuclidean',graph_degree=32,intermediate_graph_degree=64,
+                                 build_algo='nn_descent',nn_descent_niter=20),
+                    'ggnn':dict(k_build=32,tau_build=.5,refinement_iterations=2)}[method]
+                assert all(b['details']['build_params']==expected for b in r['builds'])
+                assert math.isclose(r['build_stdev_s'],statistics.stdev(b['seconds'] for b in r['builds']))
+                for failed in r.get('failed_settings',[]):
+                    assert failed['status']=='resource_limit' and 'qps' not in failed
+                    assert failed['recovery_check']['valid']
+
             assert gt['k']==10 and gt['excludes_self'] is False and gt['tf32'] is False
             assert gt['base_sha256']==r['base_sha256'] and gt['query_sha256']==r['query_sha256']
             assert gt['fp64_check']['valid'] and gt['fp64_check']['recall_at_10']==1.
@@ -48,7 +66,9 @@ def main():
             for batch in [1000,10000]:
                 rows=[p for p in r['measurements'] if p['batch_size']==batch]
                 assert rows
-                noisy=[]
+                keys=[json.dumps(p['params'],sort_keys=True) for p in rows]
+                assert len(keys)==len(set(keys)), 'Repeated setting on selected run'
+                noisy=[]; noisy_preprocess=[]
                 for p in rows:
                     assert p['valid'] and p['invalid_ids']==p['duplicate_ids']==0
                     assert 0<=p['recall_at_10']<=1 and p['seconds']>0
@@ -58,6 +78,9 @@ def main():
                         assert len(prep)==len(pipe)==3
                         assert math.isclose(p['seconds'],statistics.mean(prep)+statistics.mean(pipe))
                         groups=pipe
+                        prep_cv=statistics.stdev(prep)/statistics.mean(prep)
+                        if prep_cv>.2:
+                            noisy_preprocess.append({'params':p['params'],'group_cv':prep_cv,'group_seconds':prep})
                     else:
                         groups=p['group_seconds']
                         assert len(groups)==3 and math.isclose(p['seconds'],statistics.mean(groups))
@@ -68,10 +91,14 @@ def main():
                 summary['batches'][str(batch)]={
                     'points':len(rows),'points_in_view':sum(.85<=p['recall_at_10']<=.99 for p in rows),
                     'recall_min':min(p['recall_at_10'] for p in rows),
-                    'recall_max':max(p['recall_at_10'] for p in rows),'group_cv_over_20_percent':noisy}
+                    'recall_max':max(p['recall_at_10'] for p in rows),'group_cv_over_20_percent':noisy,
+                    'preprocess_group_cv_over_20_percent':noisy_preprocess}
             report['runs'].append(summary)
         assert len(hashes)==1, 'Methods used different data'
-        if dataset=='LAION': assert len(gt_hashes)==1, 'Methods used different GT'
+        if dataset=='LAION':
+            assert len(gt_hashes)==1, 'Methods used different GT'
+            assert len(source_hashes)==1, 'Methods used different benchmark source versions'
+            assert len(devices)==1, 'Methods used different visible devices'
     report['passed']=True
     (root/'VALIDATION.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))

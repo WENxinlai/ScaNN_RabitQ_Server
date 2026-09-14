@@ -1,0 +1,11 @@
+LAION start: 2026-09-14T11:49:10+08:00
+Traceback (most recent call last):
+  File "/home/lwx/baseline/benchmark_laion.py", line 259, in <module>
+    if __name__=='__main__': main()
+  File "/home/lwx/baseline/benchmark_laion.py", line 249, in main
+    {'prepare':prepare,'smoke':smoke,'benchmark':benchmark}[a.mode](a,r)
+  File "/home/lwx/baseline/benchmark_laion.py", line 141, in smoke
+    backend=make_backend(a,x,q); backend.build(); backend.sync()
+  File "/home/lwx/baseline/benchmark_laion.py", line 115, in make_backend
+    assert int(actual['build_algo'])==1, actual
+AssertionError: {'metric': 'sqeuclidean', 'graph_degree': 32, 'intermediate_graph_degree': 64, 'build_algo': 2, 'nn_descent_niter': 20}

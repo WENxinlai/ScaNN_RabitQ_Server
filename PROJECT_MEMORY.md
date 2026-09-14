@@ -246,3 +246,13 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 新入口 `baseline/benchmark_laion.py`、`run_laion.sh`、`run_laion_suite.sh`；复用已有后端和Ours manual计时，只增加逐点保存callback。GT/规范化数据缓存放忽略目录 `.cache/anns_confirmed/LAION/`，结果独立放 `V100/anns_confirmed/LAION/`。目前仍在验证和执行中，不已有LAION性能结论。
 
 - LAION小规模验证发现512D搜索每block请求84KiB动态共享内存，原启动器未显式opt-in默认48KiB以上额度。已加cudaFuncSetAttribute及启动错误检查，未改kernel算术/tiling；验证全簇top10与量化参考一致，最大分数差2.0862e-7。正式查询计入新增启动配置开销。失败smoke记录保留，不计入性能。
+
+- 代码适配与512D共享内存修复已提交推送 `6873d63`。正式GT完成：FP32分块穷举10k×1M，32条FP64交叉检查top10一致率1.0；新旧GT一致率B1000=.9996、B10000=.99951。首个CAGRA正式运行在B10000/itopk1024/max_iterations1024/width1触发官方API工作区RMM内存限制，三次build及194点保留；当前在 `run_20260914_recovery/` 完整复跑并记录失败参数，不混合旧索引点。GGNN/Ours正式结果尚待完成。
+
+### 11.1 LAION completed (2026-09-14)
+
+- Complete selected run: `V100/anns_confirmed/LAION/run_20260914_recovery/`; validation passed for all three methods, shared normalized data/GT/source hashes, build configs, arithmetic, ID validity and timing records. Final artifacts are `LAION/QPS_RECALL_CLEAN.png`, `BUILD_TIME.png`, `SUMMARY.md`, `REPORT.md`, `VALIDATION.json`, `RUN_SELECTION.json`.
+- GT: exhaustive FP32 normalized inner-product over 10k text queries × 1M image base with query tile128/base tile65536, TF32 off; 32-query FP64 top10 agreement 1.0. Legacy agreement: B1000=.99960, B10000=.99951.
+- Final build means (seconds): Ours 266.027, cuVS CAGRA 24.936, GGNN 98.838. Ours stage means and all threshold points are in REPORT/SUMMARY; actual recalls are always shown and not strict equal-recall comparisons.
+- Final selected run has Ours 88 points (max Recall B1000/B10000=.98550/.98722), CAGRA 267 points (max .99370/.99325; one B10000 official API workspace allocation limit recorded without QPS and recovery query valid), GGNN 185 points (max .99610/.99560). Ours did not reach .99 in this finite budget; this is coverage, not a theoretical ceiling. GGNN misses the narrow [.95,.952] neighborhood in both batches; report retains actual threshold points.
+- CAGRA/GGNN/Ours timing group CV>20% points and all raw group times are retained in VALIDATION.json. GPU1 was used sequentially; source binaries, sm70 build flags, environment versions and GPU snapshots are in ENVIRONMENT.json/GPU_OBSERVATIONS.csv. No LAION data, normalized cache, GT cache or index cache is tracked.

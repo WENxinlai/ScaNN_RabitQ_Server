@@ -24,10 +24,11 @@ class LaionChecks(unittest.TestCase):
         for dtype in [torch.float32,torch.float64]:
             x=torch.tensor(rng.normal(size=(113,19)),dtype=dtype)
             q=torch.tensor(rng.normal(size=(17,19)),dtype=dtype)
-            ids,vals=exact_topk(x,q,10,query_tile=6,base_tile=23)
             expected_v,expected_i=(q@x.T).topk(10,dim=1)
-            np.testing.assert_array_equal(ids,expected_i.numpy())
-            np.testing.assert_allclose(vals,expected_v.numpy(),rtol=1e-5,atol=1e-5)
+            for base_tile in [7,23]:
+                ids,vals=exact_topk(x,q,10,query_tile=6,base_tile=base_tile)
+                np.testing.assert_array_equal(ids,expected_i.numpy())
+                np.testing.assert_allclose(vals,expected_v.numpy(),rtol=1e-5,atol=1e-5)
 
     def test_extended_grids_and_no_duplicates(self):
         for method in ['ours','cagra','ggnn']:

@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 laion_run="${1:?Provide a new run name}"
 [[ "$laion_run" =~ ^[a-zA-Z0-9_-]+$ ]] || exit 2
 laion_root="V100/anns_confirmed/LAION/$laion_run"
-laion_cache=".cache/anns_confirmed/LAION/$laion_run"
+laion_cache="${2:-.cache/anns_confirmed/LAION/$laion_run}"
 mkdir -p "$laion_root"
 set -C
 exec >"$laion_root/suite.log" 2>&1
@@ -20,7 +20,11 @@ for laion_method in cagra ggnn ours; do
     bash baseline/run_laion.sh --mode smoke --algorithm "$laion_method" --cache "$laion_cache" --output "$laion_root/smoke_$laion_method.json"
   fi
 done
-bash baseline/run_laion.sh --mode prepare --cache "$laion_cache" --output "$laion_root/prepare.json"
+if [[ -f "$laion_cache/gt.npz" ]]; then
+  printf 'Reusing preserved GT cache %s; every method verifies normalized-data and GT hashes.\n' "$laion_cache"
+else
+  bash baseline/run_laion.sh --mode prepare --cache "$laion_cache" --output "$laion_root/prepare.json"
+fi
 for laion_method in cagra ggnn ours; do
   bash baseline/run_laion.sh --mode benchmark --algorithm "$laion_method" --cache "$laion_cache" --output "$laion_root/$laion_method.json"
 done
