@@ -263,3 +263,4 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 新增 `baseline/benchmark_semantic_dedup.py`：读取对应 base、归一化、复用缓存，按 NeMo 的簇内 ranked earlier-row-only 规则计算每行最大 cosine，并输出多个阈值下的删除数量、保留数量和 pairwise wall time。该脚本是缓存回放/正确性基线，不声称已完成 NeMo Curator 全流程。
 - 已建立隔离路径 `/home/lwx/.venvs/nemo_curator` 并尝试安装 `nemo-curator[deduplication_cuda12]`；官方依赖解析到 Python 3.11、RAPIDS 25.10 和 PyTorch 2.14，安装在构建依赖阶段中断，环境尚未可用。没有修改 TCR 或 cuVS 环境。
 - 2026-09-15 在空闲物理 GPU1 上完成脚本 smoke test：SIFT 前 2,000 条、cached clusters、batch 256、GPU V100，耗时 1.078s；阈值 0.90/0.95 分别删除 424/288 条。该结果仅验证路径和规则，不代表 1M 正式性能。
+- 2026-09-15 完成 SIFT/T2I 1M 缓存回放：SIFT pairwise 3.110s，阈值 .90/.95/.98 删除 643188/287101/119505；T2I pairwise 3.022s，删除 86506/10430/925。结果与 PNG 图在 `V100/semantic_dedup/`。这仍是共同规则参考实现，不是 Ours-vs-NeMo 原生端到端结果；Ours 的 rank-aware 近似候选和 NeMo 原生依赖安装仍待完成。
