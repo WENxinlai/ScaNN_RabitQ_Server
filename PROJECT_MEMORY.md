@@ -256,3 +256,9 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - Final build means (seconds): Ours 266.027, cuVS CAGRA 24.936, GGNN 98.838. Ours stage means and all threshold points are in REPORT/SUMMARY; actual recalls are always shown and not strict equal-recall comparisons.
 - Final selected run has Ours 88 points (max Recall B1000/B10000=.98550/.98722), CAGRA 267 points (max .99370/.99325; one B10000 official API workspace allocation limit recorded without QPS and recovery query valid), GGNN 185 points (max .99610/.99560). Ours did not reach .99 in this finite budget; this is coverage, not a theoretical ceiling. GGNN misses the narrow [.95,.952] neighborhood in both batches; report retains actual threshold points.
 - CAGRA/GGNN/Ours timing group CV>20% points and all raw group times are retained in VALIDATION.json. GPU1 was used sequentially; source binaries, sm70 build flags, environment versions and GPU snapshots are in ENVIRONMENT.json/GPU_OBSERVATIONS.csv. No LAION data, normalized cache, GT cache or index cache is tracked.
+
+### 12. Semantic deduplication implementation status (2026-09-14)
+
+- 用户确认首轮先做 SIFT/T2I，暂缓 LAION；SIFT 复用 `kmeans_cache_sift.pt`，T2I 复用 `kmeans_cache.pt`。缓存均为 1M 样本、2,000 簇，维度分别为 128/200。
+- 新增 `baseline/benchmark_semantic_dedup.py`：读取对应 base、归一化、复用缓存，按 NeMo 的簇内 ranked earlier-row-only 规则计算每行最大 cosine，并输出多个阈值下的删除数量、保留数量和 pairwise wall time。该脚本是缓存回放/正确性基线，不声称已完成 NeMo Curator 全流程。
+- 已建立隔离路径 `/home/lwx/.venvs/nemo_curator` 并尝试安装 `nemo-curator[deduplication_cuda12]`；官方依赖解析到 Python 3.11、RAPIDS 25.10 和 PyTorch 2.14，安装在构建依赖阶段中断，环境尚未可用。没有修改 TCR 或 cuVS 环境，也尚未运行 GPU 去重实验。
