@@ -1,6 +1,8 @@
 # GPU ANNS 项目记忆
 
-更新日期：2026-09-14。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
+更新日期：2026-09-19。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
+
+**当前工作优先级（2026-09-19）：** 用户要求先分析并制定建索引 GPU 优化计划，目标是在算法逻辑不变/等价的前提下，使完整构建快于 CAGRA 和 GGNN。计划见 [各向异性 IVF 建索引 GPU 优化计划](baseline/INDEX_BUILD_OPTIMIZATION_PLAN.md)。本轮仅完成源码/历史结果/参考实现分析和文档，未修改索引算法、未启动新性能评测。NeMo 方向的既有状态保留在第 12 节。
 
 **产物约定（2026-09-14）：** 后续图片仅生成PNG，不再生成PDF副本；已有历史图片/PDF保留。本轮新增 `V100/anns_confirmed/QPS_RECALL_CLEAN.png`：横轴 `recall@10`、纵轴 `QPS`、图例 `Ours`，不显示faint raw points，仅保留原有实测Pareto曲线及其标记。原 `QPS_RECALL.png` 保持不变。使用 `draw/draw_anns_confirmed.py --qps-only` 可仅生成新版图；数据、运行选择与前沿筛选规则均沿用原版，本次未重跑性能评测。
 
@@ -264,3 +266,11 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 已建立隔离路径 `/home/lwx/.venvs/nemo_curator` 并尝试安装 `nemo-curator[deduplication_cuda12]`；官方依赖解析到 Python 3.11、RAPIDS 25.10 和 PyTorch 2.14，安装在构建依赖阶段中断，环境尚未可用。没有修改 TCR 或 cuVS 环境。
 - 2026-09-15 在空闲物理 GPU1 上完成脚本 smoke test：SIFT 前 2,000 条、cached clusters、batch 256、GPU V100，耗时 1.078s；阈值 0.90/0.95 分别删除 424/288 条。该结果仅验证路径和规则，不代表 1M 正式性能。
 - 2026-09-15 完成 SIFT/T2I 1M 缓存回放：SIFT pairwise 3.110s，阈值 .90/.95/.98 删除 643188/287101/119505；T2I pairwise 3.022s，删除 86506/10430/925。结果与 PNG 图在 `V100/semantic_dedup/`。这仍是共同规则参考实现，不是 Ours-vs-NeMo 原生端到端结果；Ours 的 rank-aware 近似候选和 NeMo 原生依赖安装仍待完成。
+
+## 13. 建索引性能优化计划（2026-09-19，分析完成、待实施）
+
+- 历史 LAION 1M build：Ours 266.027s，其中聚类 260.873s、量化 5.131s、重排 0.022s；CAGRA 24.936s、GGNN 98.838s。当前 `scann_indexing.py` SHA-256 与该次原始 JSON 一致。若后两阶段不变，要快于 CAGRA，聚类需降至约 19.783s，约需 13.19× 加速；这是目标预算，尚无新加速结果。
+- 已核对 assignment 每轮约 4,000 次小 GEMM、N×500 损失中间矩阵，以及逐簇 2,000 次中心更新调度。具体各算子耗时占比尚未 profile，不能将代码结构推断写成测量结论。
+- 首选等价优化：缓存范数/权重等不变量，分块 GEMM 后融合损失与 argmin，GPU 分组和矩统计，批量 Cholesky/solve，复用工作区并减少主机同步。借鉴 cuVS 的按 key 归约与工作区组织、ScaNN 的即时 top-1/块内聚合；不直接替换成普通或 balanced k-means。
+- 需保留初始化 RNG/ID、逐行 assignment eta 与更新 `eta_tensor[0]` 的现有差异、最小 ID tie、空簇旧中心、1e-8 正则/solve fallback、停止条件，以及最终中心和标签来自相邻步骤的返回时序。批量化引起的 FP32 舍入差异需单步和完整轨迹验证，不能承诺逐位一致。
+- [完整计划](baseline/INDEX_BUILD_OPTIMIZATION_PLAN.md) 包含原公式、参考源码、分阶段落地、显存/算术量估算、数值与查询质量验收，以及待确认的 profile/tile 扫描协议。单卡 V100 全量 FP32 百轮训练的计算量较大，超过 CAGRA 是目标，能否仅靠等价优化达到仍待实测。
