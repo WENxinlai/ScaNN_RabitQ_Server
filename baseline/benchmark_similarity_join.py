@@ -250,6 +250,10 @@ class OursBackend:
         import scann_indexing as partition
         from gemini_quantize import ExtendedRaBitQQuantizer
         self.integration, self.partition, self.quantizer_cls = integration, partition, ExtendedRaBitQQuantizer
+        self.index_backend = getattr(args, 'index_backend', 'reference')
+        if self.index_backend != 'reference':
+            from baseline.index_build_kernels.optimized import load_extension
+            load_extension()  # Compilation is reported separately from fresh build.
         self.compile_import_s = time.perf_counter() - start
         self.x = torch.from_numpy(data).cuda()
         self.sync()
@@ -266,7 +270,8 @@ class OursBackend:
         start = time.perf_counter()
         # Always rebuild from this exact dataset; no free reuse of old index caches.
         centers, assignments, inverted, losses = self.partition.kmeans_anisotropic_memory_efficient(
-            self.x, a.clusters, max_iters=a.kmeans_iters, T=0.1)
+            self.x, a.clusters, max_iters=a.kmeans_iters, T=0.1, backend=self.index_backend,
+            **getattr(a, 'index_options', {}))
         self.sync()
         partition_s = time.perf_counter() - start
         print(f'Partition complete: {partition_s:.3f}s', flush=True)
@@ -287,6 +292,7 @@ class OursBackend:
         self.sync()
         self.detail.update(partition_s=partition_s, quantize_s=quantize_s,
                            layout_s=time.perf_counter() - start,
+                           index_backend=self.index_backend, index_options=getattr(a, 'index_options', {}),
                            build_params=dict(clusters=a.clusters, max_iters=a.kmeans_iters,
                                              T=0.1, seed=a.seed, bits_per_dim=8, rounding='floor',
                                              t_candidates=128, quantize_chunk=1000),

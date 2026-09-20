@@ -1,10 +1,10 @@
 # 各向异性 IVF 建索引 GPU 优化计划
 
-日期：2026-09-19。状态：**代码与参考实现分析完成，待实施；本文没有新增性能测量。**
+日期：2026-09-20。状态：**第一阶段实现和 LAION/SIFT/T2I 回归评测已完成；批量更新后端仍作为实验路径保留，待等召回曲线验收后决定默认切换。**
 
 本阶段目标：保持当前各向异性聚类与 RaBitQ 的算法逻辑，降低完整索引构建时间，争取在相同单卡 V100、相同数据规模下快于 CAGRA 和 GGNN。优先处理 LAION 1M，再回归 SIFT/T2I。
 
-建议路线：**缓存不变量 → 分块 GEMM 与损失/argmin 融合 → 簇统计和中心求解批量化 → 完整索引与查询质量回归。** GPU 矩阵乘法优先使用成熟库，自定义 CUDA 负责融合、分组、归约和调度。超过两个 baseline 是验收目标，目前尚不能保证仅靠这些等价优化就能达到。
+建议路线：**缓存不变量 → 分块 GEMM 与损失/argmin 融合 → 簇统计和中心求解批量化 → 完整索引与查询质量回归。** GPU 矩阵乘法优先使用成熟库，自定义 CUDA 负责融合、分组、归约和调度。第一阶段已经按此路线落地并完成三数据集回归；批量更新路径的查询质量仍需按等召回曲线验收。
 
 ## 1. 已有结果与需要达到的速度
 
@@ -277,3 +277,37 @@ NVIDIA 给 V100 NVLink 的 FP32 峰值约 15.7 TFLOP/s；以全部运算都达�
 **授权边界：** 当前用户要求分析与计划；此文的诊断运行、tile 扫描及性能/质量验收参数尚未开始。按 [AGENTS.md](../AGENTS.md)，实施前应提交上述工作负载、GT、计时边界和扫描范围供用户明确确认。
 
 拟新增结果目录 `V100/index_build_optimization/<run_id>/`：`CONFIG.json`、`CORRECTNESS.json`、`PROFILE_SUMMARY.md`、各阶段原始 JSON、`REPORT.md`、`BUILD_TIME.png`、`QPS_RECALL_CLEAN.png`。大 trace 放忽略的本地缓存目录，仅入 Git 其摘要与定位信息。只生成 PNG；QPS 图横轴 `recall@10`、纵轴 `QPS`、图例 `Ours`，不显示 faint raw points；历史图保持原样。
+
+## 9. 第一阶段实现与结果（2026-09-19 至 2026-09-20）
+
+### 9.1 批量更新的含义与核心思路
+
+“批量更新”指一次 k-means 迭代中，把样本分配到簇之后，按簇大小将多个簇分组，补零形成规则的批次，用 GPU batched GEMM 一次计算各簇的统计量，并用 batched Cholesky/solve 同时更新多个中心。它描述的是**建索引阶段的中心更新批处理**，与用户查询的 batch size 无关。
+
+优化还缓存样本范数、簇权重和工作区，使用融合的 assignment loss/argmin CUDA kernel，减少 Python 循环、临时张量和主机同步。各向异性损失、中心更新方程、初始化、空簇处理、停止条件、100 轮上限和 8-bit 量化设置保持不变；批量浮点归约改变了舍入顺序，因此它属于实验后端，不能仅凭建索引加速就认定与 reference 逐位相同。
+
+### 9.2 三次完整构建的建索引时间
+
+LAION、SIFT、T2I 均为 1M、单卡 V100；计时包含新增预计算/工作区、聚类、量化、重排和必要同步，排除数据读取、初始传输、GT 和 JIT。每个 Ours 后端三次 fresh build，图方法数值来自此前同数据哈希的历史运行，尚未在本轮重跑。
+
+| 数据集 | Ours reference（s） | Ours compatible（s） | Ours batched（s） | CAGRA（历史 s） | GGNN（历史 s） |
+|---|---:|---:|---:|---:|---:|
+| LAION | 262.969 ± 14.211 | 138.037 ± 0.163 | **42.392 ± 0.125** | 24.936 | 98.838 |
+| SIFT | 185.217 ± 0.346 | 109.721 ± 21.132 | **9.457 ± 0.016** | 25.462 | 13.913 |
+| T2I | 207.369 ± 10.531 | 100.703 ± 5.018 | **15.370 ± 0.051** | 26.302 | 39.402 |
+
+相对 Ours reference，batched 后端加速 6.20×（LAION）、19.59×（SIFT）和 13.49×（T2I）。SIFT 上比 CAGRA 快 2.69×、比 GGNN 快 1.47×；T2I 上比 CAGRA 快 1.71×、比 GGNN 快 2.56×。LAION 上已比 GGNN 快 2.33×，仍比 CAGRA 慢 1.70×，所以“全面快于两个图 baseline”尚未达成。CAGRA/GGNN 的历史时间用于定位，严格同场结论需要后续在相同环境重跑。
+
+带数值标注的建索引对比图为 [`BUILD_TIME_BASELINES.png`](../V100/index_build_optimization/20260919/BUILD_TIME_BASELINES.png)，完整 paired build 图为 [`BUILD_TIME.png`](../V100/index_build_optimization/20260919/BUILD_TIME.png)。
+
+### 9.3 QPS–Recall 回归结论
+
+Compatible 后端的完整搜索状态与 reference 逐位一致，188 个查询点的 Recall 全部一致；QPS 比例的中位数为 LAION 1.005/0.996、SIFT 1.004/1.004、T2I 1.089/1.040（batch=1000/10000），变化处于计时波动范围。
+
+Batched 后端的 Recall 发生小幅变化：最大绝对下降为 LAION 0.00200、SIFT 0.00260、T2I 0.00130（即 0.20、0.26、0.13 个百分点）；SIFT batch=10000 的所有点反而提升 0.00071–0.00183。QPS 中位数相对 reference 为 LAION 1.003/0.987、SIFT 1.001/0.997、T2I 1.085/1.045，最低点分别为 0.988/0.972、0.986/0.981、0.999/1.000。由此可见查询吞吐整体保持同一量级，部分点有提升，部分点有回退；当前不能写成“QPS–Recall 完全不受影响”。
+
+首轮新版曲线（无 faint raw points，纵轴统一使用 `k` 刻度）为 [`QPS_RECALL_BASELINES_K.png`](../V100/index_build_optimization/20260919/QPS_RECALL_BASELINES_K.png)；它展示 batched Ours 与历史 CAGRA/GGNN。所有原始点、逐点差异和计时保存在 [`REPORT.md`](../V100/index_build_optimization/20260919/REPORT.md) 与 [`QUERY_COMPARISON.csv`](../V100/index_build_optimization/20260919/QUERY_COMPARISON.csv)。
+
+### 9.4 当前结论与下一步
+
+本阶段已经完成优化代码、数值边界测试、三数据集各 9 次完整构建和 564 个查询点回归，结果及源码 hash 见 [`VALIDATION.json`](../V100/index_build_optimization/20260919/VALIDATION.json)。下一步按相同搜索预算比较 reference 与 batched 的等召回 frontier，优先检查 batched 的数值分叉和 LAION 与 CAGRA 的建索引差距；在确认曲线不退化后，再考虑将 batched 设为默认后端并在同卡重跑 CAGRA/GGNN。

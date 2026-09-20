@@ -2,7 +2,7 @@
 
 更新日期：2026-09-19。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
 
-**当前工作优先级（2026-09-19）：** 用户要求先分析并制定建索引 GPU 优化计划，目标是在算法逻辑不变/等价的前提下，使完整构建快于 CAGRA 和 GGNN。计划见 [各向异性 IVF 建索引 GPU 优化计划](baseline/INDEX_BUILD_OPTIMIZATION_PLAN.md)。本轮仅完成源码/历史结果/参考实现分析和文档，未修改索引算法、未启动新性能评测。NeMo 方向的既有状态保留在第 12 节。
+**当前工作优先级（2026-09-20）：** 建索引 GPU 优化已完成第一阶段实现和 LAION/SIFT/T2I 回归。计划、建索引时间对照、QPS–Recall 变化和后续验收条件见 [各向异性 IVF 建索引 GPU 优化计划](baseline/INDEX_BUILD_OPTIMIZATION_PLAN.md) 第 9 节。NeMo 方向的既有状态保留在第 12 节。
 
 **产物约定（2026-09-14）：** 后续图片仅生成PNG，不再生成PDF副本；已有历史图片/PDF保留。本轮新增 `V100/anns_confirmed/QPS_RECALL_CLEAN.png`：横轴 `recall@10`、纵轴 `QPS`、图例 `Ours`，不显示faint raw points，仅保留原有实测Pareto曲线及其标记。原 `QPS_RECALL.png` 保持不变。使用 `draw/draw_anns_confirmed.py --qps-only` 可仅生成新版图；数据、运行选择与前沿筛选规则均沿用原版，本次未重跑性能评测。
 
@@ -267,10 +267,23 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 2026-09-15 在空闲物理 GPU1 上完成脚本 smoke test：SIFT 前 2,000 条、cached clusters、batch 256、GPU V100，耗时 1.078s；阈值 0.90/0.95 分别删除 424/288 条。该结果仅验证路径和规则，不代表 1M 正式性能。
 - 2026-09-15 完成 SIFT/T2I 1M 缓存回放：SIFT pairwise 3.110s，阈值 .90/.95/.98 删除 643188/287101/119505；T2I pairwise 3.022s，删除 86506/10430/925。结果与 PNG 图在 `V100/semantic_dedup/`。这仍是共同规则参考实现，不是 Ours-vs-NeMo 原生端到端结果；Ours 的 rank-aware 近似候选和 NeMo 原生依赖安装仍待完成。
 
-## 13. 建索引性能优化计划（2026-09-19，分析完成、待实施）
+## 13. 建索引性能优化计划与实施（2026-09-19）
 
 - 历史 LAION 1M build：Ours 266.027s，其中聚类 260.873s、量化 5.131s、重排 0.022s；CAGRA 24.936s、GGNN 98.838s。当前 `scann_indexing.py` SHA-256 与该次原始 JSON 一致。若后两阶段不变，要快于 CAGRA，聚类需降至约 19.783s，约需 13.19× 加速；这是目标预算，尚无新加速结果。
 - 已核对 assignment 每轮约 4,000 次小 GEMM、N×500 损失中间矩阵，以及逐簇 2,000 次中心更新调度。具体各算子耗时占比尚未 profile，不能将代码结构推断写成测量结论。
 - 首选等价优化：缓存范数/权重等不变量，分块 GEMM 后融合损失与 argmin，GPU 分组和矩统计，批量 Cholesky/solve，复用工作区并减少主机同步。借鉴 cuVS 的按 key 归约与工作区组织、ScaNN 的即时 top-1/块内聚合；不直接替换成普通或 balanced k-means。
 - 需保留初始化 RNG/ID、逐行 assignment eta 与更新 `eta_tensor[0]` 的现有差异、最小 ID tie、空簇旧中心、1e-8 正则/solve fallback、停止条件，以及最终中心和标签来自相邻步骤的返回时序。批量化引起的 FP32 舍入差异需单步和完整轨迹验证，不能承诺逐位一致。
 - [完整计划](baseline/INDEX_BUILD_OPTIMIZATION_PLAN.md) 包含原公式、参考源码、分阶段落地、显存/算术量估算、数值与查询质量验收，以及待确认的 profile/tile 扫描协议。单卡 V100 全量 FP32 百轮训练的计算量较大，超过 CAGRA 是目标，能否仅靠等价优化达到仍待实测。
+
+### 13.1 第一版已实现并完成三数据集回归
+
+- 上述段落是计划阶段记录。用户随后授权实现与测试；2026-09-19 最新验收要求：保持算法逻辑/数学等价，索引允许数值差异，最终完整建索引更快且 QPS–Recall 不退步或更好。逐位一致作为辅助证据，不是硬性验收条件。没有授权通过降低 Recall 标准接受回退。
+- `scann_indexing.py` 新增 opt-in `backend='cuda_compatible'/'cuda_batched'`，默认仍为 `reference`。实现位于 `baseline/index_build_kernels/optimized.py` 与 `ops.cu`：缓存范数/权重、FP32 loss+argmin CUDA 融合、批量回传边界和错误状态；batched 额外使用分桶填充、bmm 和批量 Cholesky/solve。保持原初始化、空簇、正则/fallback、停止条件和返回时序。量化及搜索代码未修改。
+- 正式入口 `baseline/benchmark_index_build.py` / `run_index_build.sh`，文档 `baseline/INDEX_BUILD_IMPLEMENTATION.md`。LAION/SIFT/T2I 各1M，GPU1/2/4分别运行，各数据集内三版本在同一卡顺序测试；每版3次fresh build＋原独立query/GT和历史全部top_c，B1000/10000、2次预热＋3×3计时。不同卡共享主机，时序和负载波动保留。
+- **完整构建均值（秒，原版 / compatible / batched）：LAION 262.969 / 138.037 / 42.392；SIFT 185.217 / 109.721 / 9.457；T2I 207.369 / 100.703 / 15.370。** Batched 相对本轮原版约6.20×/19.59×/13.49×。部分原版/compatible构建方差较大，详见原始三次值；不能只对比历史慢值夸大收益。
+- compatible 在三个数据集的完整可搜索状态逐位一致，所有原始参数点 Recall 一致。B1000/B10000 的 QPS 比值中位数：LAION 1.005/0.996，SIFT 1.004/1.004，T2I 1.089/1.040；个别点仍需交替复测以判断时序波动。不能以索引一致自动认定每个QPS测量点通过。
+- batched 的最大逐点 Recall 降幅（绝对值）：LAION .00200、SIFT .00260、T2I .00130；SIFT B10000各点Recall提升，其他情况有升有降。部分点仍有回退，**尚未满足最终QPS–Recall不退步验收，不切换为默认版本**。下一阶段优先分析等召回曲线与数值分叉，兼容路径保留作对照。
+- 历史图方法构建（CAGRA/GGNN秒）：SIFT25.462/13.913、T2I26.302/39.402、LAION24.936/98.838。Batched在SIFT/T2I低于两者历史时间；LAION低于GGNN但仍高于CAGRA。本轮未重跑图方法，不能称同场对比。
+- 完整产物 `V100/index_build_optimization/20260919/`：三数据集 JSON 与日志、18 份 manual 查询 JSON、`REPORT.md`、`QUERY_COMPARISON.csv`、`VALIDATION.json`；`QPS_RECALL_CLEAN_K.png` 对比 reference/compatible/batched，`QPS_RECALL_BASELINES_K.png` 对比 batched Ours 与历史 CAGRA/GGNN，QPS 纵轴统一使用 `k` 刻度、无 faint raw points；另有带建索引数值标注的 `BUILD_TIME_BASELINES.png`，仅生成 PNG。
+- 已验证27次完整构建、564个查询点的数据/源码hash、预算覆盖、ID有效性、QPS计时算术及compatible状态/Recall一致；GPU数值测试覆盖128/200/512维、空簇、tie、非默认stream、非正定solve回退和四轮轨迹；既有7项benchmark语义测试通过。
+- Profile表明compatible中心更新仍有约54,503次kernel launch、1,998次Cholesky调用。独立C++调度原型 `centers.cpp` 首轮保持中心逐位一致但收益有限，尚未接入。迁移率诊断只针对batched轨迹，不代表所有轨迹都可直接复用统计。

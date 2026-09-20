@@ -237,7 +237,17 @@ def compute_anisotropic_loss_batch_optim_chunked(data, centers, T, eta_weight=No
     return assignments, min_losses
 
 
-def kmeans_anisotropic_memory_efficient(data, num_clusters, max_iters=100, T=0.2, tol=1e-5):
+def kmeans_anisotropic_memory_efficient(data, num_clusters, max_iters=100, T=0.2, tol=1e-5,
+                                      *, backend="reference", diagnostics=None, **backend_options):
+    if backend != "reference":
+        if backend not in ("cuda_compatible", "cuda_batched"):
+            raise ValueError(f"Unknown index build backend: {backend}")
+        from baseline.index_build_kernels.optimized import kmeans
+        return kmeans(data, num_clusters, max_iters, T, tol,
+                      update_mode="compatible" if backend == "cuda_compatible" else "batched",
+                      diagnostics=diagnostics, **backend_options)
+    if diagnostics is not None or backend_options:
+        raise ValueError("Reference backend does not accept optimized options")
     n, d = data.size()
     random_indices = torch.randperm(n)[:num_clusters]
     cluster_centers = data[random_indices]
