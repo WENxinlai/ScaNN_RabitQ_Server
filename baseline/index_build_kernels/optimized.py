@@ -155,13 +155,18 @@ class Builder:
 @torch.no_grad()
 def kmeans(data, num_clusters, max_iters=100, T=0.2, tol=1e-5, *,
            batch_size=1000, cluster_tile=500, update_mode="compatible", solve_batch=64,
-           diagnostics=None):
+           diagnostics=None, refresh_interval=20):
     from scann_indexing import compute_eta
     if num_clusters < 1 or num_clusters > len(data) or max_iters < 1:
         raise ValueError("Require 1 <= clusters <= N and max_iters >= 1")
     initial = torch.randperm(len(data))[:num_clusters]
     centers = data[initial]
-    builder = Builder(data, compute_eta(data, T), batch_size, cluster_tile, update_mode, solve_batch)
+    if update_mode == 'incremental':
+        from .incremental import IncrementalBuilder
+        builder = IncrementalBuilder(data, compute_eta(data, T), batch_size, cluster_tile,
+                                     update_mode, solve_batch, refresh_interval=refresh_interval)
+    else:
+        builder = Builder(data, compute_eta(data, T), batch_size, cluster_tile, update_mode, solve_batch)
     if diagnostics is not None:
         diagnostics.update(iterations=[], initial_ids=initial.tolist(), update_mode=update_mode)
     for iteration in range(max_iters):
@@ -178,7 +183,8 @@ def kmeans(data, num_clusters, max_iters=100, T=0.2, tol=1e-5, *,
             torch.cuda.synchronize()
             diagnostics['iterations'].append(dict(iteration=iteration+1, assignment_s=assignment_s,
                 update_s=time.perf_counter()-start, shift=float(shift.item()),
-                empty_clusters=int((torch.bincount(labels, minlength=num_clusters)==0).sum().item())))
+                empty_clusters=int((torch.bincount(labels, minlength=num_clusters)==0).sum().item()),
+                **getattr(builder, 'last_update', {})))
         if shift < tol:
             break
     _, ids = torch.sort(labels)

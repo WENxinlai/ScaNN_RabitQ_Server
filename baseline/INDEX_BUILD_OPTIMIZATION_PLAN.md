@@ -20,13 +20,13 @@
 
 Ours 分阶段均值：聚类 **260.873 s**、量化 **5.131 s**、重排 **0.022 s**；聚类约占 **98.1%**。这些是历史实测。Python 循环、同步、GEMM、求解分别占多少时间，尚无分算子 profile，后文按代码结构列出的瓶颈属于待验证判断。
 
-当前 [scann_indexing.py](../scann_indexing.py) SHA-256：
+计划初稿所读取的原版 [scann_indexing.py](../scann_indexing.py) SHA-256（后续实现已修改文件）：
 
 ```text
 50c563a7c9577593da6dc24827db9e4ec532b44c23ca9050fd5d043fae3cc096
 ```
 
-该 hash 与 LAION 原始 JSON 记录一致，可以用当前代码解释这次历史测量。构建参数为 `K=2000, max_iters=100, T=0.1, seed=100`；RaBitQ 为每维 8 bit、floor、128 个 t 候选。日志没有提前收敛输出；结合当前循环可判断该次运行走完了 100 轮，下一轮会显式记录实际轮数。
+该 hash 与 LAION 原始 JSON 记录一致，可用对应历史版本解释该次测量。构建参数为 `K=2000, max_iters=100, T=0.1, seed=100`；RaBitQ 为每维 8 bit、floor、128 个 t 候选。日志没有提前收敛输出；结合原循环可判断该次运行走完了 100 轮，下一轮会显式记录实际轮数。
 
 计时边界来自 [OursBackend.build](benchmark_similarity_join.py) 和 [LAION runner](benchmark_laion.py)：归一化 FP32 数据已在 GPU 后开始，到量化编码、中心及原始 ID 重排完成为止，阶段边界同步 GPU；不含文件读取、初始 H2D、GT、模块导入/JIT。优化后的新预计算和工作区准备必须留在对应构建计时内。
 
@@ -249,7 +249,7 @@ NVIDIA 给 V100 NVLink 的 FP32 峰值约 15.7 TFLOP/s；以全部运算都达�
 
 默认 backend 在验收通过前保持 reference，优化后端通过显式参数选择。每阶段单独 commit，写明目的与验证证据，推送既有仓库；不提交数据、`.pt`、编译产物或第三方完整源码树。
 
-## 8. 正确性与性能验收方案（待实施前确认）
+## 8. 正确性与性能验收方案（初稿；后续授权与实测见第 9、10 节）
 
 ### 8.1 正确性分三层
 
@@ -274,7 +274,7 @@ NVIDIA 给 V100 NVLink 的 FP32 峰值约 15.7 TFLOP/s；以全部运算都达�
 - **质量草案：** 原搜索预算下逐点报告 Recall 变化；建议以绝对 Recall 降幅超过 0.001 为需调查的回归触发线，并比较完整曲线。该门槛不替代算法等价检查，正式接受阈值需实施前确认。
 - **最终指标：** 完整 build 均值/标准差、聚类/量化/重排、峰值显存、实际迭代次数、查询 QPS–Recall；单独报告是否超过 CAGRA、GGNN。展示 Recall 0.85–0.99，保存全量点。
 
-**授权边界：** 当前用户要求分析与计划；此文的诊断运行、tile 扫描及性能/质量验收参数尚未开始。按 [AGENTS.md](../AGENTS.md)，实施前应提交上述工作负载、GT、计时边界和扫描范围供用户明确确认。
+**授权边界：** 本节记录初稿方案；用户随后批准了第一阶段实现和测试，结果见第 9 节。新增评测按 [AGENTS.md](../AGENTS.md) 提交工作负载、GT、计时边界和扫描范围供用户确认。
 
 拟新增结果目录 `V100/index_build_optimization/<run_id>/`：`CONFIG.json`、`CORRECTNESS.json`、`PROFILE_SUMMARY.md`、各阶段原始 JSON、`REPORT.md`、`BUILD_TIME.png`、`QPS_RECALL_CLEAN.png`。大 trace 放忽略的本地缓存目录，仅入 Git 其摘要与定位信息。只生成 PNG；QPS 图横轴 `recall@10`、纵轴 `QPS`、图例 `Ours`，不显示 faint raw points；历史图保持原样。
 
@@ -302,7 +302,7 @@ LAION、SIFT、T2I 均为 1M、单卡 V100；计时包含新增预计算/工作�
 
 ### 9.3 QPS–Recall 回归结论
 
-Compatible 后端的完整搜索状态与 reference 逐位一致，188 个查询点的 Recall 全部一致；QPS 比例的中位数为 LAION 1.005/0.996、SIFT 1.004/1.004、T2I 1.089/1.040（batch=1000/10000），变化处于计时波动范围。
+Compatible 后端的完整搜索状态与 reference 逐位一致，188 个查询点的 Recall 全部一致；QPS 比例的中位数为 LAION 1.005/0.996、SIFT 1.004/1.004、T2I 1.089/1.040（batch=1000/10000）。共享主机负载和顺序运行可能影响计时，仍需同卡交替复测来判断差异来源。
 
 Batched 后端的 Recall 发生小幅变化：最大绝对下降为 LAION 0.00200、SIFT 0.00260、T2I 0.00130（即 0.20、0.26、0.13 个百分点）；SIFT batch=10000 的所有点反而提升 0.00071–0.00183。QPS 中位数相对 reference 为 LAION 1.003/0.987、SIFT 1.001/0.997、T2I 1.085/1.045，最低点分别为 0.988/0.972、0.986/0.981、0.999/1.000。由此可见查询吞吐整体保持同一量级，部分点有提升，部分点有回退；当前不能写成“QPS–Recall 完全不受影响”。
 
@@ -311,3 +311,22 @@ Batched 后端的 Recall 发生小幅变化：最大绝对下降为 LAION 0.0020
 ### 9.4 当前结论与下一步
 
 本阶段已经完成优化代码、数值边界测试、三数据集各 9 次完整构建和 564 个查询点回归，结果及源码 hash 见 [`VALIDATION.json`](../V100/index_build_optimization/20260919/VALIDATION.json)。下一步按相同搜索预算比较 reference 与 batched 的等召回 frontier，优先检查 batched 的数值分叉和 LAION 与 CAGRA 的建索引差距；在确认曲线不退化后，再考虑将 batched 设为默认后端并在同卡重跑 CAGRA/GGNN。
+
+## 10. 第二阶段：迁移驱动的增量统计（2026-09-20）
+
+用户要求进一步缩短 LAION 构建时间。第一阶段三次 batched 构建中，聚类约 37.285 s、量化约 5.100 s、重排约 0.006 s。保留当前量化时，要低于历史 CAGRA 24.936 s，聚类需降到约 19.83 s。尚未测得第二阶段完整构建时间，不预先宣称达标。
+
+### 10.1 依据与实现
+
+- 第一阶段 [`migration_diagnosis.json`](../V100/index_build_optimization/20260919/migration_diagnosis.json) 第100轮仅364个样本换簇，涉及314个簇；旧batched每轮仍重算所有非空簇。这支持实现P3增量统计，但不保证新浮点轨迹的迁移率相同。
+- 新增 opt-in `cuda_incremental`（`baseline/index_build_kernels/incremental.py`）。每个fresh build缓存 `G_j/v_j/s_j`，从旧簇减去迁出行贡献、向新簇加入迁入行贡献；保留成员不变簇的中心，仅对受影响非空簇求解。仍覆盖全部训练样本和全部中心，不减少迭代上限。
+- 以目标簇为key分组，再用signed batched GEMM计算迁移贡献，不展开 `N×D×D` 外积。分组组织参考本地cuVS `update_centroids/reduce_rows_by_key`；增量公式由本项目实现。此前核对的 [ScaNN GMM源码](https://github.com/google-research/google-research/blob/master/scann/scann/utils/gmm_utils.cc) 用于参考块内聚合，不直接替换各向异性算法。
+- 第一轮、之后每20轮，或迁移量超过总样本1/8时完整重算。周期重算限制累计加减长度，不是严格误差保证。空簇统计置零并保留旧中心，恢复非空时累加有效贡献；每轮统一回传求解状态，保留Cholesky失败时的通用solve回退。
+- 新增持久显存主要是 `K×D×D` FP32 Gram矩阵，LAION约1.95 GiB。分配和初始化计入构建；原量化、搜索、全中心assignment、初始化RNG、tol和最终返回时序保持不变。
+
+### 10.2 已完成与待验收
+
+- 已实现新后端、以旧batched为对照的配对runner，以及 `baseline/diagnose_incremental_build.py`。诊断在第1/20/21/40/60/80/100轮对同一labels进行完整FP32重算，检查中心误差和抽样FP64线性系统残差，与正式计时分开。
+- GPU数值测试已通过：128/200/512维各12次更新，覆盖迁移/无迁移、空簇恢复、完整refresh、FP64统计检查与非正定solve回退；另验证公开接口四轮聚类。入口 `baseline/test_incremental_build.py`，最终结果 [`incremental_numerical_v2.json`](../V100/index_build_optimization/20260920/incremental_numerical_v2.json) 含源码hash。最大中心绝对误差4.32e-7，Gram相对FP64重算的最大绝对误差3.47e-7（仅该测试范围）。既有GPU数值测试与7项CPU语义测试也通过。这不代表百万数据性能或查询质量已验收。
+- 新诊断/性能口径已发出待用户确认：LAION 1M、单卡V100、K=2000/T=.1/seed=100/100轮上限/tol=1e-5、原8bit量化；tile=16384×2000、solve batch=128、refresh=20。旧batched与新后端各3次完整构建，含新增预计算/工作区/聚类/量化/重排，排除读取/初始传输/GT/JIT；原独立query、cosine GT、历史全部top_c、batch1000/10000、预热2次＋3×3计时。不增加搜索预算。
+- 正式百万评测以及“快于CAGRA、查询不退步”的验收尚未完成，默认后端仍为reference。

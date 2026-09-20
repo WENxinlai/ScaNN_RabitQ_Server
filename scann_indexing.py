@@ -240,11 +240,11 @@ def compute_anisotropic_loss_batch_optim_chunked(data, centers, T, eta_weight=No
 def kmeans_anisotropic_memory_efficient(data, num_clusters, max_iters=100, T=0.2, tol=1e-5,
                                       *, backend="reference", diagnostics=None, **backend_options):
     if backend != "reference":
-        if backend not in ("cuda_compatible", "cuda_batched"):
+        if backend not in ("cuda_compatible", "cuda_batched", "cuda_incremental"):
             raise ValueError(f"Unknown index build backend: {backend}")
         from baseline.index_build_kernels.optimized import kmeans
         return kmeans(data, num_clusters, max_iters, T, tol,
-                      update_mode="compatible" if backend == "cuda_compatible" else "batched",
+                      update_mode=backend.removeprefix("cuda_"),
                       diagnostics=diagnostics, **backend_options)
     if diagnostics is not None or backend_options:
         raise ValueError("Reference backend does not accept optimized options")
