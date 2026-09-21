@@ -18,7 +18,7 @@ centers, assignments, inverted, losses = kmeans_anisotropic_memory_efficient(
 - `reference`：原实现，当前默认值。保留基准路径，CUDA 不可用时不会自动选择新后端。
 - `cuda_compatible`：缓存固定范数和权重；FP32 GEMM 后在 CUDA 内计算损失并归约最优簇；保留原 GEMM 形状、逐簇统计/求解形状和更新顺序；批量回传边界与错误状态，避免逐簇边界标量读取。仍保留 Cholesky→solve 回退及空簇旧中心。
 - `cuda_batched`：在同一数学公式下分桶填充样本、批量统计和求解。浮点归约和库实现会变化，当前属于实验路径，不能直接用其速度替代已通过质量检查的路径。
-- `cuda_incremental`：缓存每簇统计，以迁移行的signed batched GEMM更新，只求解受影响簇；每20轮或迁移量超过1/8时完整重算。新增K×D×D FP32存储计入构建。已通过GPU数值测试，百万性能与查询回归待确认后执行，见计划第10节。
+- `cuda_incremental`：缓存每簇统计，以迁移行的signed batched GEMM更新，只求解受影响簇；每20轮或迁移量超过1/8时完整重算。新增K×D×D FP32存储计入构建。LAION百万评测已完成，32.208s，仍慢于历史CAGRA，查询有小幅变化；详见计划第10.3节。
 
 优化后端要求 contiguous CUDA FP32 输入。实现位于 `baseline/index_build_kernels/`，JIT 按 `TORCH_CUDA_ARCH_LIST=7.0` 编译至 PyTorch 缓存目录；不使用 fast-math，损失 epilogue 显式控制 FP32 运算次序。`load_extension()` 可在正式计时前显式调用，首次编译单独记录。
 
@@ -59,11 +59,11 @@ python draw/draw_index_build_optimization.py V100/index_build_optimization/NEW_R
 
 逐位相同的可搜索状态说明输入内容保持一致；QPS 仍须检查实测波动。batched 若出现 Recall 或吞吐回退，继续保留为实验选项，不能通过较宽容差自动替换默认实现。构建时间与 CAGRA/GGNN 的历史比较须明确标注日期；本轮配对测试主要证明优化前后的变化。
 
-## 第二阶段入口（性能口径待确认）
+## 第二阶段入口（2026-09-20 已确认性能口径）
 
 `baseline/test_incremental_build.py --output <new.json>` 为独立GPU正确性测试，必须直接运行脚本；`python -m unittest` 不会运行其中的 `check()`。原有 `test_index_build.py` 同理。
 
-确认评测口径后可运行以下配对评测，文件须不存在；GPU编号按实际空闲卡选择：
+用户已确认运行以下配对评测，文件须不存在；GPU编号按实际空闲卡选择：
 
 ```bash
 CUDA_VISIBLE_DEVICES=1 bash baseline/run_index_build.sh \
@@ -72,4 +72,11 @@ CUDA_VISIBLE_DEVICES=1 bash baseline/run_index_build.sh \
   --output V100/index_build_optimization/20260920/LAION_incremental.json
 ```
 
-新runner记录 `reference_backend`，此处 `state_comparison` 比较对象是旧batched。第一阶段 `draw_index_build_optimization.py` 假定三数据集及reference/compatible/batched齐全，不能直接用于这份双后端LAION结果；正式数据完成后需配套作图和等召回分析。
+新runner记录 `reference_backend`，此处 `state_comparison` 比较对象是旧batched。第一阶段 `draw_index_build_optimization.py` 假定三数据集及reference/compatible/batched齐全，不能直接用于这份双后端LAION结果。使用以下命令生成新旧曲线、历史图方法对照、阈值实测点比较及数据检查：
+
+```bash
+/home/lwx/.conda/envs/TCR/bin/python draw/draw_incremental_build.py \
+  V100/index_build_optimization/20260920/LAION_incremental.json
+```
+
+汇总为同目录 `LAION_INCREMENTAL_REPORT.md`；验证文件明确区分数据/计时检查通过与性能目标达标。原始数据、日志和全部176个搜索点均保留，图只输出PNG。

@@ -1,8 +1,8 @@
 # GPU ANNS 项目记忆
 
-更新日期：2026-09-20。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
+更新日期：2026-09-21。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
 
-**当前工作优先级（2026-09-20）：** 建索引 GPU 优化已完成第一阶段实现和 LAION/SIFT/T2I 回归。计划、建索引时间对照、QPS–Recall 变化和后续验收条件见 [各向异性 IVF 建索引 GPU 优化计划](baseline/INDEX_BUILD_OPTIMIZATION_PLAN.md) 第 9 节。NeMo 方向的既有状态保留在第 12 节。
+**当前工作优先级（2026-09-21）：** 建索引优化第二阶段LAION 1M增量更新评测已完成：完整构建32.208s，较同场旧batched42.548s减少24.3%，仍慢于历史CAGRA24.936s。查询曲线总体接近，有小幅Recall和吞吐回退；默认仍为reference。详情见 [优化计划](baseline/INDEX_BUILD_OPTIMIZATION_PLAN.md) 第10.3节。第一阶段三数据集结果保留在第9节；NeMo状态保留在本文第12节。
 
 **产物约定（2026-09-14）：** 后续图片仅生成PNG，不再生成PDF副本；已有历史图片/PDF保留。本轮新增 `V100/anns_confirmed/QPS_RECALL_CLEAN.png`：横轴 `recall@10`、纵轴 `QPS`、图例 `Ours`，不显示faint raw points，仅保留原有实测Pareto曲线及其标记。原 `QPS_RECALL.png` 保持不变。使用 `draw/draw_anns_confirmed.py --qps-only` 可仅生成新版图；数据、运行选择与前沿筛选规则均沿用原版，本次未重跑性能评测。
 
@@ -288,9 +288,12 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 已验证27次完整构建、564个查询点的数据/源码hash、预算覆盖、ID有效性、QPS计时算术及compatible状态/Recall一致；GPU数值测试覆盖128/200/512维、空簇、tie、非默认stream、非正定solve回退和四轮轨迹；既有7项benchmark语义测试通过。
 - Profile表明compatible中心更新仍有约54,503次kernel launch、1,998次Cholesky调用。独立C++调度原型 `centers.cpp` 首轮保持中心逐位一致但收益有限，尚未接入。迁移率诊断只针对batched轨迹，不代表所有轨迹都可直接复用统计。
 
-### 13.2 增量更新实现（2026-09-20，百万性能待验收）
+### 13.2 增量更新实现与百万验证（2026-09-20运行，09-21归档）
 
 - 用户要求继续优化LAION。已实现opt-in `cuda_incremental`：按迁入/迁出行更新簇统计G/v/s，只求解成员变化的非空簇；每20轮或迁移量超过1/8时完整重算。保持全中心assignment、初始化/停止条件、8bit量化及搜索；默认仍为reference。
 - 代码 `baseline/index_build_kernels/incremental.py`；诊断 `baseline/diagnose_incremental_build.py`；配对runner支持 `--reference-backend cuda_batched --backends cuda_incremental`，所有缓存成本包含在fresh build内。
-- GPU数值测试已通过：128/200/512维各12次更新、迁移/无迁移、空簇恢复、FP64统计核对、solve回退及公开接口四轮轨迹；结果 `V100/index_build_optimization/20260920/incremental_numerical_v2.json`（含源码hash）。最大中心绝对误差4.32e-7，既有GPU测试与7项CPU语义测试也通过。未运行新的百万性能测试，不能宣称达到CAGRA时间或查询质量达标。
-- 新诊断/性能口径已发出待用户确认，见计划第10节。沿用原数据/GT/计时/查询预算，比较旧batched与incremental各3次build；后续先核对是否收到确认，不能将代码存在视为正式测试完成。
+- GPU数值测试已通过：128/200/512维各12次更新、迁移/无迁移、空簇恢复、FP64统计核对、solve回退及公开接口四轮轨迹；结果 `V100/index_build_optimization/20260920/incremental_numerical_v2.json`（含源码hash）。最大中心绝对误差4.32e-7，既有GPU测试与7项CPU语义测试也通过。
+- 用户已确认第二阶段评测方案，已在物理GPU1完成新旧各3次build、各88个查询点：旧42.548±0.589s，新32.208±0.483s（聚类26.852s、量化5.349s、重排0.007s），新/旧加速1.321×。仍比历史CAGRA慢7.272s，未完成快于CAGRA目标。
+- 查询B1000/B10000的QPS比值中位数1.0000/0.9968，Recall最大降幅0.00140/0.00078。最大Recall由0.98880/0.98749变为0.98740/0.98703；B10000的Recall≥0.97最快实测点吞吐下降约3.38%（实际Recall不同）。曲线接近但不宣称严格无回退，不切默认后端。
+- 独立100轮诊断：无Cholesky回退，检查点最大中心差1.61e-6，最大抽样FP64系统相对残差3.17e-7。6次build、176个query点的源码/数据hash、预算、ID及计时算术检查通过，计时组CV最高3.77%。数据检查通过与性能目标达标分开记录。
+- 完整结果 `V100/index_build_optimization/20260920/LAION_incremental.json`；汇总 `LAION_INCREMENTAL_REPORT.md`；图 `LAION_INCREMENTAL_QPS_RECALL.png`、`LAION_INCREMENTAL_QPS_RECALL_BASELINES.png`、`LAION_INCREMENTAL_BUILD_TIME.png`。绘图/验证 `draw/draw_incremental_build.py`。CAGRA/GGNN仍是09-14历史结果，本轮未重跑。
