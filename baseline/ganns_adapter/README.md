@@ -32,13 +32,15 @@ CUDA_VISIBLE_DEVICES=0 LD_LIBRARY_PATH=/home/lwx/.conda/envs/TCR/lib OPENBLAS_NU
 | T2I | 0.863424 | 0.994942 |
 | LAION | 0.782879 | 0.962646 |
 
-## 下一步正式评测提案（待用户确认，尚未启动）
+## 正式评测协议（2026-09-24用户已确认并完成）
 
 1. SIFT/T2I/LAION各1M，单张空闲V100，与现有数据和精确GT缓存的hash一致；独立query前1000/10000，k=10，统一cosine。
 2. 固定NSW索引：d_min=16、d_max=32、M_build=64，沿用上游初始化与local graph机制。首轮不扫描图结构或构建参数。
 3. 查询候选容量M∈{32,64,128,256}；e∈{1,2,4,8,16,32,64,128,256}且e≤M。每batch30个组合，保留全部点；正式比较按相同Recall阈值的最快实测点，展示0.85–0.99。范围不足时先报告，不自行增加预算。
 4. 预热2次＋3×3平均计时；必要查询预处理、搜索、GPU top10、同步计入，排除初始输入传输、GT和结果回传。索引和query常驻GPU。
-5. fresh build三次。**构建计时适配仍待完成**：官方build内部混合GPU分配/传输、CPU初始局部图更新、GPU合并及最终D2H，不能直接将官方打印时间与现有build表并列。正式runner需明确计入所有CPU/GPU建图工作、工作区、最终可查询状态和同步，单独排除初始base H2D与磁盘I/O；CPU参与必须标注。该接口完成并通过核对后才开始正式构建计时。
+5. fresh build三次。计入所有CPU/GPU建图工作、工作区、最终可查询状态和同步，单独排除初始base H2D与磁盘I/O。`setup.py`在缓存目录生成内存管理适配头文件：Data可包装已上传向量；LocalGraphCons复用该GPU指针；LocalGraphMerge保留最终GPU图，不再做仅用于CLI保存的D2H与释放；补齐上游小型CPU局部图缓存释放。原始kernel文件保持逐字一致，局部图CPU处理和GPU合并流程不变。每维两次小规模fresh build均与官方CLI图逐位一致后开始正式计时。
 6. 正式产物另存 `V100/anns_ganns/`，保留原始JSON/日志/环境/源码hash，只生成PNG；历史CAGRA/GGNN复用结果须标记日期，不称同期复测。
 
-此轮目标是跑通与正确性验证；尚未产生百万规模耗时或QPS–Recall结论。
+正式入口：`python baseline/ganns_adapter/run_suite.py --gpu 0`（TCR环境）；使用EAGER模块加载，构建计时前完成库加载与初始数据上传，三个数据集顺序执行并每5秒监控GPU负载。已有结果禁止覆盖。
+
+9次完整构建、180个参数点已完成，完整记录及图见`V100/anns_ganns/REPORT.md`。GANNS完整build均值SIFT/T2I/LAION为2.941/5.847/13.520秒；两个batch合计最高Recall为0.98455/0.92275/0.86499。三次图hash逐数据集一致，数据hash/预算/ID/QPS算术与GPU监控检查通过。当前NSW固定设置构建快，高Recall覆盖不足；不将这次结果表述为GANNS最佳配置。尚未扩展预算。

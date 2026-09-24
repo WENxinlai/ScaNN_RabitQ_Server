@@ -304,3 +304,13 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - `baseline/ganns_adapter/`提供安装脚本、常驻GPU查询接口及正确性检查；TCR CUDA12.4、sm_70、-O3，分别编译128/200/512维。直接复用原生SearchK算法，将初始上传与最终下载从查询调用分离。官方README的e/M顺序与CLI不一致，以源码及具名接口为准。
 - 在物理GPU0 V100完成SIFT/T2I/LAION各4000条base、257条独立query检查；18组batch/预算组合返回ID与官方入口全部逐位一致，重复运行一致，无非法或重复ID，9组非法预算拒绝检查通过。小规模FP64 cosine GT Recall随预算变化；不是百万规模性能结论。
 - 检查产物`V100/ganns_setup/CORRECTNESS.json`及日志，详细状态/后续协议在`baseline/ganns_adapter/README.md`。官方build含CPU局部图处理及传输，完整构建计时接口仍待适配；正式1M性能扫描尚未启动，已提交具体评测口径等待用户确认。
+
+### 14.1 GANNS-NSW百万正式评测完成（2026-09-24）
+
+- 用户明确确认README中的正式协议，并要求继续执行。SIFT/T2I/LAION各1M，物理GPU0单卡V100顺序运行，各三次fresh build与60个独立query参数点，总计9次build、180个query点；query前1000/10000、cosine精确GT、预热2次＋3×3计时。
+- 固定d_min=16/d_max=32/M_build=64/local_graph_size=2000；搜索M=32/64/128/256，e为1至256的2次幂且e≤M。没有扩展预算或调整构建质量。
+- 完成常驻GPU构建接口：计入CPU局部图处理、GPU建图/合并、全部构建工作区及同步，排除初始上传/文件IO/GT/JIT。仅调整内存所有权，保持官方kernel与建图逻辑；三个维度各两次小规模build均与官方CLI的图逐位一致。原始第三方源码保持干净，适配头文件仅生成在忽略缓存目录。
+- GANNS三次完整build均值±SD(s)：SIFT **2.941±0.014**、T2I **5.847±0.006**、LAION **13.520±0.002**。比历史Ours/CAGRA/GGNN均值低，但构建配置及查询质量不同，不能宣称等查询质量下构建最快。
+- 当前预算最高Recall（B1000/B10000）：SIFT .98120/.98455；T2I .92220/.92275；LAION .86230/.86499。双方覆盖的报告门槛中，Ours达到门槛的最快已测QPS高于GANNS，实际Recall不完全相同，不能直接称严格等召回加速比；高Recall缺失不等于零QPS。GANNS仅测试NSW这一固定配置，不代表HNSW或其最佳调参性能。
+- `V100/anns_ganns/`保存REPORT、三个原始JSON/日志、BUILD_CORRECTNESS、VALIDATION、每5秒GPU监控、BUILD_TIMES/RECALL_TARGETS.csv、QPS_RECALL.png、BUILD_TIME.png。Ours对照选09-22 cached+fused已完成数据（独立快照保存于comparison_sources）；CAGRA/GGNN为09-12/14历史，未在本轮重跑。
+- 校验通过：数据/GT关联、源码与二进制hash、完整预算覆盖、返回ID、QPS算术、三次图hash一致；GPU采样未发现竞争进程，最大计时组CV为LAION约9.09%。高Recall预算扩展仍需按新范围确认。

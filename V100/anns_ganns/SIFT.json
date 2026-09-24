@@ -1,0 +1,1171 @@
+{
+  "status": "complete",
+  "algorithm": "GANNS-NSW",
+  "dataset": "SIFT",
+  "metric": "cosine_normalized_l2",
+  "base_shape": [
+    1000000,
+    128
+  ],
+  "query_shape": [
+    10000,
+    128
+  ],
+  "ground_truth": {
+    "task": "independent_query_anns",
+    "metric": "cosine_normalized_ip",
+    "base_shape": [
+      1000000,
+      128
+    ],
+    "query_shape": [
+      10000,
+      128
+    ],
+    "base_sha256": "63a20f112cbf534415e0c71e278cc2ac1078067b489abadd5c393321a4a54d4f",
+    "query_sha256": "2484708a9883f5ff4f2755dac87ee4768e3d65d81306e2c0916d7ab72c51a116",
+    "torch": "2.6.0+cu124",
+    "tf32": false,
+    "gt_s": 0.6720183310098946,
+    "excludes_self": false,
+    "k": 10,
+    "fp64_check": {
+      "recall_at_10": 1.0,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    }
+  },
+  "base_sha256": "63a20f112cbf534415e0c71e278cc2ac1078067b489abadd5c393321a4a54d4f",
+  "query_sha256": "2484708a9883f5ff4f2755dac87ee4768e3d65d81306e2c0916d7ab72c51a116",
+  "gt_ids_sha256": "473175a987978ebe29b9d26ce951cdf53974e097f86571014517ea92d177674d",
+  "build_params": {
+    "graph_type": "nsw",
+    "d_min": 16,
+    "d_max": 32,
+    "M_build": 64,
+    "local_graph_size": 2000
+  },
+  "timing": {
+    "build": "Fresh workspace and CPU/GPU graph build to resident graph, synchronized wall time; excludes initial base/query H2D, file IO, GT, JIT",
+    "query": "GPU resident FP32 normalized queries; original SearchK returns sorted top10; Python dispatch + GPU search + sync; excludes output D2H",
+    "warmup": 2,
+    "groups": 3,
+    "repeats_per_group": 3,
+    "output_workspace": "preallocated"
+  },
+  "environment": {
+    "cuda_visible_devices": "0",
+    "pid": 2513039,
+    "module_loading": "EAGER",
+    "gpu": "index, name, uuid, driver_version\n0, Tesla V100-SXM2-32GB, GPU-b784bec4-8a6c-c644-f478-271d959a084f, 570.211.01\n1, Tesla V100-SXM2-32GB, GPU-952b1de7-77f8-dae7-f999-e528d88879b8, 570.211.01\n2, Tesla V100-SXM2-32GB, GPU-9b172911-bc43-8e00-d748-d2d92671fd66, 570.211.01\n3, Tesla V100-SXM2-32GB, GPU-925d525d-609d-54da-4905-cedf509e1759, 570.211.01\n4, Tesla V100-SXM2-32GB, GPU-85d72c2e-2d34-6006-fc05-9c74c9bbd8c1, 570.211.01\n5, Tesla V100-SXM2-32GB, GPU-97d991d3-fa7a-5d66-231e-ed5082ecde03, 570.211.01\n6, Tesla V100-SXM2-32GB, GPU-022330b5-aa0d-d332-e9b9-37000c182b19, 570.211.01\n7, Tesla V100-SXM2-32GB, GPU-e6b436bb-a0cb-728d-ac48-6872928ab120, 570.211.01\n"
+  },
+  "build_metadata": {
+    "commit": "855e2cad3390acfd9c8308cb020ed5dbe69aec35",
+    "dim": 128,
+    "metric": "L2 on FP32 normalized vectors",
+    "arch": "sm_70",
+    "optimization": "-O3 (no -G, no fast-math)",
+    "commands": [
+      [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "-std=c++17",
+        "-O3",
+        "-arch=sm_70",
+        "-DUSE_DIST_L2_",
+        "-DPLACE_HOLDER_DIM=128",
+        "-I/home/lwx/.cache/ganns/source/src",
+        "/home/lwx/.cache/ganns/source/src/main.cu",
+        "-o",
+        "/home/lwx/.cache/ganns/build_128/GANNS"
+      ],
+      [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "-std=c++17",
+        "-O3",
+        "-arch=sm_70",
+        "-DUSE_DIST_L2_",
+        "-DPLACE_HOLDER_DIM=128",
+        "-I/home/lwx/.cache/ganns/build_128/include",
+        "--shared",
+        "-Xcompiler",
+        "-fPIC",
+        "/home/lwx/baseline/ganns_adapter/resident.cu",
+        "-o",
+        "/home/lwx/.cache/ganns/build_128/resident.so"
+      ]
+    ],
+    "shim_sha256": "527e798a2ff319199faf1d525c68dc9d3879b133c0cfbf2ef8139ea672ec8d5e",
+    "header_sha256": {
+      "data.h": "365e63b1c46a58e3bcaff1cd08fa8053fb81dce7300d9ed04d12b507442c682b",
+      "kernels.h": "07cbf62080db9b7122c3d91826e32d44c3c307cec29dc92f0dfc5a6ee12146aa",
+      "type.h": "bc0be8379989809470c4644d8c182872b4c6e79e665f3225bda6e773eb7df98a",
+      "nsw_op.h": "4321d03057510f07ed6c01b8cb3388021862c216762c42a54397813e5f4ba861",
+      "hnsw_op.h": "154395ee4d1d14d2ea5520ac1d92d05f0801e7cac9d1dcb0a9e47fef6b2f831d",
+      "device_func.h": "1cb1ef0ead3d84286210dce9b1606987fa7e2772de740a9aab017208d9ab9f15",
+      "nsw.h": "69ed055796ac17180b919282116112d8c4aa9d9f1328e350fd51ccd7c33279ae",
+      "hnsw.h": "a9a801ca46bcfae63578ddc7764ecaba81db4b6f68c2d2e7ba66d5ae26d263d7",
+      "void_g.h": "1f4f79dd256cbd1b73204263d371ba58a7fbad5ccd652d319ca2bf05ae5c698b"
+    },
+    "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2024 NVIDIA Corporation\nBuilt on Thu_Mar_28_02:18:24_PDT_2024\nCuda compilation tools, release 12.4, V12.4.131\nBuild cuda_12.4.r12.4/compiler.34097967_0\n"
+  },
+  "source_sha256": {
+    "baseline/ganns_adapter/setup.py": "a0174448d2f31a9eaa7cb068e0749c3380574ba672eb363cfcfcbb382552074d",
+    "baseline/ganns_adapter/resident.py": "015b588a01a5a732e1807c2b379024bd8f59f503eb12771835e590436d0ddeee",
+    "baseline/ganns_adapter/benchmark.py": "a95865275339048fc0b05be942445a85de25571577c66f0cd5bc2efff245307b",
+    "baseline/ganns_adapter/run_suite.py": "6a2c0b8debe3ba3e1525060f0d0c1646b43f654f2ebba88ba193f01acbb9db4c",
+    "baseline/ganns_adapter/check.py": "046f889e79daf609ad2b13ff4267508f3eb896ebfb492c13c352ffea9e95f75e",
+    "baseline/ganns_adapter/resident.cu": "527e798a2ff319199faf1d525c68dc9d3879b133c0cfbf2ef8139ea672ec8d5e"
+  },
+  "binary_sha256": "61d70002ccc81d0d2155aec59b53f1608fd955a0f5fbe5c2aec9f5bcad67ef36",
+  "started": "2026-09-24T03:33:07.899048+00:00",
+  "builds": [
+    {
+      "repeat": 0,
+      "seconds": 2.9565796703100204,
+      "graph_sha256": "74467b78ab69f2afdb87893d3a8ea2234a1bd4c0c96b5504a67c7135b13f7e37",
+      "graph_bytes": 128000000,
+      "sentinel_edges": 7452708
+    },
+    {
+      "repeat": 1,
+      "seconds": 2.93297988595441,
+      "graph_sha256": "74467b78ab69f2afdb87893d3a8ea2234a1bd4c0c96b5504a67c7135b13f7e37",
+      "graph_bytes": 128000000,
+      "sentinel_edges": 7452708
+    },
+    {
+      "repeat": 2,
+      "seconds": 2.9328908398747444,
+      "graph_sha256": "74467b78ab69f2afdb87893d3a8ea2234a1bd4c0c96b5504a67c7135b13f7e37",
+      "graph_bytes": 128000000,
+      "sentinel_edges": 7452708
+    }
+  ],
+  "measurements": [
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 32,
+        "e": 1
+      },
+      "pipeline_group_seconds": [
+        0.0004443763755261898,
+        0.00044508495678504306,
+        0.00044189998880028725
+      ],
+      "qps": 2253332.699717741,
+      "recall_at_10": 0.114,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 32,
+        "e": 2
+      },
+      "pipeline_group_seconds": [
+        0.0005472817768653234,
+        0.0005482491105794907,
+        0.0005453450915714105
+      ],
+      "qps": 1828291.7407314528,
+      "recall_at_10": 0.2195,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 32,
+        "e": 4
+      },
+      "pipeline_group_seconds": [
+        0.0008746488019824028,
+        0.0008725853015979131,
+        0.0008751293644309044
+      ],
+      "qps": 1144006.174809618,
+      "recall_at_10": 0.38230000000000003,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 32,
+        "e": 8
+      },
+      "pipeline_group_seconds": [
+        0.001073473288367192,
+        0.001073730333397786,
+        0.0010770329584678013
+      ],
+      "qps": 930452.8142855478,
+      "recall_at_10": 0.5434000000000001,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 32,
+        "e": 16
+      },
+      "pipeline_group_seconds": [
+        0.0016405976687868435,
+        0.001640038254360358,
+        0.0016389613350232441
+      ],
+      "qps": 609806.0151199598,
+      "recall_at_10": 0.701,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 32,
+        "e": 32
+      },
+      "pipeline_group_seconds": [
+        0.0026453809502224126,
+        0.0026491894386708736,
+        0.0026487153954803944
+      ],
+      "qps": 377677.4601137616,
+      "recall_at_10": 0.8176,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 64,
+        "e": 1
+      },
+      "pipeline_group_seconds": [
+        0.0004505553903679053,
+        0.00044966038937369984,
+        0.00045125745236873627
+      ],
+      "qps": 2219799.792346212,
+      "recall_at_10": 0.114,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 64,
+        "e": 2
+      },
+      "pipeline_group_seconds": [
+        0.0005581191120048364,
+        0.0005556026784082254,
+        0.0005550522667666277
+      ],
+      "qps": 1797726.8924411181,
+      "recall_at_10": 0.2195,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 64,
+        "e": 4
+      },
+      "pipeline_group_seconds": [
+        0.0008857346450289091,
+        0.0008873099771638712,
+        0.0008871853351593018
+      ],
+      "qps": 1127722.0571510727,
+      "recall_at_10": 0.38230000000000003,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 64,
+        "e": 8
+      },
+      "pipeline_group_seconds": [
+        0.0010908109446366627,
+        0.0010923179797828197,
+        0.001092020266999801
+      ],
+      "qps": 915988.8068182789,
+      "recall_at_10": 0.5434000000000001,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 64,
+        "e": 16
+      },
+      "pipeline_group_seconds": [
+        0.00167319489022096,
+        0.0016719273601969082,
+        0.0016693783303101857
+      ],
+      "qps": 598264.962123991,
+      "recall_at_10": 0.701,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 64,
+        "e": 32
+      },
+      "pipeline_group_seconds": [
+        0.0026961324426035085,
+        0.0026958522697289786,
+        0.002695275004953146
+      ],
+      "qps": 370953.83416311315,
+      "recall_at_10": 0.8176,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 64,
+        "e": 64
+      },
+      "pipeline_group_seconds": [
+        0.0036236896800498166,
+        0.00362012085194389,
+        0.0036205799939731755
+      ],
+      "qps": 276131.45834823657,
+      "recall_at_10": 0.9051,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 128,
+        "e": 1
+      },
+      "pipeline_group_seconds": [
+        0.0004910190279285113,
+        0.000492469718058904,
+        0.0004908125847578049
+      ],
+      "qps": 2034862.166531166,
+      "recall_at_10": 0.114,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 128,
+        "e": 2
+      },
+      "pipeline_group_seconds": [
+        0.0006052548997104168,
+        0.00060799407462279,
+        0.0006046320001284281
+      ],
+      "qps": 1650273.0608578208,
+      "recall_at_10": 0.2195,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 128,
+        "e": 4
+      },
+      "pipeline_group_seconds": [
+        0.0009664599783718586,
+        0.0009692640354235967,
+        0.0009664480263988177
+      ],
+      "qps": 1033708.5322478602,
+      "recall_at_10": 0.38230000000000003,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 128,
+        "e": 8
+      },
+      "pipeline_group_seconds": [
+        0.0011890533690651257,
+        0.0011863559484481812,
+        0.0011842730455100536
+      ],
+      "qps": 842771.8245770661,
+      "recall_at_10": 0.5434000000000001,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 128,
+        "e": 16
+      },
+      "pipeline_group_seconds": [
+        0.0018093402807911236,
+        0.0018119656791289647,
+        0.0018084800491730373
+      ],
+      "qps": 552507.961635316,
+      "recall_at_10": 0.701,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 128,
+        "e": 32
+      },
+      "pipeline_group_seconds": [
+        0.0029519436260064444,
+        0.0029483182976643243,
+        0.002952215106536945
+      ],
+      "qps": 338888.19928738166,
+      "recall_at_10": 0.8176,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 128,
+        "e": 64
+      },
+      "pipeline_group_seconds": [
+        0.00393454497680068,
+        0.003933119277159373,
+        0.003941748291254044
+      ],
+      "qps": 254034.6514709392,
+      "recall_at_10": 0.9051,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 128,
+        "e": 128
+      },
+      "pipeline_group_seconds": [
+        0.005926314741373062,
+        0.005935912641386191,
+        0.005937838461250067
+      ],
+      "qps": 168538.70240090496,
+      "recall_at_10": 0.9552,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 256,
+        "e": 1
+      },
+      "pipeline_group_seconds": [
+        0.0005817549924055735,
+        0.000578690009812514,
+        0.0005806886280576388
+      ],
+      "qps": 1723015.3664454343,
+      "recall_at_10": 0.114,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 256,
+        "e": 2
+      },
+      "pipeline_group_seconds": [
+        0.0007198572469254335,
+        0.0007209144532680511,
+        0.0007182382978498936
+      ],
+      "qps": 1389525.7561191362,
+      "recall_at_10": 0.2195,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 256,
+        "e": 4
+      },
+      "pipeline_group_seconds": [
+        0.0011384243456025918,
+        0.0011378076548377674,
+        0.0011370209977030754
+      ],
+      "qps": 878926.9361608371,
+      "recall_at_10": 0.38230000000000003,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 256,
+        "e": 8
+      },
+      "pipeline_group_seconds": [
+        0.0014065167245765526,
+        0.0014076991938054562,
+        0.001405768096446991
+      ],
+      "qps": 710903.1668030062,
+      "recall_at_10": 0.5434000000000001,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 256,
+        "e": 16
+      },
+      "pipeline_group_seconds": [
+        0.002139482336739699,
+        0.0021337980094055333,
+        0.002136360698690017
+      ],
+      "qps": 468044.93091190106,
+      "recall_at_10": 0.701,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 256,
+        "e": 32
+      },
+      "pipeline_group_seconds": [
+        0.003507012656579415,
+        0.003505723706136147,
+        0.003508208319544792
+      ],
+      "qps": 285145.4969683835,
+      "recall_at_10": 0.8176,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 256,
+        "e": 64
+      },
+      "pipeline_group_seconds": [
+        0.004662036274870236,
+        0.004657415673136711,
+        0.004660692065954208
+      ],
+      "qps": 214590.0640940519,
+      "recall_at_10": 0.9051,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 256,
+        "e": 128
+      },
+      "pipeline_group_seconds": [
+        0.006960720444718997,
+        0.006946797327448924,
+        0.0069551849737763405
+      ],
+      "qps": 143797.28439466952,
+      "recall_at_10": 0.9552,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "M": 256,
+        "e": 256
+      },
+      "pipeline_group_seconds": [
+        0.01178684365004301,
+        0.011789723299443722,
+        0.011780834291130304
+      ],
+      "qps": 84847.86479594918,
+      "recall_at_10": 0.9812000000000001,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 32,
+        "e": 1
+      },
+      "pipeline_group_seconds": [
+        0.0013910702740152676,
+        0.001394682719061772,
+        0.0013948123281200726
+      ],
+      "qps": 7176062.971169997,
+      "recall_at_10": 0.11915999999999999,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 32,
+        "e": 2
+      },
+      "pipeline_group_seconds": [
+        0.0019716060099502406,
+        0.001976659055799246,
+        0.0019473804471393426
+      ],
+      "qps": 5088501.32431049,
+      "recall_at_10": 0.22119,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 32,
+        "e": 4
+      },
+      "pipeline_group_seconds": [
+        0.0028836975495020547,
+        0.0028975307941436768,
+        0.0029032062739133835
+      ],
+      "qps": 3454456.3142133406,
+      "recall_at_10": 0.3831,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 32,
+        "e": 8
+      },
+      "pipeline_group_seconds": [
+        0.004263030054668586,
+        0.004256720654666424,
+        0.004248262538264195
+      ],
+      "qps": 2349621.6222708696,
+      "recall_at_10": 0.56975,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 32,
+        "e": 16
+      },
+      "pipeline_group_seconds": [
+        0.006074076363195975,
+        0.00608232074106733,
+        0.006129575117180745
+      ],
+      "qps": 1640601.8578995133,
+      "recall_at_10": 0.72719,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 32,
+        "e": 32
+      },
+      "pipeline_group_seconds": [
+        0.00892001964772741,
+        0.008919153983394304,
+        0.00890750934680303
+      ],
+      "qps": 1121634.4106953512,
+      "recall_at_10": 0.8376,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 64,
+        "e": 1
+      },
+      "pipeline_group_seconds": [
+        0.0013627560498813789,
+        0.0013463737753530343,
+        0.001344701275229454
+      ],
+      "qps": 7400406.987002294,
+      "recall_at_10": 0.11915999999999999,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 64,
+        "e": 2
+      },
+      "pipeline_group_seconds": [
+        0.0019199272307256858,
+        0.001923380730052789,
+        0.0019351270360251267
+      ],
+      "qps": 5191717.137355494,
+      "recall_at_10": 0.22119,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 64,
+        "e": 4
+      },
+      "pipeline_group_seconds": [
+        0.0028760400600731373,
+        0.0028607846858600774,
+        0.002874440047889948
+      ],
+      "qps": 3483808.7921206327,
+      "recall_at_10": 0.3831,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 64,
+        "e": 8
+      },
+      "pipeline_group_seconds": [
+        0.0042489573049048586,
+        0.004280137674262126,
+        0.00426851740727822
+      ],
+      "qps": 2344187.266663505,
+      "recall_at_10": 0.56975,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 64,
+        "e": 16
+      },
+      "pipeline_group_seconds": [
+        0.006159362693627675,
+        0.0061438412715991335,
+        0.006148635720213254
+      ],
+      "qps": 1625854.1430788788,
+      "recall_at_10": 0.72719,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 64,
+        "e": 32
+      },
+      "pipeline_group_seconds": [
+        0.009029865730553865,
+        0.009005591894189516,
+        0.009031574397037426
+      ],
+      "qps": 1108359.4232222815,
+      "recall_at_10": 0.8376,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 64,
+        "e": 64
+      },
+      "pipeline_group_seconds": [
+        0.014859053306281567,
+        0.01474454253911972,
+        0.014828684739768505
+      ],
+      "qps": 675184.7891871013,
+      "recall_at_10": 0.916,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 128,
+        "e": 1
+      },
+      "pipeline_group_seconds": [
+        0.0017204200848937035,
+        0.001702412652472655,
+        0.0017049587331712246
+      ],
+      "qps": 5850471.918050693,
+      "recall_at_10": 0.11915999999999999,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 128,
+        "e": 2
+      },
+      "pipeline_group_seconds": [
+        0.002326918300241232,
+        0.002346447668969631,
+        0.002335623372346163
+      ],
+      "qps": 4280217.6659232285,
+      "recall_at_10": 0.22119,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 128,
+        "e": 4
+      },
+      "pipeline_group_seconds": [
+        0.003409954564025005,
+        0.003403464953104655,
+        0.003398028047134479
+      ],
+      "qps": 2937879.258665309,
+      "recall_at_10": 0.3831,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 128,
+        "e": 8
+      },
+      "pipeline_group_seconds": [
+        0.0049197425444920855,
+        0.004905849074323972,
+        0.00494582128400604
+      ],
+      "qps": 2030949.929933139,
+      "recall_at_10": 0.56975,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 128,
+        "e": 16
+      },
+      "pipeline_group_seconds": [
+        0.006905645287285249,
+        0.0069494363851845264,
+        0.006919789593666792
+      ],
+      "qps": 1444052.2694790685,
+      "recall_at_10": 0.72719,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 128,
+        "e": 32
+      },
+      "pipeline_group_seconds": [
+        0.01000167072440187,
+        0.009959442385782799,
+        0.009970257990062237
+      ],
+      "qps": 1002292.8752419406,
+      "recall_at_10": 0.8376,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 128,
+        "e": 64
+      },
+      "pipeline_group_seconds": [
+        0.015822322728733223,
+        0.015824866015464067,
+        0.015805008665968973
+      ],
+      "qps": 632215.1899665816,
+      "recall_at_10": 0.916,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 128,
+        "e": 128
+      },
+      "pipeline_group_seconds": [
+        0.028746744773040216,
+        0.028788780327886343,
+        0.028819579320649307
+      ],
+      "qps": 347402.7412849087,
+      "recall_at_10": 0.9615800000000001,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 256,
+        "e": 1
+      },
+      "pipeline_group_seconds": [
+        0.0024277139455080032,
+        0.0024250143518050513,
+        0.002411622398843368
+      ],
+      "qps": 4129756.568040285,
+      "recall_at_10": 0.11915999999999999,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 256,
+        "e": 2
+      },
+      "pipeline_group_seconds": [
+        0.0033215139992535114,
+        0.003323622979223728,
+        0.0033237005894382796
+      ],
+      "qps": 3009377.9536095895,
+      "recall_at_10": 0.22119,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 256,
+        "e": 4
+      },
+      "pipeline_group_seconds": [
+        0.004883988915632169,
+        0.004897490919878085,
+        0.004896368986616532
+      ],
+      "qps": 2043896.2387168852,
+      "recall_at_10": 0.3831,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 256,
+        "e": 8
+      },
+      "pipeline_group_seconds": [
+        0.0069411140866577625,
+        0.006914609422286351,
+        0.006946856000771125
+      ],
+      "qps": 1442128.846857159,
+      "recall_at_10": 0.56975,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 256,
+        "e": 16
+      },
+      "pipeline_group_seconds": [
+        0.009609171965469917,
+        0.009563498354206482,
+        0.009568156984945139
+      ],
+      "qps": 1043811.2891474069,
+      "recall_at_10": 0.72719,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 256,
+        "e": 32
+      },
+      "pipeline_group_seconds": [
+        0.01371882235010465,
+        0.013618065354724726,
+        0.013706795716037353
+      ],
+      "qps": 730928.5497691933,
+      "recall_at_10": 0.8376,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 256,
+        "e": 64
+      },
+      "pipeline_group_seconds": [
+        0.021453220397233963,
+        0.021475720995416243,
+        0.02148375070343415
+      ],
+      "qps": 465746.71891137585,
+      "recall_at_10": 0.916,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 256,
+        "e": 128
+      },
+      "pipeline_group_seconds": [
+        0.03772468166425824,
+        0.0376309083464245,
+        0.037782954052090645
+      ],
+      "qps": 265161.62328688713,
+      "recall_at_10": 0.9615800000000001,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "M": 256,
+        "e": 256
+      },
+      "pipeline_group_seconds": [
+        0.07041822498043378,
+        0.07039251721774538,
+        0.07019706536084414
+      ],
+      "qps": 142174.8339411961,
+      "recall_at_10": 0.98455,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    }
+  ],
+  "build_mean_s": 2.9408167987130582,
+  "build_sd_s": 0.01365111984555899,
+  "query_build_repeat": 2,
+  "finished": "2026-09-24T03:33:22.809642+00:00"
+}

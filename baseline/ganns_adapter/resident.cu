@@ -5,7 +5,9 @@
 #include <stdexcept>
 #include <string>
 using namespace std;  // Upstream nsw_op.h expects the includer's std namespace.
-#include "nsw_op.h"
+#include <cuda_runtime.h>
+static void check(cudaError_t e);
+#include "nsw.h"
 
 static thread_local std::string error;
 static void check(cudaError_t e) {
@@ -25,18 +27,40 @@ extern "C" void* ganns_create(const float* x, const float* q, const int* g,
         p->n=n; p->nq=nq; p->bits=bits;
         check(cudaMalloc(&p->base, size_t(n)*DIM*sizeof(float)));
         check(cudaMalloc(&p->query, size_t(nq)*DIM*sizeof(float)));
-        check(cudaMalloc(&p->graph, (size_t(n)<<bits)*sizeof(int)));
+        if(g) check(cudaMalloc(&p->graph, (size_t(n)<<bits)*sizeof(int)));
         check(cudaMalloc(&p->out, size_t(nq)*10*sizeof(int)));
         check(cudaMemcpy(p->base,x,size_t(n)*DIM*sizeof(float),cudaMemcpyHostToDevice));
         check(cudaMemcpy(p->query,q,size_t(nq)*DIM*sizeof(float),cudaMemcpyHostToDevice));
-        check(cudaMemcpy(p->graph,g,(size_t(n)<<bits)*sizeof(int),cudaMemcpyHostToDevice));
+        if(g) check(cudaMemcpy(p->graph,g,(size_t(n)<<bits)*sizeof(int),cudaMemcpyHostToDevice));
         return p;
     } catch(const std::exception& e) { error=e.what(); delete p; return nullptr; }
+}
+extern "C" int ganns_build(void* handle) {
+    try {
+        auto p=static_cast<Resident*>(handle);
+        if(!p || p->graph || p->bits!=5) throw std::runtime_error("Expected empty NSW32 index");
+        Data data(p->base,p->n,DIM);
+        NSW graph(&data);
+        graph.build(16,64);
+        p->graph=graph.graph_;
+        check(cudaGetLastError()); check(cudaDeviceSynchronize());
+        return 0;
+    } catch(const std::exception& ex) { error=ex.what(); return -1; }
+}
+extern "C" int ganns_release_graph(void* handle) {
+    auto p=static_cast<Resident*>(handle);
+    cudaError_t e=cudaFree(p->graph); p->graph=nullptr;
+    if(e!=cudaSuccess) { error=cudaGetErrorString(e); return -1; } return 0;
+}
+extern "C" int ganns_graph_download(void* handle, int* out) {
+    auto p=static_cast<Resident*>(handle);
+    cudaError_t e=cudaMemcpy(out,p->graph,(size_t(p->n)<<p->bits)*sizeof(int),cudaMemcpyDeviceToHost);
+    if(e!=cudaSuccess) { error=cudaGetErrorString(e); return -1; } return 0;
 }
 extern "C" int ganns_search(void* handle, int batch, int M, int e) {
     try {
         auto p=static_cast<Resident*>(handle);
-        if (!p || batch<1 || batch>p->nq || M<10 || (M&(M-1)) || e<1 || e>M)
+        if (!p || !p->graph || batch<1 || batch>p->nq || M<10 || (M&(M-1)) || e<1 || e>M)
             throw std::runtime_error("Invalid batch/candidate capacity/exploration budget");
         size_t shared=((1<<p->bits)+M)*8*(sizeof(NBR)+sizeof(int));
         // Match upstream's 256-thread launch and default shared-memory limit.

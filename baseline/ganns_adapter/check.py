@@ -21,14 +21,14 @@ def main():
                 gpu=subprocess.check_output(['nvidia-smi','--query-gpu=index,name,uuid',
                                              '--format=csv'],text=True),
                 cuda_visible_devices=os.environ.get('CUDA_VISIBLE_DEVICES'), datasets=[])
-    out=ROOT/'V100/ganns_setup/CORRECTNESS.json'
+    out=ROOT/'V100/anns_ganns/BUILD_CORRECTNESS.json'
     for name,base_path,query_path in datasets:
         x=normalize(load_base(ROOT/base_path,4000)); q=normalize(load_base(ROOT/query_path,257))
         cache=CACHE/'checks'/name; cache.mkdir(parents=True,exist_ok=True)
         base=cache/'base.fvecs'; graph=cache/'graph.nsw'
         write_fvecs(base,x)
         cli=CACHE/f'build_{x.shape[1]}'/'GANNS'
-        with (ROOT/f'V100/ganns_setup/{name}_build.log').open('w') as log:
+        with (ROOT/f'V100/anns_ganns/{name}_small_build.log').open('w') as log:
             subprocess.run([str(cli),'-b',str(base),'nsw','16','64',str(graph)],
                            stdout=log,stderr=subprocess.STDOUT,check=True,timeout=180)
         score=q.astype(np.float64)@x.astype(np.float64).T
@@ -38,6 +38,17 @@ def main():
                  query_sha256=fingerprint(q), build=json.loads((cli.parent/'BUILD.json').read_text()),
                  graph_sha256=hashlib.sha256(graph.read_bytes()).hexdigest(),checks=[])
         try:
+            fresh=GannsNSW(x,q)
+            try:
+                fresh.build()
+                assert np.array_equal(fresh.graph().ravel(),index.g), 'Adapted build graph differs from upstream CLI'
+                fresh.release_graph(); fresh.build()
+                assert np.array_equal(fresh.graph().ravel(),index.g), 'Repeated fresh build differs'
+                row['fresh_build_graph_equal_to_cli']=True
+                fresh.search(257,128,128); fresh.sync()
+                index.search(257,128,128); index.sync()
+                assert np.array_equal(fresh.download(257),index.download(257))
+            finally: fresh.close()
             for batch in (1,17,257):
                 for M,e in ((32,16),(128,128)):
                     index.search(batch,M,e); index.sync(); ids=index.download(batch)

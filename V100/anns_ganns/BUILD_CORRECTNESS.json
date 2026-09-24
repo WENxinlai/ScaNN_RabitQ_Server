@@ -1,0 +1,390 @@
+{
+  "status": "complete",
+  "purpose": "correctness_only_not_performance",
+  "base_count": 4000,
+  "query_count": 257,
+  "k": 10,
+  "seed_note": "upstream unchanged",
+  "gpu": "index, name, uuid\n0, Tesla V100-SXM2-32GB, GPU-b784bec4-8a6c-c644-f478-271d959a084f\n1, Tesla V100-SXM2-32GB, GPU-952b1de7-77f8-dae7-f999-e528d88879b8\n2, Tesla V100-SXM2-32GB, GPU-9b172911-bc43-8e00-d748-d2d92671fd66\n3, Tesla V100-SXM2-32GB, GPU-925d525d-609d-54da-4905-cedf509e1759\n4, Tesla V100-SXM2-32GB, GPU-85d72c2e-2d34-6006-fc05-9c74c9bbd8c1\n5, Tesla V100-SXM2-32GB, GPU-97d991d3-fa7a-5d66-231e-ed5082ecde03\n6, Tesla V100-SXM2-32GB, GPU-022330b5-aa0d-d332-e9b9-37000c182b19\n7, Tesla V100-SXM2-32GB, GPU-e6b436bb-a0cb-728d-ac48-6872928ab120\n",
+  "cuda_visible_devices": "0",
+  "datasets": [
+    {
+      "dataset": "SIFT",
+      "dim": 128,
+      "base_sha256": "7c1cc2b9e92e59af1d22a912bb0ab1037964ba3d224a644b5580ea979f997ec5",
+      "query_sha256": "db83b9ec378db3b9342542d96e50d9bfe709c6247cc98003d2d126175a58d064",
+      "build": {
+        "commit": "855e2cad3390acfd9c8308cb020ed5dbe69aec35",
+        "dim": 128,
+        "metric": "L2 on FP32 normalized vectors",
+        "arch": "sm_70",
+        "optimization": "-O3 (no -G, no fast-math)",
+        "commands": [
+          [
+            "/home/lwx/.conda/envs/TCR/bin/nvcc",
+            "-std=c++17",
+            "-O3",
+            "-arch=sm_70",
+            "-DUSE_DIST_L2_",
+            "-DPLACE_HOLDER_DIM=128",
+            "-I/home/lwx/.cache/ganns/source/src",
+            "/home/lwx/.cache/ganns/source/src/main.cu",
+            "-o",
+            "/home/lwx/.cache/ganns/build_128/GANNS"
+          ],
+          [
+            "/home/lwx/.conda/envs/TCR/bin/nvcc",
+            "-std=c++17",
+            "-O3",
+            "-arch=sm_70",
+            "-DUSE_DIST_L2_",
+            "-DPLACE_HOLDER_DIM=128",
+            "-I/home/lwx/.cache/ganns/build_128/include",
+            "--shared",
+            "-Xcompiler",
+            "-fPIC",
+            "/home/lwx/baseline/ganns_adapter/resident.cu",
+            "-o",
+            "/home/lwx/.cache/ganns/build_128/resident.so"
+          ]
+        ],
+        "shim_sha256": "527e798a2ff319199faf1d525c68dc9d3879b133c0cfbf2ef8139ea672ec8d5e",
+        "header_sha256": {
+          "data.h": "365e63b1c46a58e3bcaff1cd08fa8053fb81dce7300d9ed04d12b507442c682b",
+          "kernels.h": "07cbf62080db9b7122c3d91826e32d44c3c307cec29dc92f0dfc5a6ee12146aa",
+          "type.h": "bc0be8379989809470c4644d8c182872b4c6e79e665f3225bda6e773eb7df98a",
+          "nsw_op.h": "4321d03057510f07ed6c01b8cb3388021862c216762c42a54397813e5f4ba861",
+          "hnsw_op.h": "154395ee4d1d14d2ea5520ac1d92d05f0801e7cac9d1dcb0a9e47fef6b2f831d",
+          "device_func.h": "1cb1ef0ead3d84286210dce9b1606987fa7e2772de740a9aab017208d9ab9f15",
+          "nsw.h": "69ed055796ac17180b919282116112d8c4aa9d9f1328e350fd51ccd7c33279ae",
+          "hnsw.h": "a9a801ca46bcfae63578ddc7764ecaba81db4b6f68c2d2e7ba66d5ae26d263d7",
+          "void_g.h": "1f4f79dd256cbd1b73204263d371ba58a7fbad5ccd652d319ca2bf05ae5c698b"
+        },
+        "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2024 NVIDIA Corporation\nBuilt on Thu_Mar_28_02:18:24_PDT_2024\nCuda compilation tools, release 12.4, V12.4.131\nBuild cuda_12.4.r12.4/compiler.34097967_0\n"
+      },
+      "graph_sha256": "e42fd95e0296bea4d323c06c123b4b676e9b6cbe0dbc1fd4516eff1b14f37cad",
+      "checks": [
+        {
+          "batch": 1,
+          "M": 32,
+          "e": 16,
+          "upstream_ids_equal": true,
+          "repeat_ids_equal": true,
+          "recall_at_10": 0.3,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true
+        },
+        {
+          "batch": 1,
+          "M": 128,
+          "e": 128,
+          "upstream_ids_equal": true,
+          "repeat_ids_equal": true,
+          "recall_at_10": 1.0,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true
+        },
+        {
+          "batch": 17,
+          "M": 32,
+          "e": 16,
+          "upstream_ids_equal": true,
+          "repeat_ids_equal": true,
+          "recall_at_10": 0.888235294117647,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true
+        },
+        {
+          "batch": 17,
+          "M": 128,
+          "e": 128,
+          "upstream_ids_equal": true,
+          "repeat_ids_equal": true,
+          "recall_at_10": 1.0,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true
+        },
+        {
+          "batch": 257,
+          "M": 32,
+          "e": 16,
+          "upstream_ids_equal": true,
+          "repeat_ids_equal": true,
+          "recall_at_10": 0.8217898832684825,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true
+        },
+        {
+          "batch": 257,
+          "M": 128,
+          "e": 128,
+          "upstream_ids_equal": true,
+          "repeat_ids_equal": true,
+          "recall_at_10": 0.9785992217898832,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true
+        }
+      ],
+      "fresh_build_graph_equal_to_cli": true,
+      "invalid_parameter_checks_passed": true
+    },
+    {
+      "dataset": "T2I",
+      "dim": 200,
+      "base_sha256": "4d91c49ed5cb9bcc24776713269ab1fbdc723225d71a829281f7458d1cf3e986",
+      "query_sha256": "d58dc329432afa1091630e3385abddbd31b3dc556cb60240348c3b39d332c505",
+      "build": {
+        "commit": "855e2cad3390acfd9c8308cb020ed5dbe69aec35",
+        "dim": 200,
+        "metric": "L2 on FP32 normalized vectors",
+        "arch": "sm_70",
+        "optimization": "-O3 (no -G, no fast-math)",
+        "commands": [
+          [
+            "/home/lwx/.conda/envs/TCR/bin/nvcc",
+            "-std=c++17",
+            "-O3",
+            "-arch=sm_70",
+            "-DUSE_DIST_L2_",
+            "-DPLACE_HOLDER_DIM=200",
+            "-I/home/lwx/.cache/ganns/source/src",
+            "/home/lwx/.cache/ganns/source/src/main.cu",
+            "-o",
+            "/home/lwx/.cache/ganns/build_200/GANNS"
+          ],
+          [
+            "/home/lwx/.conda/envs/TCR/bin/nvcc",
+            "-std=c++17",
+            "-O3",
+            "-arch=sm_70",
+            "-DUSE_DIST_L2_",
+            "-DPLACE_HOLDER_DIM=200",
+            "-I/home/lwx/.cache/ganns/build_200/include",
+            "--shared",
+            "-Xcompiler",
+            "-fPIC",
+            "/home/lwx/baseline/ganns_adapter/resident.cu",
+            "-o",
+            "/home/lwx/.cache/ganns/build_200/resident.so"
+          ]
+        ],
+        "shim_sha256": "527e798a2ff319199faf1d525c68dc9d3879b133c0cfbf2ef8139ea672ec8d5e",
+        "header_sha256": {
+          "data.h": "365e63b1c46a58e3bcaff1cd08fa8053fb81dce7300d9ed04d12b507442c682b",
+          "kernels.h": "07cbf62080db9b7122c3d91826e32d44c3c307cec29dc92f0dfc5a6ee12146aa",
+          "type.h": "bc0be8379989809470c4644d8c182872b4c6e79e665f3225bda6e773eb7df98a",
+          "nsw_op.h": "4321d03057510f07ed6c01b8cb3388021862c216762c42a54397813e5f4ba861",
+          "hnsw_op.h": "154395ee4d1d14d2ea5520ac1d92d05f0801e7cac9d1dcb0a9e47fef6b2f831d",
+          "device_func.h": "1cb1ef0ead3d84286210dce9b1606987fa7e2772de740a9aab017208d9ab9f15",
+          "nsw.h": "69ed055796ac17180b919282116112d8c4aa9d9f1328e350fd51ccd7c33279ae",
+          "hnsw.h": "a9a801ca46bcfae63578ddc7764ecaba81db4b6f68c2d2e7ba66d5ae26d263d7",
+          "void_g.h": "1f4f79dd256cbd1b73204263d371ba58a7fbad5ccd652d319ca2bf05ae5c698b"
+        },
+        "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2024 NVIDIA Corporation\nBuilt on Thu_Mar_28_02:18:24_PDT_2024\nCuda compilation tools, release 12.4, V12.4.131\nBuild cuda_12.4.r12.4/compiler.34097967_0\n"
+      },
+      "graph_sha256": "d0f883fa7996911288f7f45f75682a273d49135b237c72223f0a71fd4841094b",
+      "checks": [
+        {
+          "batch": 1,
+          "M": 32,
+          "e": 16,
+          "upstream_ids_equal": true,
+          "repeat_ids_equal": true,
+          "recall_at_10": 0.9,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true
+        },
+        {
+          "batch": 1,
+          "M": 128,
+          "e": 128,
+          "upstream_ids_equal": true,
+          "repeat_ids_equal": true,
+          "recall_at_10": 1.0,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true
+        },
+        {
+          "batch": 17,
+          "M": 32,
+          "e": 16,
+          "upstream_ids_equal": true,
+          "repeat_ids_equal": true,
+          "recall_at_10": 0.911764705882353,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true
+        },
+        {
+          "batch": 17,
+          "M": 128,
+          "e": 128,
+          "upstream_ids_equal": true,
+          "repeat_ids_equal": true,
+          "recall_at_10": 1.0,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true
+        },
+        {
+          "batch": 257,
+          "M": 32,
+          "e": 16,
+          "upstream_ids_equal": true,
+          "repeat_ids_equal": true,
+          "recall_at_10": 0.8634241245136187,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true
+        },
+        {
+          "batch": 257,
+          "M": 128,
+          "e": 128,
+          "upstream_ids_equal": true,
+          "repeat_ids_equal": true,
+          "recall_at_10": 0.9949416342412452,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true
+        }
+      ],
+      "fresh_build_graph_equal_to_cli": true,
+      "invalid_parameter_checks_passed": true
+    },
+    {
+      "dataset": "LAION",
+      "dim": 512,
+      "base_sha256": "328cf52660c31b3309054f95596c74d47cb40851a25ff9ace272574b3b7ccfbf",
+      "query_sha256": "e2a1a80971c6f24d13b36605b7f2234b645607613bcb06f2cc193ae2ede6b8bf",
+      "build": {
+        "commit": "855e2cad3390acfd9c8308cb020ed5dbe69aec35",
+        "dim": 512,
+        "metric": "L2 on FP32 normalized vectors",
+        "arch": "sm_70",
+        "optimization": "-O3 (no -G, no fast-math)",
+        "commands": [
+          [
+            "/home/lwx/.conda/envs/TCR/bin/nvcc",
+            "-std=c++17",
+            "-O3",
+            "-arch=sm_70",
+            "-DUSE_DIST_L2_",
+            "-DPLACE_HOLDER_DIM=512",
+            "-I/home/lwx/.cache/ganns/source/src",
+            "/home/lwx/.cache/ganns/source/src/main.cu",
+            "-o",
+            "/home/lwx/.cache/ganns/build_512/GANNS"
+          ],
+          [
+            "/home/lwx/.conda/envs/TCR/bin/nvcc",
+            "-std=c++17",
+            "-O3",
+            "-arch=sm_70",
+            "-DUSE_DIST_L2_",
+            "-DPLACE_HOLDER_DIM=512",
+            "-I/home/lwx/.cache/ganns/build_512/include",
+            "--shared",
+            "-Xcompiler",
+            "-fPIC",
+            "/home/lwx/baseline/ganns_adapter/resident.cu",
+            "-o",
+            "/home/lwx/.cache/ganns/build_512/resident.so"
+          ]
+        ],
+        "shim_sha256": "527e798a2ff319199faf1d525c68dc9d3879b133c0cfbf2ef8139ea672ec8d5e",
+        "header_sha256": {
+          "data.h": "365e63b1c46a58e3bcaff1cd08fa8053fb81dce7300d9ed04d12b507442c682b",
+          "kernels.h": "07cbf62080db9b7122c3d91826e32d44c3c307cec29dc92f0dfc5a6ee12146aa",
+          "type.h": "bc0be8379989809470c4644d8c182872b4c6e79e665f3225bda6e773eb7df98a",
+          "nsw_op.h": "4321d03057510f07ed6c01b8cb3388021862c216762c42a54397813e5f4ba861",
+          "hnsw_op.h": "154395ee4d1d14d2ea5520ac1d92d05f0801e7cac9d1dcb0a9e47fef6b2f831d",
+          "device_func.h": "1cb1ef0ead3d84286210dce9b1606987fa7e2772de740a9aab017208d9ab9f15",
+          "nsw.h": "69ed055796ac17180b919282116112d8c4aa9d9f1328e350fd51ccd7c33279ae",
+          "hnsw.h": "a9a801ca46bcfae63578ddc7764ecaba81db4b6f68c2d2e7ba66d5ae26d263d7",
+          "void_g.h": "1f4f79dd256cbd1b73204263d371ba58a7fbad5ccd652d319ca2bf05ae5c698b"
+        },
+        "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2024 NVIDIA Corporation\nBuilt on Thu_Mar_28_02:18:24_PDT_2024\nCuda compilation tools, release 12.4, V12.4.131\nBuild cuda_12.4.r12.4/compiler.34097967_0\n"
+      },
+      "graph_sha256": "060b16308db9ca5e441b8566e7e47a813578376b213d42aff2dafa82c4ab2c1a",
+      "checks": [
+        {
+          "batch": 1,
+          "M": 32,
+          "e": 16,
+          "upstream_ids_equal": true,
+          "repeat_ids_equal": true,
+          "recall_at_10": 1.0,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true
+        },
+        {
+          "batch": 1,
+          "M": 128,
+          "e": 128,
+          "upstream_ids_equal": true,
+          "repeat_ids_equal": true,
+          "recall_at_10": 1.0,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true
+        },
+        {
+          "batch": 17,
+          "M": 32,
+          "e": 16,
+          "upstream_ids_equal": true,
+          "repeat_ids_equal": true,
+          "recall_at_10": 0.7588235294117647,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true
+        },
+        {
+          "batch": 17,
+          "M": 128,
+          "e": 128,
+          "upstream_ids_equal": true,
+          "repeat_ids_equal": true,
+          "recall_at_10": 0.9823529411764705,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true
+        },
+        {
+          "batch": 257,
+          "M": 32,
+          "e": 16,
+          "upstream_ids_equal": true,
+          "repeat_ids_equal": true,
+          "recall_at_10": 0.7828793774319067,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true
+        },
+        {
+          "batch": 257,
+          "M": 128,
+          "e": 128,
+          "upstream_ids_equal": true,
+          "repeat_ids_equal": true,
+          "recall_at_10": 0.9626459143968871,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true
+        }
+      ],
+      "fresh_build_graph_equal_to_cli": true,
+      "invalid_parameter_checks_passed": true
+    }
+  ]
+}

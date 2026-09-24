@@ -5,10 +5,35 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import shutil
 
 ROOT = Path(__file__).resolve().parents[2]
 COMMIT = '855e2cad3390acfd9c8308cb020ed5dbe69aec35'
 CACHE = ROOT / '.cache/ganns'
+
+def prepared_headers(src, out):
+    """Memory-ownership adapters only; upstream kernels remain byte-identical."""
+    inc=out/'include'; inc.mkdir(exist_ok=True)
+    for p in (src/'src').glob('*.h'): shutil.copyfile(p,inc/p.name)
+    def edit(name, old, new):
+        p=inc/name; s=p.read_text()
+        if s.count(old)!=1: raise RuntimeError(f'Patch anchor changed: {name}: {old}')
+        p.write_text(s.replace(old,new))
+    edit('data.h','Data(string path){','Data(float* device, int n, int d) : v_(device), n_(n), d_(d) {}\n    Data(string path){')
+    edit('nsw.h','cudaMallocHost(&graph_, sizeof(int) * (n_ << s_bits_));','graph_ = nullptr; // LocalGraphMerge returns a device graph')
+    # Release the small pinned CPU local graph after its last use (upstream leaks it).
+    edit('nsw.h','\n    }\n\n    void update(int v, int u, float d)', '\n        cudaFreeHost(h_local_nbr);\n    }\n\n    void update(int v, int u, float d)')
+    p=inc/'nsw_op.h'; s=p.read_text(); build,search=s.split('\tstatic void Search(',1)
+    pairs=[('d_d = copy_to_device<float>(h_d, n_d * d);','d_d = h_d; // already on GPU before build timer'),
+           ('cudaMemcpy(h_g, d_g, (n_d << s_bits) * sizeof(int), cudaMemcpyDeviceToHost);','h_g = d_g; // retain completed GPU graph'),
+           ('cudaFree(d_g);','// graph ownership transferred to resident index'),
+           ('cudaFree(d_d);','// base ownership remains with resident index')]
+    for old,new in pairs:
+        if build.count(old)!=1: raise RuntimeError('Build patch anchor changed: '+old)
+        build=build.replace(old,new)
+    build=build.replace('cudaDeviceSynchronize();','check(cudaGetLastError()); check(cudaDeviceSynchronize());')
+    p.write_text(build+'\tstatic void Search('+search)
+    return inc
 
 def build(dim):
     src = CACHE / 'source'
@@ -20,17 +45,19 @@ def build(dim):
         raise RuntimeError('Expected clean pinned upstream source')
     out = CACHE / f'build_{dim}'
     out.mkdir(parents=True, exist_ok=True)
+    inc=prepared_headers(src,out)
     cuda = Path(os.environ.get('CUDA_HOME', ROOT / '.conda/envs/TCR'))
     common = [str(cuda/'bin/nvcc'), '-std=c++17', '-O3', '-arch=sm_70',
               '-DUSE_DIST_L2_', f'-DPLACE_HOLDER_DIM={dim}', '-I'+str(src/'src')]
     shim = Path(__file__).with_name('resident.cu')
     commands = [common+[str(src/'src/main.cu'), '-o',str(out/'GANNS')],
-                common+['--shared','-Xcompiler','-fPIC',str(shim),'-o',str(out/'resident.so')]]
+                common[:-1]+['-I'+str(inc),'--shared','-Xcompiler','-fPIC',str(shim),'-o',str(out/'resident.so')]]
     for cmd in commands:
         subprocess.run(cmd, check=True)
     metadata = dict(commit=actual, dim=dim, metric='L2 on FP32 normalized vectors',
                     arch='sm_70', optimization='-O3 (no -G, no fast-math)', commands=commands,
                     shim_sha256=hashlib.sha256(shim.read_bytes()).hexdigest(),
+                    header_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in inc.glob('*.h')},
                     nvcc=subprocess.check_output([str(cuda/'bin/nvcc'),'--version'],text=True))
     (out/'BUILD.json').write_text(json.dumps(metadata,indent=2)+'\n')
     print(out, flush=True)
