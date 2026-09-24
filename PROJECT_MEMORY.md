@@ -297,3 +297,10 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 查询B1000/B10000的QPS比值中位数1.0000/0.9968，Recall最大降幅0.00140/0.00078。最大Recall由0.98880/0.98749变为0.98740/0.98703；B10000的Recall≥0.97最快实测点吞吐下降约3.38%（实际Recall不同）。曲线接近但不宣称严格无回退，不切默认后端。
 - 独立100轮诊断：无Cholesky回退，检查点最大中心差1.61e-6，最大抽样FP64系统相对残差3.17e-7。6次build、176个query点的源码/数据hash、预算、ID及计时算术检查通过，计时组CV最高3.77%。数据检查通过与性能目标达标分开记录。
 - 完整结果 `V100/index_build_optimization/20260920/LAION_incremental.json`；汇总 `LAION_INCREMENTAL_REPORT.md`；图 `LAION_INCREMENTAL_QPS_RECALL.png`、`LAION_INCREMENTAL_QPS_RECALL_BASELINES.png`、`LAION_INCREMENTAL_BUILD_TIME.png`。绘图/验证 `draw/draw_incremental_build.py`。CAGRA/GGNN仍是09-14历史结果，本轮未重跑。
+
+## 14. GANNS baseline 落地（2026-09-24）
+
+- 用户要求先选容易落地的baseline，暂缓PathWeaver等高适配成本方案。选择GANNS-NSW，官方源码固定`855e2cad3390acfd9c8308cb020ed5dbe69aec35`，下载至忽略目录`.cache/ganns/source/`，不上传第三方源码/数据/图。
+- `baseline/ganns_adapter/`提供安装脚本、常驻GPU查询接口及正确性检查；TCR CUDA12.4、sm_70、-O3，分别编译128/200/512维。直接复用原生SearchK算法，将初始上传与最终下载从查询调用分离。官方README的e/M顺序与CLI不一致，以源码及具名接口为准。
+- 在物理GPU0 V100完成SIFT/T2I/LAION各4000条base、257条独立query检查；18组batch/预算组合返回ID与官方入口全部逐位一致，重复运行一致，无非法或重复ID，9组非法预算拒绝检查通过。小规模FP64 cosine GT Recall随预算变化；不是百万规模性能结论。
+- 检查产物`V100/ganns_setup/CORRECTNESS.json`及日志，详细状态/后续协议在`baseline/ganns_adapter/README.md`。官方build含CPU局部图处理及传输，完整构建计时接口仍待适配；正式1M性能扫描尚未启动，已提交具体评测口径等待用户确认。
