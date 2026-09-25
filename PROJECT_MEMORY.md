@@ -314,3 +314,12 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 当前预算最高Recall（B1000/B10000）：SIFT .98120/.98455；T2I .92220/.92275；LAION .86230/.86499。双方覆盖的报告门槛中，Ours达到门槛的最快已测QPS高于GANNS，实际Recall不完全相同，不能直接称严格等召回加速比；高Recall缺失不等于零QPS。GANNS仅测试NSW这一固定配置，不代表HNSW或其最佳调参性能。
 - `V100/anns_ganns/`保存REPORT、三个原始JSON/日志、BUILD_CORRECTNESS、VALIDATION、每5秒GPU监控、BUILD_TIMES/RECALL_TARGETS.csv、QPS_RECALL.png、BUILD_TIME.png。Ours对照选09-22 cached+fused已完成数据（独立快照保存于comparison_sources）；CAGRA/GGNN为09-12/14历史，未在本轮重跑。
 - 校验通过：数据/GT关联、源码与二进制hash、完整预算覆盖、返回ID、QPS算术、三次图hash一致；GPU采样未发现竞争进程，最大计时组CV为LAION约9.09%。高Recall预算扩展仍需按新范围确认。
+
+## 15. BANG-InMemory V100 接入验证（2026-09-25）
+
+- 用户授权先验证容易落地与小规模正确性，尚未授权新的正式性能网格。官方 BANG 固定 `c0ac04c4596a4a189c96173b881596ad00193cbe`、DiskANN 0.2 固定 `bc39cd06c0a1d668aaae9b97199d724438d617bf`；源码/生成副本/索引均放忽略目录 `.cache/bang/`。
+- 新入口 `baseline/bang_adapter/setup.py`、`check.py`、`README.md`。利用 TCR CUDA12.4 编译 sm70，DiskANN 复用 cuvs_bench_env 已有 MKL，无环境升级。官方 In-memory 缺失可选 BFS 预热函数定义，生成副本禁用并拒绝此可选模式；编译期数据参数化和结果导出已完成，所有搜索设备函数逐字保持上游实现。
+- GPU0 V100、SIFT/T2I/LAION 各4000 base＋257独立query，归一化FP32、FP64 cosine GT。固定R64/build L100/PQ32 bytes per vector/search L64；batch1/17/257各两次独立进程，18次检查通过：ID合法无重复、重复一致、最终top10匹配访问候选的FP64重排、候选容量有效。三个维度各一次CUDA memcheck均0 errors；未做racecheck或证明不存在数据竞争。
+- 257-query Recall分别1.00000/0.95175/0.36226；LAION当前固定小配置召回偏低，原因未完全分解，需继续质量诊断。小规模结果不代表百万规模召回上限或查询吞吐。此处PQ32 bytes/vector与Ours每维8bit设置不同。
+- 原始结果与报告 `V100/bang_setup/REPORT.md`、各`*_CORRECTNESS.json`、`VALIDATION.json`与日志。上游CLI自动打印的QPS不用于性能结论：包含初始传输、诊断导出且其Exclude Mem Transfers扣除了必要的内部控制同步。后续需常驻GPU查询计时接口；完整构建须注明CPU DiskANN建图/PQ＋转换＋GPU准备成本。
+- 结论：三维度V100接入可行且无需重写搜索kernel；百万规模、batch10000显存以及0.85–0.99召回覆盖待验证。新性能网格和计时边界按AGENTS.md先确认。现有建索引优化未提交工作保持原状。
