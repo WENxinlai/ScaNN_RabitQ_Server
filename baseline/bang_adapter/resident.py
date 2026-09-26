@@ -22,7 +22,7 @@ __device__ __constant__ unsigned bang_medoid;
 #define MEDOID bang_medoid
 '''+h[end:]
     cu=(src/'parANN.cu').read_text(); kernels=cu[cu.index('__global__ void'):]
-    header='#define R 64\n#define BF_ENTRIES 399887U\n#define BF_MEMORY 399888U\n#define MAX_PARENTS_PERQUERY (2*L)\n#define SIZEPARENTLIST 2\n'+h+'\n'+kernels
+    header='#define R 64\n#define BF_ENTRIES 399887U\n#define BF_MEMORY 399888U\n#define MAX_PARENTS_PERQUERY ((L+120) > (2*L) ? (L+120) : (2*L))\n#define SIZEPARENTLIST 2\n'+h+'\n'+kernels
     (target/'device.cuh').write_text(header)
     cpp=Path(__file__).with_suffix('.cu');lib=target/'resident.so'
     digest=hashlib.sha256(header.encode()+cpp.read_bytes()).hexdigest()

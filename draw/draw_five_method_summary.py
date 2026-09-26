@@ -41,10 +41,10 @@ def source_path(dataset: str, method: str) -> Path:
     if method == "GANNS":
         return ROOT / "V100" / "anns_ganns" / f"{dataset}.json"
     if method == "BANG":
-        # Use the capacity follow-up for T2I/LAION so the summary reflects
-        # the successful 2L high-recall measurements. SIFT formal data is
-        # already complete and remains the three-build formal run.
-        folder = "anns_bang_capacity" if dataset in ("T2I", "LAION") else "anns_bang"
+        if dataset == "T2I":
+            # A single persisted graph scanned with max(L+120,2L).
+            return ROOT / "V100" / "anns_bang_complete" / "T2I.json"
+        folder = "anns_bang_capacity" if dataset == "LAION" else "anns_bang"
         return ROOT / "V100" / folder / f"{dataset}.json"
     if dataset == "LAION":
         return ROOT / "V100" / "anns_confirmed" / "LAION" / "run_20260914_recovery" / f"{method.lower()}.json"

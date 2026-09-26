@@ -348,3 +348,10 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - BANG 论文 arXiv 初版发表于 2024-01，当前 v4 为 2025-04；论文摘要中的 50–400×、Recall=.9 结果是在单张 NVIDIA Ampere A100 的三个 billion-scale 数据集上报告。论文主方案把图放在主机、压缩向量放在 GPU，并利用 CPU/GPU/PCIe 异步协同；In-memory 版本用于图能放入 GPU 的中等规模数据。当前 V100 评测的是适配后的 BANG-InMemory，硬件、数据规模、PQ/图参数和计时边界都与论文 headline 不同，因此低 QPS 不能直接判定实现异常，也不能与论文数字直接等比。
 - 当前 BANG 正式查询结果在 SIFT/T2I/LAION 均已测；T2I/LAION 的部分高 L 点因 `L+120` 候选容量保护失败，另有 `anns_bang_capacity/` 的 `2L` 扩容复测。SIFT 32/32 点成功，T2I 14/32，LAION 15/32；失败点保留原因，不转成零 QPS。
 - 此前 BANG 单独曲线缺失的原因是 Pareto 筛选方向错误；`draw/draw_bang.py`、`draw/draw_bang_capacity.py` 已按高 Recall 到低 Recall 选择支配点再反向绘制，`draw/test_bang_frontier.py` 已验证支配关系、最高 Recall 和有效点数量。
+
+### 15.4 BANG T2I 单索引完整容量扫描（2026-09-26）
+
+- 用户确认在同一份 BANG graph/PQ 索引上使用 `max(L+120,2L)`，重新扫描低、中、高 L。CPU DiskANN 构建完成后，索引文件已持久化到 `V100/anns_bang_complete/index/T2I/`，包含转换后 `graph.bin`、PQ codes、pivots 和 `metadata.json`；目录约1.1GB，已加入 `.gitignore`，不上传 Git。
+- 新增 `baseline/bang_adapter/complete_curve.py` 与 `scan_saved.py`。后续查询直接加载持久索引，不重复 CPU DiskANN 构建；结果写入 `V100/anns_bang_complete/T2I.json`，来源/文件哈希和失败点写入 `REPORT.md`、`INDEX_MANIFEST.json`。
+- 同一 graph SHA256=`b78a2863…8695c` 用于全部搜索预算。batch=1000 的16个点全部成功，Recall=.79130–.99610；batch=10000 成功13点、失败3点，Recall=.78197–.99572。失败为 L=96/160/192 的候选容量保护，原始错误保留，没有填充零 QPS或虚构中间点。
+- 五方法汇总图已改用该 T2I 单索引结果；SIFT 使用正式结果，LAION 暂用 `anns_bang_capacity`。T2I 仍有三个容量失败点，图上的连接线只表示相邻实测点，不能当作缺失点的测量值。若要让 batch=10000 每个预算都成功，需要下一步按确认范围增加容量上限或做动态容量分配。
