@@ -36,4 +36,4 @@
 
 - T2I 扩容后高 L 查询全部可运行，batch=10000 的最高 Recall 从正式版 .95305 提升到 .99551；仍有低 L 点因 2L 仍不足而失败。
 - LAION 扩容结果保存在同目录 JSON；若仍有低 L 失败，原因是图遍历需要超过 2L 次迭代，后续可在确认后继续增加容量，但需同步评估线程数上限（CUDA 单 block 不能超过 1024 threads）和显存。
-- `QPS_RECALL_CAPACITY.png` 只绘制有效点的 Pareto 前沿，不补画失败点；原始计时和失败原因完整保留。
+- `QPS_RECALL_CAPACITY.png` 已修正为有效点的 Pareto 前沿，只绘制有效点的 Pareto 前沿，不补画失败点；原始计时和失败原因完整保留。

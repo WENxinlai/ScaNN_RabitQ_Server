@@ -31,10 +31,10 @@ def builds(d):
 
 def frontier(rows):
     out=[]; best=-1.0
-    for p in sorted(rows,key=lambda z:(z['recall_at_10'],z['qps'])):
+    for p in sorted(rows,key=lambda z:(z['recall_at_10'],z['qps']),reverse=True):
         if p.get('valid',True) and p['qps']>best:
             out.append(p); best=p['qps']
-    return out
+    return list(reversed(out))
 
 def best_at(rows,batch,target):
     x=[p for p in rows if p['batch_size']==batch and p.get('valid',True) and p['recall_at_10']>=target]
@@ -47,7 +47,7 @@ def build_source(name,method):
     else: p=ROOT/f'V100/anns_confirmed/{name}/{method.lower()}_repeat.json'; date='2026-09-12'
     return p,date
 
-def main():
+def main(plots_only=False):
     allruns={}; source={}; buildrows=[]; thresholds=[]
     for name in DATA:
         allruns[name]={}
@@ -69,11 +69,12 @@ def main():
         for method in ('Ours','CAGRA','GGNN'):
             p,_=build_source(name,method); d=json.loads(p.read_text()); g=d['ground_truth']
             assert g['base_sha256']==gt['base_sha256'] and g['query_sha256']==gt['query_sha256']
-    with (OUT/'BUILD_TIMES.csv').open('w',newline='') as f:
-        w=csv.DictWriter(f,fieldnames=buildrows[0].keys(),lineterminator='\n');w.writeheader();w.writerows(buildrows)
-    with (OUT/'RECALL_TARGETS.csv').open('w',newline='') as f:
-        w=csv.DictWriter(f,fieldnames=thresholds[0].keys(),lineterminator='\n');w.writeheader();w.writerows(thresholds)
-    (OUT/'SOURCES.json').write_text(json.dumps(source,indent=2)+'\n')
+    if not plots_only:
+        with (OUT/'BUILD_TIMES.csv').open('w',newline='') as f:
+            w=csv.DictWriter(f,fieldnames=buildrows[0].keys(),lineterminator='\n');w.writeheader();w.writerows(buildrows)
+        with (OUT/'RECALL_TARGETS.csv').open('w',newline='') as f:
+            w=csv.DictWriter(f,fieldnames=thresholds[0].keys(),lineterminator='\n');w.writeheader();w.writerows(thresholds)
+        (OUT/'SOURCES.json').write_text(json.dumps(source,indent=2)+'\n')
     fig,axes=plt.subplots(3,2,figsize=(14,13))
     for i,name in enumerate(DATA):
         for j,batch in enumerate((1000,10000)):
@@ -88,7 +89,8 @@ def main():
             if visible: ax.set_ylim(0,max(visible)*1.10)
             ax.grid(alpha=.25); ax.legend()
     fig.suptitle('BANG-InMemory: 1M formal evaluation; historical Ours/CAGRA/GGNN',fontsize=11)
-    fig.tight_layout(); fig.savefig(OUT/'QPS_RECALL.png',dpi=180); plt.close(fig)
+    fig.tight_layout(); fig.savefig(OUT/'QPS_RECALL.png',dpi=180); fig.savefig(OUT/'QPS_RECALL_FIXED.png',dpi=180); plt.close(fig)
+    if plots_only: return
     fig,axes=plt.subplots(1,3,figsize=(15,4.5))
     for ax,name in zip(axes,DATA):
         rows=[r for r in buildrows if r['dataset']==name]; vals=[r['mean_s'] for r in rows]
@@ -117,5 +119,8 @@ def main():
     lines += ['', '## 结果边界与结论','', '- SIFT BANG 32个搜索点全部成功，Recall最高为batch1000/10000的0.99980/0.99953。T2I成功14点、失败18点，成功Recall最高0.97160/0.95305；LAION成功15点、失败17点，成功Recall最高0.90200/0.67673。失败原因为适配器的候选容量保护，未写入伪造QPS。','- BANG的正式构建时间分别为SIFT、T2I、LAION的333.327s、405.473s、955.483s。由于其CPU DiskANN图构建和中间文件管线，三数据集均慢于已归档的Ours/CAGRA/GGNN；这些构建设置的算法质量和压缩格式也不同，不能单独据此作等质量建图结论。','- 图仅画各方法Pareto前沿，无faint raw points；纵轴使用k刻度。BANG在当前固定预算下没有覆盖T2I/LAION的0.99区域，不能据此判断高Recall性能。若要完成0.85–0.99全覆盖，需要先确认扩大候选容量或修改构建质量的后续协议。','- 本轮结果、原始失败点、构建分阶段时间、数据/GT哈希和环境信息均保留在`V100/anns_bang/`。']
     (OUT/'REPORT.md').write_text('\n'.join(lines)+'\n')
     (OUT/'VALIDATION.json').write_text(json.dumps({'status':'passed','datasets':DATA,'builds':9,'query_attempts':96,'successful_query_points':sum(len(points(allruns[n]['BANG'])) for n in DATA),'source_hashes':source},indent=2)+'\n')
-    print('wrote',OUT/'REPORT.md',OUT/'QPS_RECALL.png',OUT/'BUILD_TIME.png')
-if __name__=='__main__': main()
+    print('wrote',OUT/'REPORT.md',OUT/'QPS_RECALL_FIXED.png',OUT/'BUILD_TIME.png')
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser(); parser.add_argument('--plots-only',action='store_true')
+    main(plots_only=parser.parse_args().plots_only)

@@ -340,3 +340,9 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - T2I 扩容复测构建 721.153s，成功19/32个查询点；batch1000/10000最高 Recall 为 .99520/.99551，目标 .99 的最快点为 8,758/12,104 QPS（实际 Recall .99070/.99127）。LAION 扩容复测构建 1508.261s，成功17/32个点；最高 Recall 为 .90940/.90177，说明高 L 点已能运行，但当前固定 DiskANN 图质量仍限制召回，不能仅靠增大 parent 缓冲达到 .95–.99。
 - 扩容结果与图表位于 `V100/anns_bang_capacity/`：`REPORT.md`、`QPS_RECALL_CAPACITY.png`、`RECALL_TARGETS.csv`、两个原始 JSON 和日志。原正式结果 `V100/anns_bang/` 保持不改。
 - 后续若追求 LAION 更高 Recall，需要单独确认扩大图构建质量/搜索预算或继续增加容量；`2L` 在 L=512 时已达到 1024 threads 上限，继续扩容需重写终端精排 kernel 的线程组织，不能直接把常量继续加大。
+
+### 15.3 BANG 曲线绘图修复（2026-09-26）
+
+- 复核发现此前 PNG 曲线缺失来自绘图脚本的 Pareto 筛选方向错误：按 Recall 升序遍历时只保留更高 QPS 点，丢弃了随后“Recall 更高、QPS 更低”的正常折中点。原始 JSON 查询数据没有丢失，也没有重新测量的必要。
+- `draw/draw_bang.py` 与 `draw/draw_bang_capacity.py` 已改为按 Recall 降序筛选，再按 Recall 升序绘制；增加 `draw/test_bang_frontier.py`，对人工构造点和全部归档数据验证支配关系、最高 Recall 与有效点数量。
+- 修正后的标准图已覆盖 `V100/anns_bang/QPS_RECALL.png` 和 `V100/anns_bang_capacity/QPS_RECALL_CAPACITY.png`，同时保留 `_FIXED.png` 副本。T2I/LAION 扩容复测的有效点现在均显示为连续曲线；T2I 高 L 结果仍达到约 .9955，LAION 约 .9018。
