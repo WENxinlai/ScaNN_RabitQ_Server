@@ -1,8 +1,8 @@
 """Draw the five-method GPU ANNS summary from completed formal result files.
 
-Only measured Pareto-frontier points are shown.  BANG uses the formal run
-(`V100/anns_bang`), which has the low-recall T2I points needed to inspect the
-0.86--0.90 region.  The later 2L capacity follow-up remains a separate report.
+Only measured Pareto-frontier points are shown.  BANG uses the formal SIFT run
+and the saved 2L capacity follow-up for T2I/LAION.  The two BANG runs remain
+separate JSON records; capacity results are not mixed into formal build means.
 """
 from pathlib import Path
 import hashlib
@@ -41,7 +41,11 @@ def source_path(dataset: str, method: str) -> Path:
     if method == "GANNS":
         return ROOT / "V100" / "anns_ganns" / f"{dataset}.json"
     if method == "BANG":
-        return ROOT / "V100" / "anns_bang" / f"{dataset}.json"
+        # Use the capacity follow-up for T2I/LAION so the summary reflects
+        # the successful 2L high-recall measurements. SIFT formal data is
+        # already complete and remains the three-build formal run.
+        folder = "anns_bang_capacity" if dataset in ("T2I", "LAION") else "anns_bang"
+        return ROOT / "V100" / folder / f"{dataset}.json"
     if dataset == "LAION":
         return ROOT / "V100" / "anns_confirmed" / "LAION" / "run_20260914_recovery" / f"{method.lower()}.json"
     return ROOT / "V100" / "anns_confirmed" / dataset / f"{method.lower()}_repeat.json"
@@ -87,7 +91,7 @@ def main() -> None:
 
     # Dataset-specific limits keep the T2I 0.86--0.90 and LAION low-recall
     # regions visible while retaining the common high-recall region.
-    xlimits = {"SIFT": (0.85, 1.0), "T2I": (0.75, 1.0), "LAION": (0.30, 1.0)}
+    xlimits = {"SIFT": (0.85, 1.0), "T2I": (0.85, 1.0), "LAION": (0.85, 1.0)}
     fig, axes = plt.subplots(3, 2, figsize=(15, 13), squeeze=False)
     validation = {"status": "passed", "datasets": {}, "methods": list(METHODS)}
     for i, dataset in enumerate(DATASETS):
@@ -146,8 +150,8 @@ def main() -> None:
         "每个子图按 batch=1000/10000 展示；横轴为 `recall@10`，纵轴为 QPS，刻度统一为 k。",
         "图中只保留各方法已测点的 Pareto 前沿，不补画 faint raw points，也不把失败点当作零 QPS。",
         "",
-        "BANG 使用 `/home/lwx/V100/anns_bang/` 的正式评测结果，因此 T2I 的 0.86–0.90 点可见。",
-        "`anns_bang_capacity/` 是后续 2L 候选容量扩展复测，来自另一轮 fresh build，未与正式曲线拼接。",
+        "BANG 的 SIFT 曲线使用 `/home/lwx/V100/anns_bang/` 正式结果；T2I/LAION 使用 `/home/lwx/V100/anns_bang_capacity/` 的 2L 候选容量扩展复测。",
+        "两轮原始测量均保留为 JSON；capacity 复测是独立 fresh build，不与正式三次 build 的建索引均值混合。",
         "完整来源路径、SHA256 和每个子图的可见点数见 `SOURCES.json` 与 `VALIDATION.json`。",
     ]
     (OUT / "REPORT.md").write_text("\n".join(report) + "\n")

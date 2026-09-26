@@ -344,7 +344,7 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 ### 15.3 BANG/GANNS 五方法汇总与论文口径（2026-09-26）
 
 - 新增 `draw/draw_five_method_summary.py`，生成 `V100/anns_five_method_summary/QPS_RECALL_5METHODS.png`。图按 SIFT/T2I/LAION 的 1M base、batch=1000/10000 汇总 Ours、CAGRA、GGNN、GANNS、BANG 五条已测曲线；横轴 `recall@10`、纵轴 QPS，纵轴统一 k 刻度，只画 Pareto 前沿，不显示 faint raw points。来源路径与 SHA-256 在同目录 `SOURCES.json`，可见点校验在 `VALIDATION.json`。
-- T2I 低 Recall 点来自 BANG 正式结果 `V100/anns_bang/T2I.json`：batch=1000 的 Recall=.85610/.89320 分别为 95,799/79,801 QPS，batch=10000 的 Recall=.84967/.88477 分别为 133,920/112,311 QPS；扩容 `2L` 复测是另一轮 fresh build，只用于高 Recall 补充，没有与正式曲线拼接。
+- 汇总图中的 BANG 使用：SIFT 为正式结果 `V100/anns_bang/SIFT.json`；T2I/LAION 为 `V100/anns_bang_capacity/{T2I,LAION}.json` 的 `2L` 候选容量扩展复测。T2I/LAION capacity 分别覆盖 Recall 最高 .99520/.99551 与 .90940/.90177（batch=1000/10000）；原正式 JSON 中 T2I 低 Recall 点也保留，便于查看 .86–.90 区间。两轮是独立 fresh build，不混合建索引均值。
 - BANG 论文 arXiv 初版发表于 2024-01，当前 v4 为 2025-04；论文摘要中的 50–400×、Recall=.9 结果是在单张 NVIDIA Ampere A100 的三个 billion-scale 数据集上报告。论文主方案把图放在主机、压缩向量放在 GPU，并利用 CPU/GPU/PCIe 异步协同；In-memory 版本用于图能放入 GPU 的中等规模数据。当前 V100 评测的是适配后的 BANG-InMemory，硬件、数据规模、PQ/图参数和计时边界都与论文 headline 不同，因此低 QPS 不能直接判定实现异常，也不能与论文数字直接等比。
 - 当前 BANG 正式查询结果在 SIFT/T2I/LAION 均已测；T2I/LAION 的部分高 L 点因 `L+120` 候选容量保护失败，另有 `anns_bang_capacity/` 的 `2L` 扩容复测。SIFT 32/32 点成功，T2I 14/32，LAION 15/32；失败点保留原因，不转成零 QPS。
 - 此前 BANG 单独曲线缺失的原因是 Pareto 筛选方向错误；`draw/draw_bang.py`、`draw/draw_bang_capacity.py` 已按高 Recall 到低 Recall 选择支配点再反向绘制，`draw/test_bang_frontier.py` 已验证支配关系、最高 Recall 和有效点数量。
