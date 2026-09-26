@@ -332,3 +332,11 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 查询有效点：SIFT 32/32，T2I 14/32，LAION 15/32。T2I/LAION其余点触发候选容量保护，原始失败原因和参数保留，未写入伪造 QPS；最高 Recall 分别为 SIFT .99980/.99953、T2I .97160/.95305、LAION .90200/.67673（B1000/B10000）。因此 T2I/LAION 当前预算没有覆盖 .99，不能推断高 Recall 区域性能。
 - 正式图表与原始记录：`V100/anns_bang/REPORT.md`、`BUILD_TIMES.csv`、`RECALL_TARGETS.csv`、`QPS_RECALL.png`、`BUILD_TIME.png`、三份 JSON 和构建日志；绘图脚本 `draw/draw_bang.py`。QPS 图使用 `recall@10`/`QPS`、k 刻度、Pareto 前沿且不显示 faint raw points。
 - 常驻适配器沿用已通过三维度小规模官方结果核对和 CUDA memcheck 的二进制。正式脚本未形成完整每5秒进程采样日志，报告只承诺启动前 GPU 空闲快照，并保留该共享主机限制；后续若要严格排除短时竞争需补采样重测。
+
+### 15.2 BANG 候选容量扩展复测（2026-09-26）
+
+- 正式网格缺失点的直接原因是常驻适配器按上游默认 `MAX_PARENTS_PERQUERY=L+120` 分配 parent/距离缓冲区；图遍历需要更多迭代时主动返回 `Upstream candidate capacity exceeded; result rejected`。检查 GPU 空闲、`/dev/shm` 和显存后，确认这不是 V100 显存不足。上游源码注释建议不确定时使用 `2*L`。
+- `baseline/bang_adapter/resident.py` 已将容量改为 `2L`，GPU kernel、L 网格和计时边界保持不变；新增 `rerun_capacity.py`，每个数据集重建一次索引，扩容构建时间单独报告，不混入正式三次 build 均值。
+- T2I 扩容复测构建 721.153s，成功19/32个查询点；batch1000/10000最高 Recall 为 .99520/.99551，目标 .99 的最快点为 8,758/12,104 QPS（实际 Recall .99070/.99127）。LAION 扩容复测构建 1508.261s，成功17/32个点；最高 Recall 为 .90940/.90177，说明高 L 点已能运行，但当前固定 DiskANN 图质量仍限制召回，不能仅靠增大 parent 缓冲达到 .95–.99。
+- 扩容结果与图表位于 `V100/anns_bang_capacity/`：`REPORT.md`、`QPS_RECALL_CAPACITY.png`、`RECALL_TARGETS.csv`、两个原始 JSON 和日志。原正式结果 `V100/anns_bang/` 保持不改。
+- 后续若追求 LAION 更高 Recall，需要单独确认扩大图构建质量/搜索预算或继续增加容量；`2L` 在 L=512 时已达到 1024 threads 上限，继续扩容需重写终端精排 kernel 的线程组织，不能直接把常量继续加大。
