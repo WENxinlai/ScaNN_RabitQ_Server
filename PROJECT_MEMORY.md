@@ -323,3 +323,12 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 257-query Recall分别1.00000/0.95175/0.36226；LAION当前固定小配置召回偏低，原因未完全分解，需继续质量诊断。小规模结果不代表百万规模召回上限或查询吞吐。此处PQ32 bytes/vector与Ours每维8bit设置不同。
 - 原始结果与报告 `V100/bang_setup/REPORT.md`、各`*_CORRECTNESS.json`、`VALIDATION.json`与日志。上游CLI自动打印的QPS不用于性能结论：包含初始传输、诊断导出且其Exclude Mem Transfers扣除了必要的内部控制同步。后续需常驻GPU查询计时接口；完整构建须注明CPU DiskANN建图/PQ＋转换＋GPU准备成本。
 - 结论：三维度V100接入可行且无需重写搜索kernel；百万规模、batch10000显存以及0.85–0.99召回覆盖待验证。新性能网格和计时边界按AGENTS.md先确认。现有建索引优化未提交工作保持原状。
+
+### 15.1 BANG-InMemory 百万正式评测完成（2026-09-25）
+
+- 用户确认 `baseline/bang_adapter/FORMAL_PROTOCOL.md` 后，SIFT/T2I/LAION 各完成 1M base、独立 query 前1000/10000、cosine 精确 GT、单卡 V100、3 次 fresh build；查询扫描 L=16/24/32/48/64/80/96/128/160/192/224/256/320/384/448/512，预热2次＋3组×3次。
+- 固定 BANG-InMemory 配置为 DiskANN R=64、build L=200、CPU16线程、PQ100 bytes/vector；构建计入 CPU DiskANN 图/PQ、中间文件、格式转换、GPU 准备与同步，输入准备、GT、编译和初始传输排除。中间文件放在 `/dev/shm`，时间包含该管线内部 IO。
+- 三次构建均值±标准差（秒）：SIFT **333.327±3.406**、T2I **405.473±17.718**、LAION **955.483±69.851**。同报告中的已归档 Ours/CAGRA/GGNN 分别为 SIFT 9.554/25.462/13.913、T2I 10.663/26.302/39.402、LAION 24.180/24.936/98.838 秒。BANG 当前 CPU DiskANN+转换管线在三数据集都更慢；其 PQ100 bytes/vector 与 Ours 每维8-bit压缩格式不同，不能作等质量建图结论。
+- 查询有效点：SIFT 32/32，T2I 14/32，LAION 15/32。T2I/LAION其余点触发候选容量保护，原始失败原因和参数保留，未写入伪造 QPS；最高 Recall 分别为 SIFT .99980/.99953、T2I .97160/.95305、LAION .90200/.67673（B1000/B10000）。因此 T2I/LAION 当前预算没有覆盖 .99，不能推断高 Recall 区域性能。
+- 正式图表与原始记录：`V100/anns_bang/REPORT.md`、`BUILD_TIMES.csv`、`RECALL_TARGETS.csv`、`QPS_RECALL.png`、`BUILD_TIME.png`、三份 JSON 和构建日志；绘图脚本 `draw/draw_bang.py`。QPS 图使用 `recall@10`/`QPS`、k 刻度、Pareto 前沿且不显示 faint raw points。
+- 常驻适配器沿用已通过三维度小规模官方结果核对和 CUDA memcheck 的二进制。正式脚本未形成完整每5秒进程采样日志，报告只承诺启动前 GPU 空闲快照，并保留该共享主机限制；后续若要严格排除短时竞争需补采样重测。

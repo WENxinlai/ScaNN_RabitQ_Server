@@ -1,0 +1,68 @@
+/home/lwx/.cache/bang/resident/d128_c32_l64/device.cuh(202): error: namespace "std" has no member "cout"
+   std::cout << " Stat(" << name.c_str() << ") returned: " << val
+        ^
+
+/home/lwx/.cache/bang/resident/d128_c32_l64/device.cuh(226): error: namespace "std" has no member "cout"
+   std::cout << "Reading truthset file " << bin_file.c_str() << " ..."
+        ^
+
+/home/lwx/.cache/bang/resident/d128_c32_l64/device.cuh(236): error: namespace "std" has no member "cout"
+   std::cout << "Metadata: #pts = " << npts << ", #dims = " << dim << "..."
+        ^
+
+/home/lwx/.cache/bang/resident/d128_c32_l64/device.cuh(246): error: namespace "std" has no member "cout"
+    std::cout << stream.str();
+         ^
+
+/home/lwx/.cache/bang/resident/d128_c32_l64/device.cuh(277): error: namespace "std" has no member "cout"
+    std::cout << stream.str() << std::endl;
+         ^
+
+/home/lwx/.cache/bang/resident/d128_c32_l64/device.cuh(283): error: namespace "std" has no member "cout"
+   std::cout << "Metadata: #pts = " << npts << ", #dims = " << dim
+        ^
+
+/home/lwx/.cache/bang/resident/d128_c32_l64/device.cuh(286): error: namespace "std" has no member "cout"
+   std::cout << "allocating aligned memory, " << allocSize << " bytes..."
+        ^
+
+/home/lwx/.cache/bang/resident/d128_c32_l64/device.cuh(289): error: namespace "std" has no member "cout"
+   std::cout << "done. Copying data..." << std::flush;
+        ^
+
+/home/lwx/.cache/bang/resident/d128_c32_l64/device.cuh(295): error: namespace "std" has no member "cout"
+   std::cout << " done." << std::endl;
+        ^
+
+/home/lwx/.cache/bang/resident/d128_c32_l64/device.cuh(302): error: namespace "std" has no member "cout"
+   std::cout << "Reading bin file " << bin_file << " ..." << std::flush;
+        ^
+
+/home/lwx/.cache/bang/resident/d128_c32_l64/device.cuh(338): error: namespace "std" has no member "cout"
+   std::cout << "Metadata: #pts = " << npts << ", #dims = " << dim << "..."
+        ^
+
+/home/lwx/.cache/bang/resident/d128_c32_l64/device.cuh(349): error: namespace "std" has no member "cout"
+    std::cout << stream.str();
+         ^
+
+/home/lwx/.cache/bang/resident/d128_c32_l64/device.cuh(358): error: namespace "std" has no member "cout"
+   std::cout << "Last bytes: "
+        ^
+
+/home/lwx/.cache/bang/resident/d128_c32_l64/device.cuh(360): error: namespace "std" has no member "cout"
+   std::cout << "Finished reading bin file." << std::endl;
+        ^
+
+/home/lwx/.cache/bang/resident/d128_c32_l64/device.cuh(386): error: namespace "std" has no member "cout"
+   std::cout << "Reading bin file " << bin_file.c_str() << " ..."
+        ^
+
+15 errors detected in the compilation of "/home/lwx/baseline/bang_adapter/resident.cu".
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "/home/lwx/baseline/bang_adapter/resident.py", line 33, in compile_resident
+    subprocess.run(command,check=True)
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/lwx/.conda/envs/TCR/bin/nvcc', '/home/lwx/baseline/bang_adapter/resident.cu', '-I', '/home/lwx/.cache/bang/resident/d128_c32_l64', '-std=c++14', '-arch=sm_70', '-O3', '--shared', '-Xcompiler=-fPIC', '-o', '/home/lwx/.cache/bang/resident/d128_c32_l64/resident.so']' returned non-zero exit status 2.

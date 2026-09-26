@@ -1,0 +1,842 @@
+{
+  "status": "complete",
+  "algorithm": "BANG-InMemory",
+  "dataset": "T2I",
+  "base_shape": [
+    1000000,
+    200
+  ],
+  "query_shape": [
+    10000,
+    200
+  ],
+  "base_sha256": "c6b1b8c71c98f6ea883c68f0bf5a22e924185d903d3c7a5d38269088d5284091",
+  "query_sha256": "6f79098a3a0003310db20bbcdaf013ac8310c669a0d27faeda713a5f238a962c",
+  "ground_truth": {
+    "task": "independent_query_anns",
+    "metric": "cosine_normalized_ip",
+    "base_shape": [
+      1000000,
+      200
+    ],
+    "query_shape": [
+      10000,
+      200
+    ],
+    "base_sha256": "c6b1b8c71c98f6ea883c68f0bf5a22e924185d903d3c7a5d38269088d5284091",
+    "query_sha256": "6f79098a3a0003310db20bbcdaf013ac8310c669a0d27faeda713a5f238a962c",
+    "torch": "2.6.0+cu124",
+    "tf32": false,
+    "gt_s": 0.6968375989235938,
+    "excludes_self": false,
+    "k": 10,
+    "fp64_check": {
+      "recall_at_10": 1.0,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    }
+  },
+  "gt_ids_sha256": "39e0f4a99a8a566c5a87ddd7f55d10434333e4d10b878e17fed2e5e2c4bbde29",
+  "build_params": {
+    "R": 64,
+    "L_build": 200,
+    "pq_bytes": 100,
+    "cpu_threads": 16,
+    "diskann": "bc39cd06c0a1d668aaae9b97199d724438d617bf"
+  },
+  "timing": {
+    "build": "CPU DiskANN PQ and graph CLI + native intermediate IO + conversion + GPU index/workspace preparation; input preparation/GT/JIT and query upload excluded",
+    "query": "Resident FP32 normalized query; reset + PQ lookup + traversal/internal flag transfer/sync + GPU exact rerank/top10 + final sync, no initial H2D/output D2H",
+    "warmup": 2,
+    "groups": 3,
+    "repeats_per_group": 3
+  },
+  "environment": {
+    "cuda_visible_devices": "1",
+    "pid": 4362,
+    "workspace": "/dev/shm/bang_formal/T2I",
+    "workspace_filesystem": "Filesystem     Type  1K-blocks   Used Available Use% Mounted on\ntmpfs          tmpfs 131791388 790348 131001040   1% /dev/shm\n",
+    "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  96\nOn-line CPU(s) list:                     0-95\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Xeon(R) Platinum 8260 CPU @ 2.40GHz\nCPU family:                              6\nModel:                                   85\nThread(s) per core:                      2\nCore(s) per socket:                      24\nSocket(s):                               2\nStepping:                                7\nCPU(s) scaling MHz:                      27%\nCPU max MHz:                             3900.0000\nCPU min MHz:                             1000.0000\nBogoMIPS:                                4800.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cdp_l3 invpcid_single intel_ppin ssbd mba ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm mpx rdt_a avx512f avx512dq rdseed adx smap clflushopt clwb intel_pt avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local dtherm ida arat pln pts hwp hwp_act_window hwp_epp hwp_pkg_req pku ospke avx512_vnni md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nVirtualization:                          VT-x\nL1d cache:                               1.5 MiB (48 instances)\nL1i cache:                               1.5 MiB (48 instances)\nL2 cache:                                48 MiB (48 instances)\nL3 cache:                                71.5 MiB (2 instances)\nNUMA node(s):                            2\nNUMA node0 CPU(s):                       0-23,48-71\nNUMA node1 CPU(s):                       24-47,72-95\nVulnerability Gather data sampling:      Mitigation; Microcode\nVulnerability Indirect target selection: Mitigation; Aligned branch/return thunks\nVulnerability Itlb multihit:             KVM: Mitigation: VMX disabled\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Mitigation; Clear CPU buffers; SMT vulnerable\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Mitigation; Enhanced IBRS\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Mitigation; TSX disabled\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace\n",
+    "gpu": "index, name, uuid, driver_version\n0, Tesla V100-SXM2-32GB, GPU-b784bec4-8a6c-c644-f478-271d959a084f, 570.211.01\n1, Tesla V100-SXM2-32GB, GPU-952b1de7-77f8-dae7-f999-e528d88879b8, 570.211.01\n2, Tesla V100-SXM2-32GB, GPU-9b172911-bc43-8e00-d748-d2d92671fd66, 570.211.01\n3, Tesla V100-SXM2-32GB, GPU-925d525d-609d-54da-4905-cedf509e1759, 570.211.01\n4, Tesla V100-SXM2-32GB, GPU-85d72c2e-2d34-6006-fc05-9c74c9bbd8c1, 570.211.01\n5, Tesla V100-SXM2-32GB, GPU-97d991d3-fa7a-5d66-231e-ed5082ecde03, 570.211.01\n6, Tesla V100-SXM2-32GB, GPU-022330b5-aa0d-d332-e9b9-37000c182b19, 570.211.01\n7, Tesla V100-SXM2-32GB, GPU-e6b436bb-a0cb-728d-ac48-6872928ab120, 570.211.01\n"
+  },
+  "source_sha256": {
+    "baseline/bang_adapter/check_high_quality.py": "bc2b02a1518a4c8db95b188fda67196aae7fa6cd62947231d14270c0c5a177fd",
+    "baseline/bang_adapter/check_resident.py": "92e72adf90cc02efeccc2f0783988c96e84afe2dfcee03942d0b49b77dfdbedd",
+    "baseline/bang_adapter/setup.py": "f54f818b7a1918a6da5e446fd9bbf63b74b6fb83bda51d7fc9d7f2bf5c026ce0",
+    "baseline/bang_adapter/resident.py": "f1f87f50ad02bec0eaefd3a13f2974772e990adca110356c870399376d02b001",
+    "baseline/bang_adapter/diagnose_quality.py": "db01e689d46ae6807e4417342366e646bb692618e7a19df0becde6dc4f7cda69",
+    "baseline/bang_adapter/benchmark.py": "f551d4112e5568a0f1e0c3a3e923d3501e77f0c75a74b75ee18eeb8d2fda73df",
+    "baseline/bang_adapter/check.py": "8895cd811efa01125fed0eb38225d69b2d1d7fc79a52fa511daacff8f2b851fb",
+    "baseline/bang_adapter/resident.cu": "e78f48ae34532e867e57ba1b0d9d4028e874161b33b891184ed94f77d8acdfce"
+  },
+  "binaries": {
+    "16": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "f5657ae19449f07dbab6f120289e69dc743ac0ba1dfcf2f454b2aa6954b0ea94",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 16,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l16",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l16/resident.so"
+      ],
+      "binary_sha256": "6857a6233087d7f3a6e3cdd676633ce5fd256ec800e6ce19c6cb1ce4c17999ea"
+    },
+    "24": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "3c9c4cbfc6bc817164390e5444fe292cd37211bbacf1d52e053c5ebdf74846c4",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 24,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l24",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l24/resident.so"
+      ],
+      "binary_sha256": "6a8680aba25973cad66cc8b0b8879442a955e6dd95624f4b02a6bb3914f6b58d"
+    },
+    "32": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "023ac2f25080fbf226254698841551ec15ad30848da42b49eb39458a3938caca",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 32,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l32",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l32/resident.so"
+      ],
+      "binary_sha256": "253449fea750fe953f9716e9399e0660026a5d43d5b9c7722c9d50fd54a5c91d"
+    },
+    "48": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "988d5a9b59155e42389050010d38cd25ff7922a82bfa07dba94f78c45ef0a08f",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 48,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l48",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l48/resident.so"
+      ],
+      "binary_sha256": "d761dbb54803e9ccbeed0dd7e50a04e5ff8fdb0da80f27024071253f0f603133"
+    },
+    "64": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "a7b12b8142691a14161a0b2e6a31f0db14cdc90c8332ccb8444f4d78916ec846",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 64,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l64",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l64/resident.so"
+      ],
+      "binary_sha256": "e4d514bf6df0057b7f01a89c5bf0fc8914ba234cc7f3162ce5bf933117b2c0fe"
+    },
+    "80": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "626e6629488d163c5a4b2f496ceea7d863a150d3a3f1bb05fee27db54df2ca59",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 80,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l80",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l80/resident.so"
+      ],
+      "binary_sha256": "cfc352e3841feb668d7192abd33fde8893a94438983fd7392080f63b85ccf9b5"
+    },
+    "96": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "cda10c12604ca22d2ef6777fa0d5b9e4913af3a9c1410e45ae7f0c9655a80470",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 96,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l96",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l96/resident.so"
+      ],
+      "binary_sha256": "1fc0f14126c314334462e61b1aa581a0d3f6a7b00be00569ef18c7cb8367a811"
+    },
+    "128": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "3f8b9a61885edfceb1cb8b4b60f94c524eba133b028575ee0bba2819660a0ff7",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 128,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l128",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l128/resident.so"
+      ],
+      "binary_sha256": "f90da70928cff065916cc3c8188d9a4dca2925018a12d35adda1d41f5a6a7aa7"
+    },
+    "160": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "b11f093dbad873e20ec9e47a07d3b170ccc7397fd72876a194e8f89de367b757",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 160,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l160",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l160/resident.so"
+      ],
+      "binary_sha256": "c27cbf355709b7a733bf51191fd745e2865ceb41ba1e581fc4e727b29da31fa5"
+    },
+    "192": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "9b17725c47d721c6b69b59adc5b237a39147f3fdb0e9038fb292c40f69de6a8b",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 192,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l192",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l192/resident.so"
+      ],
+      "binary_sha256": "81299f5f54c5aefc60d798842ac62fbe579d7b9938fa03badbe7836ae44bc560"
+    },
+    "224": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "e583247ac5ce5b2687a5d832c75f618f08918c56b0776ecbe54620b65abd919a",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 224,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l224",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l224/resident.so"
+      ],
+      "binary_sha256": "79a20b477638ce7574c19e44949be5dad9f09416e8235fc2c0f951b7c49ef967"
+    },
+    "256": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "9f6fd0efeb3196d70a6dfb64873729e02cfdb2c0d4217e72a992edba52b1f3c8",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 256,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l256",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l256/resident.so"
+      ],
+      "binary_sha256": "6353bb32034847b14353e1ef8d6a46580d80bf9d3f55a164ae312d5de07062b5"
+    },
+    "320": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "e33ff40b5f28f4538450952d9d693c32ce571a57880c08ee087d7c6c65504bc2",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 320,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l320",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l320/resident.so"
+      ],
+      "binary_sha256": "ef1d9a06d531d92e9f3377377879344982d2dc08ecb0a205e6ac3a2e754af069"
+    },
+    "384": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "ebec01915df81adaa600606a8b0dc6765f057311aab079b55cea8434cd8645d3",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 384,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l384",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l384/resident.so"
+      ],
+      "binary_sha256": "6675b0349cb0867c5aee211601bda744b2732140facdae416649ca4aefd6e8a6"
+    },
+    "448": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "ffdee9148746efe709ed218aacf60bdf4286c4ebcb637c6963b2cf7c504952b8",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 448,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l448",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l448/resident.so"
+      ],
+      "binary_sha256": "d7a0f21cc7870b753e3ed9682a343a2f38d57a64f5647ea7e73f840131f9cb76"
+    },
+    "512": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "783a604f1a74b40eb33b872849f512cbdf8339d6772dcf78ff6df2d23ff50c64",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 512,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l512",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l512/resident.so"
+      ],
+      "binary_sha256": "5fbf8803381ffc4eb36e9099c5f7f0cf7339ffa6f8a0f2f8f61d249fc89a812e"
+    }
+  },
+  "started": "2026-09-25T04:25:41.423926+00:00",
+  "builds": [
+    {
+      "repeat": 0,
+      "seconds": 405.34682936873287,
+      "native_cpu_io_s": 377.36218201974407,
+      "conversion_s": 27.470212343148887,
+      "gpu_prepare_s": 0.5144350058399141,
+      "graph_metadata": {
+        "medoid": 652184,
+        "min_degree": 64,
+        "max_degree": 64,
+        "mean_degree": 64.0,
+        "base_coords_identical": true
+      },
+      "graph_sha256": "b78a28631070d05777f342e0357ca256cdde7fdd7a99d1489475bc9f3418695c",
+      "pq_sha256": "40dd0c3971c5bba5824a1660e058011dfa6728000e1b657a161746725665372c",
+      "pivots_sha256": "60c6075324f98318c7ca7561c9e8eaff9ddc9d78b9be7ba4f6fc3f18290ffc7d",
+      "command": [
+        "/home/lwx/.cache/bang/diskann_build/tests/build_disk_index",
+        "float",
+        "l2",
+        "/dev/shm/bang_formal/T2I/base.bin",
+        "/dev/shm/bang_formal/T2I/repeat0/index",
+        "64",
+        "200",
+        "0.09359791874885559",
+        "8",
+        "16",
+        "0"
+      ]
+    },
+    {
+      "repeat": 1,
+      "seconds": 387.81836931500584,
+      "native_cpu_io_s": 359.8867045091465,
+      "conversion_s": 27.53268386796117,
+      "gpu_prepare_s": 0.398980937898159,
+      "graph_metadata": {
+        "medoid": 652184,
+        "min_degree": 64,
+        "max_degree": 64,
+        "mean_degree": 64.0,
+        "base_coords_identical": true
+      },
+      "graph_sha256": "b78a28631070d05777f342e0357ca256cdde7fdd7a99d1489475bc9f3418695c",
+      "pq_sha256": "dd41336e113e5c16c34e177d01c332a44addbf5e43891845cf55554a8e817a9c",
+      "pivots_sha256": "785d0c75e5f5cabc52510fe1684aaff2b4db474e8a5aa1e35b0e330bd8f4a6a8",
+      "command": [
+        "/home/lwx/.cache/bang/diskann_build/tests/build_disk_index",
+        "float",
+        "l2",
+        "/dev/shm/bang_formal/T2I/base.bin",
+        "/dev/shm/bang_formal/T2I/repeat1/index",
+        "64",
+        "200",
+        "0.09359791874885559",
+        "8",
+        "16",
+        "0"
+      ]
+    },
+    {
+      "repeat": 2,
+      "seconds": 423.25275011500344,
+      "native_cpu_io_s": 395.45217647543177,
+      "conversion_s": 27.40935453772545,
+      "gpu_prepare_s": 0.3912191018462181,
+      "graph_metadata": {
+        "medoid": 652184,
+        "min_degree": 64,
+        "max_degree": 64,
+        "mean_degree": 64.0,
+        "base_coords_identical": true
+      },
+      "graph_sha256": "b78a28631070d05777f342e0357ca256cdde7fdd7a99d1489475bc9f3418695c",
+      "pq_sha256": "30b7947c4d8922aa6c9add1e576269ed762461b05405611fa5548f82a5a48eb4",
+      "pivots_sha256": "a466fdd444d3550bda0af5834fe725fd2d85dc11b2ee3a0f3dd48de1b8a6deda",
+      "command": [
+        "/home/lwx/.cache/bang/diskann_build/tests/build_disk_index",
+        "float",
+        "l2",
+        "/dev/shm/bang_formal/T2I/base.bin",
+        "/dev/shm/bang_formal/T2I/repeat2/index",
+        "64",
+        "200",
+        "0.09359791874885559",
+        "8",
+        "16",
+        "0"
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "batch_size": 1000,
+      "params": {
+        "L": 16
+      },
+      "pipeline_group_seconds": [
+        0.008103366941213608,
+        0.00807596401621898,
+        0.008069455002744993
+      ],
+      "qps": 123717.53393867765,
+      "recall_at_10": 0.7887000000000001,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "L": 24
+      },
+      "pipeline_group_seconds": [
+        0.01044905868669351,
+        0.01044679960856835,
+        0.010419772627453009
+      ],
+      "qps": 95798.80435440765,
+      "recall_at_10": 0.8561,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "L": 32
+      },
+      "pipeline_group_seconds": [
+        0.012520772715409597,
+        0.012535990991940102,
+        0.012536621186882257
+      ],
+      "qps": 79801.27377304345,
+      "recall_at_10": 0.8932,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "L": 48
+      },
+      "pipeline_group_seconds": [
+        0.01603153596321742,
+        0.01602457060168187,
+        0.015994541347026825
+      ],
+      "qps": 62434.12171046716,
+      "recall_at_10": 0.9281,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "L": 64
+      },
+      "pipeline_group_seconds": [
+        0.02051561667273442,
+        0.02052885526791215,
+        0.02051286632195115
+      ],
+      "qps": 48735.05068075372,
+      "recall_at_10": 0.9462,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "L": 80
+      },
+      "pipeline_group_seconds": [
+        0.024309460694591205,
+        0.0243301116861403,
+        0.024303290992975235
+      ],
+      "qps": 41128.0810931449,
+      "recall_at_10": 0.9571000000000001,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "L": 96
+      },
+      "pipeline_group_seconds": [
+        0.027500791009515524,
+        0.027479965550204117,
+        0.027465094346553087
+      ],
+      "qps": 36387.51940847215,
+      "recall_at_10": 0.9625000000000001,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "L": 128
+      },
+      "pipeline_group_seconds": [
+        0.03498027675474683,
+        0.03493343340232968,
+        0.03490955041100582
+      ],
+      "qps": 28619.602020979975,
+      "recall_at_10": 0.9715999999999999,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "L": 16
+      },
+      "pipeline_group_seconds": [
+        0.059259801637381315,
+        0.05924198900659879,
+        0.05921975740542015
+      ],
+      "qps": 168803.39119970455,
+      "recall_at_10": 0.7807200000000001,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "L": 24
+      },
+      "pipeline_group_seconds": [
+        0.0746626245478789,
+        0.07467999293779333,
+        0.07467182027176023
+      ],
+      "qps": 133919.93971604915,
+      "recall_at_10": 0.84967,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "L": 32
+      },
+      "pipeline_group_seconds": [
+        0.08900875862066944,
+        0.08903521702935298,
+        0.08907155940930049
+      ],
+      "qps": 112310.95186334777,
+      "recall_at_10": 0.8847700000000001,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "L": 48
+      },
+      "pipeline_group_seconds": [
+        0.11777549811328451,
+        0.11777461863433321,
+        0.1177588206095
+      ],
+      "qps": 84911.52311178755,
+      "recall_at_10": 0.9222800000000001,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "L": 64
+      },
+      "pipeline_group_seconds": [
+        0.1501405929836134,
+        0.1501372198884686,
+        0.15020365143815675
+      ],
+      "qps": 66595.41485449337,
+      "recall_at_10": 0.94129,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "L": 80
+      },
+      "pipeline_group_seconds": [
+        0.17814414699872336,
+        0.178088064926366,
+        0.1781371373993655
+      ],
+      "qps": 56140.94453195293,
+      "recall_at_10": 0.95305,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    }
+  ],
+  "failures": [
+    {
+      "batch_size": 1000,
+      "L": 160,
+      "error": "Upstream candidate capacity exceeded; result rejected"
+    },
+    {
+      "batch_size": 1000,
+      "L": 192,
+      "error": "Upstream candidate capacity exceeded; result rejected"
+    },
+    {
+      "batch_size": 1000,
+      "L": 224,
+      "error": "Upstream candidate capacity exceeded; result rejected"
+    },
+    {
+      "batch_size": 1000,
+      "L": 256,
+      "error": "Upstream candidate capacity exceeded; result rejected"
+    },
+    {
+      "batch_size": 1000,
+      "L": 320,
+      "error": "Upstream candidate capacity exceeded; result rejected"
+    },
+    {
+      "batch_size": 1000,
+      "L": 384,
+      "error": "Upstream candidate capacity exceeded; result rejected"
+    },
+    {
+      "batch_size": 1000,
+      "L": 448,
+      "error": "Upstream candidate capacity exceeded; result rejected"
+    },
+    {
+      "batch_size": 1000,
+      "L": 512,
+      "error": "Upstream candidate capacity exceeded; result rejected"
+    },
+    {
+      "batch_size": 10000,
+      "L": 96,
+      "error": "Upstream candidate capacity exceeded; result rejected"
+    },
+    {
+      "batch_size": 10000,
+      "L": 128,
+      "error": "Upstream candidate capacity exceeded; result rejected"
+    },
+    {
+      "batch_size": 10000,
+      "L": 160,
+      "error": "Upstream candidate capacity exceeded; result rejected"
+    },
+    {
+      "batch_size": 10000,
+      "L": 192,
+      "error": "Upstream candidate capacity exceeded; result rejected"
+    },
+    {
+      "batch_size": 10000,
+      "L": 224,
+      "error": "Upstream candidate capacity exceeded; result rejected"
+    },
+    {
+      "batch_size": 10000,
+      "L": 256,
+      "error": "Upstream candidate capacity exceeded; result rejected"
+    },
+    {
+      "batch_size": 10000,
+      "L": 320,
+      "error": "Upstream candidate capacity exceeded; result rejected"
+    },
+    {
+      "batch_size": 10000,
+      "L": 384,
+      "error": "Upstream candidate capacity exceeded; result rejected"
+    },
+    {
+      "batch_size": 10000,
+      "L": 448,
+      "error": "Upstream candidate capacity exceeded; result rejected"
+    },
+    {
+      "batch_size": 10000,
+      "L": 512,
+      "error": "Upstream candidate capacity exceeded; result rejected"
+    }
+  ],
+  "build_mean_s": 405.47264959958073,
+  "build_sd_s": 17.717525468238435,
+  "query_build_repeat": 2,
+  "finished": "2026-09-25T04:46:37.180259+00:00"
+}
