@@ -298,6 +298,15 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 独立100轮诊断：无Cholesky回退，检查点最大中心差1.61e-6，最大抽样FP64系统相对残差3.17e-7。6次build、176个query点的源码/数据hash、预算、ID及计时算术检查通过，计时组CV最高3.77%。数据检查通过与性能目标达标分开记录。
 - 完整结果 `V100/index_build_optimization/20260920/LAION_incremental.json`；汇总 `LAION_INCREMENTAL_REPORT.md`；图 `LAION_INCREMENTAL_QPS_RECALL.png`、`LAION_INCREMENTAL_QPS_RECALL_BASELINES.png`、`LAION_INCREMENTAL_BUILD_TIME.png`。绘图/验证 `draw/draw_incremental_build.py`。CAGRA/GGNN仍是09-14历史结果，本轮未重跑。
 
+### 13.3 损失缓存与量化融合（2026-09-21实现，09-22继续验证）
+
+- 用户已确认两个独立开关的消融及组合验证。`cuda_cached`继承incremental统计更新，对未变化中心复用FP32损失列，变化列重新计算，最后仍从全部K列取argmin。新增N×K缓存，1M×2000约7.45GiB，分配包含在fresh build内。变量宽度GEMM仍可能产生浮点差异。
+- `quantize_backend='fused'`使用`baseline/index_build_kernels/quantize.py`和`ops.cu`，融合128候选评分；保留原候选值、旋转/残差、floor/clamp、argmax、最终编码和scale，按当前TCR中PyTorch的sum顺序归约。小规模128/200/512维完整codes/scales/norms逐位一致，64至1024维候选评分逐位一致。未改变`gemini_quantize.py`默认实现和搜索内核。
+- LAION消融已完成于GPU2：incremental / incremental+fused / cached / cached+fused完整构建三次均值为30.989 / 26.566 / 28.239 / **23.603s**。组合版聚类23.064s、量化0.532s；四种方法的最终搜索状态相对incremental均逐位一致。低于历史CAGRA24.936s约5.35%，图方法本轮未重跑，不当成严格同场速度保证。
+- 消融原始数据 `V100/index_build_optimization/20260921/LAION_ablation_gpu2.json`，报告及建索引PNG在同目录。首次GPU1测量遇到其他用户进程竞争，旧版约78s；已中止本任务测量，保留`LAION_ablation.json/log`的failed/KeyboardInterrupt记录，不用于性能结论。
+- `baseline/run_monitored_build.py`每5秒记录GPU/进程信息，选择空闲卡但不控制其他用户任务。百万100轮诊断`LAION_cached_diagnosis.json`已完成，7个检查点同中心全量assignment的ID均一致；原始loss误差、同标签中心误差和每轮重算列数均保留。
+- 2026-09-22用户要求补齐三个数据集并输出索引时间表。沿用已确认百万规模/查询协议，在GPU2顺序运行SIFT、T2I、LAION的旧batched与cached+fused，各三次构建及全部历史query预算。当前产物目录`V100/index_build_optimization/20260922/`；完成状态以每个原始JSON的status为准。默认后端仍为reference。
+
 ## 14. GANNS baseline 落地（2026-09-24）
 
 - 用户要求先选容易落地的baseline，暂缓PathWeaver等高适配成本方案。选择GANNS-NSW，官方源码固定`855e2cad3390acfd9c8308cb020ed5dbe69aec35`，下载至忽略目录`.cache/ganns/source/`，不上传第三方源码/数据/图。
@@ -355,3 +364,9 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 新增 `baseline/bang_adapter/complete_curve.py` 与 `scan_saved.py`。后续查询直接加载持久索引，不重复 CPU DiskANN 构建；结果写入 `V100/anns_bang_complete/T2I.json`，来源/文件哈希和失败点写入 `REPORT.md`、`INDEX_MANIFEST.json`。
 - 同一 graph SHA256=`b78a2863…8695c` 用于全部搜索预算。batch=1000 的16个点全部成功，Recall=.79130–.99610；batch=10000 成功13点、失败3点，Recall=.78197–.99572。失败为 L=96/160/192 的候选容量保护，原始错误保留，没有填充零 QPS或虚构中间点。
 - 五方法汇总图已改用该 T2I 单索引结果；SIFT 使用正式结果，LAION 暂用 `anns_bang_capacity`。T2I 仍有三个容量失败点，图上的连接线只表示相邻实测点，不能当作缺失点的测量值。若要让 batch=10000 每个预算都成功，需要下一步按确认范围增加容量上限或做动态容量分配。
+
+### 15.5 BANG T2I 完整曲线补测完成（2026-09-26）
+
+- 用户批准补测 batch=10000 的 L=96/160/192。复用同一持久化 T2I graph/PQ 索引，容量安全下限设为512；没有重新运行 CPU DiskANN 图/PQ 构建。
+- 三个点全部成功：L=96 Recall=.96175/QPS=47.86k，L=160 Recall=.97803/QPS=28.43k，L=192 Recall=.98268/QPS=23.80k。补测原始记录为 `V100/anns_bang_complete/T2I_supplement_floor512.json`，索引哈希与主结果一致。
+- 合并后 `V100/anns_bang_complete/T2I.json` 共32个有效点、0个失败点：batch=1000覆盖Recall=.79130–.99610，batch=10000覆盖=.78197–.99572；所有扫描预算均有实测点。绘图汇总已重新生成 `V100/anns_five_method_summary/QPS_RECALL_5METHODS.png`，T2I BANG 使用这份同一索引完整结果，横轴从.85开始。

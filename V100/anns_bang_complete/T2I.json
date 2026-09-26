@@ -2,7 +2,7 @@
   "status": "complete",
   "algorithm": "BANG-InMemory",
   "dataset": "T2I",
-  "capacity": "max(L+120,2L)",
+  "capacity": "max(L+120,2L), supplemented with 512 floor for B10000 L=96/160/192",
   "base_shape": [
     1000000,
     200
@@ -428,6 +428,23 @@
     {
       "batch_size": 10000,
       "params": {
+        "L": 96
+      },
+      "parent_capacity": 512,
+      "pipeline_group_seconds": [
+        0.20890577121948203,
+        0.20897125592455268,
+        0.2089964138964812
+      ],
+      "qps": 47856.549721111965,
+      "recall_at_10": 0.96175,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
         "L": 128
       },
       "pipeline_group_seconds": [
@@ -437,6 +454,40 @@
       ],
       "qps": 35902.12663701319,
       "recall_at_10": 0.9714700000000001,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "L": 160
+      },
+      "parent_capacity": 512,
+      "pipeline_group_seconds": [
+        0.35174704855307937,
+        0.3516935193911195,
+        0.3518311606409649
+      ],
+      "qps": 28428.69678715069,
+      "recall_at_10": 0.97803,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 10000,
+      "params": {
+        "L": 192
+      },
+      "parent_capacity": 512,
+      "pipeline_group_seconds": [
+        0.4212317696462075,
+        0.41960849969958264,
+        0.4197217839149137
+      ],
+      "qps": 23798.9077351637,
+      "recall_at_10": 0.9826800000000001,
       "invalid_ids": 0,
       "duplicate_ids": 0,
       "valid": true
@@ -538,21 +589,15 @@
       "valid": true
     }
   ],
-  "failures": [
-    {
-      "batch_size": 10000,
-      "L": 96,
-      "error": "Upstream candidate capacity exceeded; result rejected"
-    },
-    {
-      "batch_size": 10000,
-      "L": 160,
-      "error": "Upstream candidate capacity exceeded; result rejected"
-    },
-    {
-      "batch_size": 10000,
-      "L": 192,
-      "error": "Upstream candidate capacity exceeded; result rejected"
-    }
-  ]
+  "failures": [],
+  "supplement": {
+    "path": "V100/anns_bang_complete/T2I_supplement_floor512.json",
+    "sha256": "ec09edf1f7a25026162811fca0e6b0b5a1bfa797086badb4332a9b7b64c2d053",
+    "points": [
+      96,
+      160,
+      192
+    ],
+    "parent_capacity": 512
+  }
 }

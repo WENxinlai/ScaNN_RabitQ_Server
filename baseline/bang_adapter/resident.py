@@ -8,10 +8,11 @@ import numpy as np
 from setup import ROOT,CACHE,NVCC,BANG_REV,source
 from check import read_bin
 
-def compile_resident(dim,chunks,length):
+def compile_resident(dim,chunks,length,capacity_floor=0):
+    if capacity_floor not in (0,512):raise ValueError("Unsupported capacity floor")
     if dim not in (128,200,512) or not 1<=chunks<=dim or not 16<=length<=512:raise ValueError('Invalid build configuration')
     src=source('source','https://github.com/karthik86248/BANG-Billion-Scale-ANN.git',BANG_REV)/'BANG_Inmemory'
-    target=CACHE/f'resident/d{dim}_c{chunks}_l{length}';target.mkdir(parents=True,exist_ok=True)
+    target=CACHE/(f'resident/d{dim}_c{chunks}_l{length}' + (f'_floor{capacity_floor}' if capacity_floor else ''));target.mkdir(parents=True,exist_ok=True)
     h=(src/'parANN.h').read_text();start=h.index('#define NYTIMES');end=h.index('__global__ void populate_pqDist_par')
     h=h[:start]+f'''typedef float datatype_t;
 #define D {dim}
@@ -23,6 +24,8 @@ __device__ __constant__ unsigned bang_medoid;
 '''+h[end:]
     cu=(src/'parANN.cu').read_text(); kernels=cu[cu.index('__global__ void'):]
     header='#define R 64\n#define BF_ENTRIES 399887U\n#define BF_MEMORY 399888U\n#define MAX_PARENTS_PERQUERY ((L+120) > (2*L) ? (L+120) : (2*L))\n#define SIZEPARENTLIST 2\n'+h+'\n'+kernels
+    if capacity_floor:
+        header=header.replace('#define MAX_PARENTS_PERQUERY ((L+120) > (2*L) ? (L+120) : (2*L))', f'#define MAX_PARENTS_PERQUERY {max(capacity_floor,length+120,2*length)}')
     (target/'device.cuh').write_text(header)
     cpp=Path(__file__).with_suffix('.cu');lib=target/'resident.so'
     digest=hashlib.sha256(header.encode()+cpp.read_bytes()).hexdigest()
@@ -31,7 +34,7 @@ __device__ __constant__ unsigned bang_medoid;
         command=[str(NVCC),str(cpp),'-I',str(target),'-std=c++14','-arch=sm_70','-O3','--shared','-Xcompiler=-fPIC','-o',str(lib)]
         subprocess.run(command,check=True)
         meta.write_text(json.dumps(dict(upstream=BANG_REV,source_sha256=digest,kernel_sha256=hashlib.sha256(kernels.encode()).hexdigest(),
-                    dim=dim,chunks=chunks,L=length,command=command,binary_sha256=hashlib.sha256(lib.read_bytes()).hexdigest()),indent=2)+'\n')
+                    dim=dim,chunks=chunks,L=length,capacity_floor=capacity_floor,parent_capacity=max(capacity_floor,length+120,2*length),command=command,binary_sha256=hashlib.sha256(lib.read_bytes()).hexdigest()),indent=2)+'\n')
     return lib
 
 class Bang:
