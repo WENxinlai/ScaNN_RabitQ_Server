@@ -370,3 +370,9 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 用户批准补测 batch=10000 的 L=96/160/192。复用同一持久化 T2I graph/PQ 索引，容量安全下限设为512；没有重新运行 CPU DiskANN 图/PQ 构建。
 - 三个点全部成功：L=96 Recall=.96175/QPS=47.86k，L=160 Recall=.97803/QPS=28.43k，L=192 Recall=.98268/QPS=23.80k。补测原始记录为 `V100/anns_bang_complete/T2I_supplement_floor512.json`，索引哈希与主结果一致。
 - 合并后 `V100/anns_bang_complete/T2I.json` 共32个有效点、0个失败点：batch=1000覆盖Recall=.79130–.99610，batch=10000覆盖=.78197–.99572；所有扫描预算均有实测点。绘图汇总已重新生成 `V100/anns_five_method_summary/QPS_RECALL_5METHODS.png`，T2I BANG 使用这份同一索引完整结果，横轴从.85开始。
+
+### 15.6 BANG T2I batch=1000 完整容量扫描（2026-09-26）
+
+- 用户澄清需要补齐 batch=1000 的整条曲线，而不是只补三个容量失败点。复用同一持久化 T2I graph/PQ 索引，使用 parent capacity=512 重新扫描全部 16 个 L（16–512）；未重复 CPU DiskANN 建图，索引文件哈希保持不变。
+- 新扫描原始记录为 `V100/anns_bang_complete/T2I_supplement_floor512_b1000_all.json`。16 个点全部成功，Recall=.79130–.99610，QPS 从127.22k（L=16）降至4.45k（L=512），覆盖约0.86–0.996的完整曲线区间。
+- `V100/anns_bang_complete/T2I.json` 已用这批完整 batch=1000 计时替换旧点；batch=10000 仍保留16个点，两个 batch 共32个有效点、0个失败点。五方法汇总图 `V100/anns_five_method_summary/QPS_RECALL_5METHODS.png` 已重新生成，T2I batch=1000 现显示16个 Pareto 点，batch=10000显示15个 Pareto 点；全部原始点保留在 JSON。

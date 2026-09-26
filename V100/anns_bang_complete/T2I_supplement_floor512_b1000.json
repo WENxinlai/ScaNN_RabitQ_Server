@@ -1,0 +1,199 @@
+{
+  "status": "complete",
+  "capacity": "max(512,L+120,2L)",
+  "dataset": "T2I",
+  "batch_size": 1000,
+  "base_shape": [
+    1000000,
+    200
+  ],
+  "query_shape": [
+    10000,
+    200
+  ],
+  "ground_truth": {
+    "task": "independent_query_anns",
+    "metric": "cosine_normalized_ip",
+    "base_shape": [
+      1000000,
+      200
+    ],
+    "query_shape": [
+      10000,
+      200
+    ],
+    "base_sha256": "c6b1b8c71c98f6ea883c68f0bf5a22e924185d903d3c7a5d38269088d5284091",
+    "query_sha256": "6f79098a3a0003310db20bbcdaf013ac8310c669a0d27faeda713a5f238a962c",
+    "torch": "2.6.0+cu124",
+    "tf32": false,
+    "gt_s": 0.6968375989235938,
+    "excludes_self": false,
+    "k": 10,
+    "fp64_check": {
+      "recall_at_10": 1.0,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    }
+  },
+  "index": {
+    "path": "V100/anns_bang_complete/index/T2I",
+    "graph_sha256": "b78a28631070d05777f342e0357ca256cdde7fdd7a99d1489475bc9f3418695c",
+    "pq_sha256": "76953be39ec6b12c4c70c54931989ab15c6fe883b75310dde1d75193b42c83dc",
+    "pivots_sha256": "33ebb0ca3662cb9e6c2f6e4e60bade95eb9a0f54547f70c9ed3f5da41652a8a2",
+    "medoid": 652184
+  },
+  "index_files_sha256": {
+    "index_pq_compressed.bin": "76953be39ec6b12c4c70c54931989ab15c6fe883b75310dde1d75193b42c83dc",
+    "metadata.json": "44ae8267fc917f7fcd3df5812751d79c93f2d981a4b9c28938eae68a55a1788f",
+    "index_pq_pivots.bin": "33ebb0ca3662cb9e6c2f6e4e60bade95eb9a0f54547f70c9ed3f5da41652a8a2",
+    "index_pq_pivots.bin_centroid.bin": "bc416fc53356aeb68440a4570bf22699f7ce899b6f50898a32a8314b891a658f",
+    "graph.bin": "b78a28631070d05777f342e0357ca256cdde7fdd7a99d1489475bc9f3418695c",
+    "index_pq_pivots.bin_chunk_offsets.bin": "d5723dca9d851984d9c9e36449d90167ed37c81c8eaa0e6a242f0f87011b0b27",
+    "index_pq_pivots.bin_rearrangement_perm.bin": "bc2373fccd9c84cd70c67350adccc071631225a19418768698db2c6d1d68593c"
+  },
+  "previous_sha256": "bbdba82b1345a56335b186acb0a0f2f64ff53ee6eed772a9f74b36eccae27f85",
+  "measurements": [
+    {
+      "batch_size": 1000,
+      "params": {
+        "L": 96
+      },
+      "parent_capacity": 512,
+      "pipeline_group_seconds": [
+        0.028203765240808327,
+        0.02820783791442712,
+        0.028150662314146757
+      ],
+      "qps": 35476.81679704078,
+      "recall_at_10": 0.9617,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "L": 160
+      },
+      "parent_capacity": 512,
+      "pipeline_group_seconds": [
+        0.04393295400465528,
+        0.0439185812138021,
+        0.04394321423023939
+      ],
+      "qps": 22762.667045152648,
+      "recall_at_10": 0.9769000000000001,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "L": 192
+      },
+      "parent_capacity": 512,
+      "pipeline_group_seconds": [
+        0.05756845433885852,
+        0.0576339359395206,
+        0.05753544826681415
+      ],
+      "qps": 17367.358682186543,
+      "recall_at_10": 0.9833999999999999,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    }
+  ],
+  "failures": [],
+  "cuda_visible_devices": "1",
+  "pid": 2230000,
+  "binaries": {
+    "96": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "1c18137db923601f6786eacb1a89fdf556dd2ca9617b2350292241f360e46ef7",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 96,
+      "capacity_floor": 512,
+      "parent_capacity": 512,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l96_floor512",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l96_floor512/resident.so"
+      ],
+      "binary_sha256": "15bf44466ffda59e28eccfa909e8ba4c4560db0ad477e923fc5c6034cac7bf76"
+    },
+    "160": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "2949a6d77878d745239ff9caefd4cc98eb0daba95db8456df56333bd1ae97b58",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 160,
+      "capacity_floor": 512,
+      "parent_capacity": 512,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l160_floor512",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l160_floor512/resident.so"
+      ],
+      "binary_sha256": "1eb53d8b0277cc6d64f3c38cc7ff6df205870f25356d34b0d6627e0e2076770d"
+    },
+    "192": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "5b1cdb59cf05d6c1e104f2892e770470ef6cd85d04962de937c4eedbe4d3d3bf",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 192,
+      "capacity_floor": 512,
+      "parent_capacity": 512,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l192_floor512",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l192_floor512/resident.so"
+      ],
+      "binary_sha256": "6c272104ee16f1481b8bd418c1ea7e8fbeff6d2424059878851f3ddb42909eff"
+    }
+  },
+  "source_sha256": {
+    "supplement_saved.py": "2e81c67cd3c680f84146f213b59ece6c7da138e2db446c1ba4dd2028ea0b5b9d",
+    "resident.py": "dc6199cca8b06992aacd3b829972e9e6bcfbba15c4f400a22a99fbe1e294c4b0",
+    "resident.cu": "e78f48ae34532e867e57ba1b0d9d4028e874161b33b891184ed94f77d8acdfce"
+  },
+  "timing": {
+    "warmup": 2,
+    "groups": 3,
+    "repeats_per_group": 3,
+    "includes": "resident reset, PQ lookup, traversal/control sync, exact rerank/top10, final sync",
+    "excludes": "build, index/query upload, output download, GT, compilation"
+  },
+  "index_unchanged": true
+}

@@ -1,0 +1,750 @@
+{
+  "status": "complete",
+  "capacity": "max(512,L+120,2L)",
+  "dataset": "T2I",
+  "batch_size": 1000,
+  "base_shape": [
+    1000000,
+    200
+  ],
+  "query_shape": [
+    10000,
+    200
+  ],
+  "ground_truth": {
+    "task": "independent_query_anns",
+    "metric": "cosine_normalized_ip",
+    "base_shape": [
+      1000000,
+      200
+    ],
+    "query_shape": [
+      10000,
+      200
+    ],
+    "base_sha256": "c6b1b8c71c98f6ea883c68f0bf5a22e924185d903d3c7a5d38269088d5284091",
+    "query_sha256": "6f79098a3a0003310db20bbcdaf013ac8310c669a0d27faeda713a5f238a962c",
+    "torch": "2.6.0+cu124",
+    "tf32": false,
+    "gt_s": 0.6968375989235938,
+    "excludes_self": false,
+    "k": 10,
+    "fp64_check": {
+      "recall_at_10": 1.0,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    }
+  },
+  "index": {
+    "path": "V100/anns_bang_complete/index/T2I",
+    "graph_sha256": "b78a28631070d05777f342e0357ca256cdde7fdd7a99d1489475bc9f3418695c",
+    "pq_sha256": "76953be39ec6b12c4c70c54931989ab15c6fe883b75310dde1d75193b42c83dc",
+    "pivots_sha256": "33ebb0ca3662cb9e6c2f6e4e60bade95eb9a0f54547f70c9ed3f5da41652a8a2",
+    "medoid": 652184
+  },
+  "index_files_sha256": {
+    "index_pq_compressed.bin": "76953be39ec6b12c4c70c54931989ab15c6fe883b75310dde1d75193b42c83dc",
+    "metadata.json": "44ae8267fc917f7fcd3df5812751d79c93f2d981a4b9c28938eae68a55a1788f",
+    "index_pq_pivots.bin": "33ebb0ca3662cb9e6c2f6e4e60bade95eb9a0f54547f70c9ed3f5da41652a8a2",
+    "index_pq_pivots.bin_centroid.bin": "bc416fc53356aeb68440a4570bf22699f7ce899b6f50898a32a8314b891a658f",
+    "graph.bin": "b78a28631070d05777f342e0357ca256cdde7fdd7a99d1489475bc9f3418695c",
+    "index_pq_pivots.bin_chunk_offsets.bin": "d5723dca9d851984d9c9e36449d90167ed37c81c8eaa0e6a242f0f87011b0b27",
+    "index_pq_pivots.bin_rearrangement_perm.bin": "bc2373fccd9c84cd70c67350adccc071631225a19418768698db2c6d1d68593c"
+  },
+  "previous_sha256": "8108b58ab5726d71120b248a246fe59c6363415ca9612b89fccd74fae4e11938",
+  "measurements": [
+    {
+      "batch_size": 1000,
+      "params": {
+        "L": 16
+      },
+      "parent_capacity": 512,
+      "pipeline_group_seconds": [
+        0.007991626703490814,
+        0.007822437677532434,
+        0.007766586573173602
+      ],
+      "qps": 127222.95096209226,
+      "recall_at_10": 0.7913,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "L": 24
+      },
+      "parent_capacity": 512,
+      "pipeline_group_seconds": [
+        0.010401008029778799,
+        0.01040988927707076,
+        0.010359732744594416
+      ],
+      "qps": 96244.44533359779,
+      "recall_at_10": 0.8601000000000001,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "L": 32
+      },
+      "parent_capacity": 512,
+      "pipeline_group_seconds": [
+        0.012026357309271892,
+        0.012026895303279161,
+        0.011974637396633625
+      ],
+      "qps": 83268.82310441168,
+      "recall_at_10": 0.896,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "L": 48
+      },
+      "parent_capacity": 512,
+      "pipeline_group_seconds": [
+        0.01617202302441001,
+        0.01617455358306567,
+        0.016094553284347057
+      ],
+      "qps": 61930.8427920552,
+      "recall_at_10": 0.9281,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "L": 64
+      },
+      "parent_capacity": 512,
+      "pipeline_group_seconds": [
+        0.01927869503075878,
+        0.01927948696538806,
+        0.019278364721685648
+      ],
+      "qps": 51870.316784923525,
+      "recall_at_10": 0.9462999999999999,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "L": 80
+      },
+      "parent_capacity": 512,
+      "pipeline_group_seconds": [
+        0.022789038717746735,
+        0.02282553942253192,
+        0.02279637490088741
+      ],
+      "qps": 43852.626906027166,
+      "recall_at_10": 0.9544000000000001,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "L": 96
+      },
+      "parent_capacity": 512,
+      "pipeline_group_seconds": [
+        0.02824037444467346,
+        0.02829400620733698,
+        0.02846682568391164
+      ],
+      "qps": 35293.616753438706,
+      "recall_at_10": 0.9617,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "L": 128
+      },
+      "parent_capacity": 512,
+      "pipeline_group_seconds": [
+        0.036113206297159195,
+        0.03608799229065577,
+        0.036138731986284256
+      ],
+      "qps": 27690.621399726177,
+      "recall_at_10": 0.9729000000000001,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "L": 160
+      },
+      "parent_capacity": 512,
+      "pipeline_group_seconds": [
+        0.04422111731643478,
+        0.04411617526784539,
+        0.04414454304302732
+      ],
+      "qps": 22644.613775125203,
+      "recall_at_10": 0.9769000000000001,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "L": 192
+      },
+      "parent_capacity": 512,
+      "pipeline_group_seconds": [
+        0.05795782571658492,
+        0.058119801649202905,
+        0.05884310991192857
+      ],
+      "qps": 17150.62517280035,
+      "recall_at_10": 0.9833999999999999,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "L": 224
+      },
+      "parent_capacity": 512,
+      "pipeline_group_seconds": [
+        0.06778634634489815,
+        0.06777504443501432,
+        0.06784385877350967
+      ],
+      "qps": 14748.881882776006,
+      "recall_at_10": 0.9855,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "L": 256
+      },
+      "parent_capacity": 512,
+      "pipeline_group_seconds": [
+        0.07799679801488917,
+        0.07803456500793497,
+        0.07798843163376053
+      ],
+      "qps": 12819.428392381886,
+      "recall_at_10": 0.9873,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "L": 320
+      },
+      "parent_capacity": 512,
+      "pipeline_group_seconds": [
+        0.11350848137711485,
+        0.11370104365050793,
+        0.11356315560018022
+      ],
+      "qps": 8803.522613588395,
+      "recall_at_10": 0.9915999999999999,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "L": 384
+      },
+      "parent_capacity": 512,
+      "pipeline_group_seconds": [
+        0.16961513661469022,
+        0.16960501562183103,
+        0.16962294171874723
+      ],
+      "qps": 5895.727063289425,
+      "recall_at_10": 0.9949,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "L": 448
+      },
+      "parent_capacity": 512,
+      "pipeline_group_seconds": [
+        0.19973278635491928,
+        0.19984584798415503,
+        0.19986321001003185
+      ],
+      "qps": 5004.655628032607,
+      "recall_at_10": 0.9953999999999998,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    },
+    {
+      "batch_size": 1000,
+      "params": {
+        "L": 512
+      },
+      "parent_capacity": 512,
+      "pipeline_group_seconds": [
+        0.2249715675910314,
+        0.2248987879914542,
+        0.225020386899511
+      ],
+      "qps": 4445.163951971127,
+      "recall_at_10": 0.9960999999999999,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    }
+  ],
+  "failures": [],
+  "cuda_visible_devices": "1",
+  "pid": 2251449,
+  "binaries": {
+    "16": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "324230dae96c2e76b13f186b492acd99f434a1d86e4f31bbd28fb6af03c4c852",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 16,
+      "capacity_floor": 512,
+      "parent_capacity": 512,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l16_floor512",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l16_floor512/resident.so"
+      ],
+      "binary_sha256": "9a5402a802ddcc177e00ca1f3c205fd671d03fe6c907a06d30b99ba87e6bf66f"
+    },
+    "24": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "9581dd0eec911934a1d36f8b0198b397386698b5edeb54acdb2378f49ce6763d",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 24,
+      "capacity_floor": 512,
+      "parent_capacity": 512,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l24_floor512",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l24_floor512/resident.so"
+      ],
+      "binary_sha256": "661918a1ae64e2c2457cee569cf307654cf3ceec7a9e36e0165e2da528476265"
+    },
+    "32": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "a06da4144883dd3c2fab20e83092866434b5e1fb37448a005e2631005f33cbf2",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 32,
+      "capacity_floor": 512,
+      "parent_capacity": 512,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l32_floor512",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l32_floor512/resident.so"
+      ],
+      "binary_sha256": "470a82a4c55d08e08a5185ace19835dbac741a63b0fafc898c074f6f7d426e15"
+    },
+    "48": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "fff6996566a5a831bc348163ab7d18db905b38c6eadc5db3bad2b1df16c460da",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 48,
+      "capacity_floor": 512,
+      "parent_capacity": 512,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l48_floor512",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l48_floor512/resident.so"
+      ],
+      "binary_sha256": "cede9b87d3d6accc62ddcf673519ac8ca9c1f3eeb89994b54c9bac481595735d"
+    },
+    "64": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "1f6809ae52245d9bb389e76e037e94b4a768a5e5812fe1ec2505aba5fb4b3835",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 64,
+      "capacity_floor": 512,
+      "parent_capacity": 512,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l64_floor512",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l64_floor512/resident.so"
+      ],
+      "binary_sha256": "e75496a0731d4507fcfb19cf73d058160727a848ad1d74d40892fb68cdd43dca"
+    },
+    "80": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "ee5a6ec05c99a9ef8c7bae4417abf822e93495f1a600c07eaa5e3b2f7230b875",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 80,
+      "capacity_floor": 512,
+      "parent_capacity": 512,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l80_floor512",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l80_floor512/resident.so"
+      ],
+      "binary_sha256": "265d47c5531ab804cbba18f4c0c1e47c9bd3eb8ccd13d1fa0d33e849cdd7d493"
+    },
+    "96": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "1c18137db923601f6786eacb1a89fdf556dd2ca9617b2350292241f360e46ef7",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 96,
+      "capacity_floor": 512,
+      "parent_capacity": 512,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l96_floor512",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l96_floor512/resident.so"
+      ],
+      "binary_sha256": "15bf44466ffda59e28eccfa909e8ba4c4560db0ad477e923fc5c6034cac7bf76"
+    },
+    "128": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "49a32b2a5111b35b9d8bb405dcc7508608c1f88630fb3fe8a7c6c62462bf009f",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 128,
+      "capacity_floor": 512,
+      "parent_capacity": 512,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l128_floor512",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l128_floor512/resident.so"
+      ],
+      "binary_sha256": "2a3998ae77e72d5d8ac77054b99f492ec5e97b14855682474fb0d6d48e684bab"
+    },
+    "160": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "2949a6d77878d745239ff9caefd4cc98eb0daba95db8456df56333bd1ae97b58",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 160,
+      "capacity_floor": 512,
+      "parent_capacity": 512,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l160_floor512",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l160_floor512/resident.so"
+      ],
+      "binary_sha256": "1eb53d8b0277cc6d64f3c38cc7ff6df205870f25356d34b0d6627e0e2076770d"
+    },
+    "192": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "5b1cdb59cf05d6c1e104f2892e770470ef6cd85d04962de937c4eedbe4d3d3bf",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 192,
+      "capacity_floor": 512,
+      "parent_capacity": 512,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l192_floor512",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l192_floor512/resident.so"
+      ],
+      "binary_sha256": "6c272104ee16f1481b8bd418c1ea7e8fbeff6d2424059878851f3ddb42909eff"
+    },
+    "224": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "2cb1783e0471ff45b306244c738f80f2b167b61804dca300f97a456ac02460d1",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 224,
+      "capacity_floor": 512,
+      "parent_capacity": 512,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l224_floor512",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l224_floor512/resident.so"
+      ],
+      "binary_sha256": "541c14a5d3f9ec2ea630b57486fc0f2cc1926b5b0ba6737c8f4e92c4c9c69b78"
+    },
+    "256": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "430944bc8e5174b896ed86b2bcb5f44f537becfd4a908265e9e08a86f3dc0b80",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 256,
+      "capacity_floor": 512,
+      "parent_capacity": 512,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l256_floor512",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l256_floor512/resident.so"
+      ],
+      "binary_sha256": "66935bcbb7d43f60e33bd7b6e967ba7bbc7e976b7d97f25c1866a8f7b59fd86b"
+    },
+    "320": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "40f66e24c02658f689cdb9e2ca0d6e987bbfedb6e5778a4c26b39297412acee2",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 320,
+      "capacity_floor": 512,
+      "parent_capacity": 640,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l320_floor512",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l320_floor512/resident.so"
+      ],
+      "binary_sha256": "106397c7e4728ac3474fa92ea38a2b07c95feed63ab553ab7189e86e898af5e5"
+    },
+    "384": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "d6de2e3c96bdbcefd86cc7bf6a410b1b2ec6abb9557ffeca2ad19304c891cefa",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 384,
+      "capacity_floor": 512,
+      "parent_capacity": 768,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l384_floor512",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l384_floor512/resident.so"
+      ],
+      "binary_sha256": "456659fcac9ed973c7535877c8ab7b9e26ece75ce92c2729ff50500f06f47878"
+    },
+    "448": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "82e4132ad13524754f3e7cf90e38b6b29be7194bc2a5f15124f23dc633783ef4",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 448,
+      "capacity_floor": 512,
+      "parent_capacity": 896,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l448_floor512",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l448_floor512/resident.so"
+      ],
+      "binary_sha256": "96bd238cf449ac68dae90d9834fd8c549911666041028a81b1fb2233e42ee263"
+    },
+    "512": {
+      "upstream": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+      "source_sha256": "e2784f0951022f4eb9741b135f67bb2901cb8d5445b00512bf4b08f2131fbbb2",
+      "kernel_sha256": "e8fa58d75aa1b5cb1e3ae06efb662ce6fdd1881abdbdae9e085bbc83a86ea03a",
+      "dim": 200,
+      "chunks": 100,
+      "L": 512,
+      "capacity_floor": 512,
+      "parent_capacity": 1024,
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/nvcc",
+        "/home/lwx/baseline/bang_adapter/resident.cu",
+        "-I",
+        "/home/lwx/.cache/bang/resident/d200_c100_l512_floor512",
+        "-std=c++14",
+        "-arch=sm_70",
+        "-O3",
+        "--shared",
+        "-Xcompiler=-fPIC",
+        "-o",
+        "/home/lwx/.cache/bang/resident/d200_c100_l512_floor512/resident.so"
+      ],
+      "binary_sha256": "00ba98d25e6fd9a6d384ac1da7c8e627d70ae6e861dd30360e46981ece6232eb"
+    }
+  },
+  "source_sha256": {
+    "supplement_saved.py": "0c88fc8c8a029fb3f230eb0004048b327c73505cdff62e0bdeeb1042cbbcef19",
+    "resident.py": "dc6199cca8b06992aacd3b829972e9e6bcfbba15c4f400a22a99fbe1e294c4b0",
+    "resident.cu": "e78f48ae34532e867e57ba1b0d9d4028e874161b33b891184ed94f77d8acdfce"
+  },
+  "lengths": [
+    16,
+    24,
+    32,
+    48,
+    64,
+    80,
+    96,
+    128,
+    160,
+    192,
+    224,
+    256,
+    320,
+    384,
+    448,
+    512
+  ],
+  "timing": {
+    "warmup": 2,
+    "groups": 3,
+    "repeats_per_group": 3,
+    "includes": "resident reset, PQ lookup, traversal/control sync, exact rerank/top10, final sync",
+    "excludes": "build, index/query upload, output download, GT, compilation"
+  },
+  "index_unchanged": true
+}

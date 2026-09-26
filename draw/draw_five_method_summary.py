@@ -42,7 +42,7 @@ def source_path(dataset: str, method: str) -> Path:
         return ROOT / "V100" / "anns_ganns" / f"{dataset}.json"
     if method == "BANG":
         if dataset == "T2I":
-            # A single persisted graph scanned with max(L+120,2L).
+            # A single persisted graph scanned with max(L+120,2L), with the complete batch=1000/10000 capacity-floor scans merged.
             return ROOT / "V100" / "anns_bang_complete" / "T2I.json"
         folder = "anns_bang_capacity" if dataset == "LAION" else "anns_bang"
         return ROOT / "V100" / folder / f"{dataset}.json"
