@@ -10,7 +10,7 @@ from check import read_bin
 
 def compile_resident(dim,chunks,length,capacity_floor=0):
     if capacity_floor not in (0,512):raise ValueError("Unsupported capacity floor")
-    if dim not in (128,200,512) or not 1<=chunks<=dim or not 16<=length<=512:raise ValueError('Invalid build configuration')
+    if dim not in (128,200,512) or not 1<=chunks<=dim or not 8<=length<=512:raise ValueError('Invalid build configuration')
     src=source('source','https://github.com/karthik86248/BANG-Billion-Scale-ANN.git',BANG_REV)/'BANG_Inmemory'
     target=CACHE/(f'resident/d{dim}_c{chunks}_l{length}' + (f'_floor{capacity_floor}' if capacity_floor else ''));target.mkdir(parents=True,exist_ok=True)
     h=(src/'parANN.h').read_text();start=h.index('#define NYTIMES');end=h.index('__global__ void populate_pqDist_par')

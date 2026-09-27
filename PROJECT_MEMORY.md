@@ -384,3 +384,11 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - PQ256 完整建索引时间为 **1069.903s**（DiskANN/native+IO 1035.028s、转换33.816s、GPU准备1.059s）。查询在同一持久化索引上扫描两个 batch 的全部16个 L，预热2次、3组×3次，32/32点成功。
 - 最高 Recall：batch=1000 为 **.99000**，batch=10000 为 **.99135**；已覆盖约 .86–.99 区间。目标点最快 QPS：batch=1000 在 Recall≥.99 为 3.20k（实际 .99000），batch=10000 为 3.72k（实际 .99025）。完整原始 JSON、建图日志、建索引分解和索引哈希在对应目录。
 - 图表 `QPS_RECALL_PQ256.png` 展示同一 PQ256 索引的完整曲线，`QPS_RECALL_PQ256_COMPARISON.png` 叠加历史 Ours/CAGRA/GGNN 与 PQ100/PQ256 BANG。不同 PQ 配置使用不同 fresh index，不合并为一条曲线；PQ256 的 Recall 提升伴随更高建索引时间和存储开销。
+
+### 15.8 BANG SIFT 单索引完整曲线及五方法汇总更新（2026-09-27）
+
+- 用户要求 LAION 汇总曲线固定使用 BANG-PQ256，并检查 SIFT 是否也需要覆盖 0.85–0.99。原 SIFT PQ100 正式结果虽然最高 Recall 达到 .99980/.99953，但最低有效 Recall 仅 .93350/.94168，缺少低 Recall 段，因此需要补测。
+- 复用 SIFT 1M、独立 query、cosine 精确 GT、DiskANN `R=64/L_build=200/PQ100` 配置，重新构建并持久化一份 fresh index：`V100/anns_bang_complete/SIFT_pq100_Lbuild200_R64/index/`。单次完整构建耗时 **364.453s**（native/IO 328.923s、转换35.023s、GPU准备0.507s）。
+- 同一索引使用 `max(512,L+120,2L)` 扫描 L=8/12/16/24/32/48/64/80/96/128/160/192/224/256/320/384/448/512，batch=1000/10000，共36个有效点、0失败；Recall范围分别为 .74860–.99980、.75818–.99958，已完整覆盖 0.85–0.99。L=1/2/4 的探测会产生重复 top-10 ID，原始失败保留在 `RESULT.json`，不纳入有效曲线；可复现 runner 的最低 L 固定为8。
+- SIFT 完整结果为 `V100/anns_bang_complete/SIFT_pq100_Lbuild200_R64/SIFT_COMPLETE.json`，报告为同目录 `REPORT.md`。目标点最快 QPS：batch=1000 在 Recall≥.85/.90/.95/.97/.99 分别为 186.35k/158.82k/126.54k/107.91k/81.34k；batch=10000 分别为 237.22k/237.22k/162.65k/162.65k/102.77k（实际 Recall 与 L 保留在 JSON）。
+- `draw/draw_five_method_summary.py` 已将 BANG 的 SIFT 曲线切换到该单索引完整结果，LAION 曲线切换到 `V100/anns_bang_high_quality/LAION_pq256_Lbuild200_R64/RESULT.json`；图例仍只显示 `BANG`，汇总图已重新生成 `V100/anns_five_method_summary/QPS_RECALL_5METHODS.png`。T2I 继续使用既有单索引完整结果。

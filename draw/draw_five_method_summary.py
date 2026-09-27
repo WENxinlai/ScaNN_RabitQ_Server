@@ -1,7 +1,6 @@
 """Draw the five-method GPU ANNS summary from completed formal result files.
 
-Only measured Pareto-frontier points are shown.  BANG uses the formal SIFT run
-and the saved 2L capacity follow-up for T2I/LAION.  The two BANG runs remain
+Only measured Pareto-frontier points are shown.  BANG uses the formal SIFT run, the complete T2I scan, and the persisted PQ256 LAION scan.  The two BANG runs remain
 separate JSON records; capacity results are not mixed into formal build means.
 """
 from pathlib import Path
@@ -41,11 +40,14 @@ def source_path(dataset: str, method: str) -> Path:
     if method == "GANNS":
         return ROOT / "V100" / "anns_ganns" / f"{dataset}.json"
     if method == "BANG":
+        if dataset == "SIFT":
+            return ROOT / "V100" / "anns_bang_complete" / "SIFT_pq100_Lbuild200_R64" / "SIFT_COMPLETE.json"
         if dataset == "T2I":
             # A single persisted graph scanned with max(L+120,2L), with the complete batch=1000/10000 capacity-floor scans merged.
             return ROOT / "V100" / "anns_bang_complete" / "T2I.json"
-        folder = "anns_bang_capacity" if dataset == "LAION" else "anns_bang"
-        return ROOT / "V100" / folder / f"{dataset}.json"
+        if dataset == "LAION":
+            return ROOT / "V100" / "anns_bang_high_quality" / "LAION_pq256_Lbuild200_R64" / "RESULT.json"
+        return ROOT / "V100" / "anns_bang" / f"{dataset}.json"
     if dataset == "LAION":
         return ROOT / "V100" / "anns_confirmed" / "LAION" / "run_20260914_recovery" / f"{method.lower()}.json"
     return ROOT / "V100" / "anns_confirmed" / dataset / f"{method.lower()}_repeat.json"
@@ -150,8 +152,8 @@ def main() -> None:
         "每个子图按 batch=1000/10000 展示；横轴为 `recall@10`，纵轴为 QPS，刻度统一为 k。",
         "图中只保留各方法已测点的 Pareto 前沿，不补画 faint raw points，也不把失败点当作零 QPS。",
         "",
-        "BANG 的 SIFT 曲线使用 `/home/lwx/V100/anns_bang/` 正式结果；T2I/LAION 使用 `/home/lwx/V100/anns_bang_capacity/` 的 2L 候选容量扩展复测。",
-        "两轮原始测量均保留为 JSON；capacity 复测是独立 fresh build，不与正式三次 build 的建索引均值混合。",
+        "BANG 的 SIFT 曲线使用 `/home/lwx/V100/anns_bang_complete/SIFT_pq100_Lbuild200_R64/SIFT_COMPLETE.json` 的单索引完整扫描，T2I 使用 `/home/lwx/V100/anns_bang_complete/` 单索引完整扫描，LAION 使用 `/home/lwx/V100/anns_bang_high_quality/LAION_pq256_Lbuild200_R64/RESULT.json` 的 PQ256 单索引完整扫描。",
+        "各轮原始测量均保留为 JSON；BANG 的不同 PQ 配置和 fresh build 不混合为同一条曲线。",
         "完整来源路径、SHA256 和每个子图的可见点数见 `SOURCES.json` 与 `VALIDATION.json`。",
     ]
     (OUT / "REPORT.md").write_text("\n".join(report) + "\n")
