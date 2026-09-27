@@ -376,3 +376,11 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 用户澄清需要补齐 batch=1000 的整条曲线，而不是只补三个容量失败点。复用同一持久化 T2I graph/PQ 索引，使用 parent capacity=512 重新扫描全部 16 个 L（16–512）；未重复 CPU DiskANN 建图，索引文件哈希保持不变。
 - 新扫描原始记录为 `V100/anns_bang_complete/T2I_supplement_floor512_b1000_all.json`。16 个点全部成功，Recall=.79130–.99610，QPS 从127.22k（L=16）降至4.45k（L=512），覆盖约0.86–0.996的完整曲线区间。
 - `V100/anns_bang_complete/T2I.json` 已用这批完整 batch=1000 计时替换旧点；batch=10000 仍保留16个点，两个 batch 共32个有效点、0个失败点。五方法汇总图 `V100/anns_five_method_summary/QPS_RECALL_5METHODS.png` 已重新生成，T2I batch=1000 现显示16个 Pareto 点，batch=10000显示15个 Pareto 点；全部原始点保留在 JSON。
+
+### 15.7 LAION BANG PQ256 高质量索引完成（2026-09-27）
+
+- 用户授权按“同一索引、全 L 扫描、提高 PQ 质量”的流程继续评测。此前 LAION `2L` 索引没有持久化，不能直接补扫；其有效结果仍显示 PQ100/当前图最高 Recall 仅为 batch=1000/10000 的 .90940/.90177。
+- 新增 `baseline/bang_adapter/laion_high_quality.py`，在本地忽略的 DiskANN 构建副本中将 PQ chunk 上限扩展到512，构建并持久化一份 LAION 1M 索引：`R=64、L_build=200、PQ256 bytes/vector、CPU16线程`，resident parent capacity floor=512（随 L 至少达到2L）。索引目录 `V100/anns_bang_high_quality/LAION_pq256_Lbuild200_R64/index/` 已加入 `.gitignore`，不上传 Git。
+- PQ256 完整建索引时间为 **1069.903s**（DiskANN/native+IO 1035.028s、转换33.816s、GPU准备1.059s）。查询在同一持久化索引上扫描两个 batch 的全部16个 L，预热2次、3组×3次，32/32点成功。
+- 最高 Recall：batch=1000 为 **.99000**，batch=10000 为 **.99135**；已覆盖约 .86–.99 区间。目标点最快 QPS：batch=1000 在 Recall≥.99 为 3.20k（实际 .99000），batch=10000 为 3.72k（实际 .99025）。完整原始 JSON、建图日志、建索引分解和索引哈希在对应目录。
+- 图表 `QPS_RECALL_PQ256.png` 展示同一 PQ256 索引的完整曲线，`QPS_RECALL_PQ256_COMPARISON.png` 叠加历史 Ours/CAGRA/GGNN 与 PQ100/PQ256 BANG。不同 PQ 配置使用不同 fresh index，不合并为一条曲线；PQ256 的 Recall 提升伴随更高建索引时间和存储开销。
