@@ -38,6 +38,11 @@ def source_path(dataset: str, method: str) -> Path:
     if method == "Ours":
         return ROOT / "V100" / "index_build_optimization" / "20260922" / f"{dataset}.json"
     if method == "GANNS":
+        # Use the approved expanded-search measurements for T2I/LAION;
+        # SIFT keeps the earlier formal run because it was not part of this
+        # two-stage re-evaluation.
+        if dataset in ("T2I", "LAION"):
+            return ROOT / "V100" / "anns_ganns_expanded" / f"{dataset}.json"
         return ROOT / "V100" / "anns_ganns" / f"{dataset}.json"
     if method == "BANG":
         if dataset == "SIFT":
@@ -148,7 +153,7 @@ def main() -> None:
     report = [
         "# 五方法 QPS–Recall 汇总",
         "",
-        "图 `QPS_RECALL_5METHODS.png` 汇总 Ours、CAGRA、GGNN、GANNS 和 BANG 的 1M 查询结果。",
+        "图 `QPS_RECALL_5METHODS.png` 汇总 Ours、CAGRA、GGNN、GANNS 和 BANG 的 1M 查询结果。T2I/LAION 的 GANNS 使用本轮扩大搜索预算后的实测结果，SIFT 保留原正式结果。",
         "每个子图按 batch=1000/10000 展示；横轴为 `recall@10`，纵轴为 QPS，刻度统一为 k。",
         "图中只保留各方法已测点的 Pareto 前沿，不补画 faint raw points，也不把失败点当作零 QPS。",
         "",

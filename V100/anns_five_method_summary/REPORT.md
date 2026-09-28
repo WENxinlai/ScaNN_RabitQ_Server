@@ -1,6 +1,6 @@
 # 五方法 QPS–Recall 汇总
 
-图 `QPS_RECALL_5METHODS.png` 汇总 Ours、CAGRA、GGNN、GANNS 和 BANG 的 1M 查询结果。
+图 `QPS_RECALL_5METHODS.png` 汇总 Ours、CAGRA、GGNN、GANNS 和 BANG 的 1M 查询结果。T2I/LAION 的 GANNS 使用本轮扩大搜索预算后的实测结果，SIFT 保留原正式结果。
 每个子图按 batch=1000/10000 展示；横轴为 `recall@10`，纵轴为 QPS，刻度统一为 k。
 图中只保留各方法已测点的 Pareto 前沿，不补画 faint raw points，也不把失败点当作零 QPS。
 
