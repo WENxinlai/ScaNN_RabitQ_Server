@@ -31,6 +31,7 @@ class GannsNSW:
         self.lib.ganns_destroy.argtypes=[C.c_void_p]
         self.lib.ganns_destroy.restype=None
         self.lib.ganns_build.argtypes=[C.c_void_p]
+        self.lib.ganns_build_params.argtypes=[C.c_void_p,C.c_int,C.c_int]
         self.lib.ganns_release_graph.argtypes=[C.c_void_p]
         self.lib.ganns_graph_download.argtypes=[C.c_void_p,C.c_void_p]
         self.lib.ganns_original.argtypes=[C.c_void_p]*4+[C.c_int]*5
@@ -48,9 +49,16 @@ class GannsNSW:
 
     def sync(self): self.check(self.lib.ganns_sync())
 
-    def build(self): self.check(self.lib.ganns_build(self.handle))
+    def build(self, d_min=16, m_build=64):
+        if (d_min, m_build) == (16, 64):
+            self.check(self.lib.ganns_build(self.handle))
+        else:
+            self.check(self.lib.ganns_build_params(self.handle, d_min, m_build))
+            self.bits = int(np.log2(d_min)) + 1
 
-    def release_graph(self): self.check(self.lib.ganns_release_graph(self.handle))
+    def release_graph(self):
+        self.check(self.lib.ganns_release_graph(self.handle))
+        self.bits = 5
 
     def graph(self):
         out=np.empty((len(self.x),1<<self.bits),dtype=np.int32)

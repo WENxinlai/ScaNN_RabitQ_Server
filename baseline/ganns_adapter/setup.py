@@ -12,7 +12,7 @@ COMMIT = '855e2cad3390acfd9c8308cb020ed5dbe69aec35'
 CACHE = ROOT / '.cache/ganns'
 
 def prepared_headers(src, out):
-    """Memory-ownership adapters only; upstream kernels remain byte-identical."""
+    """Prepare ownership adapters and bounded-sentinel search guard."""
     inc=out/'include'; inc.mkdir(exist_ok=True)
     for p in (src/'src').glob('*.h'): shutil.copyfile(p,inc/p.name)
     def edit(name, old, new):
@@ -23,6 +23,28 @@ def prepared_headers(src, out):
     edit('nsw.h','cudaMallocHost(&graph_, sizeof(int) * (n_ << s_bits_));','graph_ = nullptr; // LocalGraphMerge returns a device graph')
     # Release the small pinned CPU local graph after its last use (upstream leaks it).
     edit('nsw.h','\n    }\n\n    void update(int v, int u, float d)', '\n        cudaFreeHost(h_local_nbr);\n    }\n\n    void update(int v, int u, float d)')
+    # Empty adjacency slots use the sentinel node id n.  The upstream SearchK
+    # assumes a fully populated graph; guard the expanded higher-degree NSW
+    # path before dereferencing a sentinel neighbor.
+    p=inc/'kernels.h'; s=p.read_text()
+    old_search='''        if (lane_id == 0) {
+            s_f[f_f] = 0;
+        }
+
+        nbr_id = s_nbr[f_f].nbr;
+        int* nbr_nbr = g + (nbr_id << s_bits);'''
+    new_search='''        // Bound the frontier index before either shared-memory access.
+        if (f_f < 0 || f_f >= M + (1 << s_bits)) { g_f = 0; break; }
+        if (lane_id == 0) {
+            s_f[f_f] = 0;
+        }
+
+        nbr_id = s_nbr[f_f].nbr;
+        if (nbr_id >= n_d) { g_f = 0; break; }
+        int* nbr_nbr = g + (nbr_id << s_bits);'''
+    if s.count(old_search) != 1:
+        raise RuntimeError('SearchK sentinel anchor changed')
+    p.write_text(s.replace(old_search, new_search))
     p=inc/'nsw_op.h'; s=p.read_text(); build,search=s.split('\tstatic void Search(',1)
     pairs=[('d_d = copy_to_device<float>(h_d, n_d * d);','d_d = h_d; // already on GPU before build timer'),
            ('cudaMemcpy(h_g, d_g, (n_d << s_bits) * sizeof(int), cudaMemcpyDeviceToHost);','h_g = d_g; // retain completed GPU graph'),
@@ -51,7 +73,7 @@ def build(dim):
               '-DUSE_DIST_L2_', f'-DPLACE_HOLDER_DIM={dim}', '-I'+str(src/'src')]
     shim = Path(__file__).with_name('resident.cu')
     commands = [common+[str(src/'src/main.cu'), '-o',str(out/'GANNS')],
-                common[:-1]+['-I'+str(inc),'--shared','-Xcompiler','-fPIC',str(shim),'-o',str(out/'resident.so')]]
+                common[:-1]+['-I'+str(inc),'-I'+str(src/'src'),'--shared','-Xcompiler','-fPIC',str(shim),'-o',str(out/'resident.so')]]
     for cmd in commands:
         subprocess.run(cmd, check=True)
     metadata = dict(commit=actual, dim=dim, metric='L2 on FP32 normalized vectors',

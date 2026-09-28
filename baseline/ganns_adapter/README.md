@@ -44,3 +44,7 @@ CUDA_VISIBLE_DEVICES=0 LD_LIBRARY_PATH=/home/lwx/.conda/envs/TCR/lib OPENBLAS_NU
 正式入口：`python baseline/ganns_adapter/run_suite.py --gpu 0`（TCR环境）；使用EAGER模块加载，构建计时前完成库加载与初始数据上传，三个数据集顺序执行并每5秒监控GPU负载。已有结果禁止覆盖。
 
 9次完整构建、180个参数点已完成，完整记录及图见`V100/anns_ganns/REPORT.md`。GANNS完整build均值SIFT/T2I/LAION为2.941/5.847/13.520秒；两个batch合计最高Recall为0.98455/0.92275/0.86499。三次图hash逐数据集一致，数据hash/预算/ID/QPS算术与GPU监控检查通过。当前NSW固定设置构建快，高Recall覆盖不足；不将这次结果表述为GANNS最佳配置。尚未扩展预算。
+
+## 两阶段百万复测（2026-09-28）
+
+`benchmark_expanded.py` 在原 `d_min=16,d_max=32,M_build=64` 图上扩展 `M/e` 搜索预算；`benchmark_build_quality.py` 构建 `d_min=32,d_max=64,M_build=128` 的高质量LAION图；`resume_build_quality.py` 从已完成的高质量图继续查询扫描，避免重复建图。结果和PNG图表位于 `V100/anns_ganns_expanded/REPORT.md`。高质量图的有效搜索预算从 `M=64` 开始，因为上游SearchK要求 `M` 不低于图度数；`M=32`会触发共享内存越界，不能作为有效测量点。

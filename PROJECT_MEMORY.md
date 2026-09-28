@@ -392,3 +392,11 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 同一索引使用 `max(512,L+120,2L)` 扫描 L=8/12/16/24/32/48/64/80/96/128/160/192/224/256/320/384/448/512，batch=1000/10000，共36个有效点、0失败；Recall范围分别为 .74860–.99980、.75818–.99958，已完整覆盖 0.85–0.99。L=1/2/4 的探测会产生重复 top-10 ID，原始失败保留在 `RESULT.json`，不纳入有效曲线；可复现 runner 的最低 L 固定为8。
 - SIFT 完整结果为 `V100/anns_bang_complete/SIFT_pq100_Lbuild200_R64/SIFT_COMPLETE.json`，报告为同目录 `REPORT.md`。目标点最快 QPS：batch=1000 在 Recall≥.85/.90/.95/.97/.99 分别为 186.35k/158.82k/126.54k/107.91k/81.34k；batch=10000 分别为 237.22k/237.22k/162.65k/162.65k/102.77k（实际 Recall 与 L 保留在 JSON）。
 - `draw/draw_five_method_summary.py` 已将 BANG 的 SIFT 曲线切换到该单索引完整结果，LAION 曲线切换到 `V100/anns_bang_high_quality/LAION_pq256_Lbuild200_R64/RESULT.json`；图例仍只显示 `BANG`，汇总图已重新生成 `V100/anns_five_method_summary/QPS_RECALL_5METHODS.png`。T2I 继续使用既有单索引完整结果。
+
+## 14.2 GANNS 搜索预算与建图质量两阶段复测（2026-09-28）
+
+- 用户确认两阶段方案：先固定原 `d_min=16,d_max=32,M_build=64` 图并扩大搜索预算；若最高 Recall 仍低于 .95，再提高建图质量。正式口径沿用1M base、独立 query 前1000/10000、cosine 精确 GT、预热2次＋3组×3次同步计时，建图三次 fresh build。
+- 第一阶段结果位于 `V100/anns_ganns_expanded/T2I.json` 与 `LAION.json`，搜索扫描 `M=32/64/128/256/512`、`e<=M` 的1至512二次幂预算，共82点/数据集。T2I建图均值 **5.848±0.001s**，最高Recall **.95660/.95720**（batch=1000/10000）；LAION建图均值 **13.514±0.001s**，最高Recall **.90650/.90551**。相对既有正式网格的 .922/.865 上限明显提升，表明原低上限主要受搜索预算限制。
+- LAION因第一阶段最高Recall低于 .95，第二阶段使用 `d_min=32,d_max=64,M_build=128`，三次建图均值 **91.116±0.500s**，结果 `V100/anns_ganns_expanded/LAION_dmin32_Mbuild128.json`。同一高质量图扫描有效 `M=64/128/256/512`（高于图度数64；`M=32`会触发上游SearchK共享内存越界，失败记录保留），70个有效点。最高Recall **.95960/.95867**；说明LAION还受建图质量影响。该配置的最高Recall点QPS仅约 **3.34k/4.23k**，体现建图质量、搜索预算与查询速度的权衡。
+- 图表 `V100/anns_ganns_expanded/QPS_RECALL_EXPANDED.png` 与 `BUILD_TIME_EXPANDED.png` 仅绘制实测Pareto点、PNG格式；总报告为 `V100/anns_ganns_expanded/REPORT.md`。高质量图文件位于忽略目录 `V100/anns_ganns_expanded/index/`，不上传Git。
+- 两阶段结果支持“GANNS此前的Recall上限主要受搜索与建图参数限制”的判断，不能将原 .86–.92 上限归因于算法本身；本轮尚未达到 .99，继续提高质量或预算需另行确认。适配器的高阶图边界保护、V100动态共享内存设置及复现脚本位于 `baseline/ganns_adapter/`。
