@@ -400,3 +400,9 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - LAION因第一阶段最高Recall低于 .95，第二阶段使用 `d_min=32,d_max=64,M_build=128`，三次建图均值 **91.116±0.500s**，结果 `V100/anns_ganns_expanded/LAION_dmin32_Mbuild128.json`。同一高质量图扫描有效 `M=64/128/256/512`（高于图度数64；`M=32`会触发上游SearchK共享内存越界，失败记录保留），70个有效点。最高Recall **.95960/.95867**；说明LAION还受建图质量影响。该配置的最高Recall点QPS仅约 **3.34k/4.23k**，体现建图质量、搜索预算与查询速度的权衡。
 - 图表 `V100/anns_ganns_expanded/QPS_RECALL_EXPANDED.png` 与 `BUILD_TIME_EXPANDED.png` 仅绘制实测Pareto点、PNG格式；总报告为 `V100/anns_ganns_expanded/REPORT.md`。高质量图文件位于忽略目录 `V100/anns_ganns_expanded/index/`，不上传Git。
 - 两阶段结果支持“GANNS此前的Recall上限主要受搜索与建图参数限制”的判断，不能将原 .86–.92 上限归因于算法本身；本轮尚未达到 .99，继续提高质量或预算需另行确认。适配器的高阶图边界保护、V100动态共享内存设置及复现脚本位于 `baseline/ganns_adapter/`。
+
+
+### 15.9 五方法论文风格图（2026-09-28）
+
+- 用户指出五方法汇总图中部分曲线重叠，不利于比较。保留原 `QPS_RECALL_5METHODS.png`，新增 `QPS_RECALL_5METHODS_PUBLICATION.png`：纵轴使用对数尺度，五种方法使用独立颜色、marker和线型，图例置于图顶端；仍只绘制实测Pareto点，不补造未测数据。
+- 绘图脚本为 `draw/draw_five_method_publication.py`，数据来源哈希记录在 `PUBLICATION_SOURCES.json`。
