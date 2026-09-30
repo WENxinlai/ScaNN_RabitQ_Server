@@ -1,8 +1,10 @@
 # GPU ANNS 项目记忆
 
-更新日期：2026-09-21。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
+更新日期：2026-09-30。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
 
-**当前工作优先级（2026-09-21）：** 建索引优化第二阶段LAION 1M增量更新评测已完成：完整构建32.208s，较同场旧batched42.548s减少24.3%，仍慢于历史CAGRA24.936s。查询曲线总体接近，有小幅Recall和吞吐回退；默认仍为reference。详情见 [优化计划](baseline/INDEX_BUILD_OPTIMIZATION_PLAN.md) 第10.3节。第一阶段三数据集结果保留在第9节；NeMo状态保留在本文第12节。
+**当前任务（2026-09-30）：** 完成三个数据集的跨库静态阈值去重，见第12.1节；NeMo环境与适配边界以该节为准。
+
+**此前建索引进度（2026-09-21）：** 建索引优化第二阶段LAION 1M增量更新评测已完成：完整构建32.208s，较同场旧batched42.548s减少24.3%，仍慢于历史CAGRA24.936s。查询曲线总体接近，有小幅Recall和吞吐回退；默认仍为reference。详情见 [优化计划](baseline/INDEX_BUILD_OPTIMIZATION_PLAN.md) 第10.3节。第一阶段三数据集结果保留在第9节；NeMo状态保留在本文第12节。
 
 **产物约定（2026-09-14）：** 后续图片仅生成PNG，不再生成PDF副本；已有历史图片/PDF保留。本轮新增 `V100/anns_confirmed/QPS_RECALL_CLEAN.png`：横轴 `recall@10`、纵轴 `QPS`、图例 `Ours`，不显示faint raw points，仅保留原有实测Pareto曲线及其标记。原 `QPS_RECALL.png` 保持不变。使用 `draw/draw_anns_confirmed.py --qps-only` 可仅生成新版图；数据、运行选择与前沿筛选规则均沿用原版，本次未重跑性能评测。
 
@@ -266,6 +268,31 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 已建立隔离路径 `/home/lwx/.venvs/nemo_curator` 并尝试安装 `nemo-curator[deduplication_cuda12]`；官方依赖解析到 Python 3.11、RAPIDS 25.10 和 PyTorch 2.14，安装在构建依赖阶段中断，环境尚未可用。没有修改 TCR 或 cuVS 环境。
 - 2026-09-15 在空闲物理 GPU1 上完成脚本 smoke test：SIFT 前 2,000 条、cached clusters、batch 256、GPU V100，耗时 1.078s；阈值 0.90/0.95 分别删除 424/288 条。该结果仅验证路径和规则，不代表 1M 正式性能。
 - 2026-09-15 完成 SIFT/T2I 1M 缓存回放：SIFT pairwise 3.110s，阈值 .90/.95/.98 删除 643188/287101/119505；T2I pairwise 3.022s，删除 86506/10430/925。结果与 PNG 图在 `V100/semantic_dedup/`。这仍是共同规则参考实现，不是 Ours-vs-NeMo 原生端到端结果；Ours 的 rank-aware 近似候选和 NeMo 原生依赖安装仍待完成。
+
+### 12.1 跨数据集静态去重：实现纠正与正式测量（2026-09-30）
+
+- 用户当前授权：T2I/LAION/SIFT 各 1M base + 原独立 query 前 10K，base 全部保留，只检测并删除 query→base 阈值匹配；暂不考虑增量去重。已有 embedding 跳过模型推理。协议 `baseline/nemo_adapter/PROTOCOL.md`。
+- 隔离环境 `.venvs/nemo_curator` 已修复并跑通本任务需要的原生 KMeans setup、IdentifyDuplicatesStage、TextDuplicatesRemovalStage。NeMo package 1.3.0 / torch2.6.0+cu124 / RAPIDS25.10；启动器 `baseline/nemo_adapter/run.sh` 复用 TCR CUDA 库。文本 embedding/vLLM 和完整 Ray 多 actor 管线未验收，不能概括成所有可选功能安装成功。
+- baseline 明确命名 **NeMo cross-dataset adapter**：原生 stage 创建 cuML KMeans，适配为 base-only 单进程 fit/query predict；query 所属单簇的 cross-only GEMM 为本项目实现，双方均调用原生识别与过滤阶段。结果不代表原封不动的官方 self-dedup 工作流。
+- 审计发现早期 `V100/semantic_dedup_nemo/formal/` 的 SIFT fvecs 读取错误、量化分数未经精确验证、旧NeMo只调用cuML、无完整过滤写出。旧结果保留但停用于结论。新读取器以既有 ANNS 归一化数组 SHA256 校验；双方候选均用 FP32 原向量评分，GT 是全库精确 cosine top1。
+- T2I 既有 top1 ID 与重算精确 cosine GT 全部一致，无需仅因 GT 重跑；本轮重测目的是修正验证和 E2E。LAION 与历史 GT 的24个不同ID对应逐元素完全相同的原始embedding，已检查全部阈值决策相同，见 `LAION_GT_TIE_AUDIT.json`。
+- Ours 固定 batched+fused、K=2000、全簇top_c=2000、100候选精确验证；NeMo 单簇。当前是质量/时间配置点比较，不能直接计算等召回加速比。每方法每数据集三次 fresh 构建，物理 GPU1 严格串行；E2E 包含读取、归一化、传输、构建、搜索验证、分数写出、过滤和保留query embedding写出，排除GT/JIT/import/事后审计。
+- 用户补充授权LAION阈值 .30/.40/.50/.60，仅作匹配诊断，同时保留 .90/.95/.98/.99。无正例时Recall/F1记N/A，不解读为100%质量。跨模态阈值匹配和SIFT向量去重均不等于人工确认语义重复。
+- 正式评测已全部完成：6组×3次=18次运行。结果目录 `V100/semantic_dedup_nemo/validated_20260930/final_run/`，报告 `REPORT.md`，图 `E2E_TIME.png` / `DETECTION_RECALL.png`；全部阈值 `SUMMARY.csv`、两方法删除集合比较 `CONSISTENCY.csv`。原始每query分数/witness保存CSV；保留embedding仅放忽略缓存。已有未提交索引内核按SHA256记录，不随本任务隐式提交。
+
+**三数据集当前配置结果（三次均值±样本标准差，秒）：**
+
+| 数据集/阈值 | Ours E2E | NeMo adapter E2E | GT正例数 | Ours检测Recall | NeMo检测Recall / 删除集合Jaccard |
+|---|---:|---:|---:|---:|---:|
+| LAION/.40 | 57.405±0.253 | 39.212±0.677 | 428 | 1.00000 | .06698 |
+| T2I/.60 | 31.133±5.112 | 16.805±0.294 | 164 | 1.00000 | .57927 |
+| SIFT/.95 | 34.754±0.755 | 10.008±0.115 | 2685 | 1.00000 | .77256 |
+
+- 全部已测阈值上，Ours每次去重决策均与GT一致；双方均无误删。NeMo在跨模态单簇配置漏检明显，LAION/.30 Recall=.09908、T2I/.50=.67002；SIFT/.85=.97086。该结论限于当前向量阈值和所测配置，不能概括为人工语义准确率或NeMo方法上限。
+- Ours当前全簇配置E2E更慢，尚不能宣称端到端加速。进一步比较需在相近检测Recall下扫描预算（先确认范围）。本轮环境和batched路径不能直接替换此前TCR环境的ANN建索引对照表。
+- LAION tau≥.50 与 T2I tau≥.80 全部无GT正例，Recall/F1记N/A。T2I/.70只有1个正例，不能据该点说明广泛高准确性。
+- 独立正确性检查已通过，包括NeMo聚类路由对齐最近中心、簇内分块GEMM对齐masked dense oracle；120组保存的阈值输出ID/embedding逐元素核对通过，18万query分数指标复算通过。见 `CONTRACT_TEST.log` 和 `OUTPUT_AUDIT.json`。
+- GPU1顺序运行且启动前空闲；无完整竞争进程监控，其他GPU有任务，主机I/O/CPU未隔离。T2I Ours三次E2E波动较大（36.905/29.317/27.177s），保留均值/标准差和原始记录，不只报最快值。
 
 ## 13. 建索引性能优化计划与实施（2026-09-19）
 

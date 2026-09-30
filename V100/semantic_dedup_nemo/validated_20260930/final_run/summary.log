@@ -1,0 +1,18 @@
+# 跨数据集静态阈值去重：验证版结果
+
+1M base + 10K独立query；单张V100物理GPU1；每方法每数据集3次fresh构建。正式数据均通过既有ANNS归一化数组hash校验。
+
+**NeMo cross-dataset adapter** 实际调用安装版原生KMeans配置、IdentifyDuplicatesStage与TextDuplicatesRemovalStage；query→base簇内GEMM与单进程调度为跨库适配。未测未经修改的Ray原生self-dedup工作流。
+
+**旧formal目录的初稿结果已退役。** SIFT读取器错误已修复；Ours现用FP32原向量精确验证候选；增加了删除ID、保留ID/embedding写出及共同E2E计时。
+
+## 主要时间与质量（均值）
+
+| 数据集/阈值 | 方法 | 构建s | 搜索+验证s | E2E s ± std | GT正例 | Precision | Recall |
+|---|---|---:|---:|---:|---:|---:|---:|
+| LAION/0.4 | Ours | 49.167 | 3.631 | 57.405 ± 0.253 | 428 | 1.00000 | 1.00000 |
+| LAION/0.4 | NeMo cross-dataset adapter | 34.526 | 0.104 | 39.212 ± 0.677 | 428 | 1.00000 | 0.06698 |
+| T2I/0.6 | Ours | 26.662 | 2.755 | 31.133 ± 5.112 | 164 | 1.00000 | 1.00000 |
+| T2I/0.6 | NeMo cross-dataset adapter | 15.167 | 0.404 | 16.805 ± 0.294 | 164 | 1.00000 | 0.57927 |
+| SIFT/0.95 | Ours | 30.901 | 3.044 | 34.754 ± 0.755 | 2685 | 1.00000 | 1.00000 |
+| SIFT/0.95 | NeMo cross-dataset adapter | 8.633 | 0.468 | 10.008 ± 0.115 | 2685 | 1.00000 | 0.77256 |
