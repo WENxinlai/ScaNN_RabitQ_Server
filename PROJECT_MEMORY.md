@@ -1,8 +1,8 @@
 # GPU ANNS 项目记忆
 
-更新日期：2026-10-02。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
+更新日期：2026-10-08。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
 
-**当前任务（2026-09-30）：** 完成三个数据集的跨库静态阈值去重，见第12.1节；NeMo环境与适配边界以该节为准。
+**当前任务（2026-10-08）：** 分析ANNS查询加速，目标是在保持QPS–Recall质量的前提下缩小/反超CAGRA；本轮仅完成计划与历史数据核对，见第16节。此前三个数据集跨库静态阈值去重的结果、NeMo环境与适配边界见第12.1节。
 
 **此前建索引进度（2026-09-21）：** 建索引优化第二阶段LAION 1M增量更新评测已完成：完整构建32.208s，较同场旧batched42.548s减少24.3%，仍慢于历史CAGRA24.936s。查询曲线总体接近，有小幅Recall和吞吐回退；默认仍为reference。详情见 [优化计划](baseline/INDEX_BUILD_OPTIMIZATION_PLAN.md) 第10.3节。第一阶段三数据集结果保留在第9节；NeMo状态保留在本文第12节。
 
@@ -442,3 +442,14 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 
 - 用户指出五方法汇总图中部分曲线重叠，不利于比较。保留原 `QPS_RECALL_5METHODS.png`，新增 `QPS_RECALL_5METHODS_PUBLICATION.png`：纵轴使用对数尺度，五种方法使用独立颜色、marker和线型，图例置于图顶端；仍只绘制实测Pareto点，不补造未测数据。
 - 绘图脚本为 `draw/draw_five_method_publication.py`，数据来源哈希记录在 `PUBLICATION_SOURCES.json`。
+
+
+## 16. 查询性能优化分析与计划（2026-10-08）
+
+- 用户要求分析 `integration_copy.py` 和本地CAGRA源码，制定查询优化计划。计划为 `baseline/QUERY_OPTIMIZATION_PLAN.md`；尚未修改查询实现或运行新性能测试。下一阶段profile/执行参数协议待确认。
+- 本地CAGRA源码存在于 `cuvs_rabitq/cpp/src/neighbors/detail/cagra/`，HEAD `52793fc83b61d52e44922b45d0e7a764ca24c657`，有已有修改；历史运行版本为 `cuvs_env` 的cuVS26.02.000，二者不能直接视为同一构建来源。
+- Publication图的Ours来源是 `20260922` 三数据集 `cuda_cached_fused`；当前查询源码SHA256与三份日志相同。CPU历史分析脚本 `baseline/analyze_query_gap.py` 核验publication源文件哈希、两方法base/query哈希和QPS算术；输出 `V100/query_optimization_analysis/20261008/HISTORICAL_GAPS.json`，共30个门槛比较，无插值或新GPU测量。
+- Recall≥.95最快实测点的CAGRA/Ours QPS倍率：SIFT B1000/B10000为3.56/2.22；T2I为1.55/0.50；LAION为2.94/2.85。双方实际Recall不完全一致，尤其T2I B10000为.95030/.95803；这些是历史预算门槛比较，不能称作精确等Recall的同场结果。Ours当前六条曲线均未提供≥.99点。
+- 代码确定的机会：每batch对1M assignments重新bincount和ID转int32；query–cluster任务使用通用sort及多次打包；一个128线程block负责一个簇、串行处理该簇多个64query tile；D512共享内存84KiB/block；局部top-10为每query线程串行插入，再做全局topk。各项真实时间占比尚未profile。
+- 优先级：P0分解profile；P1缓存索引静态元数据和工作区；P2簇×query tile并行及维度分块降低共享内存；P3任务分组/局部选择/最终合并优化；P4同卡完整回归和CAGRA复测。保持候选、评分和原搜索预算；新增静态准备成本计入build/load，query相关准备必须计查询。不能承诺全部场景超过CAGRA。
+- 计时核对：原manual benchmark以“单独测量cast/pad/rotation + pipeline测量”相加得到主QPS；后续须保留该历史口径并另外用连续端到端调用校验。此轮五方法图是独立query ANNS，不等于已测全量self-join成本。

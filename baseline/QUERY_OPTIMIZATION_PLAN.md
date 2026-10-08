@@ -1,0 +1,162 @@
+# GPU 查询优化计划：保持召回质量，缩小与 CAGRA 的吞吐差距
+
+日期：2026-10-08。状态：**完成源码分析与历史数据核对，尚未实现或启动新性能评测**。
+
+## 1. 结论与适用范围
+
+有明确的工程优化空间，值得推进；目前不能保证在三个数据集、所有 Recall 区间超过 CAGRA。优先顺序为：**消除重复预处理 → 改善搜索并发及负载分配 → 优化局部选择与全局合并**。先保持索引、候选簇与量化评分不变，逐项验证收益。
+
+当前五方法图采用 **1M base + 独立 query 前1000/10000条的 cosine ANNS**。它可支持跨表 kNN join 的查询性能研究，但没有直接测量全量 self-join 的输出和端到端成本。此次沿用该已建立的研究口径。
+
+对数纵轴压缩了视觉距离，应按相同质量门槛的实际 QPS 比较。下表来自当前 publication 图的原始文件，规则为“在所有 Recall≥0.95 的有效实测点中，选择最快点”，**无插值，实际 Recall 仍有差异**。
+
+| 数据集 | batch | Ours QPS | Ours 实际 Recall | CAGRA QPS | CAGRA 实际 Recall | CAGRA/Ours |
+|---|---:|---:|---:|---:|---:|---:|
+| SIFT | 1000 | 251.6k | .95770 | 895.0k | .96360 | 3.56× |
+| SIFT | 10000 | 548.3k | .95076 | 1217.1k | .95702 | 2.22× |
+| T2I | 1000 | 140.7k | .95390 | 217.6k | .95060 | 1.55× |
+| T2I | 10000 | 270.2k | .95030 | 134.8k | .95803 | 0.50× |
+| LAION | 1000 | 31.6k | .95210 | 92.9k | .95220 | 2.94× |
+| LAION | 10000 | 37.7k | .95010 | 107.5k | .95012 | 2.85× |
+
+T2I 大 batch 已有竞争力；LAION 需要接近3倍的整条查询加速，SIFT 小 batch 的目标更难。T2I 两方法在 .95 附近的采样疏密不同，0.50×是当前已测预算的门槛比较，不能称为精确相同 Recall 下的2倍优势。
+
+当前 Ours 六条历史曲线均未提供 Recall≥.99 的点，不能声称已在 .99 区间胜过 CAGRA，也不能把最后一个点外推到 .99。固定候选集合的工程优化通常不提高召回上限；高召回能力需要另外诊断覆盖与量化排序误差。
+
+### 证据和可复现性
+
+- 图：`V100/anns_five_method_summary/QPS_RECALL_5METHODS_PUBLICATION.png`。
+- 绘图来源：`draw/draw_five_method_publication.py`、`V100/anns_five_method_summary/PUBLICATION_SOURCES.json`。
+- Ours：`V100/index_build_optimization/20260922/{SIFT,T2I,LAION}.json` 中 `methods.cuda_cached_fused.measurements`。这是建索引加速后的数据，查询仍用原 kernel。
+- CAGRA：SIFT/T2I 的 `V100/anns_confirmed/{dataset}/cagra_repeat.json`；LAION 的 `V100/anns_confirmed/LAION/run_20260914_recovery/cagra.json`。
+- 本轮只读重算脚本：`python3 baseline/analyze_query_gap.py`。输出 `V100/query_optimization_analysis/20261008/HISTORICAL_GAPS.json`，包含 .85/.90/.95/.98/.99 五个门槛、实际 Recall、参数、原始计时组与文件哈希；缺失门槛记录 null。
+- 已核对以上六个输入与 publication manifest 的 SHA256 一致，两方法 base/query 哈希一致；当前 `integration_copy.py` 哈希与三个 Ours 日志一致：`7a18ab71f9bdea6c2d7b745bc9a29ae5501f319c7e5bd4282e668b0a22a9408e`。
+- 两方法来自不同日期的历史实验，上表用于设定优化目标。最终“超过 CAGRA”的判断需同卡、同场重测。
+
+## 2. 本地 CAGRA 源码存在，可以直接参考
+
+本地路径：`/home/lwx/cuvs_rabitq/`，Git HEAD `52793fc83b61d52e44922b45d0e7a764ca24c657`。该副本存在已有修改，包括 `detail/cagra/utils.hpp`；此次未修改它。历史 CAGRA 实际运行于 `cuvs_env` 中 **cuVS 26.02.000**，不能未经构建来源核验就把本地 HEAD 当成当时二进制的精确源码版本。
+
+| 本地参考位置 | 已核对的机制 | 对我们的启发 |
+|---|---|---|
+| `cpp/src/neighbors/detail/cagra/search_plan.cuh:110` | AUTO 按候选池大小、query数量选择 single/multi CTA | 调度应适应工作量，避免固定一种线程块组织 |
+| `cpp/src/neighbors/detail/cagra/search_single_cta.cuh:103` | 根据候选数、共享内存、batch调整block；候选较多时采用radix选择 | 联合优化共享内存、线程数和选择算法 |
+| `cpp/src/neighbors/detail/cagra/search_single_cta_kernel-inl.cuh:104` | warp bitonic sort/merge，寄存器与共享内存分层协作 | 候选选择和合并可多线程协作，避免每个query串行插入全部候选 |
+| `cpp/src/neighbors/detail/cagra/compute_distance_standard.hpp:48` | 距离计算描述符按team与维度匹配 | 为维度/工作负载提供少量专用kernel |
+| `cpp/src/neighbors/detail/cagra/search_plan.cuh:26` | workspace资源、stream感知分配及相同size下避免重分配 | 明确索引/工作区生命周期，避免重复准备 |
+
+上述机制是源码事实；其在本项目中的收益尚未测量。CAGRA 通过图遍历选择候选，我们会扫描选中簇内的向量，二者实际距离计算次数可能不同。不能仅复制 CAGRA 的线程数或 top-k 就预期获得相同 QPS；不把其图遍历直接替换成我们的默认检索算法。
+
+## 3. 当前查询流程和具体优化机会
+
+`integration_copy.py` 的主要路径：
+
+query 转半精度/补齐/旋转 → 与2000中心计算得分并选 top_c → 按簇整理 query任务 → 量化向量扫描、每簇top-10 → 所有候选簇合并出最终top-10。
+
+### 3.1 每个 batch 重算索引静态信息：优先消除
+
+`optimized_search:337` 每次执行：
+
+- 对1M `primary_assignments` 做 `bincount`，生成 counts 与 offsets；固定索引下这些值不变。
+- `original_indices_reordered.int()` 对1M重排ID重新转型；当前 `OursBackend.build` 保存的是 int64 排序结果。
+- 多次分配任务张量与输出缓冲区；大共享内存设置也发生于 launch 路径。
+
+**改法：** 增加 `QueryIndexContext`，构建或加载时缓存 counts、int32 offsets、int32 original IDs、维度与kernel配置；每个执行上下文维护可复用workspace。静态准备成本计入 build/load，峰值内存单独报告。每次请求需要的清零、任务重建仍计查询时间。索引更新后显式失效缓存，禁止用重复query输入缓存答案。
+
+原候选、分数和浮点运算不变，这项适合首先验证。静态开销对小 batch 影响可能更大；具体占比需要profile。
+
+### 3.2 全局排序与任务打包
+
+`optimized_search:345–365` 展开 batch×top_c 个 query–cluster 对，使用通用 `torch.sort` 分组；构造两个 int64 arange/repeat 张量，再 gather、转 int32，最后 `unique_consecutive` 得到动态数量的任务。
+
+**改法：** 先保留排序路径作为reference，再实现针对2000簇的 GPU histogram → prefix sum → scatter。由原 flat slot 推导 query ID、cluster rank，避免重复长张量；固定长度簇描述表允许跳过空任务。热点簇原子竞争必须测量，必要时分块局部计数后归并。`unique_consecutive` 是否引起host等待由trace确认。
+
+簇内query顺序可以变化，但必须保留原query/rank对应的唯一输出槽。不能少扫描候选簇、丢失任务或重复写入。排序替换不预设一定更快，作为独立开关消融。
+
+### 3.3 LAION 的共享内存和并发限制：重点kernel方向
+
+`kernel_fused_topk:81` 一个block负责一个活跃簇；簇内所有query按64条一组顺序循环，向量按16条一组循环。每个block固定128线程。
+
+`launch_fused:274` 的共享内存需求为 `(16D+64D)×2 + 64×16×4 = 160D+4096` 字节：
+
+| 补齐维度D | 共享内存/block | 仅按96KiB共享内存计算的block/SM上限 |
+|---:|---:|---:|
+| 128 | 24KiB | 4 |
+| 256 | 44KiB | 2 |
+| 512 | 84KiB | 1 |
+
+LAION D=512 时最多一个这样的block驻留一个SM，即4个warp；Volta上限为64个warp/SM，共享内存约束下理论上限为6.25%。实际占用率还受寄存器、尾部工作量等因素影响。**这证明存在资源约束，不证明它已是最大耗时来源，也不意味着占用率提高几倍就加速几倍。** 硬件依据：[NVIDIA Volta Tuning Guide](https://docs.nvidia.com/cuda/volta-tuning-guide/index.html#occupancy)。
+
+**两条分开实施、再组合的改法：**
+
+1. 把task拆成“簇 × query tile”，热门簇的多个query tile交由不同block执行，降低长尾；一个query在同一簇仍扫描全部向量。先不拆向量维，避免引入额外归并。任务表准备成本计入查询。此改法改善负载分配，但单独使用不会降低84KiB/block。
+2. 对D分块搬入shared，尝试64/128维tile，保持原有每16维的WMMA累加顺序；或测试16/32 query小tile。降低共享内存占用，保留现有64query/full-D版本用于对照。分块会增加同步、重载和可能的bank冲突，须同时看HBM流量、Tensor Core利用率、等待与端到端时间。优先优化LAION，不能强行让SIFT使用同一tile。
+
+只用V100支持的WMMA与同步机制；不依赖Ampere及更新GPU的异步拷贝指令或TF32/FP8路径。
+
+### 3.4 局部 top-k 与最终 merge
+
+`kernel_fused_topk:125–148` 每批16个向量之后，由最多64个线程分别对一个query做串行插入排序，另64个线程在该阶段没有选择工作；每个候选可能移动长度10的数组。`search_with_precomputed_inputs:575` 再对每条query的 top_c×10 个结果调用通用 `torch.topk` 和 gather。
+
+**改法：**
+
+- 局部选择测试warp协作的top-10/bitonic merge，先与小K串行插入比较，不预设复杂选择必然有利；关注寄存器spill和同步开销。
+- 各簇已产生有序top-10，可做分层的精确top-10合并；避免再次处理无关的全部候选排序信息，融合最终ID输出。分层归并应保持同一评分下的最终top-10，明确同分处理。
+- 全部输出槽有写入保证后才考虑去掉 `torch.full` 初始化；空簇、簇小于10以及尾tile仍需正确填哨兵。
+- batch10000/top_c512时，仅中间score+ID已是约409.6MB，尚不含任务缓冲；降低读写是值得测量的方向，不能靠不输出必要候选获得虚假加速。
+
+### 3.5 小算子融合与后续可选项
+
+- 合并类型转换、bias、任务准备中的简单操作；coarse GEMM和rotation当前由库执行，先测占比，不从重写GEMM起步。
+- 当前CUDA launch未显式传入PyTorch current stream（`launch_fused:279`）；引入workspace或图捕获前加入device guard、正确current stream和生命周期管理，并测试非默认stream。现有默认stream结果不能因此直接判为错误。
+- CUDA Graph只在动态输出形状与workspace问题解决后评估。图捕获/准备成本另报，输入更新计时；若CPU发射耗时很小则停止此方向。
+- `full_pipeline_search` 中 return 后的旧代码不可达，清理可提高可维护性，不能当作运行时加速。
+- 当前Recall@10走融合top-k分支。`max_hits.item()`和全量dense候选输出属于较大K的另一分支，不把它们误判为这次ANNS的瓶颈。
+
+## 4. 分阶段实施和决策条件
+
+| 阶段 | 工作与预计文件 | 完成条件 |
+|---|---|---|
+| P0 | 新增 `baseline/profile_query_pipeline.py`，保留未插桩reference；分解请求延迟、kernel、任务大小和资源 | 得到每数据集/两个batch的真实耗时占比，确定P1/P2/P3先后 |
+| P1 | 新增 `baseline/query_kernels/` 与context接口；`integration_copy.py` 增加可选backend；调整OursBackend准备静态元数据 | 固定索引、相同候选下正确，记录新增准备成本；查询出现可重复收益 |
+| P2 | 拆query任务与D分块CUDA kernel，分别消融再组合；保留旧kernel | LAION整条查询改善；SIFT/T2I回归通过，必要时按维度分派 |
+| P3 | GPU任务分组、局部选择、最终merge按profile优先级落地 | 各开关有独立时间/质量对比；不只报告最快局部kernel |
+| P4 | 三数据集完整QPS–Recall、同场CAGRA复测，更新图表/报告/记忆 | 报告胜出/持平/落后区间与未覆盖区间，不概括成全域胜出 |
+
+每阶段独立commit；仅纳入本任务文件。当前目录有其他建索引优化的未提交修改，实施前记录其快照和依赖，不能顺手提交或覆盖。新查询context在原reference或已有cached+fused构建上均可使用；查询加速阶段固定同一份索引以隔离变量。
+
+**投入决策：** 若profile显示某环节仅占总时间10%，完全消除也最多带来1.11倍整体加速。LAION想达到2.9倍，至少要消除约66%的原请求时间；如果仅靠可优化部分达不到，不承诺超过CAGRA。再分析每query扫描向量数、簇内真邻居覆盖率和量化排序误差，决定是否另立算法改进任务。
+
+## 5. 下一阶段评测协议草案：执行前待用户确认
+
+### 5.1 数据、质量与工作负载
+
+- SIFT/T2I/LAION各1M base，原独立query前1000/10000；同一输入文件和现有cosine精确GT，k=10。先LAION，再SIFT/T2I回归。
+- 固定已有cached+fused索引参数：K=2000、T=.1、seed100、最多100轮、tol=1e-5、8-bit、128量化候选。同数据集reference/新query backend使用相同索引张量，不让重建差异混入查询回归。
+- 搜索预算严格重放各数据集 `20260922` 日志中的全部 `top_c`，不额外减少预算或扩大候选集合。P0选择达到Recall≥.90/.95/.98的最快旧版点作分解诊断；无满足点就明确缺失。
+- 小规模正确性用真实数据切片及确定性构造的空簇、簇大小<10、非整tile、同分、偏斜任务；仅验证实现，不用于性能结论。
+
+### 5.2 时间边界和执行参数
+
+- 单张空闲V100，同卡交替旧/新实现；记录GPU UUID、时钟、温度、显存、并发进程。预热2次、3组×3次同步墙钟计时，保留每组原始时间；出现回退或异常噪声后才追加交替复测。
+- 为历史可比，主QPS沿用 `benchmark_qps_recall_cuda_manual`：**单独测量query cast/pad/rotation均值，再加上coarse+bias+任务整理+kernel+最终top-k均值**。它是两段相加的请求成本。另测直接调用 `full_pipeline_search_from_raw_queries` 的连续端到端墙钟作为交叉验证，不能悄悄用不同计时方式替换主曲线。
+- 初始H2D、读取、归一化、GT、JIT、结果D2H不计入查询。所有query相关变换、工作区reset、GPU最终top-k计入；仅静态索引元数据可移入build/load。
+- 完整build单独三次fresh build，计入新增metadata/context和必要workspace准备；如果按batch/top_c延迟扩容，单列首次请求准备时间和常驻内存，不隐藏它。查询数据、搜索答案不能在计时外预处理或缓存。
+- P0插桩运行与性能运行分开：NVTX/torch profiler或Nsight观察GPU时间、host等待、kernel数、shared/register/occupancy、访存；不把profiling运行的QPS写入正式图。无profiling权限时先用CUDA events与编译器资源统计，不伪造硬件counter。
+- 新执行配置草案：query tile=16/32/64；D tile=64/128/full-D；线程数先保留128，按profile再测试64/256的合法实现；任务分组sort/histogram；selection旧插入/warp协作；merge原torch/分层。逐项筛选，避免全参数笛卡尔积；GT只用于质量验证，不按单条query的GT决定搜索预算。
+- CAGRA先复测历史 .90/.95/.98门槛所选参数；正式对比重放历史完整网格，保持历史build配置。若不重测，图例/报告必须明确CAGRA为历史数据。调整CAGRA预算另行确认。
+
+### 5.3 正确性与验收
+
+1. 结构性优化：同一输入、索引、top_c，核对任务集合、扫描向量集合、分数、局部/最终top-10；无越界ID、无重复ID。相同评分的边界同分单列，不能只凭Recall接近判断正确。
+2. 更改浮点顺序的kernel：记录误差分布、top-10集合差异和GT Recall差异；首轮保持FP16输入/FP32 WMMA累加、原scale/norm/bias格式。偏差逐层定位；不静默切换更低精度。
+3. 性能：同时报告固定top_c与相同Recall门槛的QPS。提议稳定回退超过3%时必须复核并修复/回退该分派；3%仅是复测触发线，不能把它当作已获准的性能损失。最终目标为可重复无回退，Recall不降低；若同分/舍入导致变化，展示具体幅度再由用户确认。
+4. 超过CAGRA：以同场、相同质量门槛且实际Recall接近的重复实测为证据；两者实际Recall分离过大时仅称门槛比较，不插值冒充实测。记录全部点，保持PNG和历史图不变。
+
+产物建议：`V100/query_optimization/<run_date>/` 下保存协议、源码/输入/索引指纹、trace、每组计时、正确性、显存、消融表和PNG。当前 `V100/query_optimization_analysis/20261008/` 仅是历史分析，不混入正式新测试。
+
+## 6. 暂不纳入等价工程优化的方向
+
+减少top_c、改变量化bit数/候选数、改变分区中心、query低精度量化、启发式提前终止、引入graph路由，会改变候选或评分，应另立实验。精确rerank可能改善量化排序误差，但无法找回未访问簇内的邻居，而且有访存/计算成本；若后续研究，需保持独立标记、计入全过程并先确认新口径。
+
+本轮完成的是证据整理和计划。最适合先实施的是P0分解测量和P1静态元数据缓存；随后由真实瓶颈决定优先推进LAION共享内存改造还是任务整理/选择。

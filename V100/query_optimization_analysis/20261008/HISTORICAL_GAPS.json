@@ -1,0 +1,1366 @@
+{
+  "kind": "historical_log_analysis_not_new_measurement",
+  "rule": "fastest valid measured point with recall_at_10 >= target; no interpolation",
+  "sources": {
+    "SIFT": {
+      "Ours": {
+        "path": "V100/index_build_optimization/20260922/SIFT.json",
+        "sha256": "26c35e5bf065e3bc87d5ac1e04524bba3baaa5e0ca91205ed4888aa00de70582"
+      },
+      "CAGRA": {
+        "path": "V100/anns_confirmed/SIFT/cagra_repeat.json",
+        "sha256": "4d3e20cb7eabed0650bf7fa8c7d62b8b72c52927b8df9fa87de539041015bc72"
+      }
+    },
+    "T2I": {
+      "Ours": {
+        "path": "V100/index_build_optimization/20260922/T2I.json",
+        "sha256": "f09394c9d8c9f7c20becea8d57738f3b1b526b96298d20976768b89a55bbd172"
+      },
+      "CAGRA": {
+        "path": "V100/anns_confirmed/T2I/cagra_repeat.json",
+        "sha256": "668a34336b240b5a6a2a927749aeb6f3c902c46d1a23ab26315361b03b15318e"
+      }
+    },
+    "LAION": {
+      "Ours": {
+        "path": "V100/index_build_optimization/20260922/LAION.json",
+        "sha256": "e79249ee95e9e938fe0ddff14b6127b00adfdd5db9ae68403b2b02d03f3b2be5"
+      },
+      "CAGRA": {
+        "path": "V100/anns_confirmed/LAION/run_20260914_recovery/cagra.json",
+        "sha256": "398de8faaf2c92cd690c7af8ae1a47ede5bc51c447886ffdc29c788b33815c50"
+      }
+    }
+  },
+  "rows": [
+    {
+      "dataset": "SIFT",
+      "batch_size": 1000,
+      "target_recall": 0.85,
+      "Ours": {
+        "batch_size": 1000,
+        "top_c": 20,
+        "recall_at_10": 0.9059999999999956,
+        "qps": 327946.58336870314,
+        "seconds": 0.0030492770796020823,
+        "preprocess_group_seconds": [
+          4.0403722474972405e-05,
+          3.4977992375691734e-05,
+          3.3886327097813286e-05
+        ],
+        "pipeline_group_seconds": [
+          0.003005491724858681,
+          0.0030143742139140763,
+          0.0030186972580850124
+        ],
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "CAGRA": {
+        "batch_size": 1000,
+        "params": {
+          "itopk_size": 32,
+          "max_iterations": 28,
+          "search_width": 1
+        },
+        "stage": "independent_repeat",
+        "seconds": 0.0005998291437410646,
+        "group_seconds": [
+          0.0006000473319242398,
+          0.0006035394035279751,
+          0.0005959006957709789
+        ],
+        "qps": 1667141.4025719329,
+        "output_sha256": "1a65799ba2cba6950345691d1bc2448eb8c50877c7d7c83ecd30b848986140a8",
+        "recall_at_10": 0.8701,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": 5.083576067318263
+    },
+    {
+      "dataset": "SIFT",
+      "batch_size": 1000,
+      "target_recall": 0.9,
+      "Ours": {
+        "batch_size": 1000,
+        "top_c": 20,
+        "recall_at_10": 0.9059999999999956,
+        "qps": 327946.58336870314,
+        "seconds": 0.0030492770796020823,
+        "preprocess_group_seconds": [
+          4.0403722474972405e-05,
+          3.4977992375691734e-05,
+          3.3886327097813286e-05
+        ],
+        "pipeline_group_seconds": [
+          0.003005491724858681,
+          0.0030143742139140763,
+          0.0030186972580850124
+        ],
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "CAGRA": {
+        "batch_size": 1000,
+        "params": {
+          "itopk_size": 32,
+          "max_iterations": 0,
+          "search_width": 1
+        },
+        "stage": "independent_repeat",
+        "seconds": 0.0007529138690895505,
+        "group_seconds": [
+          0.0007568019597480694,
+          0.0007497343079497417,
+          0.0007522053395708402
+        ],
+        "qps": 1328173.1696737565,
+        "output_sha256": "99fc8bfc60e439d7fb348cc73bbb5dd64ba5ed97a517348032df8b46210ab7bb",
+        "recall_at_10": 0.9175,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": 4.049968004028633
+    },
+    {
+      "dataset": "SIFT",
+      "batch_size": 1000,
+      "target_recall": 0.95,
+      "Ours": {
+        "batch_size": 1000,
+        "top_c": 40,
+        "recall_at_10": 0.9576999999999958,
+        "qps": 251568.79877538327,
+        "seconds": 0.003975055749631591,
+        "preprocess_group_seconds": [
+          4.0403722474972405e-05,
+          3.4977992375691734e-05,
+          3.3886327097813286e-05
+        ],
+        "pipeline_group_seconds": [
+          0.00395859560618798,
+          0.003895399005462726,
+          0.0039619045952955885
+        ],
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "CAGRA": {
+        "batch_size": 1000,
+        "params": {
+          "itopk_size": 64,
+          "max_iterations": 56,
+          "search_width": 1
+        },
+        "stage": "independent_repeat",
+        "seconds": 0.001117343988476528,
+        "group_seconds": [
+          0.001116025960072875,
+          0.0011153653419266145,
+          0.0011206406634300947
+        ],
+        "qps": 894979.5320986835,
+        "output_sha256": "41a7b43f9410f9b5e9df40685891ed0fb5201463c5a49ae214a69f8cd8bab341",
+        "recall_at_10": 0.9636,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": 3.557593534871463
+    },
+    {
+      "dataset": "SIFT",
+      "batch_size": 1000,
+      "target_recall": 0.98,
+      "Ours": {
+        "batch_size": 1000,
+        "top_c": 80,
+        "recall_at_10": 0.9805999999999971,
+        "qps": 183867.68846032178,
+        "seconds": 0.005438693488637607,
+        "preprocess_group_seconds": [
+          4.0403722474972405e-05,
+          3.4977992375691734e-05,
+          3.3886327097813286e-05
+        ],
+        "pipeline_group_seconds": [
+          0.005463529688616593,
+          0.0053532204280296964,
+          0.005390062307318051
+        ],
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "CAGRA": {
+        "batch_size": 1000,
+        "params": {
+          "itopk_size": 128,
+          "max_iterations": 48,
+          "search_width": 2
+        },
+        "stage": "independent_repeat",
+        "seconds": 0.0017396732388685148,
+        "group_seconds": [
+          0.0017455266788601875,
+          0.0017360960288594167,
+          0.0017373970088859398
+        ],
+        "qps": 574820.5913947386,
+        "output_sha256": "e54f608e21e34c40195e9932bbc61e8aaf69c38ac8a433a385c48f9bcaecd529",
+        "recall_at_10": 0.9873000000000001,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": 3.126273007553383
+    },
+    {
+      "dataset": "SIFT",
+      "batch_size": 1000,
+      "target_recall": 0.99,
+      "Ours": null,
+      "CAGRA": {
+        "batch_size": 1000,
+        "params": {
+          "itopk_size": 128,
+          "max_iterations": 112,
+          "search_width": 1
+        },
+        "stage": "independent_repeat",
+        "seconds": 0.0021517120249983338,
+        "group_seconds": [
+          0.0021294993348419666,
+          0.0021648843927929797,
+          0.0021607523473600545
+        ],
+        "qps": 464746.20598951867,
+        "output_sha256": "6def87d16df6656c5432d7563f7829ca16d1f1bc47bbda3e9566991e0a5710b5",
+        "recall_at_10": 0.9909,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": null
+    },
+    {
+      "dataset": "SIFT",
+      "batch_size": 10000,
+      "target_recall": 0.85,
+      "Ours": {
+        "batch_size": 10000,
+        "top_c": 12,
+        "recall_at_10": 0.860929999999971,
+        "qps": 1087841.947842626,
+        "seconds": 0.00919251185324457,
+        "preprocess_group_seconds": [
+          3.57103223601977e-05,
+          3.3311701069275536e-05,
+          3.2671261578798294e-05
+        ],
+        "pipeline_group_seconds": [
+          0.009028953965753317,
+          0.009343445301055908,
+          0.009103443007916212
+        ],
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "CAGRA": {
+        "batch_size": 10000,
+        "params": {
+          "itopk_size": 32,
+          "max_iterations": 24,
+          "search_width": 1
+        },
+        "stage": "independent_repeat",
+        "seconds": 0.004309843889334136,
+        "group_seconds": [
+          0.004273121322815617,
+          0.004287123680114746,
+          0.0043692866650720434
+        ],
+        "qps": 2320269.656343628,
+        "output_sha256": "0f288f105179ff7cee680e7fd39c007ec63655a56f9d7c1d46610b9d0987d73e",
+        "recall_at_10": 0.85851,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": 2.1329106318662507
+    },
+    {
+      "dataset": "SIFT",
+      "batch_size": 10000,
+      "target_recall": 0.9,
+      "Ours": {
+        "batch_size": 10000,
+        "top_c": 20,
+        "recall_at_10": 0.9176099999999613,
+        "qps": 790318.1134059496,
+        "seconds": 0.012653132745375236,
+        "preprocess_group_seconds": [
+          3.57103223601977e-05,
+          3.3311701069275536e-05,
+          3.2671261578798294e-05
+        ],
+        "pipeline_group_seconds": [
+          0.012742282667507729,
+          0.012599620347221693,
+          0.012515801936388016
+        ],
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "CAGRA": {
+        "batch_size": 10000,
+        "params": {
+          "itopk_size": 32,
+          "max_iterations": 32,
+          "search_width": 1
+        },
+        "stage": "independent_repeat",
+        "seconds": 0.005420520565369063,
+        "group_seconds": [
+          0.005414650697881977,
+          0.005422207371642192,
+          0.00542470362658302
+        ],
+        "qps": 1844841.2619054674,
+        "output_sha256": "fc4769766ec5127bb318f72e3b6f5b5a615e184e3508272965ff27869bcb0da2",
+        "recall_at_10": 0.91066,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": 2.3343021381035443
+    },
+    {
+      "dataset": "SIFT",
+      "batch_size": 10000,
+      "target_recall": 0.95,
+      "Ours": {
+        "batch_size": 10000,
+        "top_c": 32,
+        "recall_at_10": 0.9507599999999582,
+        "qps": 548335.1966138306,
+        "seconds": 0.018237020096017253,
+        "preprocess_group_seconds": [
+          3.57103223601977e-05,
+          3.3311701069275536e-05,
+          3.2671261578798294e-05
+        ],
+        "pipeline_group_seconds": [
+          0.018038154890139897,
+          0.018349618650972843,
+          0.018221593461930752
+        ],
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "CAGRA": {
+        "batch_size": 10000,
+        "params": {
+          "itopk_size": 128,
+          "max_iterations": 48,
+          "search_width": 1
+        },
+        "stage": "independent_repeat",
+        "seconds": 0.008216412142953938,
+        "group_seconds": [
+          0.008253097689400116,
+          0.00820494769141078,
+          0.00819119104805092
+        ],
+        "qps": 1217076.240336312,
+        "output_sha256": "4ef4fa662371a444e9c597c946b0e8c6a0e42ee2ff6b79e7f28f334df4a1f521",
+        "recall_at_10": 0.9570200000000001,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": 2.2195843853398443
+    },
+    {
+      "dataset": "SIFT",
+      "batch_size": 10000,
+      "target_recall": 0.98,
+      "Ours": {
+        "batch_size": 10000,
+        "top_c": 96,
+        "recall_at_10": 0.9815999999999702,
+        "qps": 223967.0758486782,
+        "seconds": 0.04464941984042525,
+        "preprocess_group_seconds": [
+          3.57103223601977e-05,
+          3.3311701069275536e-05,
+          3.2671261578798294e-05
+        ],
+        "pipeline_group_seconds": [
+          0.04435701031858722,
+          0.04455606391032537,
+          0.04493349200735489
+        ],
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "CAGRA": {
+        "batch_size": 10000,
+        "params": {
+          "itopk_size": 64,
+          "max_iterations": 64,
+          "search_width": 4
+        },
+        "stage": "independent_repeat",
+        "seconds": 0.012577172342894806,
+        "group_seconds": [
+          0.012607696621368328,
+          0.012601566733792424,
+          0.012522253673523664
+        ],
+        "qps": 795091.2754765007,
+        "output_sha256": "fafebcbeb74e258b5c763d341fc4767f67ba67f428f36c6a73ddaa7ee3890e1e",
+        "recall_at_10": 0.9806600000000001,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": 3.550036417020949
+    },
+    {
+      "dataset": "SIFT",
+      "batch_size": 10000,
+      "target_recall": 0.99,
+      "Ours": null,
+      "CAGRA": {
+        "batch_size": 10000,
+        "params": {
+          "itopk_size": 128,
+          "max_iterations": 112,
+          "search_width": 1
+        },
+        "stage": "independent_repeat",
+        "seconds": 0.01939457098746465,
+        "group_seconds": [
+          0.0185490269990017,
+          0.019411489677925903,
+          0.020223196285466354
+        ],
+        "qps": 515608.2084240651,
+        "output_sha256": "c113d8bb1976f459e932f48e7863455a1abda4af360df13af1aae2ba085ef6de",
+        "recall_at_10": 0.99235,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": null
+    },
+    {
+      "dataset": "T2I",
+      "batch_size": 1000,
+      "target_recall": 0.85,
+      "Ours": {
+        "batch_size": 1000,
+        "top_c": 16,
+        "recall_at_10": 0.8808999999999965,
+        "qps": 169047.11865159278,
+        "seconds": 0.005915510468184948,
+        "preprocess_group_seconds": [
+          6.927394618590672e-05,
+          6.201226885120074e-05,
+          6.079642723004023e-05
+        ],
+        "pipeline_group_seconds": [
+          0.005856869121392568,
+          0.0058518376511832075,
+          0.005845741989711921
+        ],
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "CAGRA": {
+        "batch_size": 1000,
+        "params": {
+          "itopk_size": 128,
+          "max_iterations": 48,
+          "search_width": 1
+        },
+        "stage": "independent_repeat",
+        "seconds": 0.0015676195164107615,
+        "group_seconds": [
+          0.0015758012887090445,
+          0.0015700992662459612,
+          0.0015569579942772787
+        ],
+        "qps": 637909.894289662,
+        "output_sha256": "431f42ee706955923f5b86651d54ddb14c2f27777ccd9a26ecc401b091591dbd",
+        "recall_at_10": 0.8538000000000002,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": 3.773562657429249
+    },
+    {
+      "dataset": "T2I",
+      "batch_size": 1000,
+      "target_recall": 0.9,
+      "Ours": {
+        "batch_size": 1000,
+        "top_c": 24,
+        "recall_at_10": 0.9114999999999961,
+        "qps": 159589.967145809,
+        "seconds": 0.006266058060444064,
+        "preprocess_group_seconds": [
+          6.927394618590672e-05,
+          6.201226885120074e-05,
+          6.079642723004023e-05
+        ],
+        "pipeline_group_seconds": [
+          0.006198969359199206,
+          0.006215957769503196,
+          0.006191164410362641
+        ],
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "CAGRA": {
+        "batch_size": 1000,
+        "params": {
+          "itopk_size": 128,
+          "max_iterations": 72,
+          "search_width": 1
+        },
+        "stage": "repeat_refine1",
+        "seconds": 0.002148635219782591,
+        "group_seconds": [
+          0.002148852295552691,
+          0.002152082665512959,
+          0.0021449706982821226
+        ],
+        "qps": 465411.7138139366,
+        "output_sha256": "6b56b39cc0dba3e364db227bda83d2bb1624877fae9a40a9ea6fb1fe28274a6e",
+        "recall_at_10": 0.9,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": 2.916296820768904
+    },
+    {
+      "dataset": "T2I",
+      "batch_size": 1000,
+      "target_recall": 0.95,
+      "Ours": {
+        "batch_size": 1000,
+        "top_c": 48,
+        "recall_at_10": 0.953899999999996,
+        "qps": 140712.6004774065,
+        "seconds": 0.007106684096571472,
+        "preprocess_group_seconds": [
+          6.927394618590672e-05,
+          6.201226885120074e-05,
+          6.079642723004023e-05
+        ],
+        "pipeline_group_seconds": [
+          0.007037858944386244,
+          0.007032479935636123,
+          0.007057630767424901
+        ],
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "CAGRA": {
+        "batch_size": 1000,
+        "params": {
+          "itopk_size": 128,
+          "max_iterations": 48,
+          "search_width": 4
+        },
+        "stage": "independent_repeat",
+        "seconds": 0.004595405215190517,
+        "group_seconds": [
+          0.004522782284766436,
+          0.004497039054209988,
+          0.004766394306595127
+        ],
+        "qps": 217608.6663031177,
+        "output_sha256": "7a00cba5ed7231e32506b7dcad296d55e20be67a298b10a287144d28fa0edbe2",
+        "recall_at_10": 0.9506000000000001,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": 1.5464760480924948
+    },
+    {
+      "dataset": "T2I",
+      "batch_size": 1000,
+      "target_recall": 0.98,
+      "Ours": {
+        "batch_size": 1000,
+        "top_c": 160,
+        "recall_at_10": 0.9803999999999975,
+        "qps": 74253.16102176155,
+        "seconds": 0.013467440122945441,
+        "preprocess_group_seconds": [
+          6.927394618590672e-05,
+          6.201226885120074e-05,
+          6.079642723004023e-05
+        ],
+        "pipeline_group_seconds": [
+          0.013420895052452883,
+          0.013391553734739622,
+          0.013397788939376673
+        ],
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "CAGRA": {
+        "batch_size": 1000,
+        "params": {
+          "itopk_size": 512,
+          "max_iterations": 0,
+          "search_width": 4
+        },
+        "stage": "extended_budget",
+        "seconds": 0.01722661954247289,
+        "group_seconds": [
+          0.017248413370301325,
+          0.017267960977430146,
+          0.017163484279687207
+        ],
+        "qps": 58049.6944008348,
+        "output_sha256": "42fca87f3d0553f41451715bb9fd14ca3abff3521cc2f03336199abe511b60de",
+        "recall_at_10": 0.9899000000000001,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": 0.7817807834985239
+    },
+    {
+      "dataset": "T2I",
+      "batch_size": 1000,
+      "target_recall": 0.99,
+      "Ours": null,
+      "CAGRA": {
+        "batch_size": 1000,
+        "params": {
+          "itopk_size": 1024,
+          "max_iterations": 0,
+          "search_width": 1
+        },
+        "stage": "extended_budget",
+        "seconds": 0.03791292399788896,
+        "group_seconds": [
+          0.03763939168614646,
+          0.03772039331185321,
+          0.03837898699566722
+        ],
+        "qps": 26376.22991188127,
+        "output_sha256": "78793dcc5cda8e0b10370fb94addcfe644e9c820662e7da48e3e8337f5652690",
+        "recall_at_10": 0.9983,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": null
+    },
+    {
+      "dataset": "T2I",
+      "batch_size": 10000,
+      "target_recall": 0.85,
+      "Ours": {
+        "batch_size": 10000,
+        "top_c": 16,
+        "recall_at_10": 0.8774599999999678,
+        "qps": 653991.138482026,
+        "seconds": 0.015290727062771715,
+        "preprocess_group_seconds": [
+          7.52772515018781e-05,
+          7.318612188100815e-05,
+          7.284510259826978e-05
+        ],
+        "pipeline_group_seconds": [
+          0.015061839949339628,
+          0.015235324079791704,
+          0.015353708683202663
+        ],
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "CAGRA": {
+        "batch_size": 10000,
+        "params": {
+          "itopk_size": 64,
+          "max_iterations": 64,
+          "search_width": 1
+        },
+        "stage": "independent_repeat",
+        "seconds": 0.01766331687880059,
+        "group_seconds": [
+          0.01739435161774357,
+          0.017451137692357104,
+          0.018144461326301098
+        ],
+        "qps": 566145.0829771357,
+        "output_sha256": "5e2c98a88fc580c3df90236bbc42efd8de4b3e1467404ccc81f2657e1306c012",
+        "recall_at_10": 0.8726000000000002,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": 0.8656769941733626
+    },
+    {
+      "dataset": "T2I",
+      "batch_size": 10000,
+      "target_recall": 0.9,
+      "Ours": {
+        "batch_size": 10000,
+        "top_c": 24,
+        "recall_at_10": 0.9111399999999634,
+        "qps": 474621.47496818204,
+        "seconds": 0.02106942169161306,
+        "preprocess_group_seconds": [
+          7.52772515018781e-05,
+          7.318612188100815e-05,
+          7.284510259826978e-05
+        ],
+        "pipeline_group_seconds": [
+          0.021114179709305365,
+          0.020967423915863037,
+          0.020905352973689634
+        ],
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "CAGRA": {
+        "batch_size": 10000,
+        "params": {
+          "itopk_size": 64,
+          "max_iterations": 64,
+          "search_width": 4
+        },
+        "stage": "repeat_refine1",
+        "seconds": 0.022318241884931922,
+        "group_seconds": [
+          0.022303963390489418,
+          0.022314435647179682,
+          0.022336326617126662
+        ],
+        "qps": 448063.9672048479,
+        "output_sha256": "f06435184e1c6e0e56fbe760dd4ff7814db77226db4960bb2722dfa244894882",
+        "recall_at_10": 0.9073700000000001,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": 0.9440448669856025
+    },
+    {
+      "dataset": "T2I",
+      "batch_size": 10000,
+      "target_recall": 0.95,
+      "Ours": {
+        "batch_size": 10000,
+        "top_c": 48,
+        "recall_at_10": 0.9502999999999608,
+        "qps": 270232.24369997333,
+        "seconds": 0.03700520657002925,
+        "preprocess_group_seconds": [
+          7.52772515018781e-05,
+          7.318612188100815e-05,
+          7.284510259826978e-05
+        ],
+        "pipeline_group_seconds": [
+          0.0367177058942616,
+          0.03680676237369577,
+          0.03726984296614925
+        ],
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "CAGRA": {
+        "batch_size": 10000,
+        "params": {
+          "itopk_size": 512,
+          "max_iterations": 192,
+          "search_width": 1
+        },
+        "stage": "repeat_refine1",
+        "seconds": 0.07420137609976034,
+        "group_seconds": [
+          0.0738203003226469,
+          0.07389465401259561,
+          0.07488917396403849
+        ],
+        "qps": 134768.39009771813,
+        "output_sha256": "6179de0d14ee97afd6565f99669a0a5efb591b84163ca8c346709dddb5badbb7",
+        "recall_at_10": 0.9580299999999999,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": 0.4987132114676345
+    },
+    {
+      "dataset": "T2I",
+      "batch_size": 10000,
+      "target_recall": 0.98,
+      "Ours": {
+        "batch_size": 10000,
+        "top_c": 160,
+        "recall_at_10": 0.9805399999999698,
+        "qps": 94187.45967750663,
+        "seconds": 0.10617124651455218,
+        "preprocess_group_seconds": [
+          7.52772515018781e-05,
+          7.318612188100815e-05,
+          7.284510259826978e-05
+        ],
+        "pipeline_group_seconds": [
+          0.1065486993951102,
+          0.10593194871520002,
+          0.10581178295736511
+        ],
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "CAGRA": {
+        "batch_size": 10000,
+        "params": {
+          "itopk_size": 512,
+          "max_iterations": 192,
+          "search_width": 2
+        },
+        "stage": "repeat_refine2",
+        "seconds": 0.11846958975204162,
+        "group_seconds": [
+          0.11827104662855466,
+          0.11846576429282625,
+          0.11867195833474398
+        ],
+        "qps": 84409.84746321928,
+        "output_sha256": "1bd06931066f576c5678c0e36d1b44e8c69cd0fa81f8a9e48055baa8350f20a5",
+        "recall_at_10": 0.98144,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": 0.8961898723273202
+    },
+    {
+      "dataset": "T2I",
+      "batch_size": 10000,
+      "target_recall": 0.99,
+      "Ours": null,
+      "CAGRA": {
+        "batch_size": 10000,
+        "params": {
+          "itopk_size": 1024,
+          "max_iterations": 0,
+          "search_width": 2
+        },
+        "stage": "extended_budget",
+        "seconds": 0.4142542107599891,
+        "group_seconds": [
+          0.41364303161390126,
+          0.41854686903146404,
+          0.41057273163460195
+        ],
+        "qps": 24139.76669459567,
+        "output_sha256": "47c4aa98a6a37a4505a7a84c3010408b621e4ad1720177935d39e226d7c8a07d",
+        "recall_at_10": 0.9982599999999998,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": null
+    },
+    {
+      "dataset": "LAION",
+      "batch_size": 1000,
+      "target_recall": 0.85,
+      "Ours": {
+        "batch_size": 1000,
+        "top_c": 43,
+        "recall_at_10": 0.8506999999999968,
+        "qps": 58583.75531614687,
+        "seconds": 0.017069578325996794,
+        "preprocess_group_seconds": [
+          4.084734246134758e-05,
+          3.614121427138647e-05,
+          3.563643743594488e-05
+        ],
+        "pipeline_group_seconds": [
+          0.017037758914132912,
+          0.01702818212409814,
+          0.017030168945590656
+        ],
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "CAGRA": {
+        "batch_size": 1000,
+        "params": {
+          "itopk_size": 256,
+          "max_iterations": 50,
+          "search_width": 1
+        },
+        "stage": "refine4",
+        "seconds": 0.0033199293280227315,
+        "group_seconds": [
+          0.0033340793258200088,
+          0.0033160060023268065,
+          0.0033097026559213796
+        ],
+        "qps": 301211.23108231206,
+        "output_sha256": "2bd7c63f1e430257d211df7281ac0faed35d5175d615acf9497bbbb19fc2c259",
+        "recall_at_10": 0.8525,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": 5.141548701629445
+    },
+    {
+      "dataset": "LAION",
+      "batch_size": 1000,
+      "target_recall": 0.9,
+      "Ours": {
+        "batch_size": 1000,
+        "top_c": 77,
+        "recall_at_10": 0.9005999999999968,
+        "qps": 48758.46243143279,
+        "seconds": 0.020509260344422527,
+        "preprocess_group_seconds": [
+          4.084734246134758e-05,
+          3.614121427138647e-05,
+          3.563643743594488e-05
+        ],
+        "pipeline_group_seconds": [
+          0.02048127135882775,
+          0.020470189085851114,
+          0.020463695594420035
+        ],
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "CAGRA": {
+        "batch_size": 1000,
+        "params": {
+          "itopk_size": 128,
+          "max_iterations": 76,
+          "search_width": 1
+        },
+        "stage": "refine4",
+        "seconds": 0.004986456440140803,
+        "group_seconds": [
+          0.0049925433316578465,
+          0.004983288003131747,
+          0.004983537985632817
+        ],
+        "qps": 200543.2138041023,
+        "output_sha256": "18f12d32303b02174d10fe55017be6af47ad52404bd2606f03193694d24dd31e",
+        "recall_at_10": 0.9003000000000001,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": 4.112992982215523
+    },
+    {
+      "dataset": "LAION",
+      "batch_size": 1000,
+      "target_recall": 0.95,
+      "Ours": {
+        "batch_size": 1000,
+        "top_c": 176,
+        "recall_at_10": 0.9520999999999967,
+        "qps": 31608.781238312,
+        "seconds": 0.03163677816175752,
+        "preprocess_group_seconds": [
+          4.084734246134758e-05,
+          3.614121427138647e-05,
+          3.563643743594488e-05
+        ],
+        "pipeline_group_seconds": [
+          0.03163769127180179,
+          0.03158704563975334,
+          0.031572972579548754
+        ],
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "CAGRA": {
+        "batch_size": 1000,
+        "params": {
+          "itopk_size": 256,
+          "max_iterations": 88,
+          "search_width": 2
+        },
+        "stage": "refine4",
+        "seconds": 0.010759157439072927,
+        "group_seconds": [
+          0.010762112370381752,
+          0.010746276006102562,
+          0.010769083940734466
+        ],
+        "qps": 92944.08095269641,
+        "output_sha256": "5b417a1d56a48e0723d51e91d51a20abd723c39be4ea062aeac9327f2460a02e",
+        "recall_at_10": 0.9522,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": 2.9404512705488894
+    },
+    {
+      "dataset": "LAION",
+      "batch_size": 1000,
+      "target_recall": 0.98,
+      "Ours": {
+        "batch_size": 1000,
+        "top_c": 512,
+        "recall_at_10": 0.9811999999999974,
+        "qps": 13133.67221068284,
+        "seconds": 0.07614016734684506,
+        "preprocess_group_seconds": [
+          4.084734246134758e-05,
+          3.614121427138647e-05,
+          3.563643743594488e-05
+        ],
+        "pipeline_group_seconds": [
+          0.07612923610334595,
+          0.07609158335253596,
+          0.07608705759048462
+        ],
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "CAGRA": {
+        "batch_size": 1000,
+        "params": {
+          "itopk_size": 512,
+          "max_iterations": 160,
+          "search_width": 4
+        },
+        "stage": "refine3",
+        "seconds": 0.03569523571059108,
+        "group_seconds": [
+          0.03572186905269822,
+          0.035689330038925014,
+          0.03567450804015001
+        ],
+        "qps": 28014.943173586933,
+        "output_sha256": "43d93c45b939349003ec79bd192d00f73204ce710a1628100e4ac2ec5c764b55",
+        "recall_at_10": 0.985,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": 2.133062461449264
+    },
+    {
+      "dataset": "LAION",
+      "batch_size": 1000,
+      "target_recall": 0.99,
+      "Ours": null,
+      "CAGRA": {
+        "batch_size": 1000,
+        "params": {
+          "itopk_size": 1024,
+          "max_iterations": 24,
+          "search_width": 1
+        },
+        "stage": "refine1",
+        "seconds": 0.056443560351100236,
+        "group_seconds": [
+          0.056456153048202395,
+          0.05646552898300191,
+          0.056408999022096395
+        ],
+        "qps": 17716.81293277077,
+        "output_sha256": "ce8d674aedd42c3eab574d7d3f480adb6db79419ad851e028279f7cf583b5e67",
+        "recall_at_10": 0.9903,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": null
+    },
+    {
+      "dataset": "LAION",
+      "batch_size": 10000,
+      "target_recall": 0.85,
+      "Ours": {
+        "batch_size": 10000,
+        "top_c": 46,
+        "recall_at_10": 0.8512199999999767,
+        "qps": 133921.1893793845,
+        "seconds": 0.07467078246797124,
+        "preprocess_group_seconds": [
+          0.00011934634918967883,
+          0.00011743403350313504,
+          0.00011770597969492276
+        ],
+        "pipeline_group_seconds": [
+          0.07453764028226335,
+          0.0746185773362716,
+          0.07450164342299104
+        ],
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "CAGRA": {
+        "batch_size": 10000,
+        "params": {
+          "itopk_size": 256,
+          "max_iterations": 52,
+          "search_width": 1
+        },
+        "stage": "refine3",
+        "seconds": 0.029892646759334538,
+        "group_seconds": [
+          0.02988579566590488,
+          0.029905387666076422,
+          0.029886756946022313
+        ],
+        "qps": 334530.4308618076,
+        "output_sha256": "0aed81ebc17354a028d6f01f4a1c3a423fcdf54af99aaf127352b5f970ccfd54",
+        "recall_at_10": 0.85387,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": 2.4979649031798727
+    },
+    {
+      "dataset": "LAION",
+      "batch_size": 10000,
+      "target_recall": 0.9,
+      "Ours": {
+        "batch_size": 10000,
+        "top_c": 79,
+        "recall_at_10": 0.900479999999963,
+        "qps": 82011.89908937062,
+        "seconds": 0.1219335256351365,
+        "preprocess_group_seconds": [
+          0.00011934634918967883,
+          0.00011743403350313504,
+          0.00011770597969492276
+        ],
+        "pipeline_group_seconds": [
+          0.12177710436905424,
+          0.12191679421812296,
+          0.12175219195584457
+        ],
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "CAGRA": {
+        "batch_size": 10000,
+        "params": {
+          "itopk_size": 256,
+          "max_iterations": 80,
+          "search_width": 1
+        },
+        "stage": "refine2",
+        "seconds": 0.04573249457300537,
+        "group_seconds": [
+          0.045902617974206805,
+          0.045754122703025736,
+          0.04554074304178357
+        ],
+        "qps": 218662.90245847913,
+        "output_sha256": "02ef2139effaf5a6f6dba571fbab815cbb8ecdfca4675e7f87bfb80fc940679f",
+        "recall_at_10": 0.90286,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": 2.6662338622374318
+    },
+    {
+      "dataset": "LAION",
+      "batch_size": 10000,
+      "target_recall": 0.95,
+      "Ours": {
+        "batch_size": 10000,
+        "top_c": 180,
+        "recall_at_10": 0.9500999999999618,
+        "qps": 37714.940334389095,
+        "seconds": 0.2651469129034214,
+        "preprocess_group_seconds": [
+          0.00011934634918967883,
+          0.00011743403350313504,
+          0.00011770597969492276
+        ],
+        "pipeline_group_seconds": [
+          0.2648996900146206,
+          0.2651994680054486,
+          0.2649870943278074
+        ],
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "CAGRA": {
+        "batch_size": 10000,
+        "params": {
+          "itopk_size": 256,
+          "max_iterations": 80,
+          "search_width": 2
+        },
+        "stage": "refine3",
+        "seconds": 0.09304415424250893,
+        "group_seconds": [
+          0.09306934367244442,
+          0.09298904705792665,
+          0.09307407199715574
+        ],
+        "qps": 107475.85467794296,
+        "output_sha256": "e8995307e870a342285e395ac4fc812d851ffa27536703ad5d73b8a94e626a89",
+        "recall_at_10": 0.9501200000000001,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": 2.8496891079513316
+    },
+    {
+      "dataset": "LAION",
+      "batch_size": 10000,
+      "target_recall": 0.98,
+      "Ours": {
+        "batch_size": 10000,
+        "top_c": 512,
+        "recall_at_10": 0.9802899999999698,
+        "qps": 14245.181353328353,
+        "seconds": 0.7019917649320431,
+        "preprocess_group_seconds": [
+          0.00011934634918967883,
+          0.00011743403350313504,
+          0.00011770597969492276
+        ],
+        "pipeline_group_seconds": [
+          0.701613348753502,
+          0.7019760576076806,
+          0.7020314020725588
+        ],
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "CAGRA": {
+        "batch_size": 10000,
+        "params": {
+          "itopk_size": 512,
+          "max_iterations": 192,
+          "search_width": 4
+        },
+        "stage": "refine2",
+        "seconds": 0.31987452532889116,
+        "group_seconds": [
+          0.3200805309849481,
+          0.3198321640181045,
+          0.3197108809836209
+        ],
+        "qps": 31262.258192390032,
+        "output_sha256": "549493ece0d4f02761aad5a066d12dff0eaf666add0adbdc59567bd2fe91b1b6",
+        "recall_at_10": 0.9849300000000001,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": 2.19458478042371
+    },
+    {
+      "dataset": "LAION",
+      "batch_size": 10000,
+      "target_recall": 0.99,
+      "Ours": null,
+      "CAGRA": {
+        "batch_size": 10000,
+        "params": {
+          "itopk_size": 1024,
+          "max_iterations": 26,
+          "search_width": 1
+        },
+        "stage": "refine3",
+        "seconds": 0.6040229333512899,
+        "group_seconds": [
+          0.60396443035764,
+          0.6040430776774883,
+          0.6040612920187414
+        ],
+        "qps": 16555.66278670443,
+        "output_sha256": "ccb75f8a436ff3c19b9592d84c2aca99d4fd4f3d74b41a456b39325258c9ec0f",
+        "recall_at_10": 0.99019,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      },
+      "cagra_over_ours_qps": null
+    }
+  ],
+  "max_recall": {
+    "SIFT": {
+      "1000": {
+        "Ours": 0.9866999999999981,
+        "CAGRA": 0.9982000000000001
+      },
+      "10000": {
+        "Ours": 0.9855299999999745,
+        "CAGRA": 0.99864
+      }
+    },
+    "T2I": {
+      "1000": {
+        "Ours": 0.9889999999999984,
+        "CAGRA": 0.9985999999999999
+      },
+      "10000": {
+        "Ours": 0.9879599999999776,
+        "CAGRA": 0.9984799999999999
+      }
+    },
+    "LAION": {
+      "1000": {
+        "Ours": 0.987399999999998,
+        "CAGRA": 0.9936999999999999
+      },
+      "10000": {
+        "Ours": 0.9870299999999759,
+        "CAGRA": 0.99325
+      }
+    }
+  }
+}
