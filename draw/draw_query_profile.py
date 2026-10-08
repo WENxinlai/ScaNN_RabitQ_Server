@@ -41,7 +41,7 @@ def main():
                        **{f'{s}_ms':v for s,v in means.items()})
             rows.append(row)
     with (OUT/'STAGE_TIMES.csv').open('w') as f:
-        writer=csv.DictWriter(f,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
+        writer=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');writer.writeheader();writer.writerows(rows)
     colors=plt.get_cmap('tab10').colors
     fig,axs=plt.subplots(3,2,figsize=(14,12))
     for di,ds in enumerate(datasets):
