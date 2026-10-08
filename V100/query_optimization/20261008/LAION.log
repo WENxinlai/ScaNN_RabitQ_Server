@@ -1,0 +1,28 @@
+Compiling CUDA kernel (Adaptive Dual-Engine)...
+Compilation successful.
+Partition complete: 23.967s
+RaBitQ Initialized: 512->512 dim, 8-bit, rounding=floor
+Start quantization for 1000000 vectors...
+Quantization finished in 0.62s
+Warming up for topc=77...
+topc=  77 | gpu_time=0.0203s | GPU_QPS=49189.21 | prep_time=0.0000s | pipeline_time=0.0205s | e2e_time=0.0205s | E2E_QPS=48666.03 | Recall@10=0.9006
+Warming up for topc=176...
+topc= 176 | gpu_time=0.0316s | GPU_QPS=31637.42 | prep_time=0.0000s | pipeline_time=0.0318s | e2e_time=0.0318s | E2E_QPS=31444.44 | Recall@10=0.9521
+Warming up for topc=512...
+topc= 512 | gpu_time=0.0759s | GPU_QPS=13177.25 | prep_time=0.0000s | pipeline_time=0.0762s | e2e_time=0.0762s | E2E_QPS=13122.33 | Recall@10=0.9812
+
+Benchmark completed. Results saved to: V100/query_optimization/20261008/LAION_manual_b1000/Ours.json
+PROFILE LAION 1000 77 {'ids_equal': True, 'scores_equal': True, 'max_score_abs_error': 0.0} {'preprocess': 0.0332, 'coarse': 0.1471, 'bias_cast': 0.0267, 'static_counts_offsets': 0.2079, 'task_routing': 0.3765, 'static_id_cast': 0.0323, 'scan_wrapper': 19.669, 'final_merge': 0.148}
+PROFILE LAION 1000 176 {'ids_equal': True, 'scores_equal': True, 'max_score_abs_error': 0.0} {'preprocess': 0.0334, 'coarse': 0.1989, 'bias_cast': 0.0285, 'static_counts_offsets': 0.2604, 'task_routing': 0.4953, 'static_id_cast': 0.0411, 'scan_wrapper': 30.7339, 'final_merge': 0.1645}
+PROFILE LAION 1000 512 {'ids_equal': True, 'scores_equal': True, 'max_score_abs_error': 0.0} {'preprocess': 0.0336, 'coarse': 0.2092, 'bias_cast': 0.0319, 'static_counts_offsets': 0.2686, 'task_routing': 0.5892, 'static_id_cast': 0.0396, 'scan_wrapper': 74.9193, 'final_merge': 0.2941}
+Warming up for topc=79...
+topc=  79 | gpu_time=0.1214s | GPU_QPS=82353.48 | prep_time=0.0001s | pipeline_time=0.1224s | e2e_time=0.1225s | E2E_QPS=81652.17 | Recall@10=0.9005
+Warming up for topc=180...
+topc= 180 | gpu_time=0.2649s | GPU_QPS=37750.20 | prep_time=0.0001s | pipeline_time=0.2660s | e2e_time=0.2661s | E2E_QPS=37583.42 | Recall@10=0.9501
+Warming up for topc=512...
+topc= 512 | gpu_time=0.7015s | GPU_QPS=14254.66 | prep_time=0.0001s | pipeline_time=0.7029s | e2e_time=0.7030s | E2E_QPS=14224.55 | Recall@10=0.9803
+
+Benchmark completed. Results saved to: V100/query_optimization/20261008/LAION_manual_b10000/Ours.json
+PROFILE LAION 10000 79 {'ids_equal': True, 'scores_equal': True, 'max_score_abs_error': 0.0} {'preprocess': 0.1249, 'coarse': 0.8813, 'bias_cast': 0.0572, 'static_counts_offsets': 0.2867, 'task_routing': 0.7017, 'static_id_cast': 0.04, 'scan_wrapper': 119.6648, 'final_merge': 0.6093}
+PROFILE LAION 10000 180 {'ids_equal': True, 'scores_equal': True, 'max_score_abs_error': 0.0} {'preprocess': 0.1285, 'coarse': 1.1768, 'bias_cast': 0.0809, 'static_counts_offsets': 0.2879, 'task_routing': 1.2508, 'static_id_cast': 0.0328, 'scan_wrapper': 261.7096, 'final_merge': 0.931}
+PROFILE LAION 10000 512 {'ids_equal': True, 'scores_equal': True, 'max_score_abs_error': 0.0} {'preprocess': 0.1309, 'coarse': 1.2264, 'bias_cast': 0.1575, 'static_counts_offsets': 0.363, 'task_routing': 3.9539, 'static_id_cast': 0.0207, 'scan_wrapper': 693.5914, 'final_merge': 2.0109}

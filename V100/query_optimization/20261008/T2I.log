@@ -1,0 +1,28 @@
+Compiling CUDA kernel (Adaptive Dual-Engine)...
+Compilation successful.
+Partition complete: 10.602s
+RaBitQ Initialized: 200->256 dim, 8-bit, rounding=floor
+Start quantization for 1000000 vectors...
+Quantization finished in 0.78s
+Warming up for topc=24...
+topc=  24 | gpu_time=0.0062s | GPU_QPS=161668.70 | prep_time=0.0001s | pipeline_time=0.0063s | e2e_time=0.0064s | E2E_QPS=156284.09 | Recall@10=0.9115
+Warming up for topc=48...
+topc=  48 | gpu_time=0.0073s | GPU_QPS=137649.77 | prep_time=0.0001s | pipeline_time=0.0074s | e2e_time=0.0075s | E2E_QPS=133416.71 | Recall@10=0.9539
+Warming up for topc=160...
+topc= 160 | gpu_time=0.0133s | GPU_QPS=75259.05 | prep_time=0.0001s | pipeline_time=0.0135s | e2e_time=0.0136s | E2E_QPS=73443.62 | Recall@10=0.9804
+
+Benchmark completed. Results saved to: V100/query_optimization/20261008/T2I_manual_b1000/Ours.json
+PROFILE T2I 1000 24 {'ids_equal': True, 'scores_equal': True, 'max_score_abs_error': 0.0} {'preprocess': 0.0363, 'coarse': 0.1324, 'bias_cast': 0.0275, 'static_counts_offsets': 0.2034, 'task_routing': 0.3736, 'static_id_cast': 0.0319, 'scan_wrapper': 5.4688, 'final_merge': 0.0584}
+PROFILE T2I 1000 48 {'ids_equal': True, 'scores_equal': True, 'max_score_abs_error': 0.0} {'preprocess': 0.0387, 'coarse': 0.1355, 'bias_cast': 0.0322, 'static_counts_offsets': 0.2546, 'task_routing': 0.4867, 'static_id_cast': 0.039, 'scan_wrapper': 6.2738, 'final_merge': 0.084}
+PROFILE T2I 1000 160 {'ids_equal': True, 'scores_equal': True, 'max_score_abs_error': 0.0} {'preprocess': 0.0445, 'coarse': 0.1886, 'bias_cast': 0.0297, 'static_counts_offsets': 0.2619, 'task_routing': 0.4983, 'static_id_cast': 0.039, 'scan_wrapper': 12.5885, 'final_merge': 0.1557}
+Warming up for topc=24...
+topc=  24 | gpu_time=0.0205s | GPU_QPS=487755.43 | prep_time=0.0001s | pipeline_time=0.0212s | e2e_time=0.0213s | E2E_QPS=468596.71 | Recall@10=0.9111
+Warming up for topc=48...
+topc=  48 | gpu_time=0.0361s | GPU_QPS=276753.94 | prep_time=0.0001s | pipeline_time=0.0369s | e2e_time=0.0370s | E2E_QPS=270350.26 | Recall@10=0.9503
+Warming up for topc=160...
+topc= 160 | gpu_time=0.1056s | GPU_QPS=94676.51 | prep_time=0.0001s | pipeline_time=0.1206s | e2e_time=0.1207s | E2E_QPS=82860.85 | Recall@10=0.9805
+
+Benchmark completed. Results saved to: V100/query_optimization/20261008/T2I_manual_b10000/Ours.json
+PROFILE T2I 10000 24 {'ids_equal': True, 'scores_equal': True, 'max_score_abs_error': 0.0} {'preprocess': 0.0817, 'coarse': 0.7101, 'bias_cast': 0.0344, 'static_counts_offsets': 0.247, 'task_routing': 0.492, 'static_id_cast': 0.041, 'scan_wrapper': 19.4622, 'final_merge': 0.3242}
+PROFILE T2I 10000 48 {'ids_equal': True, 'scores_equal': True, 'max_score_abs_error': 0.0} {'preprocess': 0.0843, 'coarse': 0.7554, 'bias_cast': 0.0397, 'static_counts_offsets': 0.2552, 'task_routing': 0.566, 'static_id_cast': 0.0381, 'scan_wrapper': 34.8513, 'final_merge': 0.4693}
+PROFILE T2I 10000 160 {'ids_equal': True, 'scores_equal': True, 'max_score_abs_error': 0.0} {'preprocess': 0.0826, 'coarse': 1.0536, 'bias_cast': 0.0694, 'static_counts_offsets': 0.2641, 'task_routing': 1.1165, 'static_id_cast': 0.0348, 'scan_wrapper': 102.32, 'final_merge': 0.8533}

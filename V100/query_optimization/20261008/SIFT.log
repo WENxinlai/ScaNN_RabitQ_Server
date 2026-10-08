@@ -1,0 +1,28 @@
+Compiling CUDA kernel (Adaptive Dual-Engine)...
+Compilation successful.
+Partition complete: 9.557s
+RaBitQ Initialized: 128->128 dim, 8-bit, rounding=floor
+Start quantization for 1000000 vectors...
+Quantization finished in 0.45s
+Warming up for topc=20...
+topc=  20 | gpu_time=0.0031s | GPU_QPS=320218.42 | prep_time=0.0000s | pipeline_time=0.0031s | e2e_time=0.0031s | E2E_QPS=318027.48 | Recall@10=0.9060
+Warming up for topc=40...
+topc=  40 | gpu_time=0.0041s | GPU_QPS=246872.79 | prep_time=0.0000s | pipeline_time=0.0042s | e2e_time=0.0042s | E2E_QPS=236652.96 | Recall@10=0.9577
+Warming up for topc=80...
+topc=  80 | gpu_time=0.0055s | GPU_QPS=181737.84 | prep_time=0.0000s | pipeline_time=0.0056s | e2e_time=0.0056s | E2E_QPS=178452.76 | Recall@10=0.9806
+
+Benchmark completed. Results saved to: V100/query_optimization/20261008/SIFT_manual_b1000/Ours.json
+PROFILE SIFT 1000 20 {'ids_equal': True, 'scores_equal': True, 'max_score_abs_error': 0.0} {'preprocess': 0.0222, 'coarse': 0.1278, 'bias_cast': 0.0275, 'static_counts_offsets': 0.1985, 'task_routing': 0.374, 'static_id_cast': 0.0311, 'scan_wrapper': 2.2925, 'final_merge': 0.0595}
+PROFILE SIFT 1000 40 {'ids_equal': True, 'scores_equal': True, 'max_score_abs_error': 0.0} {'preprocess': 0.0237, 'coarse': 0.1297, 'bias_cast': 0.0324, 'static_counts_offsets': 0.2478, 'task_routing': 0.4869, 'static_id_cast': 0.0388, 'scan_wrapper': 3.2045, 'final_merge': 0.0854}
+PROFILE SIFT 1000 80 {'ids_equal': True, 'scores_equal': True, 'max_score_abs_error': 0.0} {'preprocess': 0.0264, 'coarse': 0.1273, 'bias_cast': 0.0316, 'static_counts_offsets': 0.2518, 'task_routing': 0.4908, 'static_id_cast': 0.0383, 'scan_wrapper': 4.7588, 'final_merge': 0.1131}
+Warming up for topc=20...
+topc=  20 | gpu_time=0.0121s | GPU_QPS=823932.29 | prep_time=0.0001s | pipeline_time=0.0200s | e2e_time=0.0201s | E2E_QPS=497603.27 | Recall@10=0.9176
+Warming up for topc=32...
+topc=  32 | gpu_time=0.0177s | GPU_QPS=563501.25 | prep_time=0.0001s | pipeline_time=0.0185s | e2e_time=0.0186s | E2E_QPS=537541.14 | Recall@10=0.9508
+Warming up for topc=96...
+topc=  96 | gpu_time=0.0441s | GPU_QPS=226690.30 | prep_time=0.0001s | pipeline_time=0.0450s | e2e_time=0.0450s | E2E_QPS=222002.62 | Recall@10=0.9816
+
+Benchmark completed. Results saved to: V100/query_optimization/20261008/SIFT_manual_b10000/Ours.json
+PROFILE SIFT 10000 20 {'ids_equal': True, 'scores_equal': True, 'max_score_abs_error': 0.0} {'preprocess': 0.0347, 'coarse': 0.661, 'bias_cast': 0.0285, 'static_counts_offsets': 0.2479, 'task_routing': 0.492, 'static_id_cast': 0.039, 'scan_wrapper': 11.0844, 'final_merge': 0.3142}
+PROFILE SIFT 10000 32 {'ids_equal': True, 'scores_equal': True, 'max_score_abs_error': 0.0} {'preprocess': 0.0345, 'coarse': 0.667, 'bias_cast': 0.0318, 'static_counts_offsets': 0.2511, 'task_routing': 0.497, 'static_id_cast': 0.0386, 'scan_wrapper': 16.9037, 'final_merge': 0.4138}
+PROFILE SIFT 10000 96 {'ids_equal': True, 'scores_equal': True, 'max_score_abs_error': 0.0} {'preprocess': 0.0359, 'coarse': 0.7193, 'bias_cast': 0.0503, 'static_counts_offsets': 0.2517, 'task_routing': 0.7716, 'static_id_cast': 0.0381, 'scan_wrapper': 42.4208, 'final_merge': 0.6259}

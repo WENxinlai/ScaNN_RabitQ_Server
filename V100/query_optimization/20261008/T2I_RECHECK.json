@@ -1,0 +1,93 @@
+{
+  "status": "complete",
+  "dataset": "T2I",
+  "source": "V100/query_optimization/20261008/T2I.json",
+  "source_sha256": "2d83c6e51b847d3b74321d4d305f34f0b5ca79f49040ff4059aa6a637e847ef8",
+  "reason": "Isolated slow timing groups in first pass; retain original results and repeat without profiler",
+  "measurements": [
+    {
+      "batch_size": 10000,
+      "top_c": 160,
+      "continuous_wall_group_s": [
+        0.10636244372775157,
+        0.10587660036981106,
+        0.10693068290129304
+      ],
+      "manual": {
+        "qps": 94103.06725794838,
+        "recall@10": 0.9805399999999698,
+        "avg_time_e2e_s": 0.10626646177843213,
+        "query_preprocess_group_times_s": [
+          9.08973937233289e-05,
+          7.363734766840935e-05,
+          7.293233647942543e-05
+        ],
+        "search_pipeline_group_times_s": [
+          0.10599910436818998,
+          0.10599426257734497,
+          0.10656855131189029
+        ],
+        "output_validation": {
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true
+        }
+      }
+    }
+  ],
+  "index_fingerprints": {
+    "p": {
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "torch.float16",
+      "sha256": "40ef966373053a7fd1bc63abde97b7bd475a8223e2354ca4355bc1d4d7871c82"
+    },
+    "centers": {
+      "shape": [
+        2000,
+        256
+      ],
+      "dtype": "torch.float16",
+      "sha256": "f6f062273640c291d79037219888747fbac7c5f410fadecfc8d6bf1c5e977c77"
+    },
+    "codes": {
+      "shape": [
+        1000000,
+        256
+      ],
+      "dtype": "torch.uint8",
+      "sha256": "dc41f967c06e5eba77b56135369c9b493251f2371b5a02fcc355ad6482a20339"
+    },
+    "scales": {
+      "shape": [
+        1000000
+      ],
+      "dtype": "torch.float16",
+      "sha256": "2476ccda0c696b5c607c0ba3bb2945324c50d216ac6f4898af70a3c53cd79c77"
+    },
+    "norms": {
+      "shape": [
+        1000000
+      ],
+      "dtype": "torch.float16",
+      "sha256": "a4859bf8b161691913ea698b4b2e2d12d69fd8ca0a35e5ae29b67dbfe51e39f3"
+    },
+    "ids": {
+      "shape": [
+        1000000
+      ],
+      "dtype": "torch.int64",
+      "sha256": "6d3c0487f2a3d9df31ab5269415a7d6bbd8e372ec17f930c4f2893295849f0fa"
+    },
+    "assignments": {
+      "shape": [
+        1000000
+      ],
+      "dtype": "torch.int64",
+      "sha256": "42439aa3e26631a7d79129660403275639db6fecbfa5976c780481afffb81fe3"
+    }
+  },
+  "same_index_as_first_pass": true
+}
