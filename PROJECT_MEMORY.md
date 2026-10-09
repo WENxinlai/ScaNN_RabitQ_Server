@@ -1,8 +1,8 @@
 # GPU ANNS 项目记忆
 
-更新日期：2026-10-08。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
+更新日期：2026-10-09。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
 
-**当前任务（2026-10-08）：** 分析ANNS查询加速，目标是在保持QPS–Recall质量的前提下缩小/反超CAGRA；首轮P0耗时分析已完成，查询优化尚未实施，见第16节。此前三个数据集跨库静态阈值去重的结果、NeMo环境与适配边界见第12.1节。
+**当前任务（2026-10-09）：** LAION查询扫描优化首轮完成：两个batch各44个历史预算，ID/分数/Recall逐点一致，QPS分别提升35%–57%和14%–29%；原版保留为默认，优化后端显式启用。两张新图与下一阶段建议见第16.2节；SIFT/T2I优化性能测试待确认。此前三个数据集跨库静态阈值去重的结果、NeMo环境与适配边界见第12.1节。
 
 **此前建索引进度（2026-09-21）：** 建索引优化第二阶段LAION 1M增量更新评测已完成：完整构建32.208s，较同场旧batched42.548s减少24.3%，仍慢于历史CAGRA24.936s。查询曲线总体接近，有小幅Recall和吞吐回退；默认仍为reference。详情见 [优化计划](baseline/INDEX_BUILD_OPTIMIZATION_PLAN.md) 第10.3节。第一阶段三数据集结果保留在第9节；NeMo状态保留在本文第12节。
 
@@ -463,3 +463,13 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 实测更新四项优先级：先扫描kernel并发/共享内存，再静态缓存、任务整理、Top-k专题优化；局部top-k作为扫描内部分继续诊断。LAION单block84KiB shared/128线程由trace核实；只消除扫描外全部开销最多约1.01–1.05倍，无法填平历史约3倍差距。SIFT小batch静态准备约5%–7%、整理8%–12%，值得作为后续轻量优化。
 - SIFT/T2I慢计时组触发7点无插桩复核，重建后的七个索引张量哈希与首轮完全一致；首轮和复测均保留，少量毫秒级波动仍需在后续优化回归时关注。GPU0采样没有其他计算进程。此轮没有查询优化收益，未重测CAGRA。
 - 优化计划第7节已更新；用户仅确认并完成首轮分析，实现与参数网格尚未执行。
+
+### 16.2 LAION 查询扫描优化与完整回归完成（2026-10-09）
+
+- 用户仅批准LAION 1M性能验证；SIFT/T2I继续使用历史曲线，未开展新的性能测试。原版嵌入CUDA源码保持不变，默认`RABITQ_QUERY_BACKEND=reference`；原文件可从commit `b8c33ac`恢复。`integration_copy.py`仅增加可选扫描后端分派，独立实现位于`baseline/query_kernels/`。
+- 三个消融后端：`scan_split`将簇内64query任务拆为独立block；`scan_d128`按128维装载、保持16维WMMA累加顺序；`scan_split_d128`组合两者。GPU任务表准备包含在查询计时中，无新增免费静态缓存；候选、量化评分、原局部top-10和最终top-k不变。
+- LAION同一索引7个张量SHA256与P0一致。先24条消融，再组合版176条完整配对记录，再针对B10000胜出的仅拆分版88条完整配对记录。最终B1000固定组合版，B10000固定仅拆分版，各44个top_c，全部ID/分数/Recall一致，0无效或重复ID。72项边界/同分/非默认stream正确性测试通过，Compute Sanitizer memcheck 0 errors。
+- 相对同卡配对reference，B1000加速1.352–1.568×（中位1.399×），B10000加速1.140–1.292×（中位1.252×）。Recall≥.95最快实测点：B1000从31.6k至43.3k；B10000从37.6k至48.0k。历史CAGRA分别92.9k/107.5k，仍约2.15/2.24倍；此轮没有同场重测CAGRA。原有约.987的Recall上限不变。
+- 报告与完整计时：`V100/query_optimization/20261008_scan/REPORT.md`、`LAION.json`、`LAION_B10000_SPLIT.json`、`VALIDATION.json`。原源码哈希和仅行尾空格整理的对应关系保留在`SOURCE_PROVENANCE.json`及`EVALUATED_OPS.cu.gz`；已有未提交build依赖不纳入本次query提交。
+- 用户要求的两图：`V100/query_optimization/20261008_scan/QPS_RECALL_BEFORE_AFTER.png`（每panel仅Original/Ours，纵轴k）；`V100/anns_five_method_summary/QPS_RECALL_5METHODS_QUERY_OPTIMIZED.png`（五方法，仅替换LAION Ours，其他历史数据保持）。原publication图不覆盖；新来源哈希见`QUERY_OPTIMIZED_SOURCES.json`。
+- 后续优先：继续拆解扫描内部装载/WMMA/局部选择成本，再验证小query tile及布局，减少低密度任务空槽；局部top-k若占比明显，再实现同分规则一致的并行选择。D128单独多数变慢，不能仅凭共享内存降低判断收益。静态缓存对LAION收益有限；新配置扫描和SIFT/T2I回归仍需用户确认。

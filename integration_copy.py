@@ -358,7 +358,15 @@ def optimized_search(queries, codes, topc_ids, topc_scores, scales, norms, bias,
         task_ptrs = torch.zeros(unique_cluster_ids.size(0) + 1, dtype=torch.int32, device=device)
         task_ptrs[1:] = torch.cumsum(task_counts, dim=0)
 
-        scores, indices = module.launch_fused(
+        # Opt-in scan variants preserve reference routing and final top-k.
+        query_backend = os.environ.get("RABITQ_QUERY_BACKEND", "reference")
+        if query_backend == "reference":
+            launch_fused = module.launch_fused
+        else:
+            from baseline.query_kernels.optimized import launch
+            from functools import partial
+            launch_fused = partial(launch, query_backend)
+        scores, indices = launch_fused(
             codes, dense_offsets, queries, sorted_query_ids.int(), sorted_rank_ids.int(),
             task_ptrs.int(), unique_cluster_ids.int(), scales, norms, bias, sorted_coarse_scores,
             original_indices_reordered.int(), TopC, Nq, k

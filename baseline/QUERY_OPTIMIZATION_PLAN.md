@@ -186,3 +186,41 @@ LAION D=512 时最多一个这样的block驻留一个SM，即4个warp；Volta上
 原manual、连续端到端及分阶段无events调用分别计时。SIFT/T2I出现慢计时组，已追加7点无插桩复核；新准备索引的七个张量SHA256与首轮完全一致。首轮与复测全部保留。GPU采样未发现GPU0其他计算进程；采样间隙不作无干扰承诺。当前只完成瓶颈分析，没有查询加速结果，也没有新CAGRA成绩。
 
 分析脚本 `baseline/profile_query_pipeline.py`、`baseline/recheck_query_profile.py`，运行入口 `baseline/run_query_profile.sh`；绘图 `draw/draw_query_profile.py`。完整trace压缩后归档；LAION初版路径记录错误只修复元数据，实际runner快照与错误记录保留。
+
+## 8. 第一轮扫描优化完成与下一步（2026-10-09）
+
+### 8.1 原版保留和范围
+
+原版kernel保留在`integration_copy.py`中，默认后端`reference`，Git原文件基线为`b8c33ac`。新增代码位于`baseline/query_kernels/`，只有显式设置`RABITQ_QUERY_BACKEND`才启用优化。用户本轮只确认LAION 1M；没有扩大到SIFT/T2I，也没有重测CAGRA。固定同一索引、独立query、cosine GT、k10、两个batch、全部历史top_c，预热2次＋3×3计时。所有新增GPU任务准备都计入查询。
+
+### 8.2 已落地与实测结论
+
+1. **拆query任务**：原先一个block依次完成一个簇的多个64query tile，现在每个tile独立调度；GPU生成描述表，避免读取任务数造成CPU同步。
+2. **维度分块**：一次装入128维，shared从84KiB降到24KiB，保持原16维WMMA累加顺序；代价是重复加载query和更多同步。
+3. 两项各自和组合均已消融。D128单独多数点变慢；B1000组合最好，B10000只拆任务最好。按batch固定选择后端，未按GT或每个搜索预算择优拼线。
+
+| LAION batch | 固定后端 | 完整预算数 | QPS倍率范围 | 倍率中位数 | Recall≥.95原版→新版 | 历史CAGRA |
+|---|---|---:|---:|---:|---:|---:|
+| 1000 | scan_split_d128 | 44 | 1.352–1.568× | 1.399× | 31.6k→43.3k | 92.9k |
+| 10000 | scan_split | 44 | 1.140–1.292× | 1.252× | 37.6k→48.0k | 107.5k |
+
+同一预算的返回ID、分数和Recall全部一致，完整扫描无回退点；72项边界/同分/非默认stream测试通过，memcheck 0 errors。原始24条消融、176条组合版配对、88条仅拆分版配对全部保留。七个索引张量哈希跨运行完全相同。新增静态缓存为零，准备索引的一次耗时不作为三次fresh build成绩。
+
+**结论：LAION查询已加速且质量不变，尚未超过历史CAGRA。** .95门槛处差距约2.15×/2.24×；双方实际Recall不完全一致、CAGRA为历史计时，仍需同场复测才能形成严格新胜负结论。此次工程优化不改变原约.987的Recall上限。
+
+### 8.3 两张交付图与证据
+
+- 原版/新版两线图：`V100/query_optimization/20261008_scan/QPS_RECALL_BEFORE_AFTER.png`；原版同卡配对实测，纵轴k单位。
+- 五方法更新图：`V100/anns_five_method_summary/QPS_RECALL_5METHODS_QUERY_OPTIMIZED.png`；只替换LAION Ours，SIFT/T2I和其他baseline保留历史结果，并在图顶注明。
+- 详细报告、门槛CSV、完整原始计时、源码/输入/索引哈希、GPU监测、验证清单及memcheck日志：`V100/query_optimization/20261008_scan/`。旧图不覆盖，未补造数据点。
+- 原CUDA评测源码压缩存档为`EVALUATED_OPS.cu.gz`；当前源码只清理行尾空白，token一致性与哈希映射见`SOURCE_PROVENANCE.json`。build准备依赖工作区已有未提交实现，本次仅提交查询任务文件，不隐式纳入其他工作。
+
+### 8.4 下一阶段优先级（建议，尚未执行）
+
+| 优先级 | 方向 | 依据和落地方式 | 验证要求 |
+|---|---|---|---|
+| 1 | 扫描内部诊断＋query tile/布局 | 当前tile64在低密度任务有空槽；测试16/32的合法WMMA布局，保持128线程起步，观察query重载、shared与并发的权衡。先区分装载、WMMA、局部top-10成本，避免只按资源数字选配置。 | 同索引同候选，分数和ID一致；完整请求计时。新tile网格需确认。 |
+| 2 | 簇内top-10并行选择 | 当前每query串行插入16个候选，可能限制加速；若内部profile确认占比高，尝试warp协作或小块归并，显式保持候选次序和同分规则。 | 检查所有同分/边界，不能只比较Recall；统计寄存器/同步成本。 |
+| 3 | 静态元数据缓存及任务准备 | LAION静态准备仅约0.05%–1.16%，单靠此项难以填平CAGRA差距；SIFT小batch占比更高，可在其回归批准后推进。 | 准备时间计入build/load，query相关工作仍计入查询。 |
+
+最终merge占比低，暂不整体重写。FP16/FP32评分精度、top_c、量化位数和分区均保持；减少候选或新增精确rerank属于单独的算法实验。下一轮不能保证超过CAGRA，应以实测收益决定是否继续投入。

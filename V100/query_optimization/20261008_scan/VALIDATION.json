@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "same_index_all_seven_tensors": true,
+  "batches": {
+    "1000": {
+      "variant": "scan_split_d128",
+      "budgets": 44,
+      "all_ids_scores_recall_equal": true,
+      "qps_arithmetic_valid": true,
+      "speedup_min": 1.3519896729590315,
+      "speedup_max": 1.5679528113122772
+    },
+    "10000": {
+      "variant": "scan_split",
+      "budgets": 44,
+      "all_ids_scores_recall_equal": true,
+      "qps_arithmetic_valid": true,
+      "speedup_min": 1.1396429168827262,
+      "speedup_max": 1.292209092512568
+    }
+  },
+  "synthetic_cases": 72,
+  "compute_sanitizer_errors": 0,
+  "reference_embedded_cuda_unchanged": true,
+  "gpu_monitor": [
+    {
+      "file": "LAION.gpu.jsonl",
+      "samples": 107,
+      "other_gpu0_processes": []
+    },
+    {
+      "file": "LAION_B10000_SPLIT.gpu.jsonl",
+      "samples": 94,
+      "other_gpu0_processes": []
+    }
+  ],
+  "limitations": "GPU snapshots are sampled. CAGRA and all other datasets are historical. No new hardware-counter profiling or same-session CAGRA run."
+}
