@@ -473,3 +473,7 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 报告与完整计时：`V100/query_optimization/20261008_scan/REPORT.md`、`LAION.json`、`LAION_B10000_SPLIT.json`、`VALIDATION.json`。原源码哈希和仅行尾空格整理的对应关系保留在`SOURCE_PROVENANCE.json`及`EVALUATED_OPS.cu.gz`；已有未提交build依赖不纳入本次query提交。
 - 用户要求的两图：`V100/query_optimization/20261008_scan/QPS_RECALL_BEFORE_AFTER.png`（每panel仅Original/Ours，纵轴k）；`V100/anns_five_method_summary/QPS_RECALL_5METHODS_QUERY_OPTIMIZED.png`（五方法，仅替换LAION Ours，其他历史数据保持）。原publication图不覆盖；新来源哈希见`QUERY_OPTIMIZED_SOURCES.json`。
 - 后续优先：继续拆解扫描内部装载/WMMA/局部选择成本，再验证小query tile及布局，减少低密度任务空槽；局部top-k若占比明显，再实现同分规则一致的并行选择。D128单独多数变慢，不能仅凭共享内存降低判断收益。静态缓存对LAION收益有限；新配置扫描和SIFT/T2I回归仍需用户确认。
+
+### 16.3 第二轮范围更新：加入SIFT（2026-10-09）
+
+用户要求继续小query tile、局部top-10诊断、静态缓存的优化顺序，并新增SIFT性能回归。具体LAION/SIFT网格已通过会话提交确认，见优化计划第9节；目前仅完成布局/资源静态分析。保持reference与首轮实现，拟增加tile16/32、128线程，先诊断预算再胜出配置全历史网格。检查时8卡均有其他任务、利用率100%，新性能测量尚未启动，需空闲卡和具体口径确认。
