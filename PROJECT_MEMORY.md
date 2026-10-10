@@ -2,7 +2,7 @@
 
 更新日期：2026-10-10。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
 
-**当前任务（2026-10-10）：** 第三轮查询优化完成：固定展开top-10＋向量化装载，在LAION/SIFT各1M、同卡串行、完整历史预算上通过验证。相对上一轮QPS中位再提升LAION57.9%/20.5%、SIFT42.1%/47.2%（batch1000/10000），全部ID/分数/Recall一致。新两图与完整结果在`V100/query_optimization/20261010_selection/`，详见第16.6节；原版继续为默认，新后端显式启用。尚未整体超过历史CAGRA；T2I及其他baseline本轮未重测。
+**当前任务（2026-10-10）：** 第四轮查询优化与LAION/SIFT各1M串行验证完成。共享query复用/协作评分在诊断中回退，四组最终均保留第三轮后端；本轮没有新增加速。原版ID/分数/Recall保持一致，605项正确性和memcheck/racecheck/synccheck通过。完整结果及两图在`V100/query_optimization/20261010_reuse/`，详见第16.8节和查询优化计划第12节。默认仍为reference；尚未整体超过历史CAGRA。
 
 **此前建索引进度（2026-09-21）：** 建索引优化第二阶段LAION 1M增量更新评测已完成：完整构建32.208s，较同场旧batched42.548s减少24.3%，仍慢于历史CAGRA24.936s。查询曲线总体接近，有小幅Recall和吞吐回退；默认仍为reference。详情见 [优化计划](baseline/INDEX_BUILD_OPTIMIZATION_PLAN.md) 第10.3节。第一阶段三数据集结果保留在第9节；NeMo状态保留在本文第12节。
 
@@ -517,3 +517,13 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 ### 16.7 第四轮查询优化启动（2026-10-10）
 
 用户确认 LAION/SIFT 同卡独立进程串行，继承第三轮 tile/D/context；比较共享 query 复用＋尾部同步精简、协作评分和组合。全 D 场景跳过重复的 query 复用。先原三档预算消融再全历史 top_c，异常/回退反序复核，要求 ID/分数/Recall 一致。协议与新产物目录 `V100/query_optimization/20261010_reuse/`，独立实现 `baseline/query_kernels/reuse_v4.cu`。原版与前三轮保留、默认 reference。605项正确性通过，memcheck 0错误；98项racecheck/synccheck子集分别0竞争和0错误，LAION→SIFT串行正式队列已启动，尚无新完整性能结论。
+
+
+### 16.8 第四轮完成：负结果归档，保留第三轮（2026-10-10）
+
+- GPU6上LAION→SIFT独立进程严格串行完成各1M、两种batch的全历史预算：每batch44/25档，共276条原版/最终配对计时记录，另42条消融记录。索引七张量哈希与P0一致；所有已测候选和最终输出ID/分数/Recall一致，0无效/重复ID，监测未见同卡其他进程。
+- 新候选在三档诊断相对第三轮QPS几何平均：LAION1000查询复用−15.6%、协作评分−3.5%、组合−15.6%；LAION10000协作评分−3.5%；SIFT1000/10000协作评分−4.2%/−9.1%。LAION7组/SIFT15组异常或回退反序复测，完整组保留并合并。四场景均未接纳新候选，整条曲线继续第三轮配置，未逐预算拼接。
+- 第三轮配置本轮重新测量相对最初原版的累计中位倍率：LAION2.473×/1.507×、SIFT1.709×/1.974×（batch1000/10000），不能归因于第四轮新实现。≥.95门槛QPS分别74.8k/57.9k、374.7k/1080.6k；历史CAGRA92.9k/107.5k、895.0k/1217.1k，实际Recall不同，未同场重测，尚未整体胜出。
+- 605项正确性与全套memcheck零错误，98项racecheck/synccheck子集零竞争/零错误；`VALIDATION.json`通过。context准备0.636/0.715ms、3.838MiB，归build/load，无新三次构建评测。原版及前三轮源码逐字保留，独立`reuse_v4.cu`保持实验状态，默认reference。
+- 原始结果、消融、复核和GPU监测在`V100/query_optimization/20261010_reuse/`。两张新PNG为`QPS_RECALL_BEFORE_AFTER.png`（原版与保留配置两线、k刻度）和`QPS_RECALL_5METHODS.png`（只换LAION/SIFT本轮复测的Ours，T2I/其他baseline历史），旧图不覆盖。实现提交`1a7c7e8`已推送。
+- 后续优先考虑warp内点积结果读取/评分/有序top-10，减少跨warp同步；其次D256折中布局。查询常驻shared增大到38KiB、协作评分新增barrier/写回可能导致回退，尚无硬件counter证明具体归因。后续两项为待确认的新实现/参数网格，本轮没有继续扩测。

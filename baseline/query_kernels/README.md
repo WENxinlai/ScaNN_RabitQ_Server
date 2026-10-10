@@ -145,3 +145,14 @@ bash baseline/run_query_round4.sh 6
 /home/lwx/.conda/envs/TCR/bin/python draw/draw_query_round4.py --results /home/lwx/V100/query_optimization/20261010_reuse
 python3 baseline/validate_query_round4.py --results /home/lwx/V100/query_optimization/20261010_reuse
 ```
+
+
+Round-4 validation is complete and **none of the v4 candidates is accepted**.
+Shared reuse in LAION1000 is about 15.6% slower; cooperative scoring is about
+3.5% slower in both LAION batches and 4.2%/9.1% slower in SIFT1000/10000
+(geometric mean of paired diagnostic QPS ratios, retaining reverse rechecks).
+Keep the round-3 per-batch configuration above. The new plots use its round-4
+full-budget remeasurement; gains over the original belong to rounds 1–3.
+All tested outputs match exactly and safety checks pass. Shared occupancy and
+extra scoring barriers/writebacks are plausible costs, not hardware-counter
+attribution. See the plan's section 12 for untested warp-local and D256 ideas.

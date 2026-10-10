@@ -22,6 +22,8 @@ def main():
     steps=queue['steps'];assert [v['name'] for v in steps]==['memcheck','racecheck','synccheck','LAION','SIFT']
     assert all(v['exit_code']==0 for v in steps)
     assert all(x['finished']<=y['started'] for x,y in zip(steps,steps[1:]))
+    preserved=read(out/'REFERENCE_PRESERVATION.json')
+    for name,item in preserved['files'].items():assert sha(ROOT/name)==item['sha256'] and item['unchanged_from_head']
     datasets={}
     for ds in ['LAION','SIFT']:
         r=read(out/f'{ds}.json');assert r['status']=='complete' and r['same_index_as_p0']
@@ -62,6 +64,8 @@ def main():
             for line in sample['processes'].splitlines():
                 if line.startswith(r['gpu_uuid']+','):assert int(line.split(',')[1])==sample['pid'],line
         datasets[ds]={'batches':batches,'monitor_samples':len(samples),'other_gpu_processes_detected':False}
+    sources=read(out/'PLOT_SOURCES.json')
+    for item in sources.values():assert sha(ROOT/item['path'])==item['sha256']
     artifacts={str(p.relative_to(out)):sha(p) for p in out.iterdir() if p.suffix in ('.json','.jsonl','.log','.png','.csv') and p.name!='VALIDATION.json'}
     result={'status':'passed','correctness_cases':605,'memcheck_errors':0,'racecheck_hazards':0,'synccheck_errors':0,'same_gpu_sequential':True,'gpu_uuid':queue['gpu_uuid'],'datasets':datasets,'artifact_sha256':artifacts,'note':'GPU monitoring is sampled; other GPU/CPU workloads may exist. CAGRA and other baselines are historical, not retested.'}
     (out/'VALIDATION.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({'status':'passed','datasets':datasets},indent=2))
