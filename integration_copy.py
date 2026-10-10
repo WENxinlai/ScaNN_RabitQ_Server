@@ -335,11 +335,15 @@ print("Compilation successful.")
 # 2. Python 调度器 (智能感知 K 值并分发任务)
 # ==================================================================================
 def optimized_search(queries, codes, topc_ids, topc_scores, scales, norms, bias, original_indices_reordered,
-                     primary_assignments, num_clusters=2000, k=10):
+                     primary_assignments, num_clusters=2000, k=10, query_context=None):
     Nq, TopC = topc_ids.shape
     device = queries.device
-    counts = torch.bincount(primary_assignments, minlength=num_clusters)
-    dense_offsets = torch.cat([torch.zeros(1, device=device, dtype=torch.long), counts.cumsum(0)]).int()
+    if query_context is None:
+        counts = torch.bincount(primary_assignments, minlength=num_clusters)
+        dense_offsets = torch.cat([torch.zeros(1, device=device, dtype=torch.long), counts.cumsum(0)]).int()
+    else:
+        query_context.validate(primary_assignments, original_indices_reordered, num_clusters)
+        counts, dense_offsets = query_context.counts, query_context.offsets
 
     flat_cluster_ids = topc_ids.view(-1)
     flat_query_ids = torch.arange(Nq, device=device).unsqueeze(1).repeat(1, TopC).view(-1)
@@ -369,7 +373,7 @@ def optimized_search(queries, codes, topc_ids, topc_scores, scales, norms, bias,
         scores, indices = launch_fused(
             codes, dense_offsets, queries, sorted_query_ids.int(), sorted_rank_ids.int(),
             task_ptrs.int(), unique_cluster_ids.int(), scales, norms, bias, sorted_coarse_scores,
-            original_indices_reordered.int(), TopC, Nq, k
+            original_indices_reordered.int() if query_context is None else query_context.ids_i32, TopC, Nq, k
         )
     else:
         # 重装引擎：准备极其紧凑的局部 Offsets
@@ -389,7 +393,7 @@ def optimized_search(queries, codes, topc_ids, topc_scores, scales, norms, bias,
         scores, indices = module.launch_dense(
             codes, dense_offsets, queries, sorted_query_ids.int(), sorted_local_offsets.int(),
             task_ptrs.int(), unique_cluster_ids.int(), scales, norms, bias, sorted_coarse_scores,
-            original_indices_reordered.int(), max_hits_per_query, Nq
+            original_indices_reordered.int() if query_context is None else query_context.ids_i32, max_hits_per_query, Nq
         )
 
     return scores, indices
@@ -527,7 +531,7 @@ def print_query_bias_diagnostics(label, queries, target_dim, rotation_matrix_hal
 # ==================================================================================
 def full_pipeline_search(queries_rotated, cluster_centers_rotated, codes_reordered, scales_reordered,
                          norms_reordered, original_indices_reordered, primary_assignments,
-                         top_c, target_k, num_clusters=2000):
+                         top_c, target_k, num_clusters=2000, query_context=None):
     # Step 1: Coarse Search
     all_coarse_scores = torch.mm(queries_rotated, cluster_centers_rotated.T)
     top_coarse_scores, topc_ids = torch.topk(all_coarse_scores, top_c, dim=1)
@@ -549,6 +553,7 @@ def full_pipeline_search(queries_rotated, cluster_centers_rotated, codes_reorder
         primary_assignments=primary_assignments,
         target_k=target_k,
         num_clusters=num_clusters,
+        query_context=query_context,
     )
 
     # Step 3: CUDA Kernel Search
@@ -556,7 +561,7 @@ def full_pipeline_search(queries_rotated, cluster_centers_rotated, codes_reorder
         queries=queries_rotated, codes=codes_reordered, topc_ids=topc_ids.int(), topc_scores=top_coarse_scores.float(),
         scales=scales_reordered, norms=norms_reordered, bias=query_bias,
         original_indices_reordered=original_indices_reordered,
-        primary_assignments=primary_assignments, num_clusters=num_clusters, k=target_k
+        primary_assignments=primary_assignments, num_clusters=num_clusters, k=target_k, query_context=query_context
     )
 
     # Step 4: Reduce
@@ -570,14 +575,14 @@ def full_pipeline_search(queries_rotated, cluster_centers_rotated, codes_reorder
 def search_with_precomputed_inputs(queries_rotated, codes_reordered, topc_ids, top_coarse_scores,
                                    scales_reordered, norms_reordered, query_bias,
                                    original_indices_reordered, primary_assignments,
-                                   target_k, num_clusters=2000):
+                                   target_k, num_clusters=2000, query_context=None):
     # Search-only path: this is a subset of full_pipeline_search, not an extra stage to add on top.
     # It assumes coarse results and query bias are already prepared, then measures only search + final reduce.
     raw_scores, raw_indices = optimized_search(
         queries=queries_rotated, codes=codes_reordered, topc_ids=topc_ids, topc_scores=top_coarse_scores,
         scales=scales_reordered, norms=norms_reordered, bias=query_bias,
         original_indices_reordered=original_indices_reordered,
-        primary_assignments=primary_assignments, num_clusters=num_clusters, k=target_k
+        primary_assignments=primary_assignments, num_clusters=num_clusters, k=target_k, query_context=query_context
     )
 
     final_scores, final_args = raw_scores.topk(target_k, dim=1)
@@ -588,7 +593,7 @@ def search_with_precomputed_inputs(queries_rotated, codes_reordered, topc_ids, t
 def full_pipeline_search_with_rotation(queries_half_padded, rotation_matrix_half,
                                        cluster_centers_rotated, codes_reordered, scales_reordered,
                                        norms_reordered, original_indices_reordered, primary_assignments,
-                                       top_c, target_k, num_clusters=2000):
+                                       top_c, target_k, num_clusters=2000, query_context=None):
     # True end-to-end path: includes query rotation before coarse search.
     queries_rotated = rotate_queries(queries_half_padded, rotation_matrix_half)
     return full_pipeline_search(
@@ -602,13 +607,14 @@ def full_pipeline_search_with_rotation(queries_half_padded, rotation_matrix_half
         top_c=top_c,
         target_k=target_k,
         num_clusters=num_clusters,
+        query_context=query_context,
     )
 
 
 def full_pipeline_search_from_raw_queries(queries, target_dim, rotation_matrix_half,
                                           cluster_centers_rotated, codes_reordered, scales_reordered,
                                           norms_reordered, original_indices_reordered, primary_assignments,
-                                          top_c, target_k, num_clusters=2000):
+                                          top_c, target_k, num_clusters=2000, query_context=None):
     # True end-to-end path from raw queries: includes half conversion + optional padding + rotation.
     queries_half_padded = prepare_queries_half_padded(queries, target_dim)
     return full_pipeline_search_with_rotation(
@@ -623,6 +629,7 @@ def full_pipeline_search_from_raw_queries(queries, target_dim, rotation_matrix_h
         top_c=top_c,
         target_k=target_k,
         num_clusters=num_clusters,
+        query_context=query_context,
     )
 
 
