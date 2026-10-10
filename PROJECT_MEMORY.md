@@ -512,3 +512,8 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - context3.838MiB，本轮准备LAION1.130ms、SIFT0.656ms，仍计为build/load成本；本轮没有新的三次建索引数据。实现提交`5eae988`。
 - 交付`V100/query_optimization/20261010_selection/REPORT.md`、`QPS_RECALL_BEFORE_AFTER.png`、`QPS_RECALL_5METHODS.png`、原始JSON/log、来源清单/门槛CSV/VALIDATION。旧图保留，PNG only，T2I和其他baseline沿用历史。
 - 计划第11节已更新。后续优先LAION装载复用/同步，再研究候选块布局及SIFT协作评分/稳定归并；新网格需另行确认。插桩诊断含等待、不能替代无插桩墙钟成本。
+
+
+### 16.7 第四轮查询优化启动（2026-10-10）
+
+用户确认 LAION/SIFT 同卡独立进程串行，继承第三轮 tile/D/context；比较共享 query 复用＋尾部同步精简、协作评分和组合。全 D 场景跳过重复的 query 复用。先原三档预算消融再全历史 top_c，异常/回退反序复核，要求 ID/分数/Recall 一致。协议与新产物目录 `V100/query_optimization/20261010_reuse/`，独立实现 `baseline/query_kernels/reuse_v4.cu`。原版与前三轮保留、默认 reference。605项正确性通过，memcheck 0错误；98项racecheck/synccheck子集分别0竞争和0错误，LAION→SIFT串行正式队列已启动，尚无新完整性能结论。

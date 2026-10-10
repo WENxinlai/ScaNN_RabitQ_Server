@@ -118,3 +118,30 @@ The default remains `reference`; set the backend explicitly and pass the prepare
 context for the configurations that use it. All timing groups, including reverse
 order rechecks, are retained. This does not claim overall superiority to CAGRA;
 see the measured threshold comparisons and historical-baseline caveat in REPORT.
+
+## Round 4: persistent shared queries and cooperative scoring
+
+`reuse_v4.cu` adds `scan_v4_q{32,64}[_d128]_{reuse,score,both}`.
+Only `score` is exposed for full-D; full-D already loads a query tile once.
+D128 `reuse` loads all query dimensions once and keeps the tile in shared memory
+across candidate blocks. The last dimension-block barrier is omitted because
+result stores use separate shared addresses and the following block barrier
+protects all next-iteration writes. The q32/D512 configuration uses 38 KiB
+shared memory, versus 14 KiB in v3; reduced occupancy may offset fewer loads.
+`score` distributes 16 candidate scores per query across the 128 threads, then
+uses v3's fixed insertion in original candidate order. It introduces one barrier
+and shared-memory writeback per candidate block. No precision, candidate, or
+traversal changes are allowed. Both packed inputs require 4-byte alignment.
+
+The production default and v1/v2/v3 implementations remain intact. Round-4
+results and confirmed protocol are in `V100/query_optimization/20261010_reuse/`.
+Validation uses 605 boundary/tie/stream/context cases, full memcheck, and
+98-case racecheck/synccheck subsets before sequential LAION/SIFT measurements.
+Use `QUEUE.json`/`REPORT.md` for actual completion, not this command list.
+
+```bash
+# Refuses to overwrite existing measurements; uses one GPU, sequential processes.
+bash baseline/run_query_round4.sh 6
+/home/lwx/.conda/envs/TCR/bin/python draw/draw_query_round4.py --results /home/lwx/V100/query_optimization/20261010_reuse
+python3 baseline/validate_query_round4.py --results /home/lwx/V100/query_optimization/20261010_reuse
+```
