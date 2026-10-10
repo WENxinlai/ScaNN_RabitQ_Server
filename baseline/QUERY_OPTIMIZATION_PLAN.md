@@ -404,3 +404,12 @@ context准备LAION0.636ms/SIFT0.715ms，占3.838MiB，归额外build/load成本�
 ### 12.3 交付
 
 结果目录 `V100/query_optimization/20261010_reuse/`，报告 `REPORT.md`，两图 `QPS_RECALL_BEFORE_AFTER.png`、`QPS_RECALL_5METHODS.png`；仅PNG，横轴recall@10、纵轴QPS，其他baseline/T2I使用历史数据，旧图完整保留。原始JSON包含消融、反序复核、分阶段插桩、输入和索引哈希。实现及正确性提交 `1a7c7e8` 已推送。构建准备仍依赖工作区已有build优化，其哈希留存，未隐式提交其他任务文件。
+
+
+## 13. 第五轮：warp内评分/top-10与D256（2026-10-10）
+
+用户已确认LAION/SIFT同卡独立进程串行，继承第三轮tile/context，仅比较warp归属调整、D256及组合；D256只测LAION，完整协议在`V100/query_optimization/20261010_warp/PROTOCOL.md`。先三档诊断再固定胜出配置全部预算回归，未改变搜索预算、精度、量化或索引。
+
+- 独立`warp_v5.cu`：产生16行点积的warp继续完成这16行的评分和有序top-10，由lane0..15持有结果；只将WMMA结果store后的block barrier替换成warp同步。候选/查询装载前后的跨warp保护屏障保留。原候选顺序和同分优先规则保持。
+- D256提供每轮256维的加载块，WMMA仍按16维升序累加；LAION q64共享内存约44KiB（原full-D84KiB）。q32从D128的14KiB升至26KiB，减少维度块/同步次数可能与并发下降互相抵消，需实测。
+- 代码已实现，726项正确性与memcheck通过，147项racecheck/synccheck通过，均零错误/竞争；LAION→SIFT串行正式队列已启动，尚无完整性能结论。原版及前四轮实现保持，默认reference。

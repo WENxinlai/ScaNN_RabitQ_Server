@@ -156,3 +156,25 @@ full-budget remeasurement; gains over the original belong to rounds 1–3.
 All tested outputs match exactly and safety checks pass. Shared occupancy and
 extra scoring barriers/writebacks are plausible costs, not hardware-counter
 attribution. See the plan's section 12 for untested warp-local and D256 ideas.
+
+
+## Round 5: warp-owned selection and D256
+
+`warp_v5.cu` assigns each WMMA warp's 16 query rows to its lanes 0..15 for
+scoring, stable top-10 insertion, and output. Result-store synchronization is
+warp-local; all cross-warp barriers protecting candidate/query tile reuse remain.
+Candidates, tie ordering, score expression and ascending 16-dimensional WMMA
+accumulation are unchanged. Independent D256 variants keep the original
+ownership for ablation. Backends: `scan_v5_q{32,64}[_d128]_warp`, and
+`scan_v5_q{32,64}_d256_{base,warp}`. No earlier backend or default is replaced.
+
+Confirmed protocol and actual completion status are in
+`V100/query_optimization/20261010_warp/`. Safety coverage adds D272 for partial
+D256 tails: 726 correctness/memcheck cases and 147 racecheck/synccheck cases.
+Formal evaluation is LAION then SIFT, never simultaneous on one GPU.
+
+```bash
+bash baseline/run_query_round5.sh 6
+/home/lwx/.conda/envs/TCR/bin/python draw/draw_query_round5.py --results /home/lwx/V100/query_optimization/20261010_warp
+python3 baseline/validate_query_round5.py --results /home/lwx/V100/query_optimization/20261010_warp
+```

@@ -527,3 +527,8 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 605项正确性与全套memcheck零错误，98项racecheck/synccheck子集零竞争/零错误；`VALIDATION.json`通过。context准备0.636/0.715ms、3.838MiB，归build/load，无新三次构建评测。原版及前三轮源码逐字保留，独立`reuse_v4.cu`保持实验状态，默认reference。
 - 原始结果、消融、复核和GPU监测在`V100/query_optimization/20261010_reuse/`。两张新PNG为`QPS_RECALL_BEFORE_AFTER.png`（原版与保留配置两线、k刻度）和`QPS_RECALL_5METHODS.png`（只换LAION/SIFT本轮复测的Ours，T2I/其他baseline历史），旧图不覆盖。实现提交`1a7c7e8`已推送。
 - 后续优先考虑warp内点积结果读取/评分/有序top-10，减少跨warp同步；其次D256折中布局。查询常驻shared增大到38KiB、协作评分新增barrier/写回可能导致回退，尚无硬件counter证明具体归因。后续两项为待确认的新实现/参数网格，本轮没有继续扩测。
+
+
+### 16.9 第五轮查询优化启动（2026-10-10）
+
+用户批准warp内评分/top-10与D256及组合验证。LAION/SIFT各1M、同卡独立进程串行，继承第三轮tile/context；D256只测LAION；原三档诊断预算再固定胜出配置重放全部历史top_c。计时/GT/正确性/反序复核口径不变，协议与输出目录`V100/query_optimization/20261010_warp/`。独立`baseline/query_kernels/warp_v5.cu`已实现，原版及前四轮源码保持，默认reference；726项正确性及memcheck通过，147项racecheck/synccheck零竞争/错误，正式LAION→SIFT队列已启动，尚无新完整性能结论。
