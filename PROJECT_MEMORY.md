@@ -2,7 +2,7 @@
 
 更新日期：2026-10-10。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
 
-**当前任务（2026-10-10）：** 第四轮查询优化与LAION/SIFT各1M串行验证完成。共享query复用/协作评分在诊断中回退，四组最终均保留第三轮后端；本轮没有新增加速。原版ID/分数/Recall保持一致，605项正确性和memcheck/racecheck/synccheck通过。完整结果及两图在`V100/query_optimization/20261010_reuse/`，详见第16.8节和查询优化计划第12节。默认仍为reference；尚未整体超过历史CAGRA。
+**当前任务（2026-10-10）：** 第五轮查询优化完成：LAION batch10000接纳warp内评分/top-10，全44预算相对第三轮QPS中位+1.71%、无回退；LAION1000和SIFT两batch保留第三轮，D256未胜出。全部已测ID/分数/Recall一致，726项正确性及CUDA安全检查通过。报告与两图在`V100/query_optimization/20261010_warp/`，详见第16.10节和查询优化计划第13节。默认reference保留，尚未整体超过历史CAGRA。
 
 **此前建索引进度（2026-09-21）：** 建索引优化第二阶段LAION 1M增量更新评测已完成：完整构建32.208s，较同场旧batched42.548s减少24.3%，仍慢于历史CAGRA24.936s。查询曲线总体接近，有小幅Recall和吞吐回退；默认仍为reference。详情见 [优化计划](baseline/INDEX_BUILD_OPTIMIZATION_PLAN.md) 第10.3节。第一阶段三数据集结果保留在第9节；NeMo状态保留在本文第12节。
 
@@ -532,3 +532,14 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 ### 16.9 第五轮查询优化启动（2026-10-10）
 
 用户批准warp内评分/top-10与D256及组合验证。LAION/SIFT各1M、同卡独立进程串行，继承第三轮tile/context；D256只测LAION；原三档诊断预算再固定胜出配置重放全部历史top_c。计时/GT/正确性/反序复核口径不变，协议与输出目录`V100/query_optimization/20261010_warp/`。独立`baseline/query_kernels/warp_v5.cu`已实现，原版及前四轮源码保持，默认reference；726项正确性及memcheck通过，147项racecheck/synccheck零竞争/错误，正式LAION→SIFT队列已启动，尚无新完整性能结论。
+
+
+### 16.10 第五轮完成：仅接纳LAION大batch的warp映射（2026-10-10）
+
+- GPU6上LAION→SIFT独立进程严格串行：LAION30条消融＋264条完整预算记录；SIFT18＋125条。每batch覆盖44/25个历史top_c；LAION14/SIFT22组反序复核，原始组和复核组保留并合并。所有已测ID/分数/Recall逐位一致，无无效/重复ID，七个索引张量哈希与P0一致，监测未见同卡其他计算进程。
+- LAION10000接纳`scan_v5_q64_warp`（full-D，无context），44预算比同场第三轮全部提升0.14%–2.11%、中位1.71%。LAION1000 warp候选中位+0.52%，但4点回退、最差−1.15%；SIFT1000中位+0.61%，6点回退、最差−3.83%；SIFT10000三档诊断最低−0.51%，未进入新候选完整网格。后三组最终保持第三轮，不逐点拼接。
+- D256及组合在LAION1000三档诊断几何均值−14.18%/−13.38%，LAION10000为−4.16%/−3.39%，均不接纳。SIFT不测重复D256配置。原版及前四轮实现保留，默认reference，新后端按场景显式启用。
+- 最终配置相对原版累计中位倍率LAION2.459×/1.523×、SIFT1.738×/1.968×；仅LAION10000的1.71%属于本轮新增收益。≥.95门槛QPS分别74.6k/58.9k、384.7k/1075.2k，对应历史CAGRA92.9k/107.5k、895.0k/1217.1k；实际Recall不同、baseline未重测，仍未整体胜出。
+- 726项正确性与memcheck零错误，147项racecheck/synccheck零竞争/错误，新增D272尾块覆盖。`VALIDATION.json`通过。context0.549/0.598ms、3.838MiB归build/load，无新三次构建结果。插桩可能针对未最终接纳候选，不参与QPS。
+- 结果目录`V100/query_optimization/20261010_warp/`保存完整原始点、消融、复核、GPU监测、来源哈希和两PNG。`QPS_RECALL_BEFORE_AFTER.png`为原版/最终两线图，`QPS_RECALL_5METHODS.png`只更新LAION/SIFT Ours；T2I和其他baseline历史，旧图不覆盖。实现提交`d9a4010`已推送。
+- 后续优先研究更大候选块复用与精确等价量化码解码，见计划13.3节；尚未实现或确认新性能网格。本轮小幅增益不足以填平CAGRA差距。

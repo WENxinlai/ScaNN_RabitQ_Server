@@ -178,3 +178,14 @@ bash baseline/run_query_round5.sh 6
 /home/lwx/.conda/envs/TCR/bin/python draw/draw_query_round5.py --results /home/lwx/V100/query_optimization/20261010_warp
 python3 baseline/validate_query_round5.py --results /home/lwx/V100/query_optimization/20261010_warp
 ```
+
+
+Round 5 is complete. **Accept `scan_v5_q64_warp` only for LAION batch10000**,
+without context: 0.14–2.11% improvement over paired v3 across all 44 budgets,
+median 1.71%. Keep v3 for LAION1000 and both SIFT batches. LAION1000/SIFT1000
+warp candidates have 4/6 regressing full-budget points; SIFT10000 fails the
+three-budget gate. D256 and combined variants lose in LAION ablations.
+Default remains reference; no per-budget backend switching. All tested outputs
+are exact, all CUDA safety checks pass, and full raw negative results remain.
+The new plots compare the final per-batch configuration against the original;
+most cumulative gains come from earlier rounds, and other baselines are historical.
