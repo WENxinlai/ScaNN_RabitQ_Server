@@ -12,4 +12,4 @@
 - 优先测试边界维度、query/candidate尾块、空簇、相同与交错同分、非默认stream/context；Compute Sanitizer memcheck通过后再正式计时。
 - 仅PNG，两线原版/优化图及五方法汇总图保持历史来源可追溯。T2I与其他baseline本轮不重测。
 
-当前状态：已实现，正确性编译/验证进行中。性能尚无结论。
+当前状态：已完成。905项正确性与memcheck 0 errors通过；GPU6上LAION→SIFT独立进程严格串行，全部44/25预算完成，两种batch均选择组合版，全部ID/分数/Recall一致、QPS高于第二轮。详见REPORT.md与VALIDATION.json。

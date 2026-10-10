@@ -37,6 +37,7 @@ def main():
             final=[v for v in rows if v['variant']==s['final_variant']]
             assert len(final)==len(budgets)
             assert all(v['qps']>=prev[v['top_c']]['qps'] for v in final)
+            assert all(v['qps']>=refs[v['top_c']]['qps'] for v in final)
             candidate=[v for v in rows if v['variant']==s['tile_winner']]
             accepted=all(v['qps']>=prev[v['top_c']]['qps'] for v in candidate)
             assert s['accepted']==accepted

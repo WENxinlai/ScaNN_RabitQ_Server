@@ -107,3 +107,14 @@ bash baseline/run_query_round3.sh 6
 /home/lwx/.conda/envs/TCR/bin/python draw/draw_query_round3.py --results /home/lwx/V100/query_optimization/20261010_selection
 python3 baseline/validate_query_round3.py --results /home/lwx/V100/query_optimization/20261010_selection
 ```
+
+
+Round-3 formal validation is complete. Use `scan_v3_q32_d128_both` + context for
+LAION batch1000, `scan_v3_q64_both` without context for LAION batch10000, and
+`scan_v3_q64_both` + context for both SIFT batches. All 44/25 historical budgets
+per batch match the original IDs/scores/Recall exactly and outperform paired
+round2. Median QPS gains over round2: LAION 57.9%/20.5%, SIFT 42.1%/47.2%.
+The default remains `reference`; set the backend explicitly and pass the prepared
+context for the configurations that use it. All timing groups, including reverse
+order rechecks, are retained. This does not claim overall superiority to CAGRA;
+see the measured threshold comparisons and historical-baseline caveat in REPORT.

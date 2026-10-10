@@ -2,7 +2,7 @@
 
 更新日期：2026-10-10。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
 
-**当前任务（2026-10-10）：** 第二轮LAION/SIFT查询优化完成，GPU2独立进程串行、相同索引、全部历史预算；最终配置相对原版QPS中位倍率分别为LAION 1.534×/1.251×、SIFT 1.203×/1.332×（batch1000/10000），所有点ID/分数/Recall一致。SIFT小batch的tile16高预算回退已通过整条tile64＋缓存复测解决；原始回退记录保留。原版继续为默认，优化后端显式启用；两张新图、限制与后续方向见第16.4节。T2I未新测，其他baseline为历史结果，尚未超过历史CAGRA。此前跨库静态阈值去重结果与NeMo环境见第12.1节。
+**当前任务（2026-10-10）：** 第三轮查询优化完成：固定展开top-10＋向量化装载，在LAION/SIFT各1M、同卡串行、完整历史预算上通过验证。相对上一轮QPS中位再提升LAION57.9%/20.5%、SIFT42.1%/47.2%（batch1000/10000），全部ID/分数/Recall一致。新两图与完整结果在`V100/query_optimization/20261010_selection/`，详见第16.6节；原版继续为默认，新后端显式启用。尚未整体超过历史CAGRA；T2I及其他baseline本轮未重测。
 
 **此前建索引进度（2026-09-21）：** 建索引优化第二阶段LAION 1M增量更新评测已完成：完整构建32.208s，较同场旧batched42.548s减少24.3%，仍慢于历史CAGRA24.936s。查询曲线总体接近，有小幅Recall和吞吐回退；默认仍为reference。详情见 [优化计划](baseline/INDEX_BUILD_OPTIMIZATION_PLAN.md) 第10.3节。第一阶段三数据集结果保留在第9节；NeMo状态保留在本文第12节。
 
@@ -500,3 +500,15 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 用户确认LAION/SIFT同卡独立进程串行，固定第二轮tile/context，验证top-10固定展开、向量化装载、组合三个开关。计时沿用预热2次＋3×3、独立query/精确cosine GT；先三个诊断预算，再完整历史top_c。新结果在`V100/query_optimization/20261010_selection/`，协议已归档。
 
 新实现为独立`selection_v3.cu`/`selection.py`，生产reference和前两轮实现完整保留。905项同分/边界/stream/context检查通过，memcheck 0 errors。固定展开保持严格大于和已有同分优先；向量化装载保持评分和WMMA累加顺序，仅面向项目CUDA对齐分配输入。编译器资源显示展开后栈帧80→0字节，寄存器压力变化保留在`CUDA_RESOURCES.txt`。GPU6正式LAION→SIFT串行队列已启动；最终性能结论须等待完整网格，不以部分点宣布超过CAGRA。
+
+
+### 16.6 第三轮查询优化完成（2026-10-10）
+
+- 第16.5节启动的队列已完成：GPU6先LAION再SIFT，独立进程无重叠；LAION两batch各44预算、SIFT各25预算，所有最终ID/分数/Recall与reference一致。905项正确性与memcheck 0 errors，原始计时、完整预算、源码/索引哈希和GPU采样审计通过。
+- 最终均为固定展开top-10＋向量化装载的组合：LAION B1000为`scan_v3_q32_d128_both`＋context，B10000为`scan_v3_q64_both`无context；SIFT两batch为`scan_v3_q64_both`＋context。原评分、候选顺序、WMMA累加精度和搜索预算保持，原版与前两轮实现保留。
+- 相对第二轮配对QPS中位再提升：LAION57.9%/20.5%，SIFT42.1%/47.2%；相对最初原版中位倍率2.436×/1.509×、1.718×/1.952×。四组所有预算均比第二轮快，未逐点混合配置；范围包含图中.85以外的历史预算。LAION1组/SIFT15组触发反序复核，全部计时组合并保留。
+- Recall≥.95门槛：LAION新版74.5k/57.9k vs历史CAGRA92.9k/107.5k；SIFT新版394.8k/1093.7k vs895.0k/1217.1k。实际Recall不同，baseline为历史测量，不能宣称整体超过CAGRA；LAION小batch在.98门槛稍高也不能等同严格同Recall胜出。原Recall上限保持。
+- 核心证据：固定10项数组下标后编译栈帧80→0字节，资源记录在`CUDA_RESOURCES.txt`/`CUDA_RESOURCE_SUMMARY.json`；这不是实际访存计数。向量化装载仅用于项目CUDA分配的4字节对齐输入，任意未对齐storage-offset view不在实验后端支持范围内。
+- context3.838MiB，本轮准备LAION1.130ms、SIFT0.656ms，仍计为build/load成本；本轮没有新的三次建索引数据。实现提交`5eae988`。
+- 交付`V100/query_optimization/20261010_selection/REPORT.md`、`QPS_RECALL_BEFORE_AFTER.png`、`QPS_RECALL_5METHODS.png`、原始JSON/log、来源清单/门槛CSV/VALIDATION。旧图保留，PNG only，T2I和其他baseline沿用历史。
+- 计划第11节已更新。后续优先LAION装载复用/同步，再研究候选块布局及SIFT协作评分/稳定归并；新网格需另行确认。插桩诊断含等待、不能替代无插桩墙钟成本。
