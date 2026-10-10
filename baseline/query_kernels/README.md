@@ -79,3 +79,31 @@ See `V100/query_optimization/20261009_tiles/REPORT.md` and `VALIDATION.json`.
 python3 baseline/validate_query_round2.py --results /home/lwx/V100/query_optimization/20261009_tiles
 /home/lwx/.conda/envs/TCR/bin/python draw/draw_query_round2.py --results /home/lwx/V100/query_optimization/20261009_tiles
 ```
+
+
+## Round 3: fixed top-10 insertion and packed loads
+
+`selection_v3.cu` is a separate fork of v2. `scan_v3_q{32,64}[_d128]_{insert,load,both}`
+exposes independent insertion/load switches, without changing prior backends.
+The insertion loop expands ten static positions from last to first with strict
+`>` comparisons, preserving traversal priority for equal scores. Packed loads
+read four uint8 codes or two half query elements per word. Use the project's
+CUDA-allocated tensors with 4-byte aligned starting addresses; arbitrary
+misaligned storage-offset views are outside this experimental backend's input
+contract. Dimensions remain positive multiples of 16, at most 512.
+
+905 correctness cases cover D=32/128/144/256/512, query/candidate tails, empty
+clusters, exact/mixed ties, profile outputs, current streams and explicit context;
+Compute Sanitizer memcheck reports zero errors. See
+`V100/query_optimization/20261010_selection/`. Million-scale validation uses the
+confirmed round-2 per-batch tile/context configuration and compares each switch
+separately before a fixed winner is replayed over all historical budgets.
+No baseline is newly measured, and the production default remains `reference`.
+
+```bash
+# Existing output refuses overwrite; check QUEUE.json before attempting a run.
+bash baseline/run_query_round3.sh 6
+# After the sequential queue completes:
+/home/lwx/.conda/envs/TCR/bin/python draw/draw_query_round3.py --results /home/lwx/V100/query_optimization/20261010_selection
+python3 baseline/validate_query_round3.py --results /home/lwx/V100/query_optimization/20261010_selection
+```

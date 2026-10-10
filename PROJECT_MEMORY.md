@@ -493,3 +493,10 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 插桩诊断提示LAION小batch装载/等待约46%–50%，评分/局部top10约29%–30%；SIFT大batch评分/top10约67%–68%。这些是插桩block周期加总、含等待，不是原kernel墙钟占比；SIFT小batch诊断属于被淘汰tile16。下一步优先研究局部top10减少串行比较及LAION装载/同步优化，新变体的正式网格另行确认。
 - 交付目录`V100/query_optimization/20261009_tiles/`：`REPORT.md`、`RECALL_TARGETS.csv`、`SUMMARY.json`、`VALIDATION.json`、完整原始JSON/log、GPU监测和来源哈希；两图为`QPS_RECALL_BEFORE_AFTER.png`（LAION/SIFT各两batch、每panel仅Original/Ours，k刻度）和`QPS_RECALL_5METHODS.png`（只替换LAION/SIFT Ours，T2I及CAGRA/GGNN/GANNS/BANG沿用历史）。旧图保留，无PDF，无新增搜索预算。
 - 已测实现代码提交`00a2d61`；构建准备仍依赖工作区已有build改动，其源码哈希在原始结果中保留，未将这些不属于查询任务的修改隐式纳入提交。
+
+
+### 16.5 第三轮查询优化启动（2026-10-10）
+
+用户确认LAION/SIFT同卡独立进程串行，固定第二轮tile/context，验证top-10固定展开、向量化装载、组合三个开关。计时沿用预热2次＋3×3、独立query/精确cosine GT；先三个诊断预算，再完整历史top_c。新结果在`V100/query_optimization/20261010_selection/`，协议已归档。
+
+新实现为独立`selection_v3.cu`/`selection.py`，生产reference和前两轮实现完整保留。905项同分/边界/stream/context检查通过，memcheck 0 errors。固定展开保持严格大于和已有同分优先；向量化装载保持评分和WMMA累加顺序，仅面向项目CUDA对齐分配输入。编译器资源显示展开后栈帧80→0字节，寄存器压力变化保留在`CUDA_RESOURCES.txt`。GPU6正式LAION→SIFT串行队列已启动；最终性能结论须等待完整网格，不以部分点宣布超过CAGRA。

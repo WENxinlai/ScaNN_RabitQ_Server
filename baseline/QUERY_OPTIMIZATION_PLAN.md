@@ -316,3 +316,18 @@ SIFT小batch诊断选出的tile16在完整网格的三个高预算点回退2%–
 - `QPS_RECALL_5METHODS.png`：五方法汇总，只替换LAION/SIFT Ours，其余为历史结果；旧图不覆盖，无PDF。
 - 重现图表：`TCR/bin/python draw/draw_query_round2.py --results /home/lwx/V100/query_optimization/20261009_tiles`（TCR为`/home/lwx/.conda/envs/TCR`）。数据审计：`python3 baseline/validate_query_round2.py --results /home/lwx/V100/query_optimization/20261009_tiles`。
 - 原始实现与第一轮CUDA仍保留；测量源文件哈希包含工作区原有构建优化依赖，本次不隐式提交其他任务改动。
+
+
+## 11. 第三轮落地：固定展开top-10与向量化装载（2026-10-10）
+
+用户已明确批准LAION/SIFT同卡串行验证。范围与完整计时边界见`V100/query_optimization/20261010_selection/PROTOCOL.md`。本轮固定第二轮各batch的tile/D分块和context开关，仅比较top-10展开、装载打包及两者组合；先三个诊断预算，胜出配置再完整回归，未扩大搜索预算。
+
+### 实现及算法约束
+
+- `baseline/query_kernels/selection_v3.cu`独立保留原候选顺序、评分表达式、WMMA升序16维累加、浮点精度与top-10哨兵。旧`ops.cu`和`tiles_v2.cu`不改，默认reference不改。
+- **固定展开插入**：原先动态`pos`和while改为编译期固定10项从后向前移动；只有严格大于才插入，旧候选同分时优先。避免交换携带候选的写法打乱已有同分项顺序。增设交错同分测试核对完整ID和分数。
+- **向量化装载**：对项目中对齐分配的tensor，每次读4个uint8量化码并转换为两个half2，每次读2个half query；原整数0–255转换值与half比特保持。dim是16倍数，验证32/128/144/256/512，覆盖D128非整块尾部；只针对CUDA对齐分配的输入使用这些变体。
+- 两项开关独立，后端为`scan_v3_q{32,64}[_d128]_{insert,load,both}`；对齐边界、候选/查询尾块、空簇、全同分/交错同分、stream与context共905项检查通过，memcheck 0 errors。
+- 编译资源检查`CUDA_RESOURCES.txt`显示：未展开的正式kernel栈帧80字节，展开后0；D128未打包寄存器93→80，full-D为80→72。组合D128用96寄存器，体现装载打包与寄存器压力权衡。这里是编译器资源记录，不能直接当作实际访存计数或全部加速来源。
+
+GPU6正在独立进程串行执行LAION→SIFT正式评测。最终判断以完整预算相对同场第二轮配置不回退为准，回退则保留第二轮整条曲线，所有候选原始点保留。原版/最终两线图与五方法汇总输出在第三轮目录，不覆盖旧图。

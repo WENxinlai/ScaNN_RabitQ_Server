@@ -18,6 +18,10 @@ def launch(variant, codes, offsets, queries, qids, ranks, ptrs, clusters,
            scales, norms, bias, coarse, original_ids, top_c, nq, k):
     if k != 10:
         raise ValueError('Experimental scan variants require k=10')
+    if variant.startswith('scan_v3_'):
+        from .selection import launch as selection_launch
+        return selection_launch(variant, codes, offsets, queries, qids, ranks, ptrs, clusters,
+                                scales, norms, bias, coarse, original_ids, top_c, nq, k)
     if variant.startswith('scan_q'):
         from .tiles import launch as tile_launch
         return tile_launch(variant, codes, offsets, queries, qids, ranks, ptrs, clusters,
