@@ -270,3 +270,49 @@ LAION D=512 时最多一个这样的block驻留一个SM，即4个warp；Volta上
 GPU2显存充足，可安全容纳合成小测试，已完成340项输出/边界/同分/stream/context验证；memcheck重复全部340项、0错误。这些执行没有产生正式QPS。证据以源码哈希绑定，可供正式队列复用。
 
 6号卡曾出现短暂空闲，随后又被其他作业占用。正式队列要求连续三次空闲采样，并在百万测试各组前后检查其他进程；没有停止或改变其他用户任务。程序已实现、默认原版保留，第二轮最终吞吐结论仍待LAION/SIFT完整测量。
+
+
+## 10. 第二轮完成与下一步优先级（2026-10-10）
+
+第9节等待状态已结束。空闲GPU2先完成LAION，再完成SIFT，之后串行补测SIFT小batch；队列、监测和源文件/索引哈希已经审计通过。两个数据集各1M，固定索引，历史搜索预算、独立query、cosine GT与预热2次＋3×3计时均保持。
+
+### 10.1 最终结果
+
+| 数据集 | batch | 最终配置 | 预算数 | 相对原版QPS倍率范围 | 中位倍率 |
+|---|---:|---|---:|---:|---:|
+| LAION | 1000 | tile32/D128＋静态context | 44 | 1.344–2.113× | 1.534× |
+| LAION | 10000 | tile64/full-D，无context | 44 | 1.140–1.292× | 1.251× |
+| SIFT | 1000 | tile64/full-D＋静态context | 25 | 1.081–1.268× | 1.203× |
+| SIFT | 10000 | tile64/full-D＋静态context | 25 | 1.177–1.360× | 1.332× |
+
+倍率对应同卡、相同预算配对，含图中Recall范围之外的预算。全部返回ID、分数和Recall与原版一致，原版为默认、优化后端显式启用。340项正确性与memcheck 0 errors已通过；独立审计同时检查原始QPS算术、完整预算、GPU串行和来源哈希。
+
+SIFT小batch诊断选出的tile16在完整网格的三个高预算点回退2%–9%，因此保留失败候选记录，再完整复测tile64＋context的25个预算。最终采用整条补测曲线，没有逐点挑选不同实现。LAION小batch比首轮优化的QPS中位再提高约10%，但最高预算单点低约0.7%；大batch仍选首轮实现。这说明更小的query tile并非普遍更快。
+
+| 数据集 | batch | 原版QPS（Recall≥.95） | 最终QPS | 历史CAGRA QPS | CAGRA/最终 |
+|---|---:|---:|---:|---:|---:|
+| LAION | 1000 | 31.6k | 47.0k | 92.9k | 1.98× |
+| LAION | 10000 | 37.7k | 48.1k | 107.5k | 2.23× |
+| SIFT | 1000 | 244.8k | 290.6k | 895.0k | 3.08× |
+| SIFT | 10000 | 543.1k | 735.3k | 1217.1k | 1.66× |
+
+每列是达到门槛的最快实测点，实际Recall不同，详见`RECALL_TARGETS.csv`；其他baseline没有同场重测。查询已加速、质量保持，尚未超过历史CAGRA。不能将对数图上的视觉接近当作速度接近。约.985–.987的原Recall上限保持，未增加搜索预算。
+
+静态context占3.838MiB，准备约0.54–0.61ms（补测0.536ms），属于额外build/load成本。query相关任务表、扫描和最终top-k仍在计时内。本轮没有重测三次建索引耗时。
+
+### 10.2 下一步建议（尚未实现或开展新性能网格）
+
+1. **局部top-10减少串行比较。** SIFT大batch插桩中评分/局部top10及等待占67%–68%，LAION约25%–30%。当前代码已经使用`final_score > top_scores[K-1]`跳过无希望候选；下一步应围绕16候选串行评分和插入while循环，比较固定长度展开、并行评分后有序插入，以及小块稳定选择/归并，避免重复实现已有门槛判断。任何变化都保留同分排序规则、哨兵和原分数精度，先做边界/同分验证，再比较完整请求时间。小batch需要补充最终tile64内部诊断，不能使用被淘汰tile16的占比作为定量依据。
+2. **LAION装载与同步。** 小batch插桩装载/等待占46%–50%，大batch装载/等待35%–36%、WMMA/等待38%–40%。检查query重载、量化向量解码、shared访存与同步次数，优先验证向量化装载及复用，谨慎评估双缓冲增加的shared和寄存器成本。V100不使用Ampere专有异步拷贝指令。
+3. **保留按batch选择配置及显式缓存。** LAION B10000缩小tile降低复用，SIFT B1000 tile16高预算发生回退；继续把完整预算回归作为准入条件，不凭三个诊断点就替换默认。静态缓存已落地，其收益主要在SIFT；最终merge依然低优先级。
+
+插桩占比为block-cycle加总，含等待且有测量扰动，不能解释为原kernel精确墙钟拆分或保证收益。局部选择、装载的新变体需要明确实现开关、合法配置与验证网格后，再按项目要求确认正式性能范围。此次不扩展T2I，也不新测其他baseline。
+
+### 10.3 产物
+
+目录`V100/query_optimization/20261009_tiles/`保存完整结果：`LAION.json`、`SIFT.json`、`SIFT_B1000_FALLBACK.json`、日志/监测、`VALIDATION.json`、`REPORT.md`、`SUMMARY.json`、`RECALL_TARGETS.csv`和`PLOT_SOURCES.json`。
+
+- `QPS_RECALL_BEFORE_AFTER.png`：LAION/SIFT两个batch各一panel，仅Original/Ours两条曲线，纵轴k单位。
+- `QPS_RECALL_5METHODS.png`：五方法汇总，只替换LAION/SIFT Ours，其余为历史结果；旧图不覆盖，无PDF。
+- 重现图表：`TCR/bin/python draw/draw_query_round2.py --results /home/lwx/V100/query_optimization/20261009_tiles`（TCR为`/home/lwx/.conda/envs/TCR`）。数据审计：`python3 baseline/validate_query_round2.py --results /home/lwx/V100/query_optimization/20261009_tiles`。
+- 原始实现与第一轮CUDA仍保留；测量源文件哈希包含工作区原有构建优化依赖，本次不隐式提交其他任务改动。

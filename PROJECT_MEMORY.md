@@ -1,8 +1,8 @@
 # GPU ANNS 项目记忆
 
-更新日期：2026-10-09。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
+更新日期：2026-10-10。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
 
-**当前任务（2026-10-09）：** LAION查询扫描优化首轮完成：两个batch各44个历史预算，ID/分数/Recall逐点一致，QPS分别提升35%–57%和14%–29%；原版保留为默认，优化后端显式启用。两张新图见第16.2节；第二轮LAION/SIFT已确认并实现，340项正确性和memcheck通过，正式性能测量等待空闲卡；T2I扩展仍待确认。此前三个数据集跨库静态阈值去重的结果、NeMo环境与适配边界见第12.1节。
+**当前任务（2026-10-10）：** 第二轮LAION/SIFT查询优化完成，GPU2独立进程串行、相同索引、全部历史预算；最终配置相对原版QPS中位倍率分别为LAION 1.534×/1.251×、SIFT 1.203×/1.332×（batch1000/10000），所有点ID/分数/Recall一致。SIFT小batch的tile16高预算回退已通过整条tile64＋缓存复测解决；原始回退记录保留。原版继续为默认，优化后端显式启用；两张新图、限制与后续方向见第16.4节。T2I未新测，其他baseline为历史结果，尚未超过历史CAGRA。此前跨库静态阈值去重结果与NeMo环境见第12.1节。
 
 **此前建索引进度（2026-09-21）：** 建索引优化第二阶段LAION 1M增量更新评测已完成：完整构建32.208s，较同场旧batched42.548s减少24.3%，仍慢于历史CAGRA24.936s。查询曲线总体接近，有小幅Recall和吞吐回退；默认仍为reference。详情见 [优化计划](baseline/INDEX_BUILD_OPTIMIZATION_PLAN.md) 第10.3节。第一阶段三数据集结果保留在第9节；NeMo状态保留在本文第12节。
 
@@ -480,3 +480,16 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 
 - 本轮推进补充：用户询问忙卡是否可用。GPU2可用显存约27GiB但利用率100%，已用于小规模非性能验证：340项正确性通过、Compute Sanitizer memcheck 0 errors；证据和源码哈希在`V100/query_optimization/20261009_tiles/shared_gpu_validation/`。6号卡曾短暂空闲后再次被其他作业占用，正式性能仍等待稳定空闲窗口。
 - `queue_query_round2.py`支持在先前等待进程退出且尚无测量步骤时显式resume，并核对哈希复用上述验证；新队列等空闲卡后直接LAION→SIFT串行，遇GPU竞争停止。当前尚无第二轮正式QPS–Recall，不将忙卡验证耗时作为速度结果。
+
+
+### 16.4 第二轮正式回归完成（2026-10-10）
+
+- GPU2出现稳定空闲窗口后，LAION→SIFT独立进程严格串行完成；LAION/SIFT分别44/25个历史top_c、两种batch。索引7个张量哈希与P0完全一致，所有最终返回ID、分数、Recall一致，无无效/重复ID。340项正确性、memcheck 0 errors以及原始计时/来源/串行/GPU监测审计通过。采样峰值显存LAION约15.0GiB、SIFT约9.4GiB，监测未见GPU2其他计算进程。
+- 最终固定配置及相对最初原版的全部预算QPS倍率：LAION B1000=`scan_q32_d128`＋context，1.344–2.113×（中位1.534×）；LAION B10000=`scan_split`无context，1.140–1.292×（中位1.251×）；SIFT两个batch均`scan_split`＋context，B1000为1.081–1.268×（中位1.203×），B10000为1.177–1.360×（中位1.332×）。这些范围包含Recall显示区间之外的全部历史预算。
+- SIFT B1000最初tile16＋context在top_c512/768/1024回退约2%/6%/9%；结果保留在`SIFT.json`。补测同一索引、GPU2的tile64＋context完整25预算，所有点快于原版，结果为`SIFT_B1000_FALLBACK.json`。最终曲线整体选用补测配置及其配对原版，没有逐预算拼接最优实现。
+- LAION小batch相对首轮tile64/D128的QPS中位再提升10.0%；top_c2000单点约低0.7%，不能宣称相对首轮逐点都更快。大batch继续保留首轮tile64/full-D，缩小tile没有胜出。默认reference与第一轮后端完整保留。
+- Recall≥.95最快实测点：LAION B1000/B10000为47.0k/48.1k QPS，历史CAGRA92.9k/107.5k（约1.98×/2.23×差距）；SIFT为290.6k/735.3k，历史CAGRA895.0k/1217.1k（约3.08×/1.66×）。这是门槛比较，双方实际Recall未严格相等，未同场重测CAGRA；原Recall上限约.985–.987保持。
+- 新增context约3.838MiB，准备0.54–0.61ms（SIFT补测0.536ms），计入build/load额外成本；query相关任务准备始终计入查询。本轮仅索引准备一次，没有新的三次build结论。
+- 插桩诊断提示LAION小batch装载/等待约46%–50%，评分/局部top10约29%–30%；SIFT大batch评分/top10约67%–68%。这些是插桩block周期加总、含等待，不是原kernel墙钟占比；SIFT小batch诊断属于被淘汰tile16。下一步优先研究局部top10减少串行比较及LAION装载/同步优化，新变体的正式网格另行确认。
+- 交付目录`V100/query_optimization/20261009_tiles/`：`REPORT.md`、`RECALL_TARGETS.csv`、`SUMMARY.json`、`VALIDATION.json`、完整原始JSON/log、GPU监测和来源哈希；两图为`QPS_RECALL_BEFORE_AFTER.png`（LAION/SIFT各两batch、每panel仅Original/Ours，k刻度）和`QPS_RECALL_5METHODS.png`（只替换LAION/SIFT Ours，T2I及CAGRA/GGNN/GANNS/BANG沿用历史）。旧图保留，无PDF，无新增搜索预算。
+- 已测实现代码提交`00a2d61`；构建准备仍依赖工作区已有build改动，其源码哈希在原始结果中保留，未将这些不属于查询任务的修改隐式纳入提交。

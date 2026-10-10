@@ -1,0 +1,62 @@
+{
+  "status": "complete",
+  "pid": 4156795,
+  "started": "2026-10-09T03:18:13.353478+00:00",
+  "sequential_datasets": [
+    "LAION",
+    "SIFT"
+  ],
+  "steps": [
+    {
+      "name": "LAION",
+      "started": "2026-10-10T11:57:44.377288+00:00",
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/python",
+        "-u",
+        "baseline/benchmark_query_round2.py",
+        "--dataset",
+        "LAION",
+        "--output",
+        "V100/query_optimization/20261009_tiles/LAION.json"
+      ],
+      "pid": 4157408,
+      "exit_code": 0,
+      "finished": "2026-10-10T12:11:42.118375+00:00"
+    },
+    {
+      "name": "SIFT",
+      "started": "2026-10-10T12:11:42.285586+00:00",
+      "command": [
+        "/home/lwx/.conda/envs/TCR/bin/python",
+        "-u",
+        "baseline/benchmark_query_round2.py",
+        "--dataset",
+        "SIFT",
+        "--output",
+        "V100/query_optimization/20261009_tiles/SIFT.json"
+      ],
+      "pid": 4174567,
+      "exit_code": 0,
+      "finished": "2026-10-10T12:13:09.542701+00:00"
+    }
+  ],
+  "updated": "2026-10-10T12:13:09.543599+00:00",
+  "idle_candidates": [
+    "2",
+    "6"
+  ],
+  "resumed_from": [
+    {
+      "pid": 3224318,
+      "status": "restarted_to_reuse_shared_gpu_validation",
+      "updated": "2026-10-09T03:24:11.000866+00:00"
+    },
+    {
+      "pid": 3231436,
+      "status": "waiting_for_idle_gpu",
+      "updated": "2026-10-09T03:35:59.456902+00:00"
+    }
+  ],
+  "gpu": "2",
+  "correctness_reused": "V100/query_optimization/20261009_tiles/shared_gpu_validation/VALIDATION.json"
+}

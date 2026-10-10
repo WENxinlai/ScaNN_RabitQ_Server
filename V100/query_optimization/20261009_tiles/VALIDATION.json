@@ -1,0 +1,97 @@
+{
+  "status": "passed",
+  "datasets": {
+    "LAION": {
+      "batches": {
+        "1000": {
+          "budgets": 44,
+          "configurations": [
+            [
+              "reference",
+              false
+            ],
+            [
+              "scan_q32_d128",
+              true
+            ],
+            [
+              "scan_split_d128",
+              false
+            ]
+          ],
+          "ids_scores_recall_equal": true,
+          "qps_arithmetic_valid": true
+        },
+        "10000": {
+          "budgets": 44,
+          "configurations": [
+            [
+              "reference",
+              false
+            ],
+            [
+              "scan_split",
+              false
+            ]
+          ],
+          "ids_scores_recall_equal": true,
+          "qps_arithmetic_valid": true
+        }
+      },
+      "gpu_uuid": "GPU-9b172911-bc43-8e00-d748-d2d92671fd66",
+      "monitor_samples": 156,
+      "other_gpu_processes": [],
+      "sampled_gpu_memory_peak_MiB": 15390
+    },
+    "SIFT": {
+      "batches": {
+        "1000": {
+          "budgets": 25,
+          "configurations": [
+            [
+              "reference",
+              false
+            ],
+            [
+              "scan_q16",
+              true
+            ]
+          ],
+          "ids_scores_recall_equal": true,
+          "qps_arithmetic_valid": true
+        },
+        "10000": {
+          "budgets": 25,
+          "configurations": [
+            [
+              "reference",
+              false
+            ],
+            [
+              "scan_split",
+              true
+            ]
+          ],
+          "ids_scores_recall_equal": true,
+          "qps_arithmetic_valid": true
+        }
+      },
+      "gpu_uuid": "GPU-9b172911-bc43-8e00-d748-d2d92671fd66",
+      "monitor_samples": 16,
+      "other_gpu_processes": [],
+      "sampled_gpu_memory_peak_MiB": 9586
+    },
+    "SIFT_b1000_fallback": {
+      "budgets": 25,
+      "same_index": true,
+      "ids_scores_recall_equal": true,
+      "speedup_min": 1.081357105262633,
+      "all_points_nonregressing": true,
+      "monitor_samples": 6
+    }
+  },
+  "correctness_cases": 340,
+  "memcheck_errors": 0,
+  "same_gpu_sequential_processes": true,
+  "note": "GPU process checks are sampled. Other GPUs and CPU jobs may be active. No new CAGRA run; original query and first-round implementations retained."
+}

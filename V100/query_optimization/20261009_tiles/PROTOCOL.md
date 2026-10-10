@@ -14,14 +14,19 @@
 - sm70编译通过；GPU2在其他任务运行时做小规模正确性验证（非性能测量）：340项通过；memcheck 340项通过、0 errors。
 - `shared_gpu_validation/VALIDATION.json`绑定源码与日志哈希。GPU竞争不用于评判速度；这些检查只验证输出及内存安全。
 
-## 待完成
+## 正式评测已完成（2026-10-10）
 
-正式LAION/SIFT百万规模QPS–Recall。队列等连续三次采样空闲后，只启动一个数据集进程，前一个退出并释放显存才启动下一个。状态见`QUEUE.json`。`QUEUE_initial_wait.json`保留初次等待记录；更换等待器以复用已通过的验证，并未取消或重跑已有性能结果。
+GPU2稳定空闲后，LAION和SIFT先后完成，独立进程严格串行，见`QUEUE.json`。LAION各44预算、SIFT各25预算，batch1000/10000。SIFT小batch初选tile16在高预算回退，随后同一GPU、同一索引以已批准tile64＋context补跑全部25预算，见`SIFT_B1000_FALLBACK.json`；最终采用完整补测曲线与配对原版，不拼接配置。原始未通过候选记录保留。
 
-完成两份JSON后运行：
+最终四组全部返回ID、分数、Recall与reference一致，全部预算QPS更高。独立审计检查了源码/历史/索引哈希、QPS算术、完整预算、串行执行与GPU监测。340项正确性和memcheck 0 errors保持；静态context成本单列。详细结果与相对首轮的限制见`REPORT.md`。
+
+`QUEUE_initial_wait.json`保留初次等待记录。当前队列已完成，后续不要重复启动覆盖既有正式结果。
+
+复现审计与图表：
 
 ```bash
+python3 baseline/validate_query_round2.py --results /home/lwx/V100/query_optimization/20261009_tiles
 /home/lwx/.conda/envs/TCR/bin/python draw/draw_query_round2.py --results /home/lwx/V100/query_optimization/20261009_tiles
 ```
 
-绘图器只接受完成且正确性通过的测量，生成原版/新版两线图和五方法图。当前没有第二轮速度结论。
+生成`QPS_RECALL_BEFORE_AFTER.png`和`QPS_RECALL_5METHODS.png`，保留所有历史图，无PDF。T2I及其他baseline沿用历史测量。

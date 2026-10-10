@@ -1,0 +1,2463 @@
+{
+  "status": "complete",
+  "dataset": "SIFT",
+  "batch_size": 1000,
+  "started": "2026-10-10T12:19:41.157928+00:00",
+  "reason": "tile16 + cache regresses at top_c512/768/1024; validate tile64 + cache on all existing budgets, one fixed configuration for entire curve",
+  "gpu_uuid": "GPU-9b172911-bc43-8e00-d748-d2d92671fd66",
+  "physical_gpu": "2",
+  "measurements": [
+    {
+      "batch_size": 1000,
+      "top_c": 8,
+      "variant": "reference",
+      "cached": false,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.0027194716967642307,
+        0.0025785349619885287,
+        0.0025811507366597652
+      ],
+      "seconds": 0.002664477202213473,
+      "recall_at_10": 0.7866999506950378,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 375308.1464421109,
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 8,
+      "variant": "scan_split",
+      "cached": true,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.002425693596402804,
+        0.0024185117023686566,
+        0.002433557373781999
+      ],
+      "seconds": 0.0024640122945937845,
+      "recall_at_10": 0.7866999506950378,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 405842.1308181254,
+      "ids_equal": true,
+      "scores_equal": true,
+      "speedup_vs_reference": 1.081357105262633
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 12,
+      "variant": "reference",
+      "cached": false,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.003541750988612572,
+        0.0031584144259492555,
+        0.002848236976812283,
+        0.0027616053509215512,
+        0.0027348282746970654,
+        0.002734212980916103
+      ],
+      "seconds": 0.0030012662367274365,
+      "recall_at_10": 0.8482999801635742,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 333192.6997220994,
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 12,
+      "variant": "scan_split",
+      "cached": true,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.0025789126132925353,
+        0.0026165450302263102,
+        0.0025805155746638775,
+        0.0025797669465343156,
+        0.0025861413838962712,
+        0.002572478726506233
+      ],
+      "seconds": 0.002623818116262555,
+      "recall_at_10": 0.8482999801635742,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 381123.97875521565,
+      "ids_equal": true,
+      "scores_equal": true,
+      "speedup_vs_reference": 1.1438545294452533
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 16,
+      "variant": "reference",
+      "cached": false,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.0035175946541130543,
+        0.0032126870937645435,
+        0.002972931290666262,
+        0.0029297408958276114,
+        0.0028775480265418687,
+        0.0028826470176378884
+      ],
+      "seconds": 0.0031036162335011694,
+      "recall_at_10": 0.8829999566078186,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 322204.7846011897,
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 16,
+      "variant": "scan_split",
+      "cached": true,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.002755909071614345,
+        0.0027238386683166027,
+        0.002758562099188566,
+        0.002731180749833584,
+        0.0027245630820592246,
+        0.0027284733951091766
+      ],
+      "seconds": 0.0027751792480962146,
+      "recall_at_10": 0.8829999566078186,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 360337.08477966045,
+      "ids_equal": true,
+      "scores_equal": true,
+      "speedup_vs_reference": 1.1183480258546412
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 20,
+      "variant": "reference",
+      "cached": false,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.0038296754161516824,
+        0.0033498543004194894,
+        0.0031445490506788096,
+        0.002984806274374326,
+        0.003012572259952625,
+        0.0030413566467662654
+      ],
+      "seconds": 0.003265227061799831,
+      "recall_at_10": 0.9059999585151672,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 306257.41520370357,
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 20,
+      "variant": "scan_split",
+      "cached": true,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.002876109598825375,
+        0.002890977387626966,
+        0.002883395335326592,
+        0.0028503419210513434,
+        0.002859799967457851,
+        0.0028727067013581595
+      ],
+      "seconds": 0.002910313222350346,
+      "recall_at_10": 0.9059999585151672,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 343605.6271607796,
+      "ids_equal": true,
+      "scores_equal": true,
+      "speedup_vs_reference": 1.1219503923920808
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 24,
+      "variant": "reference",
+      "cached": false,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.004021950686971347,
+        0.0036019310355186462,
+        0.0033335957365731397,
+        0.003258828384180864,
+        0.0032161573568979898,
+        0.003266217652708292
+      ],
+      "seconds": 0.0034878715458843443,
+      "recall_at_10": 0.9244999885559082,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 286707.80642136623,
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 24,
+      "variant": "scan_split",
+      "cached": true,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.0029985226380328336,
+        0.0030007616927226386,
+        0.002964659438778957,
+        0.003008562916268905,
+        0.0029835953998068967,
+        0.002976365387439728
+      ],
+      "seconds": 0.003026835982584291,
+      "recall_at_10": 0.9244999885559082,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 330377.99396920315,
+      "ids_equal": true,
+      "scores_equal": true,
+      "speedup_vs_reference": 1.1523160045515333
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 28,
+      "variant": "reference",
+      "cached": false,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.00416098798935612,
+        0.003712610031167666,
+        0.0035498819003502526,
+        0.0035572793955604234,
+        0.0035261446610093117,
+        0.003546415362507105
+      ],
+      "seconds": 0.003713644627067778,
+      "recall_at_10": 0.9361000061035156,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 269277.24659254233,
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 28,
+      "variant": "scan_split",
+      "cached": true,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.0030950612078110376,
+        0.0031012175604701042,
+        0.003106554038822651,
+        0.0030806806559364,
+        0.0031298549535373845,
+        0.0030954329607387385
+      ],
+      "seconds": 0.0031395582999620172,
+      "recall_at_10": 0.9361000061035156,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 318516.142863822,
+      "ids_equal": true,
+      "scores_equal": true,
+      "speedup_vs_reference": 1.1828557625805853
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 32,
+      "variant": "reference",
+      "cached": false,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.004339753029247125,
+        0.003941948991268873,
+        0.0036646099761128426,
+        0.0037162713706493378,
+        0.0036403325696786246,
+        0.003641116743286451
+      ],
+      "seconds": 0.0038620968504498405,
+      "recall_at_10": 0.9447999596595764,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 258926.7019245062,
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 32,
+      "variant": "scan_split",
+      "cached": true,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.0031852352743347487,
+        0.003229981598754724,
+        0.003187994627902905,
+        0.003216672999163469,
+        0.003184557737161716,
+        0.003236182344456514
+      ],
+      "seconds": 0.003244862167371644,
+      "recall_at_10": 0.9447999596595764,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 308179.49990461546,
+      "ids_equal": true,
+      "scores_equal": true,
+      "speedup_vs_reference": 1.1902190759548221
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 40,
+      "variant": "reference",
+      "cached": false,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.004465467296540737,
+        0.004056799380729596,
+        0.003909683010230462,
+        0.003910624111692111,
+        0.00398160998399059,
+        0.003954438958317041
+      ],
+      "seconds": 0.004084528527326054,
+      "recall_at_10": 0.9576999545097351,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 244826.2983866714,
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 40,
+      "variant": "scan_split",
+      "cached": true,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.003397570146868626,
+        0.0034237313084304333,
+        0.0033971920299033322,
+        0.003410080292572578,
+        0.0033769900910556316,
+        0.003410093020647764
+      ],
+      "seconds": 0.003440700885322359,
+      "recall_at_10": 0.9576999545097351,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 290638.4580728557,
+      "ids_equal": true,
+      "scores_equal": true,
+      "speedup_vs_reference": 1.1871210731366364
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 48,
+      "variant": "reference",
+      "cached": false,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.004785297904163599,
+        0.004392723087221384,
+        0.004177107010036707,
+        0.00416657996053497,
+        0.004237962421029806,
+        0.004170766565948725
+      ],
+      "seconds": 0.004359830895231829,
+      "recall_at_10": 0.9652999639511108,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 229366.6942664358,
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 48,
+      "variant": "scan_split",
+      "cached": true,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.003637915011495352,
+        0.0036157813544074693,
+        0.003562753088772297,
+        0.0036053258615235486,
+        0.0036686942912638187,
+        0.0036086436981956163
+      ],
+      "seconds": 0.0036546102880189815,
+      "recall_at_10": 0.9652999639511108,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 273626.9865157251,
+      "ids_equal": true,
+      "scores_equal": true,
+      "speedup_vs_reference": 1.1929673895804414
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 56,
+      "variant": "reference",
+      "cached": false,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.005107190925627947,
+        0.004720156701902549,
+        0.004450730048120022,
+        0.004387584359695514,
+        0.004525116644799709,
+        0.004468526070316632
+      ],
+      "seconds": 0.004647975528819693,
+      "recall_at_10": 0.972000002861023,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 215147.43220989805,
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 56,
+      "variant": "scan_split",
+      "cached": true,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.003823187667876482,
+        0.0038231934110323587,
+        0.003828559691707293,
+        0.0038349319559832415,
+        0.0038177529349923134,
+        0.0038988695790370307
+      ],
+      "seconds": 0.003875840610514085,
+      "recall_at_10": 0.972000002861023,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 258008.54588480142,
+      "ids_equal": true,
+      "scores_equal": true,
+      "speedup_vs_reference": 1.19921740749891
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 64,
+      "variant": "reference",
+      "cached": false,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.005330530305703481,
+        0.004833728540688753,
+        0.004709699656814337,
+        0.004648192009578149,
+        0.004677557696898778,
+        0.0046324160260458784
+      ],
+      "seconds": 0.00484344544303086,
+      "recall_at_10": 0.9751999974250793,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 206464.59462837153,
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 64,
+      "variant": "scan_split",
+      "cached": true,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.0041009119401375456,
+        0.004108291274557511,
+        0.004073694193114837,
+        0.004034043289721012,
+        0.0040440197723607225,
+        0.004042524999628465
+      ],
+      "seconds": 0.00410533898199598,
+      "recall_at_10": 0.9751999974250793,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 243585.24457676054,
+      "ids_equal": true,
+      "scores_equal": true,
+      "speedup_vs_reference": 1.1797918428348686
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 80,
+      "variant": "reference",
+      "cached": false,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.006017405694971482,
+        0.005573845313241084,
+        0.0054356443385283155,
+        0.005363213984916608,
+        0.0055238377923766775,
+        0.0054360983582834406
+      ],
+      "seconds": 0.005596432317462232,
+      "recall_at_10": 0.9805999994277954,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 178685.26648303357,
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 80,
+      "variant": "scan_split",
+      "cached": true,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.004544806356231372,
+        0.00449453837548693,
+        0.004492027995487054,
+        0.004547893380125363,
+        0.004488688272734483,
+        0.004476127680391073
+      ],
+      "seconds": 0.004545438413818677,
+      "recall_at_10": 0.9805999994277954,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 220000.78077394696,
+      "ids_equal": true,
+      "scores_equal": true,
+      "speedup_vs_reference": 1.2312194793902405
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 96,
+      "variant": "reference",
+      "cached": false,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.006159971933811903,
+        0.006059402289489905,
+        0.00610799714922905
+      ],
+      "seconds": 0.00614721519458625,
+      "recall_at_10": 0.9828999638557434,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 162675.28764580804,
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 96,
+      "variant": "scan_split",
+      "cached": true,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.004997633087138335,
+        0.004948684324820836,
+        0.004969289060682058
+      ],
+      "seconds": 0.005009960227956374,
+      "recall_at_10": 0.9828999638557434,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 199602.38295303046,
+      "ids_equal": true,
+      "scores_equal": true,
+      "speedup_vs_reference": 1.2269988013644924
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 112,
+      "variant": "reference",
+      "cached": false,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.006812790719171365,
+        0.006596609018743038,
+        0.006533723324537277
+      ],
+      "seconds": 0.006685799091226525,
+      "recall_at_10": 0.9839999675750732,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 149570.75232970362,
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 112,
+      "variant": "scan_split",
+      "cached": true,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.005463823986550172,
+        0.005432486378898223,
+        0.005438743469615777
+      ],
+      "seconds": 0.005483109348764022,
+      "recall_at_10": 0.9839999675750732,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 182378.2705018304,
+      "ids_equal": true,
+      "scores_equal": true,
+      "speedup_vs_reference": 1.2193444751806028
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 128,
+      "variant": "reference",
+      "cached": false,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.007652376778423786,
+        0.00740475719794631,
+        0.007363632942239444
+      ],
+      "seconds": 0.007511680376612478,
+      "recall_at_10": 0.9845999479293823,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 133126.00508316187,
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 128,
+      "variant": "scan_split",
+      "cached": true,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.005895497743040323,
+        0.005887699934343497,
+        0.005985560982177655
+      ],
+      "seconds": 0.00596101095692979,
+      "recall_at_10": 0.9845999479293823,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 167756.77938277915,
+      "ids_equal": true,
+      "scores_equal": true,
+      "speedup_vs_reference": 1.2601353077333308
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 160,
+      "variant": "reference",
+      "cached": false,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.008709253743290901,
+        0.008422835419575373,
+        0.008528909956415495
+      ],
+      "seconds": 0.008591757776836555,
+      "recall_at_10": 0.9857999682426453,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 116390.61830816595,
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 160,
+      "variant": "scan_split",
+      "cached": true,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.006886094653358062,
+        0.0068877399899065495,
+        0.006906009744852781
+      ],
+      "seconds": 0.0069313728664484285,
+      "recall_at_10": 0.9857999682426453,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 144271.56340709035,
+      "ids_equal": true,
+      "scores_equal": true,
+      "speedup_vs_reference": 1.2395463268792366
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 192,
+      "variant": "reference",
+      "cached": false,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.009967909039308628,
+        0.00973699769626061,
+        0.010042533744126558
+      ],
+      "seconds": 0.009953904896974564,
+      "recall_at_10": 0.9861999750137329,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 100463.08562822864,
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 192,
+      "variant": "scan_split",
+      "cached": true,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.007778561674058437,
+        0.007811983426411946,
+        0.007850400016953548
+      ],
+      "seconds": 0.007851739776217276,
+      "recall_at_10": 0.9861999750137329,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 127360.30847952641,
+      "ids_equal": true,
+      "scores_equal": true,
+      "speedup_vs_reference": 1.267732398254549
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 224,
+      "variant": "reference",
+      "cached": false,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.01070928138991197,
+        0.010561044017473856,
+        0.010691100576271614
+      ],
+      "seconds": 0.010691900064961778,
+      "recall_at_10": 0.9864999651908875,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 93528.74549184022,
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 224,
+      "variant": "scan_split",
+      "cached": true,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.00864484611277779,
+        0.008647754633178314,
+        0.008643147380401691
+      ],
+      "seconds": 0.00868334077919523,
+      "recall_at_10": 0.9864999651908875,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 115163.04904167078,
+      "ids_equal": true,
+      "scores_equal": true,
+      "speedup_vs_reference": 1.231311811529836
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 256,
+      "variant": "reference",
+      "cached": false,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.012032329570502043,
+        0.0119353166470925,
+        0.012190728603551785
+      ],
+      "seconds": 0.012090883010791408,
+      "recall_at_10": 0.9865999817848206,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 82706.94531635742,
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 256,
+      "variant": "scan_split",
+      "cached": true,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.009561159337560335,
+        0.009521151892840862,
+        0.009570515559365353
+      ],
+      "seconds": 0.009589033666998148,
+      "recall_at_10": 0.9865999817848206,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 104285.79507877049,
+      "ids_equal": true,
+      "scores_equal": true,
+      "speedup_vs_reference": 1.2609073479847803
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 320,
+      "variant": "reference",
+      "cached": false,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.014209074278672537,
+        0.014079574961215258,
+        0.013991641656806072
+      ],
+      "seconds": 0.014131521702640587,
+      "recall_at_10": 0.9866999983787537,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 70763.78758369257,
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 320,
+      "variant": "scan_split",
+      "cached": true,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.011358159283796946,
+        0.011399120713273684,
+        0.011272564064711332
+      ],
+      "seconds": 0.011381372757669952,
+      "recall_at_10": 0.9866999983787537,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 87862.86340776389,
+      "ids_equal": true,
+      "scores_equal": true,
+      "speedup_vs_reference": 1.2416359611029608
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 384,
+      "variant": "reference",
+      "cached": false,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.016050928737968206,
+        0.01594286924228072,
+        0.016182267107069492
+      ],
+      "seconds": 0.016096779766182102,
+      "recall_at_10": 0.9866999983787537,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 62124.22698985488,
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 384,
+      "variant": "scan_split",
+      "cached": true,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.013028268236666918,
+        0.013074945037563642,
+        0.013013485663880905
+      ],
+      "seconds": 0.013076991049779788,
+      "recall_at_10": 0.9866999983787537,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 76470.1907490286,
+      "ids_equal": true,
+      "scores_equal": true,
+      "speedup_vs_reference": 1.2309238191650493
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 448,
+      "variant": "reference",
+      "cached": false,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.01847031929840644,
+        0.018132269382476807,
+        0.018176157337923843
+      ],
+      "seconds": 0.01829767341001166,
+      "recall_at_10": 0.9866999983787537,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 54651.75695249021,
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 448,
+      "variant": "scan_split",
+      "cached": true,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.014729348632196585,
+        0.014671694642553726,
+        0.014726257883012295
+      ],
+      "seconds": 0.014747191789663501,
+      "recall_at_10": 0.9866999983787537,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 67809.52023021177,
+      "ids_equal": true,
+      "scores_equal": true,
+      "speedup_vs_reference": 1.2407564552619936
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 512,
+      "variant": "reference",
+      "cached": false,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.020195746639122564,
+        0.020217119871328276,
+        0.020209208441277344
+      ],
+      "seconds": 0.020245449720985357,
+      "recall_at_10": 0.9866999983787537,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 49393.815093346784,
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 512,
+      "variant": "scan_split",
+      "cached": true,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.016343694025029738,
+        0.016334417276084423,
+        0.01633738571157058
+      ],
+      "seconds": 0.016376590407970876,
+      "recall_at_10": 0.9866999983787537,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 61062.771620231535,
+      "ids_equal": true,
+      "scores_equal": true,
+      "speedup_vs_reference": 1.2362432726614092
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 768,
+      "variant": "reference",
+      "cached": false,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.027520768344402313,
+        0.027067592677970726,
+        0.027030812576413155
+      ],
+      "seconds": 0.02724448260333803,
+      "recall_at_10": 0.9866999983787537,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 36704.67942296246,
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 768,
+      "variant": "scan_split",
+      "cached": true,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.02261419004450242,
+        0.022618714564790327,
+        0.02258113802721103
+      ],
+      "seconds": 0.02264277228257722,
+      "recall_at_10": 0.9866999983787537,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 44164.20337228155,
+      "ids_equal": true,
+      "scores_equal": true,
+      "speedup_vs_reference": 1.2032308704664074
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 1024,
+      "variant": "reference",
+      "cached": false,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.03413165702174107,
+        0.03394211828708649,
+        0.03407219129924973
+      ],
+      "seconds": 0.034086746939768396,
+      "recall_at_10": 0.9866999983787537,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 29336.91507045273,
+      "speedup_vs_reference": 1.0
+    },
+    {
+      "batch_size": 1000,
+      "top_c": 1024,
+      "variant": "scan_split",
+      "cached": true,
+      "preprocess_group_s": [
+        4.186232884724935e-05,
+        3.664195537567139e-05,
+        3.576992700497309e-05
+      ],
+      "pipeline_group_s": [
+        0.028741668288906414,
+        0.028774133262534935,
+        0.028746097659071285
+      ],
+      "seconds": 0.02879205780724684,
+      "recall_at_10": 0.9866999983787537,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "qps": 34731.80023097565,
+      "ids_equal": true,
+      "scores_equal": true,
+      "speedup_vs_reference": 1.1838940852358566
+    }
+  ],
+  "rechecks": [
+    {
+      "top_c": 12,
+      "initial": [
+        {
+          "batch_size": 1000,
+          "top_c": 12,
+          "variant": "reference",
+          "cached": false,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.003541750988612572,
+            0.0031584144259492555,
+            0.002848236976812283
+          ],
+          "seconds": 0.003220892200867335,
+          "recall_at_10": 0.8482999801635742,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 310472.98004283285
+        },
+        {
+          "batch_size": 1000,
+          "top_c": 12,
+          "variant": "scan_split",
+          "cached": true,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.0025789126132925353,
+            0.0026165450302263102,
+            0.0025805155746638775
+          ],
+          "seconds": 0.002630082476470206,
+          "recall_at_10": 0.8482999801635742,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 380216.2133493566,
+          "ids_equal": true,
+          "scores_equal": true
+        }
+      ],
+      "merged": [
+        {
+          "batch_size": 1000,
+          "top_c": 12,
+          "variant": "reference",
+          "cached": false,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.003541750988612572,
+            0.0031584144259492555,
+            0.002848236976812283,
+            0.0027616053509215512,
+            0.0027348282746970654,
+            0.002734212980916103
+          ],
+          "seconds": 0.0030012662367274365,
+          "recall_at_10": 0.8482999801635742,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 333192.6997220994,
+          "speedup_vs_reference": 1.0
+        },
+        {
+          "batch_size": 1000,
+          "top_c": 12,
+          "variant": "scan_split",
+          "cached": true,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.0025789126132925353,
+            0.0026165450302263102,
+            0.0025805155746638775,
+            0.0025797669465343156,
+            0.0025861413838962712,
+            0.002572478726506233
+          ],
+          "seconds": 0.002623818116262555,
+          "recall_at_10": 0.8482999801635742,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 381123.97875521565,
+          "ids_equal": true,
+          "scores_equal": true,
+          "speedup_vs_reference": 1.1438545294452533
+        }
+      ]
+    },
+    {
+      "top_c": 16,
+      "initial": [
+        {
+          "batch_size": 1000,
+          "top_c": 16,
+          "variant": "reference",
+          "cached": false,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.0035175946541130543,
+            0.0032126870937645435,
+            0.002972931290666262
+          ],
+          "seconds": 0.003272495749923918,
+          "recall_at_10": 0.8829999566078186,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 305577.1730255873
+        },
+        {
+          "batch_size": 1000,
+          "top_c": 16,
+          "variant": "scan_split",
+          "cached": true,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.002755909071614345,
+            0.0027238386683166027,
+            0.002758562099188566
+          ],
+          "seconds": 0.002784194683449136,
+          "recall_at_10": 0.8829999566078186,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 359170.2857363311,
+          "ids_equal": true,
+          "scores_equal": true
+        }
+      ],
+      "merged": [
+        {
+          "batch_size": 1000,
+          "top_c": 16,
+          "variant": "reference",
+          "cached": false,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.0035175946541130543,
+            0.0032126870937645435,
+            0.002972931290666262,
+            0.0029297408958276114,
+            0.0028775480265418687,
+            0.0028826470176378884
+          ],
+          "seconds": 0.0031036162335011694,
+          "recall_at_10": 0.8829999566078186,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 322204.7846011897,
+          "speedup_vs_reference": 1.0
+        },
+        {
+          "batch_size": 1000,
+          "top_c": 16,
+          "variant": "scan_split",
+          "cached": true,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.002755909071614345,
+            0.0027238386683166027,
+            0.002758562099188566,
+            0.002731180749833584,
+            0.0027245630820592246,
+            0.0027284733951091766
+          ],
+          "seconds": 0.0027751792480962146,
+          "recall_at_10": 0.8829999566078186,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 360337.08477966045,
+          "ids_equal": true,
+          "scores_equal": true,
+          "speedup_vs_reference": 1.1183480258546412
+        }
+      ]
+    },
+    {
+      "top_c": 20,
+      "initial": [
+        {
+          "batch_size": 1000,
+          "top_c": 20,
+          "variant": "reference",
+          "cached": false,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.0038296754161516824,
+            0.0033498543004194894,
+            0.0031445490506788096
+          ],
+          "seconds": 0.0034794509928259584,
+          "recall_at_10": 0.9059999585151672,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 287401.66252142406
+        },
+        {
+          "batch_size": 1000,
+          "top_c": 20,
+          "variant": "scan_split",
+          "cached": true,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.002876109598825375,
+            0.002890977387626966,
+            0.002883395335326592
+          ],
+          "seconds": 0.0029215855110022756,
+          "recall_at_10": 0.9059999585151672,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 342279.90118178714,
+          "ids_equal": true,
+          "scores_equal": true
+        }
+      ],
+      "merged": [
+        {
+          "batch_size": 1000,
+          "top_c": 20,
+          "variant": "reference",
+          "cached": false,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.0038296754161516824,
+            0.0033498543004194894,
+            0.0031445490506788096,
+            0.002984806274374326,
+            0.003012572259952625,
+            0.0030413566467662654
+          ],
+          "seconds": 0.003265227061799831,
+          "recall_at_10": 0.9059999585151672,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 306257.41520370357,
+          "speedup_vs_reference": 1.0
+        },
+        {
+          "batch_size": 1000,
+          "top_c": 20,
+          "variant": "scan_split",
+          "cached": true,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.002876109598825375,
+            0.002890977387626966,
+            0.002883395335326592,
+            0.0028503419210513434,
+            0.002859799967457851,
+            0.0028727067013581595
+          ],
+          "seconds": 0.002910313222350346,
+          "recall_at_10": 0.9059999585151672,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 343605.6271607796,
+          "ids_equal": true,
+          "scores_equal": true,
+          "speedup_vs_reference": 1.1219503923920808
+        }
+      ]
+    },
+    {
+      "top_c": 24,
+      "initial": [
+        {
+          "batch_size": 1000,
+          "top_c": 24,
+          "variant": "reference",
+          "cached": false,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.004021950686971347,
+            0.0036019310355186462,
+            0.0033335957365731397
+          ],
+          "seconds": 0.003690583890097009,
+          "recall_at_10": 0.9244999885559082,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 270959.8344812897
+        },
+        {
+          "batch_size": 1000,
+          "top_c": 24,
+          "variant": "scan_split",
+          "cached": true,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.0029985226380328336,
+            0.0030007616927226386,
+            0.002964659438778957
+          ],
+          "seconds": 0.0030260726602541078,
+          "recall_at_10": 0.9244999885559082,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 330461.3313270631,
+          "ids_equal": true,
+          "scores_equal": true
+        }
+      ],
+      "merged": [
+        {
+          "batch_size": 1000,
+          "top_c": 24,
+          "variant": "reference",
+          "cached": false,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.004021950686971347,
+            0.0036019310355186462,
+            0.0033335957365731397,
+            0.003258828384180864,
+            0.0032161573568979898,
+            0.003266217652708292
+          ],
+          "seconds": 0.0034878715458843443,
+          "recall_at_10": 0.9244999885559082,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 286707.80642136623,
+          "speedup_vs_reference": 1.0
+        },
+        {
+          "batch_size": 1000,
+          "top_c": 24,
+          "variant": "scan_split",
+          "cached": true,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.0029985226380328336,
+            0.0030007616927226386,
+            0.002964659438778957,
+            0.003008562916268905,
+            0.0029835953998068967,
+            0.002976365387439728
+          ],
+          "seconds": 0.003026835982584291,
+          "recall_at_10": 0.9244999885559082,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 330377.99396920315,
+          "ids_equal": true,
+          "scores_equal": true,
+          "speedup_vs_reference": 1.1523160045515333
+        }
+      ]
+    },
+    {
+      "top_c": 28,
+      "initial": [
+        {
+          "batch_size": 1000,
+          "top_c": 28,
+          "variant": "reference",
+          "cached": false,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.00416098798935612,
+            0.003712610031167666,
+            0.0035498819003502526
+          ],
+          "seconds": 0.0038459180440339777,
+          "recall_at_10": 0.9361000061035156,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 260015.94120063502
+        },
+        {
+          "batch_size": 1000,
+          "top_c": 28,
+          "variant": "scan_split",
+          "cached": true,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.0030950612078110376,
+            0.0031012175604701042,
+            0.003106554038822651
+          ],
+          "seconds": 0.003139035672777229,
+          "recall_at_10": 0.9361000061035156,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 318569.17354343424,
+          "ids_equal": true,
+          "scores_equal": true
+        }
+      ],
+      "merged": [
+        {
+          "batch_size": 1000,
+          "top_c": 28,
+          "variant": "reference",
+          "cached": false,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.00416098798935612,
+            0.003712610031167666,
+            0.0035498819003502526,
+            0.0035572793955604234,
+            0.0035261446610093117,
+            0.003546415362507105
+          ],
+          "seconds": 0.003713644627067778,
+          "recall_at_10": 0.9361000061035156,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 269277.24659254233,
+          "speedup_vs_reference": 1.0
+        },
+        {
+          "batch_size": 1000,
+          "top_c": 28,
+          "variant": "scan_split",
+          "cached": true,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.0030950612078110376,
+            0.0031012175604701042,
+            0.003106554038822651,
+            0.0030806806559364,
+            0.0031298549535373845,
+            0.0030954329607387385
+          ],
+          "seconds": 0.0031395582999620172,
+          "recall_at_10": 0.9361000061035156,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 318516.142863822,
+          "ids_equal": true,
+          "scores_equal": true,
+          "speedup_vs_reference": 1.1828557625805853
+        }
+      ]
+    },
+    {
+      "top_c": 32,
+      "initial": [
+        {
+          "batch_size": 1000,
+          "top_c": 32,
+          "variant": "reference",
+          "cached": false,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.004339753029247125,
+            0.003941948991268873,
+            0.0036646099761128426
+          ],
+          "seconds": 0.004020195402618911,
+          "recall_at_10": 0.9447999596595764,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 248744.128046254
+        },
+        {
+          "batch_size": 1000,
+          "top_c": 32,
+          "variant": "scan_split",
+          "cached": true,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.0031852352743347487,
+            0.003229981598754724,
+            0.003187994627902905
+          ],
+          "seconds": 0.003239161904073424,
+          "recall_at_10": 0.9447999596595764,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 308721.8328736347,
+          "ids_equal": true,
+          "scores_equal": true
+        }
+      ],
+      "merged": [
+        {
+          "batch_size": 1000,
+          "top_c": 32,
+          "variant": "reference",
+          "cached": false,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.004339753029247125,
+            0.003941948991268873,
+            0.0036646099761128426,
+            0.0037162713706493378,
+            0.0036403325696786246,
+            0.003641116743286451
+          ],
+          "seconds": 0.0038620968504498405,
+          "recall_at_10": 0.9447999596595764,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 258926.7019245062,
+          "speedup_vs_reference": 1.0
+        },
+        {
+          "batch_size": 1000,
+          "top_c": 32,
+          "variant": "scan_split",
+          "cached": true,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.0031852352743347487,
+            0.003229981598754724,
+            0.003187994627902905,
+            0.003216672999163469,
+            0.003184557737161716,
+            0.003236182344456514
+          ],
+          "seconds": 0.003244862167371644,
+          "recall_at_10": 0.9447999596595764,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 308179.49990461546,
+          "ids_equal": true,
+          "scores_equal": true,
+          "speedup_vs_reference": 1.1902190759548221
+        }
+      ]
+    },
+    {
+      "top_c": 40,
+      "initial": [
+        {
+          "batch_size": 1000,
+          "top_c": 40,
+          "variant": "reference",
+          "cached": false,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.004465467296540737,
+            0.004056799380729596,
+            0.003909683010230462
+          ],
+          "seconds": 0.0041820746329095625,
+          "recall_at_10": 0.9576999545097351,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 239115.77094555047
+        },
+        {
+          "batch_size": 1000,
+          "top_c": 40,
+          "variant": "scan_split",
+          "cached": true,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.003397570146868626,
+            0.0034237313084304333,
+            0.0033971920299033322
+          ],
+          "seconds": 0.003444255898810095,
+          "recall_at_10": 0.9576999545097351,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 290338.4734988696,
+          "ids_equal": true,
+          "scores_equal": true
+        }
+      ],
+      "merged": [
+        {
+          "batch_size": 1000,
+          "top_c": 40,
+          "variant": "reference",
+          "cached": false,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.004465467296540737,
+            0.004056799380729596,
+            0.003909683010230462,
+            0.003910624111692111,
+            0.00398160998399059,
+            0.003954438958317041
+          ],
+          "seconds": 0.004084528527326054,
+          "recall_at_10": 0.9576999545097351,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 244826.2983866714,
+          "speedup_vs_reference": 1.0
+        },
+        {
+          "batch_size": 1000,
+          "top_c": 40,
+          "variant": "scan_split",
+          "cached": true,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.003397570146868626,
+            0.0034237313084304333,
+            0.0033971920299033322,
+            0.003410080292572578,
+            0.0033769900910556316,
+            0.003410093020647764
+          ],
+          "seconds": 0.003440700885322359,
+          "recall_at_10": 0.9576999545097351,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 290638.4580728557,
+          "ids_equal": true,
+          "scores_equal": true,
+          "speedup_vs_reference": 1.1871210731366364
+        }
+      ]
+    },
+    {
+      "top_c": 48,
+      "initial": [
+        {
+          "batch_size": 1000,
+          "top_c": 48,
+          "variant": "reference",
+          "cached": false,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.004785297904163599,
+            0.004392723087221384,
+            0.004177107010036707
+          ],
+          "seconds": 0.004489800737549861,
+          "recall_at_10": 0.9652999639511108,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 222727.03366023148
+        },
+        {
+          "batch_size": 1000,
+          "top_c": 48,
+          "variant": "scan_split",
+          "cached": true,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.003637915011495352,
+            0.0036157813544074693,
+            0.003562753088772297
+          ],
+          "seconds": 0.003643574555301004,
+          "recall_at_10": 0.9652999639511108,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 274455.75349764945,
+          "ids_equal": true,
+          "scores_equal": true
+        }
+      ],
+      "merged": [
+        {
+          "batch_size": 1000,
+          "top_c": 48,
+          "variant": "reference",
+          "cached": false,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.004785297904163599,
+            0.004392723087221384,
+            0.004177107010036707,
+            0.00416657996053497,
+            0.004237962421029806,
+            0.004170766565948725
+          ],
+          "seconds": 0.004359830895231829,
+          "recall_at_10": 0.9652999639511108,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 229366.6942664358,
+          "speedup_vs_reference": 1.0
+        },
+        {
+          "batch_size": 1000,
+          "top_c": 48,
+          "variant": "scan_split",
+          "cached": true,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.003637915011495352,
+            0.0036157813544074693,
+            0.003562753088772297,
+            0.0036053258615235486,
+            0.0036686942912638187,
+            0.0036086436981956163
+          ],
+          "seconds": 0.0036546102880189815,
+          "recall_at_10": 0.9652999639511108,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 273626.9865157251,
+          "ids_equal": true,
+          "scores_equal": true,
+          "speedup_vs_reference": 1.1929673895804414
+        }
+      ]
+    },
+    {
+      "top_c": 56,
+      "initial": [
+        {
+          "batch_size": 1000,
+          "top_c": 56,
+          "variant": "reference",
+          "cached": false,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.005107190925627947,
+            0.004720156701902549,
+            0.004450730048120022
+          ],
+          "seconds": 0.00479745062895947,
+          "recall_at_10": 0.972000002861023,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 208444.0419175074
+        },
+        {
+          "batch_size": 1000,
+          "top_c": 56,
+          "variant": "scan_split",
+          "cached": true,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.003823187667876482,
+            0.0038231934110323587,
+            0.003828559691707293
+          ],
+          "seconds": 0.003863071660614676,
+          "recall_at_10": 0.972000002861023,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 258861.36418211932,
+          "ids_equal": true,
+          "scores_equal": true
+        }
+      ],
+      "merged": [
+        {
+          "batch_size": 1000,
+          "top_c": 56,
+          "variant": "reference",
+          "cached": false,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.005107190925627947,
+            0.004720156701902549,
+            0.004450730048120022,
+            0.004387584359695514,
+            0.004525116644799709,
+            0.004468526070316632
+          ],
+          "seconds": 0.004647975528819693,
+          "recall_at_10": 0.972000002861023,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 215147.43220989805,
+          "speedup_vs_reference": 1.0
+        },
+        {
+          "batch_size": 1000,
+          "top_c": 56,
+          "variant": "scan_split",
+          "cached": true,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.003823187667876482,
+            0.0038231934110323587,
+            0.003828559691707293,
+            0.0038349319559832415,
+            0.0038177529349923134,
+            0.0038988695790370307
+          ],
+          "seconds": 0.003875840610514085,
+          "recall_at_10": 0.972000002861023,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 258008.54588480142,
+          "ids_equal": true,
+          "scores_equal": true,
+          "speedup_vs_reference": 1.19921740749891
+        }
+      ]
+    },
+    {
+      "top_c": 64,
+      "initial": [
+        {
+          "batch_size": 1000,
+          "top_c": 64,
+          "variant": "reference",
+          "cached": false,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.005330530305703481,
+            0.004833728540688753,
+            0.004709699656814337
+          ],
+          "seconds": 0.0049960775714781545,
+          "recall_at_10": 0.9751999974250793,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 200157.020321071
+        },
+        {
+          "batch_size": 1000,
+          "top_c": 64,
+          "variant": "scan_split",
+          "cached": true,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.0041009119401375456,
+            0.004108291274557511,
+            0.004073694193114837
+          ],
+          "seconds": 0.004132390539679262,
+          "recall_at_10": 0.9751999974250793,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 241990.68079311197,
+          "ids_equal": true,
+          "scores_equal": true
+        }
+      ],
+      "merged": [
+        {
+          "batch_size": 1000,
+          "top_c": 64,
+          "variant": "reference",
+          "cached": false,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.005330530305703481,
+            0.004833728540688753,
+            0.004709699656814337,
+            0.004648192009578149,
+            0.004677557696898778,
+            0.0046324160260458784
+          ],
+          "seconds": 0.00484344544303086,
+          "recall_at_10": 0.9751999974250793,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 206464.59462837153,
+          "speedup_vs_reference": 1.0
+        },
+        {
+          "batch_size": 1000,
+          "top_c": 64,
+          "variant": "scan_split",
+          "cached": true,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.0041009119401375456,
+            0.004108291274557511,
+            0.004073694193114837,
+            0.004034043289721012,
+            0.0040440197723607225,
+            0.004042524999628465
+          ],
+          "seconds": 0.00410533898199598,
+          "recall_at_10": 0.9751999974250793,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 243585.24457676054,
+          "ids_equal": true,
+          "scores_equal": true,
+          "speedup_vs_reference": 1.1797918428348686
+        }
+      ]
+    },
+    {
+      "top_c": 80,
+      "initial": [
+        {
+          "batch_size": 1000,
+          "top_c": 80,
+          "variant": "reference",
+          "cached": false,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.006017405694971482,
+            0.005573845313241084,
+            0.0054356443385283155
+          ],
+          "seconds": 0.005713723185989591,
+          "recall_at_10": 0.9805999994277954,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 175017.22912514608
+        },
+        {
+          "batch_size": 1000,
+          "top_c": 80,
+          "variant": "scan_split",
+          "cached": true,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.004544806356231372,
+            0.00449453837548693,
+            0.004492027995487054
+          ],
+          "seconds": 0.004548548979477749,
+          "recall_at_10": 0.9805999994277954,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 219850.33128406963,
+          "ids_equal": true,
+          "scores_equal": true
+        }
+      ],
+      "merged": [
+        {
+          "batch_size": 1000,
+          "top_c": 80,
+          "variant": "reference",
+          "cached": false,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.006017405694971482,
+            0.005573845313241084,
+            0.0054356443385283155,
+            0.005363213984916608,
+            0.0055238377923766775,
+            0.0054360983582834406
+          ],
+          "seconds": 0.005596432317462232,
+          "recall_at_10": 0.9805999994277954,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 178685.26648303357,
+          "speedup_vs_reference": 1.0
+        },
+        {
+          "batch_size": 1000,
+          "top_c": 80,
+          "variant": "scan_split",
+          "cached": true,
+          "preprocess_group_s": [
+            4.186232884724935e-05,
+            3.664195537567139e-05,
+            3.576992700497309e-05
+          ],
+          "pipeline_group_s": [
+            0.004544806356231372,
+            0.00449453837548693,
+            0.004492027995487054,
+            0.004547893380125363,
+            0.004488688272734483,
+            0.004476127680391073
+          ],
+          "seconds": 0.004545438413818677,
+          "recall_at_10": 0.9805999994277954,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "qps": 220000.78077394696,
+          "ids_equal": true,
+          "scores_equal": true,
+          "speedup_vs_reference": 1.2312194793902405
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "baseline/benchmark_query_round2.py": "b0e6328275e0e91f958845206859a844a57459591174cbebd070220a15b30752",
+    "integration_copy.py": "9764c18e41fe395737c418c41352f21aff254cac16e72e6742b2b7b1e6dec1bf",
+    "scann_indexing.py": "d96f710f76d93687260e94ea92c99bc05f6f5b26de037149f04cff0dc21e20f7",
+    "gemini_quantize.py": "042860f43ae2f2380841dbfc6c3937a7747d6fa84a30cc22c869b3646a83c877",
+    "baseline/benchmark_similarity_join.py": "70828d82d2c6f49bd4b4d136faad1b628d2cceb2f6d020de18fd8c16f70c4359",
+    "baseline/benchmark_index_build.py": "14f8f95a4923ad9f5f7d6af3763d75165e0c19a612a118e6ec833753ace7a719",
+    "baseline/query_kernels/context.py": "8812a715de1c48f0b3131b556e7a03c4f6f748aab121497a9abd7f90462cd3ca",
+    "baseline/query_kernels/optimized.py": "866533d4154c8a9cfa270240626ee435977d3976383b773ea51b798ac1c8affa",
+    "baseline/query_kernels/tiles.py": "95497e6ba61dfc7f16990c22b6b6de313928ebf85a174c4165734ed9760b040a",
+    "baseline/query_kernels/ops.cu": "2c6ec83b087dfd76d3322bf232571f747e5c1ffc36d3f80a9c206f6ed7938c55",
+    "baseline/query_kernels/tiles_v2.cu": "7fed9a539ee098d17096b5744848b39aa3a5df40afbb09ede00d0d73aea00a38",
+    "baseline/query_kernels/bindings.cpp": "3859298856c54ccd538bc135e2ac8a4b26bb8e69e421d8ab7f37a5324867fb2d",
+    "baseline/query_kernels/tiles_bindings.cpp": "a233837c5757e6c134429bb85652fca59796fe91a98f0175dd40d8fe8113c63e",
+    "baseline/recheck_query_round2_sift.py": "d2859c281f1fb56c7633f2cad5de3d2a2e69abaa8c710fcf14f38fda2a575b97"
+  },
+  "ground_truth": {
+    "task": "independent_query_anns",
+    "metric": "cosine_normalized_ip",
+    "base_shape": [
+      1000000,
+      128
+    ],
+    "query_shape": [
+      10000,
+      128
+    ],
+    "base_sha256": "63a20f112cbf534415e0c71e278cc2ac1078067b489abadd5c393321a4a54d4f",
+    "query_sha256": "2484708a9883f5ff4f2755dac87ee4768e3d65d81306e2c0916d7ab72c51a116",
+    "torch": "2.6.0+cu124",
+    "tf32": false,
+    "gt_s": 0.6720183310098946,
+    "excludes_self": false,
+    "k": 10,
+    "fp64_check": {
+      "recall_at_10": 1.0,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    }
+  },
+  "index_fingerprints": {
+    "p": {
+      "shape": [
+        128,
+        128
+      ],
+      "dtype": "torch.float16",
+      "sha256": "aa5184acaa456f1b51ee3f0c356ca795ec27d5230bd4113fd93c1809b7ae45c0"
+    },
+    "centers": {
+      "shape": [
+        2000,
+        128
+      ],
+      "dtype": "torch.float16",
+      "sha256": "1003832b481738844f000bcd01bcf75f61ea11fda9bc21114dd45501ba471238"
+    },
+    "codes": {
+      "shape": [
+        1000000,
+        128
+      ],
+      "dtype": "torch.uint8",
+      "sha256": "5c48f140feb46dfc43221358bb3932dea278de6e3d9e3368c4dc3d5c6ba3976a"
+    },
+    "scales": {
+      "shape": [
+        1000000
+      ],
+      "dtype": "torch.float16",
+      "sha256": "1ca554f8ccde5408d1b933088382756d7c66e98654d21802ae21289a581de167"
+    },
+    "norms": {
+      "shape": [
+        1000000
+      ],
+      "dtype": "torch.float16",
+      "sha256": "c44d090e31ae7bcd5a576f1e924ed5bba0a6135e4469c36f47d717f9db1972c0"
+    },
+    "ids": {
+      "shape": [
+        1000000
+      ],
+      "dtype": "torch.int64",
+      "sha256": "4ce39de08e70386d0089977db7864354e9d48eed42aecc1d558dc6ca8be34e25"
+    },
+    "assignments": {
+      "shape": [
+        1000000
+      ],
+      "dtype": "torch.int64",
+      "sha256": "45cb17d34b71b352cc21e6c860f2659b3801449bd9e1cf664ec2fd3455737819"
+    }
+  },
+  "same_index_as_main": true,
+  "context_preparation": {
+    "seconds": 0.000535906758159399,
+    "allocated_bytes": 4024004
+  },
+  "finished": "2026-10-10T12:20:08.630009+00:00"
+}

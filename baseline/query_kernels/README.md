@@ -9,7 +9,7 @@ The production default remains `reference`. Only k=10 fused search is supported 
 | `scan_d128` | No | 128 | 24 KiB |
 | `scan_split_d128` | 64 queries/block-task | 128 | 24 KiB |
 
-Set the environment variable once for the benchmark process. For the currently validated LAION workload, use `scan_split_d128` for batch=1000, and `scan_split` for batch=10000 (complete 44-budget regression passed). SIFT/T2I performance evaluation is awaiting user confirmation. Other dimensions have synthetic correctness coverage, not performance acceptance.
+Set the environment variable once for the benchmark process. The first round validated LAION `scan_split_d128` for batch=1000 and `scan_split` for batch=10000 (44 budgets each). Round-2 selections are below. T2I has no new performance measurements; other dimensions have synthetic correctness coverage only.
 
 ```bash
 RABITQ_QUERY_BACKEND=scan_split_d128 <existing query command>
@@ -30,7 +30,7 @@ CUDA_VISIBLE_DEVICES=0 bash baseline/run_query_tiles.sh large-batch
 
 Benchmark outputs refuse to overwrite existing `LAION.json` / `LAION_B10000_SPLIT.json`. For a new formal run, choose a new output directory in the runner and obtain protocol confirmation for changed parameters. Current artifacts are in `V100/query_optimization/20261008_scan/`; build preparation is not a three-build benchmark. The original 20261008 profile and all historical QPS figures are retained.
 
-## Round 2 (340 correctness cases and memcheck passed; performance pending)
+## Round 2 (completed 2026-10-10)
 
 `tiles.py` / `tiles_v2.cu` expose `scan_q16`, `scan_q32`, `scan_q64`, and
 `_d128` variants. Original `ops.cu` and its backend names remain unchanged.
@@ -54,3 +54,28 @@ bash baseline/run_query_round2.sh --output-dir V100/query_optimization/20261009_
 
 Check `QUEUE.json` before starting another run. If a test fails or another GPU
 process interferes, the queue stops with logs intact; do not overwrite results.
+
+
+The completed run used GPU2 sequentially for LAION and SIFT, then a separate
+SIFT small-batch fallback. Final fixed configurations (all historical budgets):
+
+| Dataset | Batch | Backend | Explicit context | Median QPS / reference |
+|---|---:|---|---|---:|
+| LAION | 1000 | `scan_q32_d128` | Yes | 1.534x |
+| LAION | 10000 | `scan_split` | No | 1.251x |
+| SIFT | 1000 | `scan_split` | Yes | 1.203x |
+| SIFT | 10000 | `scan_split` | Yes | 1.332x |
+
+All selected points have identical final IDs/scores/Recall and higher QPS than
+their paired original. SIFT's initial tile16 + context regressed at high budgets;
+its full raw results remain in `SIFT.json`, while the entire accepted small-batch
+curve comes from `SIFT_B1000_FALLBACK.json`. No per-budget backend switching.
+LAION batch1000 improves a further 10% median over round1, with one high-budget
+point 0.7% lower; batch10000 retains round1. Production default is still reference.
+Context costs about 3.838 MiB and 0.54–0.61 ms preparation, counted at build/load.
+See `V100/query_optimization/20261009_tiles/REPORT.md` and `VALIDATION.json`.
+
+```bash
+python3 baseline/validate_query_round2.py --results /home/lwx/V100/query_optimization/20261009_tiles
+/home/lwx/.conda/envs/TCR/bin/python draw/draw_query_round2.py --results /home/lwx/V100/query_optimization/20261009_tiles
+```
