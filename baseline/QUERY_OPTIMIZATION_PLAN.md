@@ -653,3 +653,9 @@ LAION小batch在Recall约.9521的122.5k QPS高于历史CAGRA约.9522的92.9k；S
 47项正确性/完整memcheck、20项focus racecheck/synccheck、6项实际context集成/完整memcheck均通过；索引七张量/输入/GT与P0一致，0非法/重复ID，无同卡其他计算进程采样。context各3.838MiB，准备LAION0.495ms/SIFT0.514ms单列build/load，无新三次build结论。
 
 产物`V100/query_optimization/20261011_prefetch_transfer/`含原始JSON/log/GPU采样、协议、资源/安全/来源审计、REPORT/ANALYSIS、三PNG。原版/最终图LAION大batch沿用第九轮；五方法图T2I采用第八轮，baseline历史，逐panel文件SHA可追溯。旧图保留。
+
+## 21. SIFT v8小batch再profiling及下一轮（2026-10-11）
+
+已完成用户批准的SIFT1M/batch1000/top_c20/40/80原版/v6/v8诊断，GPU5固定P0索引。完整结果见`V100/query_optimization/20261011_sift_reprofile/REPORT.md`与`ANALYSIS.md`。v8扫描event63.3%–71.8%，routing .287–.298ms；内部评分/top10/等待61%–63%，硬件同步停顿55.6%–64.7%。分阶段event、插桩周期和stall是不同口径，不相加；当前仍未见带宽饱和证据。
+
+优先实现独立v9 q32/64线程：将4个warp改为2个，每线程8个uint32预取，shared12KiB不变，保留候选范围、累加与稳定top10规则。该方向源于当前q32最多2个warp计算，其余参与装载的资源取舍。随后优化任务整理（约14%–19%的event时间），再研究稳定top10算法。新候选先安全测试，再按用户已确认网格与reference/v8配对测3预算和全25预算；全预算无回退才接纳，负结果完整保存。不扩数据集或重测CAGRA。

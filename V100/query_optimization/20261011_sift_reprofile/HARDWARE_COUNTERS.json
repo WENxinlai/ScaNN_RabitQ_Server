@@ -1,0 +1,112 @@
+{
+  "tool": "nvprof 12.4.127",
+  "metrics": {
+    "SIFT_b1000_c20_scan_v8_q32_prefetch": {
+      "achieved_occupancy": "0.289219",
+      "sm_efficiency": "86.716962%",
+      "dram_read_throughput": "169.201927GB/s",
+      "dram_write_throughput": "6.382375GB/s",
+      "dram_read_bytes": "138580704",
+      "l2_tex_read_hit_rate": "9.485121%",
+      "shared_efficiency": "22.590090%",
+      "warp_execution_efficiency": "65.814700%",
+      "stall_sync": "64.668741%",
+      "stall_exec_dependency": "17.810399%",
+      "stall_memory_dependency": "8.669498%",
+      "stall_memory_throttle": "0.323171%",
+      "stall_pipe_busy": "2.046060%",
+      "stall_not_selected": "1.990098%",
+      "tensor_precision_fu_utilization": "Low (1)",
+      "local_load_transactions": "0",
+      "local_store_transactions": "0"
+    },
+    "SIFT_b1000_c40_scan_v6_q32_alias": {
+      "achieved_occupancy": "0.399190",
+      "sm_efficiency": "90.009602%",
+      "dram_read_throughput": "107.841187GB/s",
+      "dram_write_throughput": "5.948759GB/s",
+      "dram_read_bytes": "142569472",
+      "l2_tex_read_hit_rate": "32.584611%",
+      "shared_efficiency": "23.224614%",
+      "warp_execution_efficiency": "72.638524%",
+      "stall_sync": "49.639619%",
+      "stall_exec_dependency": "21.484422%",
+      "stall_memory_dependency": "16.097225%",
+      "stall_memory_throttle": "0.182100%",
+      "stall_pipe_busy": "2.538153%",
+      "stall_not_selected": "4.684592%",
+      "tensor_precision_fu_utilization": "Low (1)",
+      "local_load_transactions": "0",
+      "local_store_transactions": "0"
+    },
+    "SIFT_b1000_c40_scan_v8_q32_prefetch": {
+      "achieved_occupancy": "0.292978",
+      "sm_efficiency": "91.902847%",
+      "dram_read_throughput": "121.408127GB/s",
+      "dram_write_throughput": "6.753785GB/s",
+      "dram_read_bytes": "143399168",
+      "l2_tex_read_hit_rate": "27.819274%",
+      "shared_efficiency": "23.258281%",
+      "warp_execution_efficiency": "63.819891%",
+      "stall_sync": "59.438406%",
+      "stall_exec_dependency": "20.985819%",
+      "stall_memory_dependency": "8.192021%",
+      "stall_memory_throttle": "0.483441%",
+      "stall_pipe_busy": "2.366770%",
+      "stall_not_selected": "2.818958%",
+      "tensor_precision_fu_utilization": "Low (1)",
+      "local_load_transactions": "0",
+      "local_store_transactions": "0"
+    },
+    "SIFT_b1000_c80_scan_v8_q32_prefetch": {
+      "achieved_occupancy": "0.300214",
+      "sm_efficiency": "94.255718%",
+      "dram_read_throughput": "85.080594GB/s",
+      "dram_write_throughput": "7.429506GB/s",
+      "dram_read_bytes": "146981408",
+      "l2_tex_read_hit_rate": "52.495969%",
+      "shared_efficiency": "23.624248%",
+      "warp_execution_efficiency": "62.819712%",
+      "stall_sync": "55.591090%",
+      "stall_exec_dependency": "23.622120%",
+      "stall_memory_dependency": "7.868816%",
+      "stall_memory_throttle": "0.670409%",
+      "stall_pipe_busy": "2.685119%",
+      "stall_not_selected": "3.511908%",
+      "tensor_precision_fu_utilization": "Low (1)",
+      "local_load_transactions": "0",
+      "local_store_transactions": "0"
+    }
+  },
+  "checks": [
+    {
+      "key": "SIFT_b1000_c20_scan_v8_q32_prefetch",
+      "metrics": 17,
+      "correctness": true,
+      "input_hash_matches": true
+    },
+    {
+      "key": "SIFT_b1000_c40_scan_v6_q32_alias",
+      "metrics": 17,
+      "correctness": true,
+      "input_hash_matches": true
+    },
+    {
+      "key": "SIFT_b1000_c40_scan_v8_q32_prefetch",
+      "metrics": 17,
+      "correctness": true,
+      "input_hash_matches": true
+    },
+    {
+      "key": "SIFT_b1000_c80_scan_v8_q32_prefetch",
+      "metrics": 17,
+      "correctness": true,
+      "input_hash_matches": true
+    }
+  ],
+  "caveats": [
+    "One warmed isolated scan; multi-pass replay, not formal QPS",
+    "Stalls are issue-stall distributions, not additive wall time",
+    "Tensor Low (1) is a coarse category, not a percentage"
+  ]
+}

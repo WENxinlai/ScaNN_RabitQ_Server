@@ -635,3 +635,9 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 47项正确性/memcheck、20项focus racecheck/synccheck、6项实际context组合正确性/memcheck通过。v8 Q32/Q64均96寄存器、stack/local0，动态shared12/20KiB，无新硬件counter。context各3.838MiB、准备0.495/0.514ms单列，无新fresh-build结论。
 - 默认reference与全部历史kernel保留，v8显式dispatch；没有按数据集名字自动路由。产物`V100/query_optimization/20261011_prefetch_transfer/`含REPORT/ANALYSIS/VALIDATION、三PNG、完整raw与来源SHA；五方法图保留第九轮LAION大batch、第八轮T2I及历史baseline。计划第20节和kernel README接纳表已更新。
 - 下一步建议CAGRA同场复测及SIFT小batch新版profiling，范围另行确认；当前批准的三个场景验证已完成，本轮未扩T2I。
+
+### 16.22 SIFT最新版v8小batch profiling完成（2026-10-11）
+
+用户确认后GPU5固定P0索引，SIFT1M/batch1000/c20/40/80，原版/v6 q32/v8 q32共9条计时及trace、4组17项counter。ID/分数/Recall一致，GT/索引/来源审计通过、无同卡其他进程采样。v8扫描event占63.3%–71.8%，routing .287–.298ms；评分/top10/等待占插桩周期61%–63%，同步发射停顿55.6%–64.7%，warp占用28.9%–30.0%。插桩周期/stall不当墙钟归因。context .592ms/3.838MiB单列，无新构建结论或baseline复测。
+
+产物`V100/query_optimization/20261011_sift_reprofile/`含完整计时/trace/counter及阶段PNG、REPORT/ANALYSIS/VALIDATION。下一步优先q32两warp/64线程单因素迁移，再任务整理融合，再top10；优化收益待测。用户已明确同意下一阶段SIFT小batch原版/v8/v9 64线程，三诊断预算后全25历史预算，原计时和结果一致规则不变。尚未接纳新kernel。
