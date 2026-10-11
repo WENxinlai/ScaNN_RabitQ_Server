@@ -609,3 +609,18 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 小batch v6在c43/64回退4.48%/0.76%，c176提升7.64%；仍保留v3整条曲线。c43 v3/v6占用29.54%/12.32%，shared14/48KiB、WMMA有效比例均67.4%，支持并发/装载取舍解释，尚无单因素因果证明。L2命中率请求构成不同，不能直接排优劣。
 - 计划第18节更新：先大batch寄存器预取、保持48KiB；再小batch D128的16维块布局，之后独立候选32复用；同步/评分及任务准备/merge随后。实现与新性能网格尚未启动、需确认。最终超过CAGRA仍需同场测量，当前约.95大batch距历史点还需6.1%吞吐提升。
 - 产物`V100/query_optimization/20261011_layout_reprofile/`含REPORT/ANALYSIS/PROTOCOL、STAGE_TIMES.csv/PNG、全部raw JSON/trace/counter/监测及VALIDATION。context0.575ms/3.838MiB单列build/load，无新三次build结论。诊断快照仅/tmp，不上传；不替换此前完整QPS–Recall图。
+
+
+### 16.19 第九轮候选预取启动（2026-10-11）
+
+用户确认LAION1M/batch10000、GPU5、同P0索引，对比reference/v6 q32 alias/v7 q32预取，无context，三历史诊断预算再全44预算；沿用cosine精确GT/k10/预热2次＋3×3/异常反序复核，全预算无回退才接纳。独立prefetch_v7.cu保持48KiB shared，编译寄存器72→125，stack/local为0；同分和累加顺序保持。16项正确性/memcheck通过，7项racecheck/synccheck零竞争/错误。正式测量已启动，尚无新性能结论；输出`V100/query_optimization/20261011_prefetch/`，计划第19节。默认reference和历史CUDA保留，仅新增显式dispatch；其他场景不自动迁移。
+
+
+### 16.20 第九轮完成：LAION大batch再提升44.99%（2026-10-11）
+
+- GPU5完成9条消融＋132条全44预算记录，reference/v6 q32 alias/v7 q32预取，均无context。未触发异常或回退复核。索引七张量、输入/GT与P0一致，ID/分数/Recall全部一致，0非法/重复ID，无同卡其他计算进程采样。
+- 接纳`scan_v7_q32_prefetch`用于LAION1M/batch10000，全44预算相对同场v6提升40.35%–46.46%、中位**44.99%**，0回退；相对最初原版中位3.870×为累计收益。默认reference及历史kernel保留，新后端显式选择，只支持D512/Q32/k10。
+- ≥.90/.95/.98新版QPS323.5k/146.7k/51.2k，同场v6为221.4k/101.1k/35.8k；历史CAGRA218.7k/107.5k/31.3k。Ours/CAGRA实际Recall为.90048/.90286、.95010/.95012、.98029/.98493。.95约高于历史点36.5%，尚无同场CAGRA验证，不能称全区间严格等Recall超过；原上限.98703保持。
+- 16项正确性/全套memcheck通过，7项focus racecheck/synccheck零竞争/错误。shared保持48KiB、生产寄存器72→125、stack/local0。预取与D512特化/展开整体收益已测，未独立分离贡献或复测硬件counter。无新增静态索引缓存；runner闲置context0.611ms/3.838MiB单列，无新三次build结论。
+- `V100/query_optimization/20261011_prefetch/`有完整raw数据、安全/资源/来源审计、REPORT/ANALYSIS、三PNG（原版/最终、v6/候选、五方法）；汇总只更新LAION大batch Ours，其他来源SHA可追溯，旧图保留。计划19.1与kernel README已更新。
+- 后续先验证现成v7在LAION小batch（含43/64），再决定是否实现D128布局；另外需要CAGRA同场重测。SIFT/T2I维度目前不受v7支持，不能直接迁移。新范围需确认，本轮未扩测。

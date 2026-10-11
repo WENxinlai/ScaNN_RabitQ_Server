@@ -18,6 +18,10 @@ def launch(variant, codes, offsets, queries, qids, ranks, ptrs, clusters,
            scales, norms, bias, coarse, original_ids, top_c, nq, k):
     if k != 10:
         raise ValueError('Experimental scan variants require k=10')
+    if variant.startswith('scan_v7_'):
+        from .prefetch import launch as prefetch_launch
+        return prefetch_launch(variant, codes, offsets, queries, qids, ranks, ptrs, clusters,
+                               scales, norms, bias, coarse, original_ids, top_c, nq, k)
     if variant.startswith('scan_v6_'):
         from .layout import launch as layout_launch
         return layout_launch(variant, codes, offsets, queries, qids, ranks, ptrs, clusters,

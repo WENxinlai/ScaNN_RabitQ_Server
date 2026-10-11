@@ -218,7 +218,7 @@ index mutation. Query-dependent preparation remains inside query timing.
 | Validated workload | Backend | Context |
 |---|---|---|
 | LAION 1M, batch1000 | `scan_v3_q32_d128_both` | yes |
-| LAION 1M, batch10000 | `scan_v6_q32_alias` | no |
+| LAION 1M, batch10000 | `scan_v7_q32_prefetch` | no |
 | SIFT 1M, batch1000 | `scan_v6_q32_alias` | yes |
 | SIFT 1M, batch10000 | `scan_v6_q64_alias` | yes |
 | T2I 1M, batch1000 | `scan_v6_q32_alias` | no |
@@ -244,3 +244,25 @@ IDs/scores/recall. Relative to the v5 q64 control, median ratios are 1.668x /
 round-6 SHA-verified safety evidence, including D256, and checks exact outputs
 on all real-data measurements. Artifacts and audit:
 `V100/query_optimization/20261011_t2i/REPORT.md` and `VALIDATION.json`.
+
+
+## Round 9: register-prefetch (completed 2026-10-11)
+
+Accept `scan_v7_q32_prefetch` for LAION 1M/batch10000 only. This opt-in
+D512/Q32/k10 kernel keeps v6's 48 KiB shared layout and preloads the next
+16-candidate tile into registers. D512 specialization and fixed loop unrolling
+are part of the tested implementation; their separate contribution has not
+been isolated. Production registers rise from 72 to 125, stack/local remain 0.
+The original and all historical CUDA sources are unchanged; default reference
+and other scene selections remain available. Unsupported dimensions are rejected.
+
+All 44 historical budgets are 40.35%–46.46% faster than paired v6 (median
+44.99%), with identical IDs/scores/recall and no regressions. Safety checks:
+16 correctness/memcheck cases, 7 focus racecheck/synccheck cases, zero errors.
+The former count includes one common context check; the rest exercise scan
+boundaries, profiling outputs, exact ties and non-default streams.
+
+Artifacts: `V100/query_optimization/20261011_prefetch/REPORT.md` and
+`VALIDATION.json`. CAGRA comparisons remain historical; no claim of uniform
+same-recall superiority or a new recall ceiling. LAION small-batch and other
+dimensions have not been performance-validated with this backend.

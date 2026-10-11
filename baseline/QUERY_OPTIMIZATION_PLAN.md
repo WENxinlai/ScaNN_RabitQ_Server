@@ -595,3 +595,32 @@ SIFT大batch在.95门槛吞吐高于历史CAGRA，但实际Recall不同且未同
 - 所有下一步均为待验证假设，未实施、未启动新性能网格。正式验收仍要求同索引ID/分数/Recall一致、固定胜出配置全历史预算无回退；最终超过CAGRA需同场重测。当前大batch约.95距历史CAGRA尚需约6.1%吞吐提升，小batch约25.7%。
 
 完整报告与详细落地顺序：`V100/query_optimization/20261011_layout_reprofile/REPORT.md`、`ANALYSIS.md`。分阶段图`QUERY_STAGE_TIMES.png`、`STAGE_TIMES.csv`，原始JSON/trace/counter与`VALIDATION.json`均保留；本轮诊断点不替代此前完整QPS–Recall曲线。context0.575ms/3.838MiB归build/load，无新三次build结论。复现`baseline/run_query_layout_reprofile.sh`，输入快照仅/tmp本地。
+
+
+## 19. 第九轮：候选寄存器预取（2026-10-11）
+
+用户已确认LAION1M/batch10000，原版/v6 q32 alias/v7 q32预取，无context；先79/180/512消融，再固定候选完整44历史预算，包含全部query预处理/任务准备/扫描/最终topk，异常或回退反序复核。固定同P0索引，cosine精确GT/k10、预热2次＋3×3，只有全预算无回退才接纳；不重测baseline、不扩小batch或其他数据集。
+
+已实现独立`prefetch_v7.cu`：每线程16个uint32预取下一组16候选，当前组照原顺序执行WMMA和稳定top-10。shared保持48KiB，D512/Q32专用；默认reference及全部历史CUDA保留。编译生产寄存器125（v6为72）、stack/local均0；不能凭预取或无spill预判加速。16项正确性/完整memcheck通过，7项focus racecheck/synccheck零竞争/错误。GPU5正式配对评测已启动，结果待归档。
+
+目录`V100/query_optimization/20261011_prefetch/`，协议`PROTOCOL.md`。本轮会保留全部候选失败点；小batch D128布局留到后续独立网格。
+
+### 19.1 第九轮完成：LAION大batch预取版接纳
+
+GPU5已完成9条消融＋132条完整预算记录（3配置×44历史top_c）；没有触发异常/回退反序复核。七张量索引、输入/GT与P0一致，全部ID/分数/Recall一致、0非法/重复ID；GPU采样无其他同卡计算进程。16项正确性/完整memcheck、7项focus racecheck/synccheck全部通过，来源/计时/选择规则/绘图来源审计通过。
+
+接纳`scan_v7_q32_prefetch`，无context；相对同场v6全44预算提升**40.35%–46.46%，中位44.99%**，0回退。相对最初原版中位3.870×是累计收益。默认reference与所有历史CUDA保留，新增后端显式启用且仅支持D512/Q32/k10。原Recall上限.98703保持。
+
+| Recall门槛 | 同场v6 QPS | 新版QPS | 历史CAGRA QPS | Ours/CAGRA实际Recall |
+|---|---:|---:|---:|---|
+| ≥.90 | 221.4k | **323.5k** | 218.7k | .90048/.90286 |
+| ≥.95 | 101.1k | **146.7k** | 107.5k | .95010/.95012 |
+| ≥.98 | 35.8k | **51.2k** | 31.3k | .98029/.98493 |
+
+.95点比历史CAGRA吞吐高约36.5%，但尚未同场重测；.98门槛两侧实际Recall差异明显，不能按此宣称严格同Recall或全区间超过。高Recall尾部仍有差距且CAGRA可达到更高Recall。
+
+预取＋D512固定循环展开整体实现有实测收益；生产寄存器125（v6为72）、stack/local0，shared保持48KiB。本轮未单独分离预取/特化收益、未采集新硬件counter，不预判占用率变化。没有新增静态准备需求；runner历史context0.611ms/3.838MiB单列且查询不用，无新三次build性能结论。
+
+产物`V100/query_optimization/20261011_prefetch/`含REPORT/ANALYSIS、SUMMARY、RECALL_TARGETS、三PNG、raw计时/监测、资源及安全证据、VALIDATION。五方法图仅更新LAION大batch Ours，其余保留最近接纳版与历史baseline，不覆盖旧图。
+
+更新下一步顺序：先将现成D512预取后端在LAION小batch与当前v3比较（含43/64回退点），如果未稳定胜出，再独立落地D128布局/候选复用；另安排CAGRA同场复测。SIFT/T2I维度需要独立实现。上述新网格仍待确认，本轮未扩测。
