@@ -658,3 +658,8 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 `routing.cu`三个CUDA kernel计数/前缀和/分发取代排序与张量整理；原子分发可能重排同簇query，但每query簇rank、候选遍历及tie保持，扫描CUDA不变。28项覆盖/边界/tie/context/stream正确性与memcheck、7项racecheck/synccheck通过；源码/索引/GT/计时/绘图审计通过，GPU采样无其他计算进程。
 
 运行设置`RABITQ_QUERY_BACKEND=scan_v9_q32_t64`、`RABITQ_QUERY_ROUTING=histogram`＋既有context；JSON的`scan_v9_q32_t64_histogram`为组合标签。默认reference和历史代码保留；新路由k10/最多2048簇，仅SIFT1M/batch1000正式验证，其他场景不自动迁移。结果与三PNG在`V100/query_optimization/20261011_sift_routing/`，计划第22节与README更新。后续建议先确认SIFT大batch/LAION迁移网格，再定点诊断扫描/top10；无新build结论或CAGRA复测。
+
+
+### 16.25 任务准备融合迁移准备（2026-10-11）
+
+用户要求扩展到SIFT1M/batch10000、LAION/T2I1M两batch。新增迁移测试63项正确性/memcheck，17项focus racecheck/synccheck全部通过；D128/256/512、空簇/同分/context/stream及10000×1024路由覆盖，CUDA与routing代码未修改。runner/绘图/审计已准备，拟保持各场景原backend/context、三历史诊断预算及全25/44预算、同GPU独立进程串行；具体网格异步确认待答复，**尚未进行本轮正式性能测量、无迁移收益结论**。产物`V100/query_optimization/20261011_routing_transfer/`，协议与安全证据已保存。恢复时先核对确认状态，再运行`baseline/run_query_round13.sh 5`；不能仅凭测试通过接纳性能。

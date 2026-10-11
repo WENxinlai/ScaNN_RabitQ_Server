@@ -684,3 +684,10 @@ SIFT小batch仍低于历史CAGRA，下一步优先任务整理融合：固定200
 产物`V100/query_optimization/20261011_sift_routing/`：REPORT/ANALYSIS/PROTOCOL、全部计时与安全检查、VALIDATION、原版/最终两线图、上一版/候选两线图、五方法汇总图。历史图保留，baseline没有重测。
 
 下一步先迁移验证SIFT大batch与LAION两batch（性能网格待确认），再对SIFT小batch剩余扫描/稳定top10做定点诊断，另安排CAGRA同场比较。大batch可能有原子冲突或排列影响，本轮接纳不自动扩展其他场景。
+
+
+## 23. 任务准备融合迁移准备（2026-10-11）
+
+用户要求SIFT大batch、LAION/T2I两batch。原CUDA和路由实现保持0de5f69；新增63项迁移正确性/memcheck、17项focus racecheck/synccheck通过，验证D128 v8 q64、D256 v6 q32、D512 v7 q32及context组合。评测runner `benchmark_query_round13.py`、串行脚本、三图报告和完整来源审计已准备。
+
+拟固定P0/独立query/cosine GT/k10，先SIFT大batch c20/32/96、LAION小/大c77/176/512与79/180/512、T2I两batch c24/48/160，再全25/44预算，保持各场景现有backend/context，仅切换路由；沿用2次预热＋3×3与全预算无回退接纳。具体网格已提交异步确认，当前待答复，正式测量尚未启动。协议和安全产物在`V100/query_optimization/20261011_routing_transfer/`。确认后串行执行、归档正负结果，再决定各场景是否接纳。
