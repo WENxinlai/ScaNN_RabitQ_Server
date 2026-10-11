@@ -552,3 +552,33 @@ SIFT大batch在.95门槛吞吐高于历史CAGRA，但实际Recall不同且未同
 交付`V100/query_optimization/20261011_transfer/`：REPORT/SUMMARY/RECALL_TARGETS、两数据集JSON/log/GPU采样、context安全记录、协议、来源与审计；两PNG为原版/最终两线图（LAION大batch明确复用第六轮）和五方法汇总（T2I/baseline历史），旧图保留。T2I按用户最新选择暂缓。
 
 下一步优先研究LAION小batch候选分块复用、适配D128的布局与低密度任务开销；SIFT新布局已有稳定收益，可先保留，继续优化前需重新衡量扫描与任务准备占比。上述新实现/性能网格及T2I扩测需另行确认；本轮不扩测。
+
+
+## 17. 第八轮：T2I当前查询后端迁移（2026-10-11）
+
+用户在第七轮结束后要求继续T2I，恢复此前列明的T2I 1M/batch1000及10000、reference/v5 q64/四个v6候选网格。T2I此前正式查询仍为reference，故以reference为接纳基线，v5为对照候选。均不启用context，沿用独立query/cosine精确GT、k10、原manual计时、预热2次＋3×3。同索引先top_c24/48/160消融，再固定每batch胜出配置全25历史预算；无新搜索预算或CUDA修改。GPU5运行两个batch，其他baseline不重测。协议及结果在`V100/query_optimization/20261011_t2i/`，入口`benchmark_query_round8.py`、`run_query_round8.sh`。完整结论见17.1节。
+
+
+### 17.1 第八轮完成：T2I两个batch均接纳q32布局＋缓冲复用
+
+同一GPU5/同一索引完成36条消融＋150条完整预算记录（reference/v5/胜出v6×25预算×2batch），4组异常或回退反序复核合并保留。索引七张量、输入及GT元数据与P0一致，全部ID/分数/Recall一致、0非法/重复ID；采样未见同卡其他计算进程。既有v6安全证据源码SHA复核、全预算接纳与计时/图表来源审计通过，未修改CUDA。
+
+| Batch | 最终配置 | 全25预算QPS相对原版倍率范围 | 相对原版中位 | 相对v5 q64对照中位 |
+|---|---|---:|---:|---:|
+| 1000 | scan_v6_q32_alias，无context | 2.106–2.796× | **2.207×** | 1.668× |
+| 10000 | scan_v6_q32_alias，无context | 2.098–2.887× | **2.721×** | 1.685× |
+
+两个batch全预算无回退。T2I此前接纳版是原版，故倍率是已有多轮优化在T2I上的累计收益；不能全归因于本轮布局。原Recall上限保持.98900/.98796，未达到.99。没有新静态缓存、默认reference及全部历史实现保留，最终配置需显式启用。
+
+| Batch | Recall门槛 | 原版QPS | 最终QPS | 历史CAGRA QPS | Ours/CAGRA实际Recall |
+|---|---:|---:|---:|---:|---|
+| 1000 | ≥.90 | 157.2k | 342.2k | 465.4k | .91150/.90000 |
+| 1000 | ≥.95 | 139.6k | **304.3k** | 217.6k | .95390/.95060 |
+| 1000 | ≥.98 | 73.7k | 172.7k | 58.0k | .98040/.98990 |
+| 10000 | ≥.90 | 469.5k | 1190.6k | 448.1k | .91114/.90737 |
+| 10000 | ≥.95 | 271.7k | **718.9k** | 134.8k | .95030/.95803 |
+| 10000 | ≥.98 | 94.3k | 256.2k | 84.4k | .98054/.98144 |
+
+门槛两侧实际Recall不同，尤其小batch .98和大batch .95，且CAGRA未同场重测；不要将倍率称为严格等Recall优势或全面超过。曲线展示当前实测点间连线，不补造数据、不延伸至.99或1.0。
+
+目录`V100/query_optimization/20261011_t2i/`包含协议、T2I原始JSON/log/GPU监测、REPORT/SUMMARY/RECALL_TARGETS、PLOT_SOURCES/REFERENCE_PRESERVATION/VALIDATION。两PNG包含三数据集最新接纳配置：T2I本轮，LAION/SIFT第六/七轮；全部baseline历史、逐panel来源SHA，旧图保留。当前三数据集/两个batch的最新版迁移验证已齐备；后续优先解决LAION小batch新布局低预算回退，再按新确认协议考虑同场CAGRA复测或新版kernel profiling。

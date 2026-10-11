@@ -2,7 +2,7 @@
 
 更新日期：2026-10-11。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
 
-**当前任务（2026-10-11）：** 第六轮LAION batch10000布局＋缓冲复用完成，相对上一接纳版QPS中位+72.65%，全44预算无回退，详见第16.13节。第七轮LAION小batch/SIFT验证完成：SIFT两batch相对当前版QPS中位+45.48%/+71.98%，全预算无回退；LAION小batch新候选有14点回退，保留v3。T2I暂缓；输出`V100/query_optimization/20261011_transfer/`。默认reference保留，未宣称整体严格等Recall超过历史CAGRA。
+**当前任务（2026-10-11）：** 第六轮LAION batch10000布局＋缓冲复用完成，相对上一接纳版QPS中位+72.65%，全44预算无回退，详见第16.13节。第七轮LAION小batch/SIFT验证完成：SIFT两batch相对当前版QPS中位+45.48%/+71.98%，全预算无回退；LAION小batch新候选有14点回退，保留v3。LAION/SIFT结果在`V100/query_optimization/20261011_transfer/`；第八轮T2I也已完成，两个batch相对原版QPS中位2.207×/2.721×、无回退，输出`V100/query_optimization/20261011_t2i/`。默认reference保留，未宣称整体严格等Recall超过历史CAGRA。
 
 **此前建索引进度（2026-09-21）：** 建索引优化第二阶段LAION 1M增量更新评测已完成：完整构建32.208s，较同场旧batched42.548s减少24.3%，仍慢于历史CAGRA24.936s。查询曲线总体接近，有小幅Recall和吞吐回退；默认仍为reference。详情见 [优化计划](baseline/INDEX_BUILD_OPTIMIZATION_PLAN.md) 第10.3节。第一阶段三数据集结果保留在第9节；NeMo状态保留在本文第12节。
 
@@ -586,3 +586,17 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - ≥.95最终QPS：LAION1000 74.3k；SIFT1000/10000 570.4k/1718.4k，对应历史CAGRA92.9k/895.0k/1217.1k。SIFT大batch门槛吞吐较高，但Ours/CAGRA实际Recall为.95076/.95702，不能视为严格等Recall同场优势；.98门槛772.2k/.98160 vs795.1k/.98066，未整体超过。Recall上限不变。
 - 既有v6安全证据SHA核验通过，新增16项context组合正确性/memcheck通过；context3.838MiB，准备0.562/0.522ms，单列归build/load，无新三次build结论。默认reference及所有历史kernel保留，运行配置显式选择、没有按数据集名称硬编码。
 - 完整结果与两PNG在`V100/query_optimization/20261011_transfer/`，每panel来源SHA记录并审计；原版/最终图LAION大batch来自第六轮，汇总T2I和baseline历史。计划第16.1节已更新。T2I用户最新确认暂缓，尚未开展该数据集v6性能验证。
+
+
+### 16.16 第八轮T2I验证恢复（2026-10-11）
+
+用户在第七轮结束后明确要求在T2I验证最新版，恢复此前列明网格：1M、两个batch、reference/v5 q64及四个v6候选、无context、同索引、cosine精确GT/k10；三历史预算消融后胜出配置重放全25预算。默认T2I当前基线为reference，v5尚未单独接纳。GPU5串行测量，查询计时及全预算无回退规则不变，已有D256安全证据SHA复核，不重测baseline或修改CUDA。目录`V100/query_optimization/20261011_t2i/`保留完整原始数据，完成结论见16.17节。
+
+
+### 16.17 第八轮完成：T2I最新版验证通过（2026-10-11）
+
+- 同GPU5/固定同一索引，36条消融＋150条全预算记录，两个batch各25预算；4组反序复核合并保留。输入/GT及七张量索引与P0一致，所有被测ID/分数/Recall一致、0非法/重复ID，无同卡其他计算进程采样记录。
+- 两个batch均接纳`scan_v6_q32_alias`、不使用context。B1000相对原版全预算2.106–2.796×（中位**2.207×**），B10000为2.098–2.887×（中位**2.721×**），全预算无回退。相对同场v5 q64对照中位1.668×/1.685×；T2I此前未接纳v5，原版倍率包含此前多轮累计优化，不能全归因本轮。
+- ≥.95最快点：原版139.6k/271.7k→最终304.3k/718.9k，历史CAGRA217.6k/134.8k；Ours/CAGRA实际Recall小batch .95390/.95060、大batch .95030/.95803，不可称严格等Recall同场优势。原Recall上限.98900/.98796不变，未补造.99点。
+- CUDA未修改、默认reference保留，复用SHA一致D256安全证据并审计所有真实数据输出。没有新增静态缓存或新三次build结论。原始JSON/log/GPU监测、协议、审计、报告与两PNG在`V100/query_optimization/20261011_t2i/`，计划第17.1节与kernel README的接纳配置表已更新。
+- 三数据集两batch最新汇总图本轮仅替换T2I，其余Ours复用第六/七轮接纳结果，baseline均历史；逐panel文件SHA可追溯、旧图保留。下一步可研究LAION小batch低预算回退；新增kernel/profile或同场CAGRA复测范围仍须按项目规则确认。

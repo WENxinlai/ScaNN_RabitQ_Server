@@ -207,7 +207,7 @@ barrier before scratch reuse. The default remains `reference`; no dataset-name
 routing is introduced. Validation and approved LAION large-batch results live in
 `V100/query_optimization/20261011_layout/`.
 
-## Accepted configurations after round 7
+## Accepted configurations after round 8
 
 These are explicit experimental settings; the production default still uses
 `reference`. Select the backend with `RABITQ_QUERY_BACKEND`, and pass a
@@ -221,15 +221,26 @@ index mutation. Query-dependent preparation remains inside query timing.
 | LAION 1M, batch10000 | `scan_v6_q32_alias` | no |
 | SIFT 1M, batch1000 | `scan_v6_q32_alias` | yes |
 | SIFT 1M, batch10000 | `scan_v6_q64_alias` | yes |
+| T2I 1M, batch1000 | `scan_v6_q32_alias` | no |
+| T2I 1M, batch10000 | `scan_v6_q32_alias` | no |
 
 Round 7 replays all historical budgets on the same index, one dataset per
 process, serially on GPU5. SIFT's median incremental speedups over paired v3
 are 45.48% / 71.98%, with no regressing budget. LAION small-batch v6 has 14
 regressing budgets and is not accepted; keep v3 for its entire curve. All tested
-IDs, scores, and recall are identical. T2I v6 performance testing is deferred by
-the user's latest scope decision. No dataset-name dispatch or per-budget
+IDs, scores, and recall are identical. T2I was deferred in round 7 and resumed
+by the user in round 8 below. No dataset-name dispatch or per-budget
 backend switching is introduced.
 
 Results: `V100/query_optimization/20261011_transfer/REPORT.md` and
 `VALIDATION.json`. The `run_query_round7.sh` runner refuses to overwrite these
 archived results. Repeating a performance run needs a new explicit output path.
+
+Round 8 is complete: T2I 1M, both batches, same fixed index and all 25 historical
+budgets each. Accept `scan_v6_q32_alias` without context for both. Median QPS
+is 2.207x / 2.721x the paired original, with no regressing point and identical
+IDs/scores/recall. Relative to the v5 q64 control, median ratios are 1.668x /
+1.685x; T2I had no previously accepted v5 backend. The unchanged CUDA reuses
+round-6 SHA-verified safety evidence, including D256, and checks exact outputs
+on all real-data measurements. Artifacts and audit:
+`V100/query_optimization/20261011_t2i/REPORT.md` and `VALIDATION.json`.
