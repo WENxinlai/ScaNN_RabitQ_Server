@@ -516,3 +516,39 @@ CAGRA为历史测量，门槛两侧实际Recall不同，尤其.98组；本轮不
 `V100/query_optimization/20261011_layout/`完整保存REPORT/SUMMARY/RECALL_TARGETS、原始LAION JSON/log/GPU监测、消融/反序复核、资源统计与安全证据。两PNG：`QPS_RECALL_BEFORE_AFTER.png`（LAION大batch原版/最终两线，k刻度）和`QPS_RECALL_5METHODS.png`（仅LAION大batch Ours更新，其他panel与baseline均历史；来源哈希可追溯）。实现与安全验证提交`9f07f80`已推送。
 
 后续先确认LAION小batch/SIFT网格，验证共享布局能否复用；LAION小batch当前D128，与本轮full-D不同，不能直接外推收益。候选块复用和SIFT稀疏任务组织继续按既定顺序推进，具体实现和性能网格仍需确认。
+
+
+## 16. 第七轮：布局迁移至LAION小batch与SIFT（2026-10-11）
+
+用户提出扩展LAION小batch/SIFT/T2I，明确确认时选择“先只测LAION小batch与SIFT”；T2I暂缓。协议为`V100/query_optimization/20261011_transfer/PROTOCOL.md`。
+
+LAION1M/batch1000、SIFT1M/batch1000及10000，同一GPU5、独立进程LAION→SIFT串行。各数据集固定索引、独立query、cosine精确GT/k10；原版/现有接纳版/v6 q32与q64的layout和alias共6配置。保持现有context（LAION小batch当前v3 q32/D128，SIFT当前v3 q64），三预算消融后固定胜出配置全44/25历史预算；计时和全预算无回退接纳标准不变。
+
+本轮复用未修改且源码SHA一致的v6安全证据，新增16项128/512维context组合检查及memcheck均通过。百万规模串行评测已完成，正式结论见16.1节。新增入口`benchmark_query_round7.py`、`run_query_round7.sh`，不修改CUDA和默认后端；报告/两PNG/来源审计独立输出，保留历史结果。
+
+
+### 16.1 第七轮完成：接纳SIFT两个batch，LAION小batch保留v3
+
+GPU5独立进程串行完成LAION→SIFT。共54条消融＋282条全预算记录（LAION44×3、SIFT25×3×2）；LAION17组/SIFT13组触发反序复核，初始和复核全部保留并合并，未挑选最快计时。GPU采样没有同卡其他计算进程。七张量索引指纹、GT/输入来源均与P0一致，所有被测候选ID、分数、Recall一致，无非法/重复ID。
+
+| 场景 | 新候选 | 全预算相对当前版QPS变化 | 中位变化 | 接纳结论 |
+|---|---|---:|---:|---|
+| LAION batch1000 | v6 q32 alias + context | −9.35%至+15.31% | +6.55% | 14点回退，保留v3 q32/D128 + context |
+| SIFT batch1000 | v6 q32 alias + context | +37.48%至+57.02% | **+45.48%** | 全25预算通过 |
+| SIFT batch10000 | v6 q64 alias + context | +32.68%至+88.96% | **+71.98%** | 全25预算通过 |
+
+LAION回退集中top_c=8/12/16/20/24/28/32/40/42/43/44/48/56/64，对应Recall .6221–.8860；其中5点在.85显示区间内。中高预算有收益，但不满足本轮全预算无回退约定，整条曲线保留v3，不逐点拼接。SIFT共享同一v6 kernel，通过query tile配置适配batch，未按数据集名称硬编码或自动替换默认reference。
+
+| 场景（Recall≥.95最快实测点） | 当前版QPS | 最终QPS | 历史CAGRA QPS | 最终/CAGRA实际Recall |
+|---|---:|---:|---:|---|
+| LAION batch1000 | 74.3k | 74.3k | 92.9k | .95210/.95220 |
+| SIFT batch1000 | 397.5k | **570.4k** | 895.0k | .95770/.96360 |
+| SIFT batch10000 | 1100.2k | **1718.4k** | 1217.1k | .95076/.95702 |
+
+SIFT大batch在.95门槛吞吐高于历史CAGRA，但实际Recall不同且未同场重测；.98门槛Ours772.2k/Recall .98160，CAGRA795.1k/.98066，尚不能宣称整段超过CAGRA。原Recall上限LAION1000 .98740、SIFT1000 .98670/SIFT10000 .98553不变。
+
+366项既有v6安全测试源码哈希复核通过，新增16项context集成正确性与memcheck零错误。静态context3.838MiB，准备LAION0.562ms/SIFT0.522ms，计为build/load额外成本；没有新三次build性能结论。`VALIDATION.json`核对输入/GT/索引/源码、选择规则、计时算术、全预算正确性和串行/GPU监测/绘图来源，结果通过。
+
+交付`V100/query_optimization/20261011_transfer/`：REPORT/SUMMARY/RECALL_TARGETS、两数据集JSON/log/GPU采样、context安全记录、协议、来源与审计；两PNG为原版/最终两线图（LAION大batch明确复用第六轮）和五方法汇总（T2I/baseline历史），旧图保留。T2I按用户最新选择暂缓。
+
+下一步优先研究LAION小batch候选分块复用、适配D128的布局与低密度任务开销；SIFT新布局已有稳定收益，可先保留，继续优化前需重新衡量扫描与任务准备占比。上述新实现/性能网格及T2I扩测需另行确认；本轮不扩测。
