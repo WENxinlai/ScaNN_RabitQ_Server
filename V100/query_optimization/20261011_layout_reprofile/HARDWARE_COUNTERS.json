@@ -1,0 +1,112 @@
+{
+  "tool": "nvprof 12.4.127",
+  "metrics": {
+    "LAION_b1000_c176_scan_v3_q32_d128_both": {
+      "achieved_occupancy": "0.306016",
+      "sm_efficiency": "97.461478%",
+      "dram_read_throughput": "43.750618GB/s",
+      "dram_write_throughput": "1.967850GB/s",
+      "dram_read_bytes": "597245632",
+      "l2_tex_read_hit_rate": "91.149238%",
+      "shared_efficiency": "14.241937%",
+      "warp_execution_efficiency": "96.185808%",
+      "stall_sync": "35.943400%",
+      "stall_exec_dependency": "29.155819%",
+      "stall_memory_dependency": "21.105620%",
+      "stall_memory_throttle": "0.461701%",
+      "stall_pipe_busy": "6.233602%",
+      "stall_not_selected": "3.916394%",
+      "tensor_precision_fu_utilization": "Low (1)",
+      "local_load_transactions": "0",
+      "local_store_transactions": "0"
+    },
+    "LAION_b1000_c43_scan_v3_q32_d128_both": {
+      "achieved_occupancy": "0.295397",
+      "sm_efficiency": "93.073192%",
+      "dram_read_throughput": "104.545549GB/s",
+      "dram_write_throughput": "1.736513GB/s",
+      "dram_read_bytes": "544603328",
+      "l2_tex_read_hit_rate": "70.170470%",
+      "shared_efficiency": "16.109720%",
+      "warp_execution_efficiency": "95.840776%",
+      "stall_sync": "38.655231%",
+      "stall_exec_dependency": "25.688415%",
+      "stall_memory_dependency": "22.009212%",
+      "stall_memory_throttle": "0.340870%",
+      "stall_pipe_busy": "5.185152%",
+      "stall_not_selected": "4.650748%",
+      "tensor_precision_fu_utilization": "Low (1)",
+      "local_load_transactions": "0",
+      "local_store_transactions": "0"
+    },
+    "LAION_b1000_c43_scan_v6_q32_alias": {
+      "achieved_occupancy": "0.123225",
+      "sm_efficiency": "95.518139%",
+      "dram_read_throughput": "99.126366GB/s",
+      "dram_write_throughput": "1.523086GB/s",
+      "dram_read_bytes": "549118016",
+      "l2_tex_read_hit_rate": "19.726323%",
+      "shared_efficiency": "22.978414%",
+      "warp_execution_efficiency": "89.182738%",
+      "stall_sync": "39.729298%",
+      "stall_exec_dependency": "28.732237%",
+      "stall_memory_dependency": "26.999731%",
+      "stall_memory_throttle": "0.068291%",
+      "stall_pipe_busy": "1.027265%",
+      "stall_not_selected": "0.898795%",
+      "tensor_precision_fu_utilization": "Low (1)",
+      "local_load_transactions": "0",
+      "local_store_transactions": "0"
+    },
+    "LAION_b10000_c180_scan_v6_q32_alias": {
+      "achieved_occupancy": "0.124529",
+      "sm_efficiency": "99.898075%",
+      "dram_read_throughput": "21.287166GB/s",
+      "dram_write_throughput": "2.408308GB/s",
+      "dram_read_bytes": "2163528096",
+      "l2_tex_read_hit_rate": "85.121643%",
+      "shared_efficiency": "24.658379%",
+      "warp_execution_efficiency": "86.004745%",
+      "stall_sync": "34.075709%",
+      "stall_exec_dependency": "38.186633%",
+      "stall_memory_dependency": "20.131161%",
+      "stall_memory_throttle": "0.239011%",
+      "stall_pipe_busy": "2.007727%",
+      "stall_not_selected": "1.678575%",
+      "tensor_precision_fu_utilization": "Low (1)",
+      "local_load_transactions": "0",
+      "local_store_transactions": "0"
+    }
+  },
+  "checks": [
+    {
+      "key": "LAION_b1000_c176_scan_v3_q32_d128_both",
+      "metrics": 17,
+      "correctness": true,
+      "input_hash_matches": true
+    },
+    {
+      "key": "LAION_b1000_c43_scan_v3_q32_d128_both",
+      "metrics": 17,
+      "correctness": true,
+      "input_hash_matches": true
+    },
+    {
+      "key": "LAION_b1000_c43_scan_v6_q32_alias",
+      "metrics": 17,
+      "correctness": true,
+      "input_hash_matches": true
+    },
+    {
+      "key": "LAION_b10000_c180_scan_v6_q32_alias",
+      "metrics": 17,
+      "correctness": true,
+      "input_hash_matches": true
+    }
+  ],
+  "caveats": [
+    "One warmed isolated scan; multi-pass replay, not formal QPS",
+    "Stalls are issue-stall distributions, not additive wall time",
+    "Tensor Low (1) is a coarse category, not a percentage"
+  ]
+}

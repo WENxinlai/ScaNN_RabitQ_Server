@@ -600,3 +600,12 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - ≥.95最快点：原版139.6k/271.7k→最终304.3k/718.9k，历史CAGRA217.6k/134.8k；Ours/CAGRA实际Recall小batch .95390/.95060、大batch .95030/.95803，不可称严格等Recall同场优势。原Recall上限.98900/.98796不变，未补造.99点。
 - CUDA未修改、默认reference保留，复用SHA一致D256安全证据并审计所有真实数据输出。没有新增静态缓存或新三次build结论。原始JSON/log/GPU监测、协议、审计、报告与两PNG在`V100/query_optimization/20261011_t2i/`，计划第17.1节与kernel README的接纳配置表已更新。
 - 三数据集两batch最新汇总图本轮仅替换T2I，其余Ours复用第六/七轮接纳结果，baseline均历史；逐panel文件SHA可追溯、旧图保留。下一步可研究LAION小batch低预算回退；新增kernel/profile或同场CAGRA复测范围仍须按项目规则确认。
+
+
+### 16.18 当前接纳v3/v6再profiling完成（2026-10-11）
+
+- 用户确认后GPU5完成LAION1M同P0索引：小batch77/176/512及43/64回退点，大batch79/180/512；reference/当前版及小batch43/64/176未接纳v6共19记录。19份trace、4组各17项counter，全部ID/分数/Recall一致、0非法/重复ID，输入/GT/索引/源码及GPU独占采样审计通过；6条反序复核计时合并保留。查询实现与cdeaa05保持一致。
+- 当前扫描event占比小batch88.8%–96.9%、大batch94.0%–97.2%，约.95正式QPS73.9k/101.3k。大batch v6实测warp占用12.45%（历史v5 6.25%）、48KiB shared，执行依赖/同步停顿38.2%/34.1%，DRAM读21.3GB/s。支持布局提高驻留并发，未见带宽饱和证据；历史counter非同场，stall不可当墙钟占比。
+- 小batch v6在c43/64回退4.48%/0.76%，c176提升7.64%；仍保留v3整条曲线。c43 v3/v6占用29.54%/12.32%，shared14/48KiB、WMMA有效比例均67.4%，支持并发/装载取舍解释，尚无单因素因果证明。L2命中率请求构成不同，不能直接排优劣。
+- 计划第18节更新：先大batch寄存器预取、保持48KiB；再小batch D128的16维块布局，之后独立候选32复用；同步/评分及任务准备/merge随后。实现与新性能网格尚未启动、需确认。最终超过CAGRA仍需同场测量，当前约.95大batch距历史点还需6.1%吞吐提升。
+- 产物`V100/query_optimization/20261011_layout_reprofile/`含REPORT/ANALYSIS/PROTOCOL、STAGE_TIMES.csv/PNG、全部raw JSON/trace/counter/监测及VALIDATION。context0.575ms/3.838MiB单列build/load，无新三次build结论。诊断快照仅/tmp，不上传；不替换此前完整QPS–Recall图。

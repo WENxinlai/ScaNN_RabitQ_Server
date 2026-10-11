@@ -582,3 +582,16 @@ SIFT大batch在.95门槛吞吐高于历史CAGRA，但实际Recall不同且未同
 门槛两侧实际Recall不同，尤其小batch .98和大batch .95，且CAGRA未同场重测；不要将倍率称为严格等Recall优势或全面超过。曲线展示当前实测点间连线，不补造数据、不延伸至.99或1.0。
 
 目录`V100/query_optimization/20261011_t2i/`包含协议、T2I原始JSON/log/GPU监测、REPORT/SUMMARY/RECALL_TARGETS、PLOT_SOURCES/REFERENCE_PRESERVATION/VALIDATION。两PNG包含三数据集最新接纳配置：T2I本轮，LAION/SIFT第六/七轮；全部baseline历史、逐panel来源SHA，旧图保留。当前三数据集/两个batch的最新版迁移验证已齐备；后续优先解决LAION小batch新布局低预算回退，再按新确认协议考虑同场CAGRA复测或新版kernel profiling。
+
+
+## 18. 当前接纳v3/v6再profiling完成（2026-10-11）
+
+用户确认LAION1M、GPU5固定P0索引，batch1000的77/176/512及回退点43/64，batch10000的79/180/512；原版对比当前接纳版，并加小batch43/64/176的未接纳v6诊断。19条正式计时、19份CUPTI trace、4组17项nvprof counter均完成；ID/分数/Recall一致、输入/GT/索引/源码审计通过，GPU采样未见其他同卡计算进程。6条记录有反序复核，所有组保留合并。没有修改查询kernel或替换接纳配置。
+
+- **扫描依然占主导**：小batch扫描event88.8%–96.9%（含回退点），大batch94.0%–97.2%；约.95点正式QPS73.9k/101.3k。正式计时与event、clock64、CUPTI、nvprof replay严格分开。
+- **大batch布局提高并发已有实测支持**：v6 c180 warp占用12.45%、shared48KiB，历史v5为6.25%/84KiB（非同场）。当前执行依赖停顿38.2%、同步34.1%、DRAM读21.3GB/s；未见达到带宽上限的证据。下一步优先寄存器预取候选，保留48KiB，不盲目增加shared双缓冲；编译寄存器/溢出和实际加速待验证。
+- **小batch回退复现**：v6相对v3在c43/64为−4.48%/−0.76%，c176为+7.64%。c43占用率v3/v6为29.54%/12.32%，shared14/48KiB，WMMA有效比例均67.4%。并发与装载减少之间有取舍，仍保留v3整条曲线，不按点拼接。优先在D128路径单独迁移16维块布局，再独立研究32候选复用query片段；不能重复此前已失败的full-D驻留方案。
+- **后续顺序**：大batch候选预取 → 小batch D128布局及候选复用 → 同步/评分 → 任务准备/merge。大batch约.95扫描外event仅3.9%，理想全部消除上限约1.041×，不足以凭调度优化保证追平CAGRA。候选预打包可作后备方向，新增准备/内存必须报告。
+- 所有下一步均为待验证假设，未实施、未启动新性能网格。正式验收仍要求同索引ID/分数/Recall一致、固定胜出配置全历史预算无回退；最终超过CAGRA需同场重测。当前大batch约.95距历史CAGRA尚需约6.1%吞吐提升，小batch约25.7%。
+
+完整报告与详细落地顺序：`V100/query_optimization/20261011_layout_reprofile/REPORT.md`、`ANALYSIS.md`。分阶段图`QUERY_STAGE_TIMES.png`、`STAGE_TIMES.csv`，原始JSON/trace/counter与`VALIDATION.json`均保留；本轮诊断点不替代此前完整QPS–Recall曲线。context0.575ms/3.838MiB归build/load，无新三次build结论。复现`baseline/run_query_layout_reprofile.sh`，输入快照仅/tmp本地。
