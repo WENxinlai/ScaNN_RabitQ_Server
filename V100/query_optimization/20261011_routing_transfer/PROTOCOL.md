@@ -1,6 +1,6 @@
 # 第十三轮：任务准备融合迁移
 
-2026-10-11用户要求扩展到SIFT大batch、LAION和T2I两batch。具体性能网格已通过异步问题提交，当前待确认；迁移实现、安全检查与评测工具已准备，正式性能测量尚未启动。
+2026-10-11用户要求扩展到SIFT大batch、LAION和T2I两batch。具体性能网格已获得用户明确确认（“同意，按此范围串行验证”）；按下述协议完成正式测量，结果与审计见REPORT.md和VALIDATION.json。
 
 单张空闲V100（准备使用GPU5），SIFT→LAION→T2I独立进程串行；各自1M、固定P0索引、独立query前1000/10000、cosine精确GT/k10。保持现有scan/backend/context，只比较原版、当前版旧路由、当前版histogram路由。
 

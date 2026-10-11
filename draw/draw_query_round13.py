@@ -51,7 +51,7 @@ def main():
     lines+=['','倍率覆盖全部预算，包括Recall显示区间以外的点。未接纳时整条曲线沿用当前版，不按点拼接。','', '| 场景 | Recall门槛 | 当前QPS | 候选QPS | 最终QPS | 历史CAGRA QPS | 最终/CAGRA实际Recall |','|---|---:|---:|---:|---:|---:|---|']
     for v in targets:
         lines.append(f"| {v['dataset']}/{v['batch']} | ≥{v['target']:.2f} | {v['previous_qps']/1000:.1f}k | {v['candidate_qps']/1000:.1f}k | {v['final_qps']/1000:.1f}k | {v['cagra_qps']/1000:.1f}k | {v['final_recall']:.5f}/{v['cagra_recall']:.5f} |")
-    lines+=['','63项迁移正确性/memcheck，17项focus racecheck/synccheck通过。正式测量ID/分数/Recall全部一致，无非法/重复ID。扫描和路由源码均未修改，复用已实现的histogram算子；默认reference保留。', '', '融合设置为原扫描backend加`RABITQ_QUERY_ROUTING=histogram`；结果标签中的`_histogram`后缀仅表示组合，不是单独扫描backend。']
+    lines+=['','63项迁移正确性/memcheck，17项focus racecheck/synccheck通过。正式测量ID/分数/Recall全部一致，无非法/重复ID。扫描和路由源码均未修改，复用已实现的histogram算子；默认reference保留。', '', '融合设置为原扫描backend加`RABITQ_QUERY_ROUTING=histogram`；结果标签中的`_histogram`后缀仅表示组合，不是单独扫描backend。', '']
     for ds,r in runs.items():
         p=r['static_context_preparation']
         lines.append(f"- {ds}：消融{len(r['ablation'])}条、全预算{len(r['full'])}条、反序复核{len(r.get('rechecks',[]))}组；context准备{p['seconds']*1000:.3f}ms/{p['allocated_bytes']/2**20:.3f}MiB。")
@@ -61,11 +61,19 @@ def main():
         fig,axes=plt.subplots(3,2,figsize=(13.2,11))
         for row,ds in enumerate(DATASETS):
             for col,batch in enumerate(BATCHES):
-                ax=axes[row,col];run=panels[ds,batch]
+                ax=axes[row,col];run=panels[ds,batch];visible=[]
                 for role,label,color,marker,style in roles:
-                    pts=frontier(selected(run,batch,role));ax.plot([v['recall_at_10'] for v in pts],[v['qps'] for v in pts],label=label,color=color,marker=marker,linestyle=style,markersize=4,markerfacecolor='white')
+                    pts=frontier(selected(run,batch,role))
+                    visible.extend(v['qps'] for v in pts if .85<=v['recall_at_10']<=1)
+                    # Include the displayed line's left boundary when choosing y limits.
+                    # This sets the viewport only; plotted points remain measured data.
+                    for a,b in zip(pts,pts[1:]):
+                        if a['recall_at_10']<.85<b['recall_at_10']:
+                            w=(.85-a['recall_at_10'])/(b['recall_at_10']-a['recall_at_10'])
+                            visible.append(a['qps']+w*(b['qps']-a['qps']))
+                    ax.plot([v['recall_at_10'] for v in pts],[v['qps'] for v in pts],label=label,color=color,marker=marker,linestyle=style,markersize=4,markerfacecolor='white')
                 suffix=' (round 12)' if ds=='SIFT' and batch==1000 else ''
-                ax.set(xlim=(.85,1),ylim=(0,None),xlabel='recall@10',ylabel='QPS',title=f'{ds} 1M, batch={batch}{suffix}')
+                ax.set(xlim=(.85,1),ylim=(0,max(visible)*1.15),xlabel='recall@10',ylabel='QPS',title=f'{ds} 1M, batch={batch}{suffix}')
                 ax.yaxis.set_major_formatter(FuncFormatter(lambda x,pos:f'{x/1000:g}k'));ax.grid(alpha=.2);ax.legend()
         fig.tight_layout();fig.savefig(OUT/f'{name}.png',dpi=220);plt.close(fig)
     fig,axes=plt.subplots(3,2,figsize=(13.2,11))

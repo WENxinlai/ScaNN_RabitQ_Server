@@ -207,16 +207,17 @@ barrier before scratch reuse. The default remains `reference`; no dataset-name
 routing is introduced. Validation and approved LAION large-batch results live in
 `V100/query_optimization/20261011_layout/`.
 
-## Accepted configurations after round 12
+## Accepted configurations after round 13
 
 These are explicit experimental settings; the production default still uses
 `reference`. Select the backend with `RABITQ_QUERY_BACKEND`, and pass a
 `QueryIndexContext` to `full_pipeline_search` where the table requires it.
 Context preparation belongs to index build/load and must be recreated after
 index mutation. Query-dependent preparation remains inside query timing.
-For SIFT batch1000 only, also set `RABITQ_QUERY_ROUTING=histogram`; all other
-accepted workloads retain routing `reference`. The scan backend name stays
-`scan_v9_q32_t64`; the `_histogram` suffix in result files is a combined label.
+For every workload in the table, also set `RABITQ_QUERY_ROUTING=histogram`.
+The scan backend names stay as shown; the `_histogram` suffix in result files
+is a combined label, not a backend name. Defaults remain reference for both
+backend and routing; selection is explicit, with no dataset-name dispatch.
 
 | Validated workload | Backend | Context |
 |---|---|---|
@@ -334,3 +335,28 @@ All 25 budgets preserve exact IDs/scores/recall and improve paired v9 QPS by
 4.04%..34.50%, median 19.73%. Seventeen reverse checks retain all timing groups.
 The cumulative median vs original is 3.348x. Other workloads are not validated
 with histogram routing. See `20261011_sift_routing/REPORT.md` and `VALIDATION.json`.
+
+
+## Round 13: routing transfer (completed 2026-10-11)
+
+On GPU5, independent serial SIFT/LAION/T2I processes preserve fixed P0 indices,
+accepted scan backends and context modes. Accept histogram routing for all five
+new workloads, with exact IDs/scores/recall and no regressions over every
+historical budget (25 per SIFT/T2I batch, 44 per LAION batch):
+
+| Workload | Paired median QPS gain | Full-budget range |
+|---|---:|---:|
+| SIFT batch10000 | 4.73% | 2.40%–13.41% |
+| LAION batch1000 | 4.41% | 0.97%–13.61% |
+| LAION batch10000 | 1.23% | 0.80%–6.62% |
+| T2I batch1000 | 7.08% | 1.80%–13.64% |
+| T2I batch10000 | 2.26% | 1.47%–9.06% |
+
+SIFT batch1000 retains round12. No scan or routing source changed; 63 transfer
+correctness/memcheck cases and 17 race/sync cases pass. All dynamic allocations
+remain in query timing. There are 45 diagnostic and 489 full-grid records,
+with three reverse rechecks merged without discarding samples. Original CUDA,
+GT/index/source hashes and plot provenance pass validation. This round does
+not repeat fresh builds, baseline timing or hardware counters. Small measured
+gains do not imply a hardware-independent guarantee. Complete results and
+three PNG figures: `V100/query_optimization/20261011_routing_transfer/`.

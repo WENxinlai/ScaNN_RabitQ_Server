@@ -690,4 +690,25 @@ SIFT小batch仍低于历史CAGRA，下一步优先任务整理融合：固定200
 
 用户要求SIFT大batch、LAION/T2I两batch。原CUDA和路由实现保持0de5f69；新增63项迁移正确性/memcheck、17项focus racecheck/synccheck通过，验证D128 v8 q64、D256 v6 q32、D512 v7 q32及context组合。评测runner `benchmark_query_round13.py`、串行脚本、三图报告和完整来源审计已准备。
 
-拟固定P0/独立query/cosine GT/k10，先SIFT大batch c20/32/96、LAION小/大c77/176/512与79/180/512、T2I两batch c24/48/160，再全25/44预算，保持各场景现有backend/context，仅切换路由；沿用2次预热＋3×3与全预算无回退接纳。具体网格已提交异步确认，当前待答复，正式测量尚未启动。协议和安全产物在`V100/query_optimization/20261011_routing_transfer/`。确认后串行执行、归档正负结果，再决定各场景是否接纳。
+拟固定P0/独立query/cosine GT/k10，先SIFT大batch c20/32/96、LAION小/大c77/176/512与79/180/512、T2I两batch c24/48/160，再全25/44预算，保持各场景现有backend/context，仅切换路由；沿用2次预热＋3×3与全预算无回退接纳。具体网格已获得用户明确确认，GPU5串行正式测量已完成，结论见23.1节。协议和安全产物在`V100/query_optimization/20261011_routing_transfer/`。按已确认网格串行执行、归档正负结果，再决定各场景是否接纳。
+
+
+### 23.1 迁移正式评测完成：五个场景全部接纳
+
+GPU5完成SIFT→LAION→T2I独立进程串行验证，45消融＋489完整预算记录。3组反序复核（LAION1、T2I2）全部合并保留；全部历史预算均正向，无逐点拼接。索引七张量/GT/源码SHA和GPU独占采样通过审计，ID/分数/Recall全部一致、0非法/重复ID。正式测量未修改扫描、路由CUDA或索引。
+
+| 场景 | 相对同场现有版中位提升 | 全预算提升范围 | 原版累计中位倍率 |
+|---|---:|---:|---:|
+| SIFT/10000 | **4.73%** | 2.40%–13.41% | 3.877× |
+| LAION/1000 | **4.41%** | 0.97%–13.61% | 4.141× |
+| LAION/10000 | **1.23%** | 0.80%–6.62% | 3.915× |
+| T2I/1000 | **7.08%** | 1.80%–13.64% | 2.434× |
+| T2I/10000 | **2.26%** | 1.47%–9.06% | 2.756× |
+
+三个数据集两种batch现在均可显式使用histogram路由；SIFT小batch沿用第十二轮，其他五场景接纳本轮。原backend/context设置保留，默认reference不变，未按数据集名字自动选择。
+
+约Recall≥.95门槛的最终QPS：SIFT大batch2020.2k；LAION小/大126.9k/148.5k；T2I小/大333.5k/729.4k。LAION实际Recall .95210/.95010，对比历史CAGRA .95220/.95012的92.9k/107.5k，吞吐约高36.6%/38.2%；baseline尚未同场复测。其他场景两侧实际Recall也不同，不称全区间严格等Recall优势。
+
+63项正确性/memcheck、17项racecheck/synccheck通过。context各3.838MiB，SIFT/LAION/T2I准备.539/.646/.559ms，按既有模式仅SIFT大和LAION小查询使用；本轮无新fresh-build结论。全部动态工作区计入查询。LAION大batch仅+1.23%，增益有限；本轮没有新profiling/counter，不能将结果归因于某个单独kernel指标。
+
+产物`V100/query_optimization/20261011_routing_transfer/`含完整raw、REPORT/ANALYSIS/VALIDATION、三PNG。五方法图更新本轮五场景，SIFT小batch第十二轮，baseline历史。下一步优先最新版SIFT小batch扫描/top10及LAION扫描/合并的定点profiling，再决定新实现；另安排同场CAGRA。新性能网格仍需确认。

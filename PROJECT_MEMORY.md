@@ -662,4 +662,13 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 
 ### 16.25 任务准备融合迁移准备（2026-10-11）
 
-用户要求扩展到SIFT1M/batch10000、LAION/T2I1M两batch。新增迁移测试63项正确性/memcheck，17项focus racecheck/synccheck全部通过；D128/256/512、空簇/同分/context/stream及10000×1024路由覆盖，CUDA与routing代码未修改。runner/绘图/审计已准备，拟保持各场景原backend/context、三历史诊断预算及全25/44预算、同GPU独立进程串行；具体网格异步确认待答复，**尚未进行本轮正式性能测量、无迁移收益结论**。产物`V100/query_optimization/20261011_routing_transfer/`，协议与安全证据已保存。恢复时先核对确认状态，再运行`baseline/run_query_round13.sh 5`；不能仅凭测试通过接纳性能。
+用户要求扩展到SIFT1M/batch10000、LAION/T2I1M两batch。新增迁移测试63项正确性/memcheck，17项focus racecheck/synccheck全部通过；D128/256/512、空簇/同分/context/stream及10000×1024路由覆盖，CUDA与routing代码未修改。runner/绘图/审计已准备，拟保持各场景原backend/context、三历史诊断预算及全25/44预算、同GPU独立进程串行；用户已明确同意该具体网格（“同意，按此范围串行验证”），GPU5已完成SIFT→LAION→T2I串行正式测量，结论见16.26节。产物`V100/query_optimization/20261011_routing_transfer/`，协议与安全证据已保存。执行入口`baseline/run_query_round13.sh 5`；不能仅凭测试通过接纳性能。
+
+
+### 16.26 任务准备融合三数据集迁移完成（2026-10-11）
+
+用户确认后同GPU5独立进程串行完成45消融＋489全预算记录，SIFT大batch25档、LAION两batch各44档、T2I各25档；3组反序复核（LAION1/T2I2）合并保留。全预算0回退，五场景均接纳histogram路由。相对同场现有版中位提升：**SIFT10000 +4.73%，LAION1000 +4.41%/10000 +1.23%，T2I1000 +7.08%/10000 +2.26%**；SIFT小batch沿用第十二轮。扫描backend/context不变，两个环境变量默认仍reference，显式启用`RABITQ_QUERY_ROUTING=histogram`，结果标签后缀非扫描backend名。
+
+所有ID/分数/Recall一致、0非法/重复ID，七张量P0索引/GT/来源和GPU独占采样审计通过。63迁移正确性/memcheck、17 racecheck/synccheck通过；本轮没有改动扫描或routing源码。所有临时分配计入查询，context各3.838MiB，准备SIFT/LAION/T2I .539/.646/.559ms单列；无新build结论。
+
+约≥.95 QPS：SIFT大2020.2k、LAION小/大126.9k/148.5k、T2I小/大333.5k/729.4k。baseline历史未同场重测，实际Recall不同；LAION大batch本轮+1.23%为有限收益，不作跨硬件保证。Recall上限保持。完整raw、三PNG、REPORT/ANALYSIS/VALIDATION在`V100/query_optimization/20261011_routing_transfer/`，五方法图仅SIFT小batch沿用第十二轮，其余Ours本轮。计划23.1与README接纳表更新；下一步建议最新版扫描/top10/最终merge定点profiling和CAGRA同场比较，范围需确认。
