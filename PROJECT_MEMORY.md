@@ -2,7 +2,7 @@
 
 更新日期：2026-10-11。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
 
-**当前任务（2026-10-11）：** 第六轮LAION batch10000布局＋缓冲复用完成，相对上一接纳版QPS中位+72.65%，全44预算无回退，详见第16.13节。第七轮LAION小batch/SIFT验证完成：SIFT两batch相对当前版QPS中位+45.48%/+71.98%，全预算无回退；LAION小batch新候选有14点回退，保留v3。LAION/SIFT结果在`V100/query_optimization/20261011_transfer/`；第八轮T2I也已完成，两个batch相对原版QPS中位2.207×/2.721×、无回退，输出`V100/query_optimization/20261011_t2i/`。默认reference保留，未宣称整体严格等Recall超过历史CAGRA。
+**当前状态（2026-10-11）：** 查询优化第十三轮已完成，用户决定本阶段优化暂告一段落，准备组会汇报；未经后续指示不再启动新优化或profiling。最新结果在`V100/query_optimization/20261011_routing_transfer/`，SIFT小batch沿用第十二轮。相对固定同索引Original的全预算QPS中位倍率：SIFT小/大3.348×/3.877×、T2I小/大2.434×/2.756×、LAION小/大4.141×/3.915×；ID/分数/Recall一致。已接纳配置与原版均保留，启用方式见`baseline/query_kernels/README.md`接纳表。CAGRA为历史数据，SIFT小batch仍有差距，未宣称全场景严格等Recall胜出。
 
 **此前建索引进度（2026-09-21）：** 建索引优化第二阶段LAION 1M增量更新评测已完成：完整构建32.208s，较同场旧batched42.548s减少24.3%，仍慢于历史CAGRA24.936s。查询曲线总体接近，有小幅Recall和吞吐回退；默认仍为reference。详情见 [优化计划](baseline/INDEX_BUILD_OPTIMIZATION_PLAN.md) 第10.3节。第一阶段三数据集结果保留在第9节；NeMo状态保留在本文第12节。
 
@@ -672,3 +672,10 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 所有ID/分数/Recall一致、0非法/重复ID，七张量P0索引/GT/来源和GPU独占采样审计通过。63迁移正确性/memcheck、17 racecheck/synccheck通过；本轮没有改动扫描或routing源码。所有临时分配计入查询，context各3.838MiB，准备SIFT/LAION/T2I .539/.646/.559ms单列；无新build结论。
 
 约≥.95 QPS：SIFT大2020.2k、LAION小/大126.9k/148.5k、T2I小/大333.5k/729.4k。baseline历史未同场重测，实际Recall不同；LAION大batch本轮+1.23%为有限收益，不作跨硬件保证。Recall上限保持。完整raw、三PNG、REPORT/ANALYSIS/VALIDATION在`V100/query_optimization/20261011_routing_transfer/`，五方法图仅SIFT小batch沿用第十二轮，其余Ours本轮。计划23.1与README接纳表更新；下一步建议最新版扫描/top10/最终merge定点profiling和CAGRA同场比较，范围需确认。
+
+
+### 16.27 阶段结束与组会汇报口径（2026-10-11）
+
+用户明确“目前就先优化到这”，本阶段停止继续优化/评测，转为总结。汇报围绕profiling→扫描低并发/装载依赖与同步/局部top10/任务整理→对应CUDA实现。主要收益来自query任务拆分、16维块共享布局及缓冲复用、top10固定展开与打包装载、候选寄存器预取；静态context、SIFT两warp和histogram路由作为后续补强。原版已使用WMMA/Tensor Core，不把新增Tensor Core当作本轮创新；D128维度分块为探索阶段方案，最终接纳扫描按完整维度运行。历史每轮增益相对各自同场上一版，组合实验不能拆成独立贡献或直接把百分比相加。
+
+最终总体口径：三数据集显著缩小与历史CAGRA的差距，若干场景/Recall区间更快；SIFT小batch及高Recall尾部仍有差距，baseline未同场复测。Original指查询优化P0固定索引上的原查询后端，累计收益不包含重新改变索引。主要实现入口`integration_copy.py:337`，独立CUDA位于`baseline/query_kernels/`，原版保留、显式开关启用。
