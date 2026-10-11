@@ -493,4 +493,26 @@ SIFT小batch有效WMMA计算比例为58.6%/74.6%/85.3%（top_c20/40/80），稀�
 - alias开关在所有warp读完candidate后增加block屏障，复用候选共享缓冲存放点积结果；原评分后的屏障保护下轮写入。q32/D512从50降至48KiB，q64从84降至80KiB。q32可能容纳2block/SM，但新增同步和布局写入成本需要实测，资源值不能代替实际占用率。
 - 静态编译寄存器layout71、alias72，栈均0；原版及前五轮CUDA源码完整保留，统一接口仅增加显式v6分派，无数据集名称硬编码，默认reference保持。
 
-366项边界、同分、非默认stream和插桩输出检查通过，memcheck零错误；75项racecheck/synccheck子集均零竞争/错误。GPU6被其他作业占用后选GPU5，百万规模配对评测已启动，完整网格结论待归档。所有计时包含任务准备、扫描与GPU topk，静态准备不算免费；不重测baseline。
+366项边界、同分、非默认stream和插桩输出检查通过，memcheck零错误；75项racecheck/synccheck子集均零竞争/错误。GPU6被其他作业占用后选GPU5，百万规模配对评测已完成，完整网格结论见15.1节。所有计时包含任务准备、扫描与GPU topk，静态准备不算免费；不重测baseline。
+
+
+### 15.1 第六轮正式结论：接纳q32布局＋alias
+
+GPU5完成21条消融＋132条全预算记录（原版/v5/新候选各44预算），七张量索引指纹与P0一致，全部ID/分数/Recall一致，0无效/重复ID。3个消融组因对照回退触发反序复核；所有原始和复核计时合并保留，完整回归无新增异常组。GPU采样未发现同卡其他计算进程。
+
+- 最终接纳`scan_v6_q32_alias`，无context。相对同卡配对v5 q64，全44预算QPS提升**71.46%–99.50%，中位72.65%**，0回退；该范围包含Recall低于图中0.85的历史预算。对最初原版累计中位**2.657×**，不可全部归因本轮。
+- 消融相对v5 q64的三预算几何均值：v5 q32为0.615×，v6 q32 layout为0.945×，q32 alias为1.726×，q64 layout为1.669×，q64 alias为1.693×。q64布局本身已有明显收益；q32需配合缓冲复用才胜出。布局及资源复用的效果有消融支持，但尚未对新kernel采集硬件counter，不把两block容量当实测occupancy。
+
+| Recall门槛 | 最初原版QPS | 上一版v5 QPS | 本轮v6 QPS | 历史CAGRA QPS | Ours实际Recall | CAGRA实际Recall |
+|---|---:|---:|---:|---:|---:|---:|
+| ≥.90 | 81.8k | 128.8k | **221.5k** | 218.7k | .90048 | .90286 |
+| ≥.95 | 37.6k | 59.0k | **101.3k** | 107.5k | .95010 | .95012 |
+| ≥.98 | 14.3k | 20.6k | **35.8k** | 31.3k | .98029 | .98493 |
+
+CAGRA为历史测量，门槛两侧实际Recall不同，尤其.98组；本轮不能宣称整体或严格等Recall胜出CAGRA。.95附近差距已明显缩小，Ours仍约低5.7%。原Recall上限约.98703保持，算法/搜索预算不变。
+
+366项正确性、memcheck零错误、75项racecheck/synccheck零竞争/错误；`VALIDATION.json`校验数据/源码/索引、完整预算、QPS算术、最终选择与图表来源。原版及前五轮源码保留，默认reference；该新后端需显式选择，未擅自改变其他场景配置。
+
+`V100/query_optimization/20261011_layout/`完整保存REPORT/SUMMARY/RECALL_TARGETS、原始LAION JSON/log/GPU监测、消融/反序复核、资源统计与安全证据。两PNG：`QPS_RECALL_BEFORE_AFTER.png`（LAION大batch原版/最终两线，k刻度）和`QPS_RECALL_5METHODS.png`（仅LAION大batch Ours更新，其他panel与baseline均历史；来源哈希可追溯）。实现与安全验证提交`9f07f80`已推送。
+
+后续先确认LAION小batch/SIFT网格，验证共享布局能否复用；LAION小batch当前D128，与本轮full-D不同，不能直接外推收益。候选块复用和SIFT稀疏任务组织继续按既定顺序推进，具体实现和性能网格仍需确认。

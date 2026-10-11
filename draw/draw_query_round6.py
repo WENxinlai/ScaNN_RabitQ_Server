@@ -71,6 +71,11 @@ for target in [.9,.95,.98]:
     targets.append(row);lines.append(f"| {target:.2f} | {row['reference_qps']/1000:.1f}k | {row['previous_qps']/1000:.1f}k | {row['final_qps']/1000:.1f}k | {row['cagra_qps']/1000:.1f}k | {row['final_recall']:.5f} | {row['cagra_recall']:.5f} |")
 lines+=['','## 实现与限制','',
 '- 新代码独立layout_v6.cu：16维块优先共享布局，保持升序16维WMMA累加；alias版本增加所有warp读取候选后的block屏障，再复用候选空间写结果。原版及前五轮CUDA源码保留。','- D512/q32共享内存50→48KiB，q64为84→80KiB。资源减少不等同自动加速；性能由上述配对测量决定。','- 正式路径无context，新静态缓存为零。runner仍单独构造context作为历史脚本的准备记录，本轮查询不使用，不算免费加速。','- 插桩诊断针对消融胜出候选，可能未最终接纳；周期含等待和扰动，不参与QPS。','- 本轮仅LAION大batch，未扩展SIFT或LAION小batch；汇总图其他数据沿用历史，来源哈希见PLOT_SOURCES.json。','- 所有原始消融、全预算、反序复核和GPU监测保留，未插值补造新数据。']
+lines+=['','## 结论与下一步','',
+        f"本轮{'接纳' if s['accepted'] else '不接纳'}候选`{s['tile_winner']}`。相对配对当前v5，44个预算的QPS变化为{(min(ratios)-1)*100:.2f}%到{(max(ratios)-1)*100:.2f}%，中位{(st.median(ratios)-1)*100:.2f}%。该变化才是本轮新增收益；对最初原版倍率包含历史优化。",'',
+        '本轮消融能区分旧布局q32、16维块布局q32/q64、布局加alias。资源公式给出的两block容量及并发原因尚未用新kernel硬件counter验证；不把静态资源推断当作实测occupancy。', '',
+        '后续建议先确认LAION小batch及SIFT的回归网格，再验证16维块布局是否可复用；LAION小batch现用D128加载方式，不能直接假定本轮full-D版本更快。候选块复用、SIFT稀疏任务组织保留为下一阶段方向，新配置先正确性与sanitizer，再固定参数完整曲线验收。', '',
+        '新实验后端通过RABITQ_QUERY_BACKEND=scan_v6_q32_alias显式启用；本轮性能结论仅覆盖LAION1M/batch10000，默认reference及其他场景当前接纳配置保持。']
 (OUT/'REPORT.md').write_text('\n'.join(lines)+'\n')
 (OUT/'SUMMARY.json').write_text(json.dumps(summary,indent=2)+'\n')
 (OUT/'PLOT_SOURCES.json').write_text(json.dumps(sources,indent=2)+'\n')

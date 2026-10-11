@@ -8,6 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'V100/query_optimization/20261011_layout'
 def read(p):return json.loads(p.read_text())
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+for name,digest in read(OUT/'CORRECTNESS_PROVENANCE.json')['source_sha256'].items():assert sha(ROOT/name)==digest,name
 for name,count in [('CORRECTNESS',366),('MEMCHECK',366),('RACECHECK',75),('SYNCCHECK',75)]:
     v=read(OUT/f'{name}.json');assert v['status']=='passed' and v['count']==count
 for name in ['MEMCHECK','SYNCCHECK']:assert 'ERROR SUMMARY: 0 errors' in (OUT/f'{name}.log').read_text()

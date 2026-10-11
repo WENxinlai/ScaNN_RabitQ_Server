@@ -559,3 +559,13 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 用户同意按profiling优先级落地，具体网格先聚焦LAION1M/batch10000。新`layout_v6.cu`按16维块排列shared operands；alias开关在跨warp保护屏障后将候选shared复用为结果缓冲。q32/D51250→48KiB，q6484→80KiB；不改变评分、累加顺序、同分处理或搜索预算。
 - 366项正确性、memcheck零错误，75项racecheck/synccheck零竞争/错误。编译寄存器layout71/alias72、stack0；理论资源容量不当实际占用率或收益。原版/前五轮保留，新增显式v6分派，默认reference。
 - GPU5正式LAION大batch已启动：7配置×3诊断预算，再胜出固定配置全44历史预算；异常/回退反序复核。小batch/SIFT性能不在本轮批准范围。输出`V100/query_optimization/20261011_layout/`，完整结果待归档，不以局部点宣称胜出CAGRA。
+
+
+### 16.13 第六轮完成：LAION大batch显著提升（2026-10-11）
+
+- GPU5完成LAION1M/batch10000：21条消融＋132条全44预算记录，3组消融反序复核合并保留，GPU监测未见其他同卡计算进程。索引七张量与P0一致；所有ID、分数、Recall一致，0无效/重复ID。
+- 接纳`scan_v6_q32_alias`，无context；对同场上一版v5 q64，全44预算提升71.46%–99.50%，中位72.65%，0回退。范围包含.85显示区间之外的预算；对最初reference累计中位2.657×。默认reference保留，新后端显式启用，仅本轮LAION大batch性能已验证。
+- 三诊断预算相对v5几何均值：旧q32=.615×，新q32 layout=.945×、alias=1.726×，新q64 layout=1.669×、alias=1.693×。布局重排与缓冲复用有消融收益；并发原因尚未用新kernel硬件counter确认，不把静态48KiB容量当实测occupancy。
+- ≥.90/.95/.98最快点：原版81.8k/37.6k/14.3k，v5为128.8k/59.0k/20.6k，v6为221.5k/101.3k/35.8k；历史CAGRA218.7k/107.5k/31.3k。两侧实际Recall不同，不能宣称整体严格等Recall超过CAGRA；.95时为.95010/.95012，Ours约低5.7%。原Recall上限.98703保持。
+- 366项正确性/memcheck通过，75项racecheck/synccheck零错误/竞争，最终VALIDATION通过。两图与完整数据在`V100/query_optimization/20261011_layout/`，仅LAION大batch使用本轮数据，其余panel/baseline保留历史；未覆盖旧图，PNG only。计划第15.1节已更新，实现安全提交`9f07f80`已推送。
+- 下一步需确认LAION小batch/SIFT性能网格，检验布局迁移，再继续候选块复用/稀疏任务组织。当前未对其他场景自动替换代码配置，也未扩展搜索预算。
