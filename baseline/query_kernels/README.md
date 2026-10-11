@@ -189,3 +189,20 @@ Default remains reference; no per-budget backend switching. All tested outputs
 are exact, all CUDA safety checks pass, and full raw negative results remain.
 The new plots compare the final per-batch configuration against the original;
 most cumulative gains come from earlier rounds, and other baselines are historical.
+
+## Round 6: 16D-major shared layout (experimental)
+
+`scan_v6_q32_layout`, `scan_v6_q64_layout` store query/candidate tiles in
+16-dimensional-major shared layout. The corresponding `_alias` variants reuse
+candidate scratch for WMMA output after a cross-warp barrier. Full-D only,
+`k=10`, padded dimensions divisible by16 and at most512; packed-load alignment
+requirements match v5. Query values, candidate traversal, ascending16D WMMA
+accumulation, scoring, stable insertion, and final GPU merge stay unchanged.
+
+For D512, q32 shared usage is50KiB (layout) or48KiB (alias), q64 is84/80KiB.
+The smaller q32 scratch can fit two blocks in96KiB shared memory, subject to
+hardware allocation; this is a resource bound, not a measured speedup. Alias
+requires the extra barrier before result writes and the existing end-of-candidate
+barrier before scratch reuse. The default remains `reference`; no dataset-name
+routing is introduced. Validation and approved LAION large-batch results live in
+`V100/query_optimization/20261011_layout/`.

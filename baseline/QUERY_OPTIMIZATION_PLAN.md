@@ -481,3 +481,16 @@ SIFT小batch有效WMMA计算比例为58.6%/74.6%/85.3%（top_c20/40/80），稀�
 `V100/query_optimization/20261011_reprofile/`：REPORT.md、STAGE_TIMES.csv、QUERY_STAGE_TIMES.png、LAION/SIFT原始JSON/log/GPU监测、24份压缩CUPTI trace、四组counter CSV/JSON及HARDWARE_COUNTERS.json、VALIDATION.json、PRODUCTION_PRESERVATION.json。仅PNG、历史图保留。
 
 入口`baseline/profile_query_accepted.py`/`run_query_reprofile.sh`；硬件回放`profile_query_counters.py`/`run_query_counters.sh`；审计/报告`draw/draw_query_reprofile.py`。诊断输入快照保存在`/tmp/lwx_query_profile_20261011/`，含真实量化数据，禁止提交Git；可由固定索引诊断重新生成。语法、24条计时算术/正确性/来源/串行/GPU独占采样及四组硬件回放校验均通过。
+
+
+## 15. 第六轮：16维块布局与候选/结果缓冲复用（2026-10-11）
+
+用户明确同意首轮仅LAION1M、batch10000，独立query/cosine精确GT/k10、单空闲V100；先历史top_c79/180/512消融，再固定胜出配置重放全部44历史预算。原版、当前v5 q64、v5 q32对照，以及q32/q64的新layout、layout+alias，共7配置。协议见`V100/query_optimization/20261011_layout/PROTOCOL.md`。小batch和SIFT性能暂不扩展。
+
+独立`layout_v6.cu`：
+
+- query和candidate按16维块优先布局，WMMA两个输入的leading dimension变成16，逻辑输入及升序16维累加不变。
+- alias开关在所有warp读完candidate后增加block屏障，复用候选共享缓冲存放点积结果；原评分后的屏障保护下轮写入。q32/D512从50降至48KiB，q64从84降至80KiB。q32可能容纳2block/SM，但新增同步和布局写入成本需要实测，资源值不能代替实际占用率。
+- 静态编译寄存器layout71、alias72，栈均0；原版及前五轮CUDA源码完整保留，统一接口仅增加显式v6分派，无数据集名称硬编码，默认reference保持。
+
+366项边界、同分、非默认stream和插桩输出检查通过，memcheck零错误；75项racecheck/synccheck子集均零竞争/错误。GPU6被其他作业占用后选GPU5，百万规模配对评测已启动，完整网格结论待归档。所有计时包含任务准备、扫描与GPU topk，静态准备不算免费；不重测baseline。
