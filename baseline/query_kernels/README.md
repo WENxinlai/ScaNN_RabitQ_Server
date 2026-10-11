@@ -207,7 +207,7 @@ barrier before scratch reuse. The default remains `reference`; no dataset-name
 routing is introduced. Validation and approved LAION large-batch results live in
 `V100/query_optimization/20261011_layout/`.
 
-## Accepted configurations after round 8
+## Accepted configurations after round 10
 
 These are explicit experimental settings; the production default still uses
 `reference`. Select the backend with `RABITQ_QUERY_BACKEND`, and pass a
@@ -217,10 +217,10 @@ index mutation. Query-dependent preparation remains inside query timing.
 
 | Validated workload | Backend | Context |
 |---|---|---|
-| LAION 1M, batch1000 | `scan_v3_q32_d128_both` | yes |
+| LAION 1M, batch1000 | `scan_v7_q32_prefetch` | yes |
 | LAION 1M, batch10000 | `scan_v7_q32_prefetch` | no |
-| SIFT 1M, batch1000 | `scan_v6_q32_alias` | yes |
-| SIFT 1M, batch10000 | `scan_v6_q64_alias` | yes |
+| SIFT 1M, batch1000 | `scan_v8_q32_prefetch` | yes |
+| SIFT 1M, batch10000 | `scan_v8_q64_prefetch` | yes |
 | T2I 1M, batch1000 | `scan_v6_q32_alias` | no |
 | T2I 1M, batch10000 | `scan_v6_q32_alias` | no |
 
@@ -266,3 +266,28 @@ Artifacts: `V100/query_optimization/20261011_prefetch/REPORT.md` and
 `VALIDATION.json`. CAGRA comparisons remain historical; no claim of uniform
 same-recall superiority or a new recall ceiling. LAION small-batch and other
 dimensions have not been performance-validated with this backend.
+
+
+## Round 10: prefetch transfer (completed 2026-10-11)
+
+On one V100, serial independent processes and fixed P0 indices, accept v7 q32
+with context for LAION batch1000: all 44 budgets improve over paired v3,
+median +62.11% (range +40.54% to +73.44%). This includes the full path change
+from v3 D128 to v7 D512; it is not an isolated prefetch attribution.
+
+New `prefetch_v8.cu` specializes register prefetch for D128. Four uint32 values
+per thread cover a 16-candidate tile; Q32/Q64 keep 12/20 KiB dynamic shared
+memory. Both compile with 96 registers and zero stack/local storage. Accept
+q32 for SIFT batch1000 and q64 for batch10000, both with context: median
+incremental +5.28% / +11.18%, all 25 budgets improve. SIFT large-batch q32
+loses the diagnostic comparison and is not selected. IDs/scores/recall are
+identical in every measured configuration. No per-budget backend switching.
+
+Safety: 47 boundary/tie/stream/context cases and memcheck, 20 focus
+racecheck/synccheck cases, 6 actual context-dispatch cases and memcheck.
+No errors. Sources and input/GT/index hashes, timing arithmetic, all budget
+coverage and serial GPU use are audited in `20261011_prefetch_transfer/VALIDATION.json`.
+Results live under `V100/query_optimization/20261011_prefetch_transfer/`.
+Original/default and all earlier backends remain available. T2I selections
+remain round 8; LAION large-batch remains round 9, with no context. CAGRA
+is historical in the updated figures and has not been rerun this round.

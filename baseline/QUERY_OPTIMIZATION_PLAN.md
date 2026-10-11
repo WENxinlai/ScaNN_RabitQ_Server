@@ -624,3 +624,32 @@ GPU5已完成9条消融＋132条完整预算记录（3配置×44历史top_c）�
 产物`V100/query_optimization/20261011_prefetch/`含REPORT/ANALYSIS、SUMMARY、RECALL_TARGETS、三PNG、raw计时/监测、资源及安全证据、VALIDATION。五方法图仅更新LAION大batch Ours，其余保留最近接纳版与历史baseline，不覆盖旧图。
 
 更新下一步顺序：先将现成D512预取后端在LAION小batch与当前v3比较（含43/64回退点），如果未稳定胜出，再独立落地D128布局/候选复用；另安排CAGRA同场复测。SIFT/T2I维度需要独立实现。上述新网格仍待确认，本轮未扩测。
+
+
+## 20. 第十轮完成：LAION小batch与SIFT寄存器预取迁移（2026-10-11）
+
+用户确认LAION 1M/batch1000与SIFT 1M/两个batch串行验证，GPU5独立进程，各自固定P0索引；沿用cosine精确GT、k10、预热2次＋3×3、全部历史预算及全预算无回退接纳规则。39条消融＋282条完整预算记录完成。LAION44档、SIFT各25档；优化版沿用context，无新增搜索预算或baseline复测。
+
+### 20.1 实测结论
+
+| 场景 | 相对上一接纳版中位提升 | 全预算提升范围 | 相对最初原版中位倍率 | Recall上限 |
+|---|---:|---:|---:|---:|
+| LAION/1000 | 62.11% | 40.54%–73.44% | 3.967× | 0.98740 |
+| SIFT/1000 | 5.28% | 1.99%–12.29% | 2.716× | 0.98670 |
+| SIFT/10000 | 11.18% | 10.64%–12.46% | 3.718× | 0.98553 |
+
+三个场景全历史预算均无回退，全部ID/分数/Recall与同索引原版一致；分别接纳LAION小batch v7 q32、SIFT小batch v8 q32、大batch v8 q64，均沿用context。
+
+LAION小batch在top_c=43/64也通过验证。这里的62.11%是从v3 D128路径迁移到v7 D512完整实现的收益，包含布局、全维处理和预取等差异，不能全部归因于独立预取操作。SIFT v8沿用D128布局，共同加入寄存器预取及固定循环展开；未单独隔离两者贡献。
+
+SIFT大batch的v8 q32诊断几何均值仅0.963×当前q64，最终固定选择v8 q64，未把不同后端按点混合。SIFT16组反序复核包括13组时间波动、3组q32候选回退，合并保留全部计时组。LAION无触发复核。
+
+LAION小batch在Recall约.9521的122.5k QPS高于历史CAGRA约.9522的92.9k；SIFT小batch仍低于CAGRA，大batch在多个Recall门槛高于其历史点。最终确认相对CAGRA优势还需要同场评测；高Recall尾部及上限差异保留，未外推到.99。
+
+新增D128 v8生产/诊断均96寄存器、stack/local为0；共享内存动态分配Q32=12KiB、Q64=20KiB。资源值不等同于实测occupancy，本轮未新增硬件计数器。原版与历史CUDA保留，默认reference不变。
+
+后续建议优先对当前接纳版与CAGRA进行同场比较，再针对SIFT小batch采集扫描/评分/任务准备占比，决定是否做候选复用或任务组织。新profiling/性能范围另行确认，本轮任务已完成。
+
+47项正确性/完整memcheck、20项focus racecheck/synccheck、6项实际context集成/完整memcheck均通过；索引七张量/输入/GT与P0一致，0非法/重复ID，无同卡其他计算进程采样。context各3.838MiB，准备LAION0.495ms/SIFT0.514ms单列build/load，无新三次build结论。
+
+产物`V100/query_optimization/20261011_prefetch_transfer/`含原始JSON/log/GPU采样、协议、资源/安全/来源审计、REPORT/ANALYSIS、三PNG。原版/最终图LAION大batch沿用第九轮；五方法图T2I采用第八轮，baseline历史，逐panel文件SHA可追溯。旧图保留。

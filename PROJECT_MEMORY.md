@@ -624,3 +624,14 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 16项正确性/全套memcheck通过，7项focus racecheck/synccheck零竞争/错误。shared保持48KiB、生产寄存器72→125、stack/local0。预取与D512特化/展开整体收益已测，未独立分离贡献或复测硬件counter。无新增静态索引缓存；runner闲置context0.611ms/3.838MiB单列，无新三次build结论。
 - `V100/query_optimization/20261011_prefetch/`有完整raw数据、安全/资源/来源审计、REPORT/ANALYSIS、三PNG（原版/最终、v6/候选、五方法）；汇总只更新LAION大batch Ours，其他来源SHA可追溯，旧图保留。计划19.1与kernel README已更新。
 - 后续先验证现成v7在LAION小batch（含43/64），再决定是否实现D128布局；另外需要CAGRA同场重测。SIFT/T2I维度目前不受v7支持，不能直接迁移。新范围需确认，本轮未扩测。
+
+
+### 16.21 第十轮完成：LAION小batch与SIFT预取验证（2026-10-11）
+
+- 用户明确同意后，GPU5上LAION→SIFT独立进程串行完成39条消融＋282条全预算记录，LAION44档/SIFT每batch25档。索引七张量、输入/GT与P0一致；全部ID/分数/Recall一致、0非法/重复ID，GPU采样无其他同卡进程。SIFT16组反序复核全部合并保留（13波动、3未胜出q32回退），LAION0组。
+- LAION1000接纳`scan_v7_q32_prefetch`＋context，相对同场v3全44档+40.54%–73.44%、中位**+62.11%**，包括43/64；原版累计中位3.967×。这里含v3 D128→v7 D512布局/全维/预取差异，不能全归因单一预取。LAION10000沿用第九轮v7/no context。
+- 新增独立D128 v8：SIFT1000接纳`scan_v8_q32_prefetch`＋context，相对v6 q32中位**+5.28%**（1.99%–12.29%）；SIFT10000接纳`scan_v8_q64_prefetch`＋context，相对v6 q64中位**+11.18%**（10.64%–12.46%）。原版累计中位2.716×/3.718×。全预算无回退；大batch q32诊断0.963×未胜出，不按点拼接。
+- ≥.95最终QPS：LAION1000 **122.5k**，SIFT1000/10000 **610.9k/1916.0k**；历史CAGRA92.9k/895.0k/1217.1k。实际Recall分别.95210/.95770/.95076，对方.95220/.96360/.95702，非同场严格等Recall优势；SIFT小batch仍有差距，高Recall尾部和上限问题保留。Recall上限.98740/.98670/.98553完全不变。
+- 47项正确性/memcheck、20项focus racecheck/synccheck、6项实际context组合正确性/memcheck通过。v8 Q32/Q64均96寄存器、stack/local0，动态shared12/20KiB，无新硬件counter。context各3.838MiB、准备0.495/0.514ms单列，无新fresh-build结论。
+- 默认reference与全部历史kernel保留，v8显式dispatch；没有按数据集名字自动路由。产物`V100/query_optimization/20261011_prefetch_transfer/`含REPORT/ANALYSIS/VALIDATION、三PNG、完整raw与来源SHA；五方法图保留第九轮LAION大batch、第八轮T2I及历史baseline。计划第20节和kernel README接纳表已更新。
+- 下一步建议CAGRA同场复测及SIFT小batch新版profiling，范围另行确认；当前批准的三个场景验证已完成，本轮未扩T2I。
