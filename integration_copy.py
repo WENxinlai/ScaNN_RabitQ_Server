@@ -345,6 +345,17 @@ def optimized_search(queries, codes, topc_ids, topc_scores, scales, norms, bias,
         query_context.validate(primary_assignments, original_indices_reordered, num_clusters)
         counts, dense_offsets = query_context.counts, query_context.offsets
 
+    # Explicit routing experiment; the reference branch below is preserved.
+    query_routing = os.environ.get("RABITQ_QUERY_ROUTING", "reference")
+    if query_routing != "reference":
+        if query_routing != "histogram" or k != 10:
+            raise ValueError("Histogram routing requires k=10 and a supported routing name")
+        from baseline.query_kernels.routing import search as routed_search
+        return routed_search(codes, dense_offsets, queries, topc_ids, topc_scores,
+                             scales, norms, bias,
+                             original_indices_reordered.int() if query_context is None else query_context.ids_i32,
+                             num_clusters, module.launch_fused)
+
     flat_cluster_ids = topc_ids.view(-1)
     flat_query_ids = torch.arange(Nq, device=device).unsqueeze(1).repeat(1, TopC).view(-1)
     flat_coarse_scores = topc_scores.view(-1)

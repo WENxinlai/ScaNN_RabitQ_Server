@@ -207,13 +207,16 @@ barrier before scratch reuse. The default remains `reference`; no dataset-name
 routing is introduced. Validation and approved LAION large-batch results live in
 `V100/query_optimization/20261011_layout/`.
 
-## Accepted configurations after round 11
+## Accepted configurations after round 12
 
 These are explicit experimental settings; the production default still uses
 `reference`. Select the backend with `RABITQ_QUERY_BACKEND`, and pass a
 `QueryIndexContext` to `full_pipeline_search` where the table requires it.
 Context preparation belongs to index build/load and must be recreated after
 index mutation. Query-dependent preparation remains inside query timing.
+For SIFT batch1000 only, also set `RABITQ_QUERY_ROUTING=histogram`; all other
+accepted workloads retain routing `reference`. The scan backend name stays
+`scan_v9_q32_t64`; the `_histogram` suffix in result files is a combined label.
 
 | Validated workload | Backend | Context |
 |---|---|---|
@@ -313,3 +316,21 @@ acceptance. The first source and results are retained separately as superseded;
 all safety checks and performance were rerun after correction. Only corrected
 results supply current plots. Other workloads retain their prior settings,
 and reference stays the default. Next investigation: task routing fusion.
+
+
+## Round 12: GPU task routing (completed 2026-10-11)
+
+Accept histogram routing with v9/context for SIFT 1M/batch1000. Three CUDA
+kernels count cluster tasks, compute their prefix sums, and scatter query IDs,
+cluster ranks and coarse scores. All per-call allocations are timed. Empty
+clusters have zero tiles. The existing scan sources remain byte-identical.
+Atomic scatter may reorder different queries within a cluster; each query's
+candidate order, score accumulation, ties and output slot remain unchanged.
+
+The opt-in route supports 1..2048 clusters, contiguous CUDA int32 IDs and
+float32 scores, k10. Defaults preserve the reference route and backend.
+Safety: 28 routing/integration cases and memcheck, 7 race/sync cases, all pass.
+All 25 budgets preserve exact IDs/scores/recall and improve paired v9 QPS by
+4.04%..34.50%, median 19.73%. Seventeen reverse checks retain all timing groups.
+The cumulative median vs original is 3.348x. Other workloads are not validated
+with histogram routing. See `20261011_sift_routing/REPORT.md` and `VALIDATION.json`.

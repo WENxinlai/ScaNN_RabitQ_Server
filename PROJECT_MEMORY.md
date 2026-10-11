@@ -649,3 +649,12 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 新增独立twowarp_v9.cu：q32/D128改为64线程，两warp分担装载与计算，shared12KiB、生产124寄存器、stack/local0。默认reference及所有历史kernel保留；其他数据集/batch配置不变。context .548ms/3.838MiB单列，无新build结论或硬件counter。16项正确性/memcheck、7项racecheck/synccheck、2项context集成/memcheck通过；源码/输入/GT/索引/计时/绘图来源审计通过，无同卡其他进程采样。
 
 首轮诊断计数器循环边界经代码复核修正，初始版本与原始结果标记superseded存于`V100/query_optimization/20261011_sift_twowarp_precheck_archive/`，不用于最终结论。修正后全套安全与性能重跑，正式结果及三PNG在`V100/query_optimization/20261011_sift_twowarp/`。计划21.1与README更新，五方法图仅更新SIFT小batch，其他最新接纳结果与历史baseline保留。下一步优先任务整理融合，尚未实现，性能网格需另行确认。
+
+
+### 16.24 SIFT小batch任务准备融合接纳（2026-10-11）
+
+用户确认后GPU5完成9消融＋75全预算记录（25档），17组反序复核全部合并保留。固定同P0索引/cosine GT，ID/分数/Recall一致、0非法/重复ID；所有工作区分配计入查询，context .627ms/3.838MiB单列。接纳v9＋histogram路由＋context：相对同场v9旧路由全预算**+4.04%–34.50%，中位+19.73%**、0回退；对最初原版累计中位3.348×。约Recall .906/.9577/.9806为**892.9k/795.0k/588.6k QPS**，上限.98670不变。历史CAGRA实际Recall更高且未同场复测，尚不能宣称整体超过。
+
+`routing.cu`三个CUDA kernel计数/前缀和/分发取代排序与张量整理；原子分发可能重排同簇query，但每query簇rank、候选遍历及tie保持，扫描CUDA不变。28项覆盖/边界/tie/context/stream正确性与memcheck、7项racecheck/synccheck通过；源码/索引/GT/计时/绘图审计通过，GPU采样无其他计算进程。
+
+运行设置`RABITQ_QUERY_BACKEND=scan_v9_q32_t64`、`RABITQ_QUERY_ROUTING=histogram`＋既有context；JSON的`scan_v9_q32_t64_histogram`为组合标签。默认reference和历史代码保留；新路由k10/最多2048簇，仅SIFT1M/batch1000正式验证，其他场景不自动迁移。结果与三PNG在`V100/query_optimization/20261011_sift_routing/`，计划第22节与README更新。后续建议先确认SIFT大batch/LAION迁移网格，再定点诊断扫描/top10；无新build结论或CAGRA复测。

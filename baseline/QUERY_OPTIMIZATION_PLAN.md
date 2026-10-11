@@ -669,3 +669,18 @@ shared12KiB不变、生产寄存器96→124、64线程/块、stack/local0；性�
 实现复核修正了仅PROFILE诊断分支的4项输出循环，初始错误版本及所有原始结果保存到`20261011_sift_twowarp_precheck_archive/`，从最终接纳/绘图排除。修正后完整重跑16项正确性/memcheck、7项racecheck/synccheck、2项context正确性/memcheck及全部25预算。正式产物`V100/query_optimization/20261011_sift_twowarp/`含三PNG、完整raw、REPORT/ANALYSIS/VALIDATION；五方法汇总只替换SIFT小batch，其他Ours与baseline来源SHA可追溯。
 
 SIFT小batch仍低于历史CAGRA，下一步优先任务整理融合：固定2000簇的GPU计数/前缀和/分发，减少query/rank生成、sort/gather/unique等调用及临时张量。保留每query候选覆盖、簇rank与分数映射、稳定tie规则，新增准备计时；方案待实现，新性能网格需确认。
+
+
+## 22. 任务准备融合完成（2026-10-11）
+
+用户确认SIFT1M/batch1000、同P0索引、cosine精确GT/k10、原版/当前v9/新v9路由融合；GPU5独占，c20/40/80诊断后全25历史预算。9消融＋75全预算记录完成，17组反序复核全部合并保留。任务工作区分配纳入查询计时；context .627ms/3.838MiB单列，无新增静态准备或fresh-build结论。
+
+三个CUDA kernel实现簇计数、前缀和、query/rank/score分发，替换sort/gather/unique整理。扫描kernel不变；原子分发改变同簇query顺序，各query候选顺序、簇rank和同分规则保持。所有被测ID/分数/Recall完全一致、无非法/重复ID，P0索引七张量与GT一致。28项正确性/memcheck、7项racecheck/synccheck通过；GPU采样无其他计算进程，源码/计时/绘图来源审计通过。
+
+接纳SIFT小batch `scan_v9_q32_t64`＋`RABITQ_QUERY_ROUTING=histogram`＋context。全25档比同场旧路由v9提升**4.04%–34.50%，中位19.73%**，0回退；比最初原版累计中位3.348×。约Recall .906/.9577/.9806，旧v9为663.9k/643.1k/482.0k，新版本为**892.9k/795.0k/588.6k**。Recall上限.98670不变。历史CAGRA对应门槛1328.2k/895.0k/574.8k，实际Recall .9175/.9636/.9873；不能称严格等Recall或同场胜出。
+
+原版默认路径、全部历史CUDA保留，组合结果标签`scan_v9_q32_t64_histogram`不是单独扫描后端。原路由和新路由显式开关，其他场景配置不变。本轮路由支持最多2048簇、k10；新增工作区每次计时。整体收益包括任务整理和分发排列变化，未单独归因。
+
+产物`V100/query_optimization/20261011_sift_routing/`：REPORT/ANALYSIS/PROTOCOL、全部计时与安全检查、VALIDATION、原版/最终两线图、上一版/候选两线图、五方法汇总图。历史图保留，baseline没有重测。
+
+下一步先迁移验证SIFT大batch与LAION两batch（性能网格待确认），再对SIFT小batch剩余扫描/稳定top10做定点诊断，另安排CAGRA同场比较。大batch可能有原子冲突或排列影响，本轮接纳不自动扩展其他场景。
