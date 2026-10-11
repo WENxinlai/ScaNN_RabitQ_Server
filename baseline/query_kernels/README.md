@@ -207,7 +207,7 @@ barrier before scratch reuse. The default remains `reference`; no dataset-name
 routing is introduced. Validation and approved LAION large-batch results live in
 `V100/query_optimization/20261011_layout/`.
 
-## Accepted configurations after round 10
+## Accepted configurations after round 11
 
 These are explicit experimental settings; the production default still uses
 `reference`. Select the backend with `RABITQ_QUERY_BACKEND`, and pass a
@@ -219,7 +219,7 @@ index mutation. Query-dependent preparation remains inside query timing.
 |---|---|---|
 | LAION 1M, batch1000 | `scan_v7_q32_prefetch` | yes |
 | LAION 1M, batch10000 | `scan_v7_q32_prefetch` | no |
-| SIFT 1M, batch1000 | `scan_v8_q32_prefetch` | yes |
+| SIFT 1M, batch1000 | `scan_v9_q32_t64` | yes |
 | SIFT 1M, batch10000 | `scan_v8_q64_prefetch` | yes |
 | T2I 1M, batch1000 | `scan_v6_q32_alias` | no |
 | T2I 1M, batch10000 | `scan_v6_q32_alias` | no |
@@ -291,3 +291,25 @@ Results live under `V100/query_optimization/20261011_prefetch_transfer/`.
 Original/default and all earlier backends remain available. T2I selections
 remain round 8; LAION large-batch remains round 9, with no context. CAGRA
 is historical in the updated figures and has not been rerun this round.
+
+
+## Round 11: two-warp SIFT small-batch scan (completed 2026-10-11)
+
+Accept `scan_v9_q32_t64` with context for SIFT 1M/batch1000 only.
+The independent D128/Q32/k10 backend uses 64 threads instead of 128;
+each thread prefetches eight uint32 words, keeping shared memory at 12 KiB,
+ascending accumulation and stable top-10 insertion unchanged. Production
+registers are 124 (v8:96), diagnostic registers 129, stack/local both zero.
+No new hardware-counter claim is made for v9.
+
+All 25 historical budgets improve over paired v8: median +7.12%, range
++2.71% to +12.00%, identical IDs/scores/recall. No per-budget switching.
+Safety checks: 16 boundary/tie/stream tests and memcheck, 7 focus race/sync
+checks, 2 context-dispatch tests and memcheck, all pass. Current evidence:
+`V100/query_optimization/20261011_sift_twowarp/REPORT.md` and `VALIDATION.json`.
+
+A source review corrected a profile-only counter-output loop before final
+acceptance. The first source and results are retained separately as superseded;
+all safety checks and performance were rerun after correction. Only corrected
+results supply current plots. Other workloads retain their prior settings,
+and reference stays the default. Next investigation: task routing fusion.

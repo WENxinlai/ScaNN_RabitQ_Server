@@ -659,3 +659,13 @@ LAION小batch在Recall约.9521的122.5k QPS高于历史CAGRA约.9522的92.9k；S
 已完成用户批准的SIFT1M/batch1000/top_c20/40/80原版/v6/v8诊断，GPU5固定P0索引。完整结果见`V100/query_optimization/20261011_sift_reprofile/REPORT.md`与`ANALYSIS.md`。v8扫描event63.3%–71.8%，routing .287–.298ms；内部评分/top10/等待61%–63%，硬件同步停顿55.6%–64.7%。分阶段event、插桩周期和stall是不同口径，不相加；当前仍未见带宽饱和证据。
 
 优先实现独立v9 q32/64线程：将4个warp改为2个，每线程8个uint32预取，shared12KiB不变，保留候选范围、累加与稳定top10规则。该方向源于当前q32最多2个warp计算，其余参与装载的资源取舍。随后优化任务整理（约14%–19%的event时间），再研究稳定top10算法。新候选先安全测试，再按用户已确认网格与reference/v8配对测3预算和全25预算；全预算无回退才接纳，负结果完整保存。不扩数据集或重测CAGRA。
+
+### 21.1 首项优化完成：SIFT q32采用64线程（v9）
+
+已按用户确认完成GPU5/SIFT1M/batch1000，同P0索引与cosine GT；9条消融＋75条全25预算记录，15组反序复核合并保留。ID/分数/Recall全部一致、0非法/重复ID，来源/计时/预算/接纳规则审计通过，无同卡其他进程采样。接纳`scan_v9_q32_t64`＋context，全25档相对同场v8提升**2.71%–12.00%，中位7.12%**，0回退；原版累计中位2.906×。约Recall .906/.9577/.9806，新版QPS **722.7k/645.0k/510.3k**，同场v8为696.5k/610.1k/476.4k。Recall上限.98670保持。
+
+shared12KiB不变、生产寄存器96→124、64线程/块、stack/local0；性能收益已测，未新增v9硬件counter，不能声称实测occupancy提高。context .548ms/3.838MiB单列，无新增静态缓存或fresh build结论。默认reference、v8与所有历史CUDA保留；未扩其他数据集/batch。
+
+实现复核修正了仅PROFILE诊断分支的4项输出循环，初始错误版本及所有原始结果保存到`20261011_sift_twowarp_precheck_archive/`，从最终接纳/绘图排除。修正后完整重跑16项正确性/memcheck、7项racecheck/synccheck、2项context正确性/memcheck及全部25预算。正式产物`V100/query_optimization/20261011_sift_twowarp/`含三PNG、完整raw、REPORT/ANALYSIS/VALIDATION；五方法汇总只替换SIFT小batch，其他Ours与baseline来源SHA可追溯。
+
+SIFT小batch仍低于历史CAGRA，下一步优先任务整理融合：固定2000簇的GPU计数/前缀和/分发，减少query/rank生成、sort/gather/unique等调用及临时张量。保留每query候选覆盖、簇rank与分数映射、稳定tie规则，新增准备计时；方案待实现，新性能网格需确认。

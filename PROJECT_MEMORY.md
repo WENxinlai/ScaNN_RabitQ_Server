@@ -641,3 +641,11 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 用户确认后GPU5固定P0索引，SIFT1M/batch1000/c20/40/80，原版/v6 q32/v8 q32共9条计时及trace、4组17项counter。ID/分数/Recall一致，GT/索引/来源审计通过、无同卡其他进程采样。v8扫描event占63.3%–71.8%，routing .287–.298ms；评分/top10/等待占插桩周期61%–63%，同步发射停顿55.6%–64.7%，warp占用28.9%–30.0%。插桩周期/stall不当墙钟归因。context .592ms/3.838MiB单列，无新构建结论或baseline复测。
 
 产物`V100/query_optimization/20261011_sift_reprofile/`含完整计时/trace/counter及阶段PNG、REPORT/ANALYSIS/VALIDATION。下一步优先q32两warp/64线程单因素迁移，再任务整理融合，再top10；优化收益待测。用户已明确同意下一阶段SIFT小batch原版/v8/v9 64线程，三诊断预算后全25历史预算，原计时和结果一致规则不变。尚未接纳新kernel。
+
+### 16.23 SIFT小batch 64线程优化接纳（2026-10-11）
+
+用户确认后GPU5完成9消融＋75全预算记录，固定P0索引/cosine精确GT、原计时，15组反序复核合并保留。接纳`scan_v9_q32_t64`＋context，25档相对同场v8 q32中位**+7.12%**，范围+2.71%–12.00%，0回退；原版累计中位2.906×。约Recall .906/.9577/.9806的QPS **722.7k/645.0k/510.3k**（v8为696.5k/610.1k/476.4k）。全部ID/分数/Recall一致，0非法/重复ID，Recall上限.98670不变。SIFT小batch仍低于历史CAGRA，未宣称完成超过目标。
+
+新增独立twowarp_v9.cu：q32/D128改为64线程，两warp分担装载与计算，shared12KiB、生产124寄存器、stack/local0。默认reference及所有历史kernel保留；其他数据集/batch配置不变。context .548ms/3.838MiB单列，无新build结论或硬件counter。16项正确性/memcheck、7项racecheck/synccheck、2项context集成/memcheck通过；源码/输入/GT/索引/计时/绘图来源审计通过，无同卡其他进程采样。
+
+首轮诊断计数器循环边界经代码复核修正，初始版本与原始结果标记superseded存于`V100/query_optimization/20261011_sift_twowarp_precheck_archive/`，不用于最终结论。修正后全套安全与性能重跑，正式结果及三PNG在`V100/query_optimization/20261011_sift_twowarp/`。计划21.1与README更新，五方法图仅更新SIFT小batch，其他最新接纳结果与历史baseline保留。下一步优先任务整理融合，尚未实现，性能网格需另行确认。
