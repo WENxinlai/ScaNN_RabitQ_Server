@@ -543,3 +543,12 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 726项正确性与memcheck零错误，147项racecheck/synccheck零竞争/错误，新增D272尾块覆盖。`VALIDATION.json`通过。context0.549/0.598ms、3.838MiB归build/load，无新三次构建结果。插桩可能针对未最终接纳候选，不参与QPS。
 - 结果目录`V100/query_optimization/20261010_warp/`保存完整原始点、消融、复核、GPU监测、来源哈希和两PNG。`QPS_RECALL_BEFORE_AFTER.png`为原版/最终两线图，`QPS_RECALL_5METHODS.png`只更新LAION/SIFT Ours；T2I和其他baseline历史，旧图不覆盖。实现提交`d9a4010`已推送。
 - 后续优先研究更大候选块复用与精确等价量化码解码，见计划13.3节；尚未实现或确认新性能网格。本轮小幅增益不足以填平CAGRA差距。
+
+
+### 16.11 当前接纳后端重新 profiling 完成（2026-10-11）
+
+- 用户确认后，GPU6上LAION→SIFT独立进程串行完成1M、batch1000/10000、历史Recall≥.90/.95/.98，共12点×原版/当前版=24记录。固定索引七张量SHA与P0一致，ID/分数/Recall全部一致；不增加搜索预算、不改生产实现。当前配置仍为LAION1000 v3 q32/D128/context，LAION10000 v5 q64/full-D/no context，SIFT均v3 q64/context。
+- 当前扫描event占比：LAION小/大batch90.3%–97.0%/96.5%–98.4%；SIFT75.7%–81.2%/79.4%–90.6%。9次event、连续墙钟与CUPTI纯kernel分别保存；插桩周期只描述当前接纳后端，不混入被淘汰候选，也不作为正式QPS。
+- ncu入口缺少实际组件；已用nvprof12.4.127成功采集四组≥.95代表点各17项硬件指标。实际warp占用率LAION30.58%/6.25%、SIFT23.64%/24.58%；DRAM读44.4/12.2/73.1/27.5GB/s。LAION大batch84KiB shared/128线程单block驻留，执行依赖停顿64.0%；SIFT小batch同步停顿45.3%、有效矩阵比例58.6%–85.3%。四组local读写事务均0；Tensor指标为粗类别Low(1)，不可当精确百分比；stall也不是墙钟占比。Shared效率低需后续定位，不直接断言bank冲突。
+- 结论：没有达到显存带宽或Tensor算力上限的证据。更新计划第14节，优先LAION大batch布局/驻留与依赖链，其次LAION小batch候选块复用、SIFT稀疏任务/同步与稳定选择，任务整理/最终merge次之。新实现/性能网格未启动，需确认。
+- 完整产物`V100/query_optimization/20261011_reprofile/REPORT.md`、`QUERY_STAGE_TIMES.png`、`STAGE_TIMES.csv`、24份trace、四组counter、`HARDWARE_COUNTERS.json`、`VALIDATION.json`。生产reference/v3/v5与HEAD一致；诊断输入快照仅/tmp本地，不提交。所有原始计时、异常反序复核、索引/源码来源及GPU监测保留，正式QPS仍预热2次＋3×3且不含插桩。

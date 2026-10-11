@@ -1,0 +1,118 @@
+{
+  "tool": "nvprof 12.4.127",
+  "metrics": {
+    "LAION/1000": {
+      "achieved_occupancy": "0.305772",
+      "sm_efficiency": "97.806925%",
+      "dram_read_throughput": "44.418689GB/s",
+      "dram_write_throughput": "1.991268GB/s",
+      "dram_read_bytes": "595452832",
+      "l2_tex_read_hit_rate": "91.098052%",
+      "shared_efficiency": "14.242661%",
+      "warp_execution_efficiency": "96.185808%",
+      "stall_sync": "35.750843%",
+      "stall_exec_dependency": "28.866107%",
+      "stall_memory_dependency": "21.690562%",
+      "stall_memory_throttle": "0.458226%",
+      "stall_pipe_busy": "6.162197%",
+      "stall_not_selected": "3.893479%",
+      "tensor_precision_fu_utilization": "Low (1)",
+      "local_load_transactions": "0",
+      "local_store_transactions": "0"
+    },
+    "LAION/10000": {
+      "achieved_occupancy": "0.062487",
+      "sm_efficiency": "99.814687%",
+      "dram_read_throughput": "12.151342GB/s",
+      "dram_write_throughput": "1.380702GB/s",
+      "dram_read_bytes": "2158887488",
+      "l2_tex_read_hit_rate": "76.624654%",
+      "shared_efficiency": "9.709547%",
+      "warp_execution_efficiency": "80.069420%",
+      "stall_sync": "2.681267%",
+      "stall_exec_dependency": "63.978877%",
+      "stall_memory_dependency": "29.073098%",
+      "stall_memory_throttle": "0.420494%",
+      "stall_pipe_busy": "0.029617%",
+      "stall_not_selected": "0.000000%",
+      "tensor_precision_fu_utilization": "Low (1)",
+      "local_load_transactions": "0",
+      "local_store_transactions": "0"
+    },
+    "SIFT/1000": {
+      "achieved_occupancy": "0.236408",
+      "sm_efficiency": "89.067481%",
+      "dram_read_throughput": "73.092521GB/s",
+      "dram_write_throughput": "4.119488GB/s",
+      "dram_read_bytes": "143564736",
+      "l2_tex_read_hit_rate": "15.082048%",
+      "shared_efficiency": "11.369391%",
+      "warp_execution_efficiency": "77.620491%",
+      "stall_sync": "45.290924%",
+      "stall_exec_dependency": "25.784181%",
+      "stall_memory_dependency": "24.055771%",
+      "stall_memory_throttle": "0.107454%",
+      "stall_pipe_busy": "0.776387%",
+      "stall_not_selected": "0.890273%",
+      "tensor_precision_fu_utilization": "Low (1)",
+      "local_load_transactions": "0",
+      "local_store_transactions": "0"
+    },
+    "SIFT/10000": {
+      "achieved_occupancy": "0.245794",
+      "sm_efficiency": "97.248148%",
+      "dram_read_throughput": "27.482170GB/s",
+      "dram_write_throughput": "5.610303GB/s",
+      "dram_read_bytes": "220399776",
+      "l2_tex_read_hit_rate": "73.108891%",
+      "shared_efficiency": "10.447332%",
+      "warp_execution_efficiency": "78.791805%",
+      "stall_sync": "26.867531%",
+      "stall_exec_dependency": "47.767852%",
+      "stall_memory_dependency": "17.878684%",
+      "stall_memory_throttle": "0.367231%",
+      "stall_pipe_busy": "3.101490%",
+      "stall_not_selected": "1.209575%",
+      "tensor_precision_fu_utilization": "Low (1)",
+      "local_load_transactions": "0",
+      "local_store_transactions": "0"
+    }
+  },
+  "checks": [
+    {
+      "dataset": "LAION",
+      "batch": 1000,
+      "metrics": 17,
+      "input_hash_matches": true,
+      "correctness": true
+    },
+    {
+      "dataset": "LAION",
+      "batch": 10000,
+      "metrics": 17,
+      "input_hash_matches": true,
+      "correctness": true
+    },
+    {
+      "dataset": "SIFT",
+      "batch": 1000,
+      "metrics": 17,
+      "input_hash_matches": true,
+      "correctness": true
+    },
+    {
+      "dataset": "SIFT",
+      "batch": 10000,
+      "metrics": 17,
+      "input_hash_matches": true,
+      "correctness": true
+    }
+  ],
+  "caveats": [
+    "One warmed isolated scan at historical >=.95 budget per group",
+    "Multi-pass kernel replay; not formal QPS",
+    "Stall metrics are sampled issue-stall distributions, not additive wall time",
+    "Tensor utilization Low (1) is a coarse tool category, not measured percent",
+    "No hardware counters collected for reference; only accepted backends"
+  ]
+}

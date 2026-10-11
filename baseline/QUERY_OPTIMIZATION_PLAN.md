@@ -446,3 +446,38 @@ D256及D256+warp的三档诊断几何平均变化：LAION1000 **−14.18%/−13.
 2. **量化码解码指令**：分析uint8→half的转换开销，考虑对0–255精确等价的打包转换；不改量化位宽、评分精度或累加顺序。先覆盖所有码值、尾块和同分测试，再验证实际收益，不凭静态指令数声称加速。
 
 新候选形状/实现开关与性能网格尚未确认，本轮未继续扩测。若继续，沿用当前每场景接纳配置作对照，完整计入新增准备成本，保留所有负结果。
+
+
+## 14. 当前接纳实现重新 profiling 完成（2026-10-11）
+
+用户确认重新分析LAION/SIFT各1M、同一V100、独立进程串行；两个batch、历史Recall≥.90/.95/.98三个预算，共12配置点。GPU6完成原版/当前接纳版24条记录，索引七张量指纹与P0一致，所有返回ID、分数、Recall一致。计时仍为预热2次＋3×3；新增诊断不计正式QPS。当前接纳配置保持第五轮结论，无新查询实现。
+
+### 14.1 实测瓶颈
+
+| 场景 | 扫描event占比（三档） | ≥.95实测warp占用率 | ≥.95 DRAM读吞吐 | ≥.95主要停顿 |
+|---|---:|---:|---:|---|
+| LAION batch1000 | 90.3%–97.0% | 30.58% | 44.4GB/s | 同步35.8%、执行依赖28.9% |
+| LAION batch10000 | 96.5%–98.4% | 6.25% | 12.2GB/s | 执行依赖64.0%、访存依赖29.1% |
+| SIFT batch1000 | 75.7%–81.2% | 23.64% | 73.1GB/s | 同步45.3%、执行依赖25.8% |
+| SIFT batch10000 | 79.4%–90.6% | 24.58% | 27.5GB/s | 执行依赖47.8%、同步26.9% |
+
+Event包含CPU发射间隙，CUPTI纯kernel时间另列。硬件数据来自nvprof12.4.127对相同扫描输入的独立预热后回放，四组≥.95代表点各17指标；不用于QPS，未采集原版硬件counter。Stall是发射停顿分布，不是墙钟占比。Tensor指标均为工具类别Low (1)，不等于精确10%；SM activity接近100%也不代表计算饱和。
+
+LAION大batch仍为84KiB shared/128线程block，实测约6.25%占用率支持单block驻留限制。四组local load/store transactions均0。Shared efficiency约9.7%–14.2%，提示需检查共享内存事务，但不能直接确定bank冲突或定位源代码行。没有达到DRAM带宽/Tensor算力上限的证据。
+
+SIFT小batch有效WMMA计算比例为58.6%/74.6%/85.3%（top_c20/40/80），稀疏任务空槽明显；LAION大batch相应96.1%–98.0%，其主要问题不能归为尾块浪费。LAION小batch≥.95逻辑query装载约4.9GB，硬件总DRAM读约0.60GB、L2读取命中91.1%，说明大量读取由cache承接，需研究指令和等待，而非假定显存带宽饱和。
+
+### 14.2 新优先级（尚未实施）
+
+1. **LAION大batch扫描布局/驻留与依赖链**：分析shared operand padding/swizzle、紧凑query驻留或候选块复用，提高有效并发。当前D128/D256重复装载负结果保留，不直接重复旧网格。
+2. **LAION小batch候选分块复用**：减少每16候选重复加载query及同步，考虑32/64候选块，必须权衡额外寄存器/shared，保持原候选、累加顺序和同分规则。
+3. **SIFT稀疏query任务组织与稳定top10**：先减少空warp/全块等待，再考虑选择算法。简单缩小tile和第四轮协作评分之前无稳定收益，下一步需要具体新组织方式及独立消融。
+4. **任务整理/最终merge**：SIFT小batch routing约0.30ms可优化，但全部扫描外event开销完全消除的理想上限仅1.23–1.32倍；LAION大batch仅1.02–1.04倍。优先级低于扫描内部。
+
+上述为证据支持的优化方向，不保证实现必然加速；具体新实现/评测网格仍按AGENTS.md先确认。本轮保留原版及当前后端，不扩搜索预算、不重测CAGRA，不生成仅三预算点的完整QPS曲线。
+
+### 14.3 交付与检查
+
+`V100/query_optimization/20261011_reprofile/`：REPORT.md、STAGE_TIMES.csv、QUERY_STAGE_TIMES.png、LAION/SIFT原始JSON/log/GPU监测、24份压缩CUPTI trace、四组counter CSV/JSON及HARDWARE_COUNTERS.json、VALIDATION.json、PRODUCTION_PRESERVATION.json。仅PNG、历史图保留。
+
+入口`baseline/profile_query_accepted.py`/`run_query_reprofile.sh`；硬件回放`profile_query_counters.py`/`run_query_counters.sh`；审计/报告`draw/draw_query_reprofile.py`。诊断输入快照保存在`/tmp/lwx_query_profile_20261011/`，含真实量化数据，禁止提交Git；可由固定索引诊断重新生成。语法、24条计时算术/正确性/来源/串行/GPU独占采样及四组硬件回放校验均通过。
