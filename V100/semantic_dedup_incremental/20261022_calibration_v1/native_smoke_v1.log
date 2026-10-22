@@ -1,0 +1,24 @@
+bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/lwx/baseline/incremental_dedup/nemo_native.py", line 163, in <module>
+    smoke(args.output)
+  File "/home/lwx/baseline/incremental_dedup/nemo_native.py", line 124, in smoke
+    init_ray(output.parent.name + '_' + output.name)
+  File "/home/lwx/baseline/incremental_dedup/nemo_native.py", line 34, in init_ray
+    ray.init(num_gpus=1, num_cpus=8, include_dashboard=False,
+  File "/home/lwx/.venvs/nemo_curator/lib/python3.11/site-packages/ray/_private/client_mode_hook.py", line 134, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lwx/.venvs/nemo_curator/lib/python3.11/site-packages/ray/_private/worker.py", line 1917, in init
+    _global_node = ray._private.node.Node(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lwx/.venvs/nemo_curator/lib/python3.11/site-packages/ray/_private/node.py", line 338, in __init__
+    self._plasma_store_socket_name = self._prepare_socket_file(
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lwx/.venvs/nemo_curator/lib/python3.11/site-packages/ray/_private/node.py", line 1271, in _prepare_socket_file
+    validate_socket_filepath(result.split("://", 1)[-1])
+  File "/home/lwx/.venvs/nemo_curator/lib/python3.11/site-packages/ray/_private/utils.py", line 1760, in validate_socket_filepath
+    raise OSError(
+OSError: validate_socket_filename failed: AF_UNIX path length cannot exceed 107 bytes: /home/lwx/.cache/idray/20261022_calibration_v1_native_smoke_v1/session_2026-10-22_11-32-10_276230_1893004/sockets/plasma_store
