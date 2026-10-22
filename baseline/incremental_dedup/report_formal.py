@@ -25,7 +25,7 @@ def main():
     a = p.parse_args(); root = a.run
     lock = json.loads((root/'LOCK.json').read_text())
     assert lock['user_confirmed']
-    records = {}; datasets = {}; rows = []; costs = []; initial = []; audit_rows = []
+    records = {}; datasets = {}; rows = []; costs = []; initial = []; audit_rows = []; stages = []
     for dataset in ['LAION','T2I','SIFT']:
         data = json.loads((root/dataset/'data/DATA.json').read_text())
         assert data['status']=='complete'
@@ -74,6 +74,12 @@ def main():
                     repeat_decisions_same=all(sha_file(root/dataset/method/f'b{batch}_k{knob}_r{i}.csv')==
                         sha_file(root/dataset/method/f'b{batch}_k{knob}_r0.csv') for i in range(lock['repeats'])))
                 rows.append(row)
+                if method=='ours':
+                    stages.append(dict(dataset=dataset,batch=batch,top_c=knob,
+                        query_upload_bytes=batch*data['source_dimension']*4 if 'source_dimension' in data else
+                            batch*{'LAION':512,'T2I':200,'SIFT':128}[dataset]*4,
+                        decision_download_bytes=batch,per_request_original_vector_transfer_bytes=0,
+                        **config['separate_event_diagnosis']))
                 total = rec['preparation']['fresh_start_s']
                 for count, t in enumerate(measured,1):
                     total += t['seconds']
@@ -83,7 +89,16 @@ def main():
     table_csv(root/'CONFIGURATIONS.csv',rows)
     table_csv(root/'CUMULATIVE_COST.csv',costs)
     table_csv(root/'FLAGS_AUDIT.csv',audit_rows)
+    table_csv(root/'STAGE_DIAGNOSTICS.csv',stages)
     write_json(root/'INITIAL_COST.json',initial)
+    initial_table=[]
+    for r in initial:
+        initial_table.append(dict(dataset=r['dataset'],method=r['method'],fresh_start_s=r['fresh_start_s'],
+            base_host_load_s=r['base_host_load_s'],index_build_s=r.get('build_s'),
+            index_load_upload_s=r.get('index_load_and_upload_s'),context_s=r.get('static_context_s'),
+            original_gpu_bytes=r.get('original_vectors_gpu_bytes'),original_host_bytes=r.get('original_vectors_host_bytes'),
+            history_serialization_s=r.get('history_serialization_s'),ray_initialization_s=r.get('ray_initialization_s')))
+    table_csv(root/'INITIAL_COST.csv',initial_table)
     targets = []
     for dataset,data in datasets.items():
         for entry in data['batches']:
