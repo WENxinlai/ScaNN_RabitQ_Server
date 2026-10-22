@@ -174,6 +174,12 @@ def main():
         'LOCK.json、数据/源码SHA、环境校准记录、参考标签、每次删除标记、官方Q得分和GPU采样均可追溯；大向量和索引仅在忽略缓存。',
         '仅代表本机、冻结阈值、现有参数网格与固定查询前缀；小batch正例数量有限，99.9%是实测门槛，不是总体精确率置信保证。',
         '不同batch使用嵌套查询前缀，不能将曲线差异全部归因于batch大小。', '']
+    provenance=json.loads((root/'PROVENANCE.json').read_text())
+    parallel=provenance.get('parallel_validation')
+    if parallel:
+        lines += ['## 用户授权的并行验证记录', '',
+            f"期间在GPU{parallel['gpu']}另行执行了Ours提前验证，产物位于 `{parallel['run']}`。主图仍只使用本目录GPU0双方结果。",
+            '并行验证与主实验共享主机CPU和文件系统；开始/结束时间记录在PROVENANCE.json，不能宣称整个测量期间主机上没有其他计算。', '']
     (root/'REPORT.md').write_text('\n'.join(lines))
     write_json(root/'FINAL_AUDIT.json',dict(status='passed',configurations=len(rows),trials=len(audit_rows),
         all_flags_recomputed=True,all_configurations_complete=True,source_sha256=source_manifest()))
