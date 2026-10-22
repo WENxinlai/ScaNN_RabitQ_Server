@@ -1,6 +1,6 @@
 # 固定历史库的增量阈值去重：2026-10-22
 
-状态：用户已确认开始规则验证与独立校准。正式速度扫描须在本阶段报告后锁定每数据集 tau 和 NeMo pairwise_batch_size。
+状态：规则验证与校准完成，用户已明确回复“采用上述配置”，正式参数已锁定，开始正式速度扫描。
 依据：用户 2026-10-22 新版《增量语义去重评测计划.docx》及本次对话的后续确认。
 文档 SHA256：75850f4d3317e4426696393ea63eaf84fa6ed6057985eb8af1091c1c1e78d68c。
 旧 `baseline/nemo_adapter/` 和所有历史产物保留，不作为本轮官方流程性能结果。
@@ -46,14 +46,16 @@ FP32 分块穷举完整 S：query_tile=128，base_tile=65536，TF32/AMP关闭。
 
 ## 两个流程
 
-NeMo 使用 `.venvs/nemo_curator`，经原 `baseline/nemo_adapter/run.sh` 启动；不安装、不升级。
+NeMo 使用 `.venvs/nemo_curator`，经原 `baseline/nemo_adapter/run.sh` 启动；不重复安装或直接升级。
+2026-10-22用户另行明确批准仅补齐18个缺失Dask/UCX依赖；已有包版本和官方semantic源码哈希全部不变，CUDA继续复用TCR。
 安装版 nemo-curator1.3.0、torch2.6.0+cu124、RAPIDS25.10，源码哈希为版本依据。
 官方 SemanticDeduplicationWorkflow，每批重新聚类 S+Q，PairwiseStage及IdentifyDuplicatesStage不替换。
 `source=0/1`，`RankingStrategy.metadata_based(['source','id'], ascending=[True,True])`，metadata_fields=['source']。
 Q的原ID映射为 `len(S)+query_row_id`，历史ID为base_row_id，保持唯一且可逆。
 eps=1-tau，只提取 Q 标记；S删除结果忽略，不实际删除历史文件。
 官方 KMeans 内部再次归一化及 FP32 pairwise 的误差需审计；没有“默认FP16”的先验结论。
-单GPU RayActorPoolExecutor用于官方KMeans及pairwise；记录Ray子进程，确认全部工作完成。
+单GPU RayActorPoolExecutor用于官方KMeans及pairwise；使用官方RayClient维持1 GPU/8 CPU的专用head，记录Ray子进程，确认全部工作完成。
+官方executor每阶段ray.shutdown会断开client，但不会停止由RayClient启动的独立head；head启动为一次性环境初始化，各阶段actor创建/销毁仍计入每批。
 固定 init=k-means||、n_init=1、max_iter=300、tol=1e-4、seed=100、fit_data_fraction=None。
 正式 n_clusters=[500,1000,2000,4000,8000]，pairwise_batch_size校准候选=[512,1024,2048,4096]。
 
@@ -95,4 +97,34 @@ QPS分子只取实际Q，不取NeMo内部处理的S+Q。
 
 `bash baseline/incremental_dedup/run.sh 0 prepare -m baseline.incremental_dedup.calibrate --dataset LAION --output <run>/LAION`
 
-输出目录拒绝覆盖；失败记录保留，以新的vN恢复。当前尚未提供或授权调用正式扫描入口。
+`bash baseline/incremental_dedup/run.sh 0 nemo -m baseline.incremental_dedup.tune_native --calibration <run>/LAION --tau .35 --output <run>/native_LAION_vN`
+
+官方运行参数校准：在完整1M S与独立校准Q上用K2000跑一次完整workflow（不是正式计时样本）。
+LAION暂用tau=.35、Q100，T2I暂用.55/Q1000，SIFT暂用.95/Q1000，仅为校准输入，不冻结正式tau。
+从其官方聚类结果按簇大小等分位点选最多16簇（包含最小/最大），官方PairwiseCosineSimilarityStage.process扫描512/1024/2048/4096。
+每档2次预热+5次重新计算，计读/排序/FP32比较/写出，校验分数和ID；这是阶段参数校准，排除Ray/聚类，不得画作完整每批速度。
+报告选取的簇、实际大小及计时全样本，候选最优batch仅供正式协议确认；正式主时间仍完整请求计时。
+
+输出目录拒绝覆盖；失败记录保留，以新的vN恢复。
+
+## 2026-10-22 正式锁定与执行
+
+用户确认：LAION tau=.35 / pairwise_batch_size=1024；T2I .55 / 4096；SIFT .95 / 1024。
+精确率门槛.999；top_c、n_clusters、2次预热+5次测量沿用上文，正式记录在
+`V100/semantic_dedup_incremental/20261022_formal_v1/LOCK.json`。
+校准续报在 `V100/semantic_dedup_incremental/20261022_calibration_v1/NATIVE_REPORT.md`。
+完整校准workflow K2000统一计算batch1024，不能将随后推荐计算batch误认为该次workflow的输入。
+
+正式数据已独立准备：LAION遍历全部990448条测试候选，精确贪心去重后1739条，100/1000就绪、10000明确不足；
+T2I检查43669条后取得10000条，三档就绪；SIFT检查1018条取得1000条，两档就绪。
+所有拒绝witness均FP64复算，所有保留样本对均FP64确认<tau，完整S参考及32行FP64抽查通过。
+不把不足的1739条冒充batch10000，也不对其追加新的正式batch规格。
+
+正式入口：`bash baseline/incremental_dedup/run.sh 0 prepare -m baseline.incremental_dedup.queue_formal --gpu 0 --run V100/semantic_dedup_incremental/20261022_formal_v1 --calibration V100/semantic_dedup_incremental/20261022_calibration_v1 --phase measure`。
+严格串行，LAION Ours→NeMo，随后T2I、SIFT。所有预热及实测删除标记、质量、原始时间和Q的官方分数均保存。
+官方每次新建唯一工作目录，不复用上轮结果；审计及小型原始结果写完后，清理**该次新生成**的可再生中间parquet以控制磁盘占用。
+历史产物、原始数据、校准中间文件不清理。文件缓存采用自然暖缓存，不清系统缓存。
+Ours索引一次新建，额外做一次索引序列化/重载哈希校验并单列费用，重载后重建context。
+初始构建/主存加载/上传/静态context与重载分别记录；逐配置另跑事件诊断分解Q上传、查询、FP32复算/判定、标记回传，诊断不进入主时间样本。
+所有正式batch和top_c均与reference核对ID、量化分数及删除标记，包含batch100。
+若重复测量质量有差异，保存各次计数及范围，曲线用召回中位数和范围；90/95/99%目标选取要求五次均满足召回及精确率门槛的配置，不挑选最好的一次。

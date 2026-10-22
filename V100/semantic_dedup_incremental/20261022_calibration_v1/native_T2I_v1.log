@@ -1,0 +1,144 @@
+bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)
+2026-10-22 11:52:33.634 | INFO     | nemo_curator.core.utils:init_cluster:212 - Ray start command: ray start --head --node-ip-address 127.0.0.1 --port 6379 --metrics-export-port 8081 --dashboard-host 127.0.0.1 --dashboard-port 8265 --ray-client-server-port 10001 --temp-dir /home/lwx/.cache/ir/773726bc --object-store-memory 1073741824 --disable-usage-stats --num-gpus 1 --num-cpus 8 --block
+2026-10-22 11:52:41,804	INFO worker.py:1833 -- Connecting to existing Ray cluster at address: 10.254.30.57:6379...
+2026-10-22 11:52:41,914	INFO worker.py:2015 -- Connected to Ray cluster. View the dashboard at [1m[32mhttp://127.0.0.1:8265 [39m[22m
+[33m(raylet)[0m [2026-10-22 11:52:46,824 E 1935111 1935139] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/773726bc/session_2026-10-22_11-52-34_300055_1934323 is over 95% full, available space: 112.688 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+2026-10-22 11:52:48.729 | WARNING  | nemo_curator.stages.deduplication.semantic.workflow:_validate_config:230 - distance_metric and which_to_keep are not used when ranking_strategy is provided
+2026-10-22 11:52:48.730 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_log_configuration:329 - ============================================================
+2026-10-22 11:52:48.730 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_log_configuration:330 - SEMANTIC DEDUPLICATION WORKFLOW CONFIGURATION
+2026-10-22 11:52:48.730 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_log_configuration:331 - ============================================================
+2026-10-22 11:52:48.730 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_log_configuration:332 - Input path: ['/home/lwx/.cache/semantic_dedup_incremental/20261022_calibration_v1/T2I/native_T2I_v1/history', '/home/lwx/.cache/semantic_dedup_incremental/20261022_calibration_v1/T2I/native_T2I_v1/full/query']
+2026-10-22 11:52:48.730 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_log_configuration:333 - Output path: /home/lwx/.cache/semantic_dedup_incremental/20261022_calibration_v1/T2I/native_T2I_v1/full/native
+2026-10-22 11:52:48.730 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_log_configuration:334 - K-means output path: /home/lwx/.cache/semantic_dedup_incremental/20261022_calibration_v1/T2I/native_T2I_v1/full/native/kmeans_results
+2026-10-22 11:52:48.730 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_log_configuration:335 - Pairwise output path: /home/lwx/.cache/semantic_dedup_incremental/20261022_calibration_v1/T2I/native_T2I_v1/full/native/pairwise_results
+2026-10-22 11:52:48.730 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_log_configuration:337 - Duplicates output path: /home/lwx/.cache/semantic_dedup_incremental/20261022_calibration_v1/T2I/native_T2I_v1/full/native/duplicates
+2026-10-22 11:52:48.731 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_log_configuration:338 - Epsilon (similarity threshold): 0.44999999999999996
+2026-10-22 11:52:48.731 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_log_configuration:339 - Number of clusters: 2000
+2026-10-22 11:52:48.731 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_log_configuration:340 - K-means executor: RayActorPoolExecutor (fixed)
+2026-10-22 11:52:48.731 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_log_configuration:341 - Pairwise executor: <nemo_curator.backends.ray_actor_pool.executor.RayActorPoolExecutor object at 0x7f8684431e10>
+2026-10-22 11:52:48.731 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_log_configuration:342 - Input file type: parquet
+2026-10-22 11:52:48.731 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_log_configuration:343 - ID field: id
+2026-10-22 11:52:48.731 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_log_configuration:344 - Embedding field: embeddings
+2026-10-22 11:52:48.731 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_log_configuration:345 - Distance metric: cosine
+2026-10-22 11:52:48.731 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_log_configuration:346 - Which to keep: hard
+2026-10-22 11:52:48.731 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_log_configuration:347 - Ranking strategy: <nemo_curator.stages.deduplication.semantic.ranking.RankingStrategy object at 0x7f8678796e50>
+2026-10-22 11:52:48.731 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_log_configuration:348 - Pairwise batch size: 1024
+2026-10-22 11:52:48.731 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_log_configuration:349 - Random state: 100
+2026-10-22 11:52:48.731 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_log_configuration:350 - ============================================================
+2026-10-22 11:52:48.731 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_run_kmeans_stage:253 - Starting K-means clustering stage (RayActorPoolExecutor)...
+2026-10-22 11:52:48.731 | INFO     | nemo_curator.pipeline.pipeline:add_stage:86 - Added stage 'ProcessingStage' to pipeline 'semantic_dedup_kmeans'
+2026-10-22 11:52:48.731 | INFO     | nemo_curator.pipeline.pipeline:build:95 - Planning pipeline: semantic_dedup_kmeans
+2026-10-22 11:52:48.731 | INFO     | nemo_curator.pipeline.pipeline:_decompose_stages:156 - Decomposing composite stage: ProcessingStage
+2026-10-22 11:52:48.731 | INFO     | nemo_curator.pipeline.pipeline:_decompose_stages:170 - Expanded 'ProcessingStage' into 2 execution stages
+2026-10-22 11:52:48,741	INFO worker.py:1683 -- Using address 127.0.0.1:6379 set in the environment variable RAY_ADDRESS
+2026-10-22 11:52:48,746	INFO worker.py:1833 -- Connecting to existing Ray cluster at address: 10.254.30.57:6379...
+2026-10-22 11:52:48,746	INFO worker.py:1847 -- Calling ray.init() again after it has already been called.
+2026-10-22 11:52:48.747 | INFO     | nemo_curator.backends.utils:execute_setup_on_node:222 - Executing setup on node 92f0769a08f878442180e379e3a590dc663ddfbb506e51ac7e68e216 for 2 stages
+[33m(raylet)[0m bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)
+2026-10-22 11:52:55.555 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:103 - Setup on node complete for all stages. Starting Ray Actor Pool pipeline with 2 stages
+2026-10-22 11:52:55.555 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:110 - 
+Processing stage 1/2: FilePartitioningStage(file_paths=['/home/lwx/.cache/semantic_dedup_incremental/20261022_calibration_v1/T2I/native_T2I_v1/history', '/home/lwx/.cache/semantic_dedup_incremental/20261022_calibration_v1/T2I/native_T2I_v1/full/query'], files_per_partition=1, blocksize=None, file_extensions=['.parquet'], storage_options={}, limit=None, name='file_partitioning')
+2026-10-22 11:52:55.556 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:111 -   Input tasks: 1
+2026-10-22 11:52:55.757 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:128 -  FilePartitioningStage(file_paths=['/home/lwx/.cache/semantic_dedup_incremental/20261022_calibration_v1/T2I/native_T2I_v1/history', '/home/lwx/.cache/semantic_dedup_incremental/20261022_calibration_v1/T2I/native_T2I_v1/full/query'], files_per_partition=1, blocksize=None, file_extensions=['.parquet'], storage_options={}, limit=None, name='file_partitioning') - Creating 1 actors (CPUs: 0.5, GPUs: 0.0)
+2026-10-22 11:52:55.791 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:141 - Created actor pool for file_partitioning with 1 actors
+[33m(raylet)[0m bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)[32m [repeated 2x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[33m(raylet)[0m [2026-10-22 11:52:56,830 E 1935111 1935139] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/773726bc/session_2026-10-22_11-52-34_300055_1934323 is over 95% full, available space: 112.451 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+2026-10-22 11:52:57.009 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_process_stage_with_pool:308 - Broke down 1 tasks into batches of 1 for a total of 1 batches for file_partitioning
+Processing file_partitioning:   0%|          | 0/1 [00:00<?, ?it/s]Processing file_partitioning: 100%|██████████| 1/1 [00:00<00:00, 359.72it/s]
+2026-10-22 11:52:57.016 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:151 -   Output tasks: 17
+2026-10-22 11:52:57.016 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:110 - 
+Processing stage 2/2: KMeansReadFitWriteStage
+2026-10-22 11:52:57.016 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:111 -   Input tasks: 17
+[36m(FilePartitioningStage pid=1936457)[0m 2026-10-22 11:52:57.012 | INFO     | nemo_curator.stages.file_partitioning:process:120 - Found 17 files
+[36m(FilePartitioningStage pid=1936457)[0m 2026-10-22 11:52:57.012 | INFO     | nemo_curator.stages.file_partitioning:process:189 - Created 17 file groups from 17 files
+2026-10-22 11:52:57.217 | INFO     | nemo_curator.backends.ray_actor_pool.utils:calculate_optimal_actors_for_stage:82 -     Resource calculation: CPU limit=8, GPU limit=1
+2026-10-22 11:52:57.218 | INFO     | nemo_curator.backends.ray_actor_pool.utils:calculate_optimal_actors_for_stage:83 -     Available: 8.0 CPUs, 1.0 GPUs
+2026-10-22 11:52:57.218 | INFO     | nemo_curator.backends.ray_actor_pool.utils:calculate_optimal_actors_for_stage:84 -     Stage requirements: 1.0 CPUs, 1.0 GPUs
+2026-10-22 11:52:57.218 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:128 -  KMeansReadFitWriteStage - Creating 1 actors (CPUs: 1.0, GPUs: 1.0)
+2026-10-22 11:52:57.218 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:134 -   Creating RAFT actor pool for stage: KMeansStage
+2026-10-22 11:52:57.218 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_create_raft_actor_pool:188 -     Initializing RAFT actor pool with 1 actors
+2026-10-22 11:52:57.253 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_create_raft_actor_pool:211 -     Setting up RAFT communication...
+2026-10-22 11:53:05.320 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_create_raft_actor_pool:221 -     RAFT setup complete
+2026-10-22 11:53:05.321 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:141 - Created actor pool for KMeansStage with 1 actors
+2026-10-22 11:53:05.322 | WARNING  | nemo_curator.backends.ray_actor_pool.executor:_process_stage_with_pool:294 - Stage KMeansStage is a RAFT stage but has a batch size of 1. Ignoring batch size.
+2026-10-22 11:53:05.323 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_process_stage_with_pool:304 - Distributed 17 tasks evenly across 1 actors for RAFT stage KMeansStage
+Processing KMeansStage:   0%|          | 0/1 [00:00<?, ?it/s][33m(raylet)[0m bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)
+[33m(raylet)[0m [2026-10-22 11:53:06,837 E 1935111 1935139] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/773726bc/session_2026-10-22_11-52-34_300055_1934323 is over 95% full, available space: 112.451 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-22 11:53:16,843 E 1935111 1935139] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/773726bc/session_2026-10-22_11-52-34_300055_1934323 is over 95% full, available space: 112.451 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-22 11:53:26,849 E 1935111 1935139] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/773726bc/session_2026-10-22_11-52-34_300055_1934323 is over 95% full, available space: 112.451 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[36m(KMeansReadFitWriteStage pid=1936569)[0m 2026-10-22 11:53:27.519 | INFO     | nemo_curator.stages.deduplication.semantic.kmeans:_process_batch_single_pass:222 - KMeans fit+predict time: 21.06 seconds
+Processing KMeansStage: 100%|██████████| 1/1 [00:31<00:00, 31.04s/it]Processing KMeansStage: 100%|██████████| 1/1 [00:31<00:00, 31.04s/it]
+2026-10-22 11:53:36.362 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:151 -   Output tasks: 1
+2026-10-22 11:53:36.362 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:159 - 
+Pipeline completed. Final results: 1 tasks
+2026-10-22 11:53:36.362 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:164 - Shutting down Ray to clean up all resources...
+[36m(KMeansReadFitWriteStage pid=1936569)[0m 2026-10-22 11:53:36.351 | INFO     | nemo_curator.stages.deduplication.semantic.kmeans:_process_batch_single_pass:259 - Write time: 8.83 seconds
+2026-10-22 11:53:36.641 | SUCCESS  | nemo_curator.stages.deduplication.semantic.workflow:run:386 - K-means clustering completed in 47.91 seconds
+2026-10-22 11:53:36.641 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_run_pairwise_stage:288 - Starting pairwise similarity stage (<nemo_curator.backends.ray_actor_pool.executor.RayActorPoolExecutor object at 0x7f8684431e10>)...
+2026-10-22 11:53:36.641 | INFO     | nemo_curator.pipeline.pipeline:add_stage:86 - Added stage 'ProcessingStage' to pipeline 'semantic_dedup_pairwise'
+2026-10-22 11:53:36.641 | INFO     | nemo_curator.pipeline.pipeline:add_stage:86 - Added stage 'IdentifyDuplicatesStage' to pipeline 'semantic_dedup_pairwise'
+2026-10-22 11:53:36.641 | INFO     | nemo_curator.pipeline.pipeline:build:95 - Planning pipeline: semantic_dedup_pairwise
+2026-10-22 11:53:36.642 | INFO     | nemo_curator.pipeline.pipeline:_decompose_stages:156 - Decomposing composite stage: ProcessingStage
+2026-10-22 11:53:36.642 | INFO     | nemo_curator.pipeline.pipeline:_decompose_stages:170 - Expanded 'ProcessingStage' into 2 execution stages
+2026-10-22 11:53:36,644	INFO worker.py:1683 -- Using address 127.0.0.1:6379 set in the environment variable RAY_ADDRESS
+2026-10-22 11:53:36,653	INFO worker.py:1833 -- Connecting to existing Ray cluster at address: 10.254.30.57:6379...
+2026-10-22 11:53:36,722	INFO worker.py:2015 -- Connected to Ray cluster. View the dashboard at [1m[32mhttp://127.0.0.1:8265 [39m[22m
+2026-10-22 11:53:36.743 | INFO     | nemo_curator.backends.utils:execute_setup_on_node:222 - Executing setup on node 92f0769a08f878442180e379e3a590dc663ddfbb506e51ac7e68e216 for 3 stages
+[33m(raylet)[0m [2026-10-22 11:53:36,856 E 1935111 1935139] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/773726bc/session_2026-10-22_11-52-34_300055_1934323 is over 95% full, available space: 111.674 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)
+2026-10-22 11:53:43.800 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:103 - Setup on node complete for all stages. Starting Ray Actor Pool pipeline with 3 stages
+2026-10-22 11:53:43.800 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:110 - 
+Processing stage 1/3: ClusterWiseFilePartitioningStage
+2026-10-22 11:53:43.800 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:111 -   Input tasks: 1
+2026-10-22 11:53:44.001 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:128 -  ClusterWiseFilePartitioningStage - Creating 1 actors (CPUs: 0.5, GPUs: 0.0)
+2026-10-22 11:53:44.031 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:141 - Created actor pool for pairwise_file_partitioning with 1 actors
+[33m(raylet)[0m bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)[32m [repeated 3x across cluster][0m
+[33m(raylet)[0m [2026-10-22 11:53:46,862 E 1935111 1935139] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/773726bc/session_2026-10-22_11-52-34_300055_1934323 is over 95% full, available space: 111.674 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+2026-10-22 11:53:50.879 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_process_stage_with_pool:308 - Broke down 1 tasks into batches of 1 for a total of 1 batches for pairwise_file_partitioning
+Processing pairwise_file_partitioning:   0%|          | 0/1 [00:00<?, ?it/s]Processing pairwise_file_partitioning: 100%|██████████| 1/1 [00:00<00:00,  5.58it/s]
+2026-10-22 11:53:51.061 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:151 -   Output tasks: 2000
+2026-10-22 11:53:51.061 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:110 - 
+Processing stage 2/3: PairwiseCosineSimilarityStage
+2026-10-22 11:53:51.061 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:111 -   Input tasks: 2000
+2026-10-22 11:53:51.262 | INFO     | nemo_curator.backends.ray_actor_pool.utils:calculate_optimal_actors_for_stage:82 -     Resource calculation: CPU limit=8, GPU limit=1
+2026-10-22 11:53:51.262 | INFO     | nemo_curator.backends.ray_actor_pool.utils:calculate_optimal_actors_for_stage:83 -     Available: 8.0 CPUs, 1.0 GPUs
+2026-10-22 11:53:51.262 | INFO     | nemo_curator.backends.ray_actor_pool.utils:calculate_optimal_actors_for_stage:84 -     Stage requirements: 1.0 CPUs, 1.0 GPUs
+2026-10-22 11:53:51.262 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:128 -  PairwiseCosineSimilarityStage - Creating 1 actors (CPUs: 1.0, GPUs: 1.0)
+2026-10-22 11:53:51.296 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:141 - Created actor pool for PairwiseCosineSimilarityStage with 1 actors
+[33m(raylet)[0m bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)
+[33m(raylet)[0m [2026-10-22 11:53:56,868 E 1935111 1935139] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/773726bc/session_2026-10-22_11-52-34_300055_1934323 is over 95% full, available space: 111.674 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+2026-10-22 11:53:58.081 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_process_stage_with_pool:308 - Broke down 2000 tasks into batches of 1 for a total of 2000 batches for PairwiseCosineSimilarityStage
+Processing PairwiseCosineSimilarityStage:   0%|          | 0/2000 [00:00<?, ?it/s][33m(raylet)[0m [2026-10-22 11:54:06,874 E 1935111 1935139] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/773726bc/session_2026-10-22_11-52-34_300055_1934323 is over 95% full, available space: 111.67 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+Processing PairwiseCosineSimilarityStage:  24%|██▍       | 487/2000 [00:10<00:31, 48.68it/s][33m(raylet)[0m [2026-10-22 11:54:16,879 E 1935111 1935139] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/773726bc/session_2026-10-22_11-52-34_300055_1934323 is over 95% full, available space: 111.665 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+Processing PairwiseCosineSimilarityStage:  52%|█████▏    | 1032/2000 [00:20<00:18, 52.09it/s][33m(raylet)[0m [2026-10-22 11:54:26,887 E 1935111 1935139] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/773726bc/session_2026-10-22_11-52-34_300055_1934323 is over 95% full, available space: 111.661 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+Processing PairwiseCosineSimilarityStage:  79%|███████▉  | 1577/2000 [00:30<00:08, 52.50it/s]Processing PairwiseCosineSimilarityStage: 100%|██████████| 2000/2000 [00:38<00:00, 52.56it/s]
+2026-10-22 11:54:36.136 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:151 -   Output tasks: 2000
+2026-10-22 11:54:36.136 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:110 - 
+Processing stage 3/3: IdentifyDuplicatesStage(output_path='/home/lwx/.cache/semantic_dedup_incremental/20261022_calibration_v1/T2I/native_T2I_v1/full/native/duplicates', eps=0.44999999999999996, _num_row_groups_hint=10, verbose=False, read_kwargs={}, write_kwargs={})
+2026-10-22 11:54:36.136 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:111 -   Input tasks: 2000
+2026-10-22 11:54:36.338 | INFO     | nemo_curator.backends.ray_actor_pool.utils:calculate_optimal_actors_for_stage:82 -     Resource calculation: CPU limit=8, GPU limit=2147483647
+2026-10-22 11:54:36.338 | INFO     | nemo_curator.backends.ray_actor_pool.utils:calculate_optimal_actors_for_stage:83 -     Available: 8.0 CPUs, 1.0 GPUs
+2026-10-22 11:54:36.338 | INFO     | nemo_curator.backends.ray_actor_pool.utils:calculate_optimal_actors_for_stage:84 -     Stage requirements: 1.0 CPUs, 0.0 GPUs
+2026-10-22 11:54:36.338 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:128 -  IdentifyDuplicatesStage(output_path='/home/lwx/.cache/semantic_dedup_incremental/20261022_calibration_v1/T2I/native_T2I_v1/full/native/duplicates', eps=0.44999999999999996, _num_row_groups_hint=10, verbose=False, read_kwargs={}, write_kwargs={}) - Creating 8 actors (CPUs: 1.0, GPUs: 0.0)
+2026-10-22 11:54:36.481 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:141 - Created actor pool for IdentifyDuplicatesStage with 8 actors
+[33m(raylet)[0m bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)
+[33m(raylet)[0m [2026-10-22 11:54:36,893 E 1935111 1935139] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/773726bc/session_2026-10-22_11-52-34_300055_1934323 is over 95% full, available space: 111.656 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+2026-10-22 11:54:43.461 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_process_stage_with_pool:308 - Broke down 2000 tasks into batches of 10 for a total of 200 batches for IdentifyDuplicatesStage
+Processing IdentifyDuplicatesStage:   0%|          | 0/200 [00:00<?, ?it/s]Processing IdentifyDuplicatesStage: 100%|██████████| 200/200 [00:00<00:00, 277.93it/s]
+2026-10-22 11:54:44.207 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:151 -   Output tasks: 200
+2026-10-22 11:54:44.207 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:159 - 
+Pipeline completed. Final results: 200 tasks
+2026-10-22 11:54:44.207 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:164 - Shutting down Ray to clean up all resources...
+[33m(raylet)[0m bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)[32m [repeated 7x across cluster][0m
+2026-10-22 11:54:44.473 | SUCCESS  | nemo_curator.stages.deduplication.semantic.workflow:run:396 - Pairwise similarity stage completed in 67.83 seconds
+2026-10-22 11:54:44.474 | SUCCESS  | nemo_curator.stages.deduplication.semantic.workflow:run:412 - ============================================================
+2026-10-22 11:54:44.474 | SUCCESS  | nemo_curator.stages.deduplication.semantic.workflow:run:413 - SEMANTIC DEDUPLICATION COMPLETED
+2026-10-22 11:54:44.474 | SUCCESS  | nemo_curator.stages.deduplication.semantic.workflow:run:414 - ============================================================
+2026-10-22 11:54:44.474 | SUCCESS  | nemo_curator.stages.deduplication.semantic.workflow:run:415 - Total execution time: 115.74 seconds
+2026-10-22 11:54:44.475 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:run:416 - K-means time: 47.91 seconds
+2026-10-22 11:54:44.475 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:run:417 - Pairwise time: 67.83 seconds
+2026-10-22 11:54:44.475 | SUCCESS  | nemo_curator.stages.deduplication.semantic.workflow:run:419 - Total documents identified as duplicates: 980,234
+2026-10-22 11:54:44.475 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:run:420 - Similarity threshold used: 0.550 (eps=0.44999999999999996)
+2026-10-22 11:54:44.475 | SUCCESS  | nemo_curator.stages.deduplication.semantic.workflow:run:425 - ============================================================
+2026-10-22 11:54:59.223 | INFO     | nemo_curator.core.client:stop:205 - NeMo Curator has stopped the Ray cluster it started by killing the Ray GCS process. It is advised to wait for a few seconds before running any Ray commands to ensure Ray can cleanup other processes.If you are seeing any Ray commands like `ray status` failing, please ensure /home/lwx/.cache/ir/773726bc/ray_current_cluster has correct information.

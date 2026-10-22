@@ -63,20 +63,29 @@ class OursRunner:
         cached = self.dataset == 'SIFT' or (self.dataset == 'LAION' and batch <= 1000)
         return self.context if cached else None
 
-    def query(self, host_query, top_c, tau, reference=False):
+    def query(self, host_query, top_c, tau, reference=False, profile=False):
         import torch
         b = self.b
         ctx = self.configure(len(host_query), reference)
         b.sync()
+        events = [torch.cuda.Event(enable_timing=True) for _ in range(5)] if profile else None
         start = time.perf_counter()
+        if events: events[0].record()
         q = torch.from_numpy(host_query).cuda()
+        if events: events[1].record()
         ids, approx = b.integration.full_pipeline_search_from_raw_queries(
             q, b.dim, b.p, b.centers, b.codes, b.scales, b.norms, b.ids, b.assignments,
             top_c=top_c, target_k=10, num_clusters=b.args.clusters, query_context=ctx)
+        if events: events[2].record()
         flags, scores, witness = verify_candidates(b.x, q, ids, tau)
+        if events: events[3].record()
         flags_cpu = flags.cpu().numpy()
+        if events: events[4].record()
         b.sync()
         elapsed = time.perf_counter() - start
+        if events:
+            self.last_profile = dict(zip(['q_upload_ms', 'query_pipeline_ms', 'fp32_rerank_decision_ms', 'flags_download_ms'],
+                [events[i].elapsed_time(events[i+1]) for i in range(4)]))
         # Diagnostics are deliberately outside request timing, not used to obtain flags.
         return flags_cpu, elapsed, (ids, approx, scores, witness)
 

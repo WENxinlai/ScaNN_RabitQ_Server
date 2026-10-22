@@ -27,16 +27,26 @@ def write_embeddings(directory, vectors, ids, source):
 
 def init_ray(run_id):
     import ray
+    import sys
+    from nemo_curator.core.client import RayClient
     precision()
     # Do not use /tmp: the shared /tmp volume is nearly full.
     import hashlib
     temp = ROOT / '.cache/ir' / hashlib.sha256(run_id.encode()).hexdigest()[:8]
     temp.mkdir(parents=True, exist_ok=False)
-    ray.init(num_gpus=1, num_cpus=8, include_dashboard=False,
-             _temp_dir=str(temp), object_store_memory=1 << 30,
-             runtime_env={'env_vars': {'NVIDIA_TF32_OVERRIDE': '0',
-                                      'OMP_NUM_THREADS': '8', 'OPENBLAS_NUM_THREADS': '8'}})
+    if os.environ.get('RAY_ADDRESS'):
+        raise RuntimeError('Refuse to use an unrelated existing Ray cluster')
+    os.environ['PATH'] = str(Path(sys.executable).parent) + os.pathsep + os.environ['PATH']
+    os.environ['RAY_TMPDIR'] = str(temp)
+    client = RayClient(num_gpus=1, num_cpus=8, include_dashboard=False,
+        ray_temp_dir=str(temp), object_store_memory=1 << 30,
+        ray_stdouterr_capture_file=str(temp / 'ray.log'))
+    client.start()
+    ray.init(address=os.environ['RAY_ADDRESS'], runtime_env={'env_vars': {
+        'NVIDIA_TF32_OVERRIDE': '0', 'OMP_NUM_THREADS': '8', 'OPENBLAS_NUM_THREADS': '8'}})
     assert ray.cluster_resources().get('GPU') == 1, ray.cluster_resources()
+    assert ray.cluster_resources().get('CPU') == 8, ray.cluster_resources()
+    return client
 
 
 def make_workflow(base_dir, qdir, out, dim, clusters, batch, tau, max_iter=300):
@@ -48,7 +58,7 @@ def make_workflow(base_dir, qdir, out, dim, clusters, batch, tau, max_iter=300):
         metadata_fields=['source'], max_iter=max_iter, tol=1e-4, random_state=100,
         init='k-means||', n_init=1, fit_data_fraction=None,
         ranking_strategy=RankingStrategy.metadata_based(['source', 'id'], ascending=[True, True]),
-        pairwise_batch_size=batch, eps=1. - tau, clear_output=False, verbose=False)
+        pairwise_batch_size=batch, eps=1. - tau, clear_output=True, verbose=False)
 
 
 def read_deleted(out, query_ids):
@@ -64,10 +74,10 @@ def execute(base_dir, query, query_ids, folder, clusters, batch, tau, max_iter=3
     import torch
     from nemo_curator.backends.ray_actor_pool import RayActorPoolExecutor
     folder = Path(folder)
-    folder.mkdir(parents=True, exist_ok=False)
     # End-to-end request timer: host Q -> input serialization -> complete workflow -> host flags.
     torch.cuda.synchronize()
     start = time.perf_counter()
+    folder.mkdir(parents=True, exist_ok=False)
     write_embeddings(folder / 'query', query, query_ids, 1)
     wf = make_workflow(base_dir, folder / 'query', folder / 'native', query.shape[1], clusters, batch, tau, max_iter)
     result = wf.run(kmeans_executor=RayActorPoolExecutor(), pairwise_executor=RayActorPoolExecutor())
@@ -120,9 +130,10 @@ def smoke(output):
     site = ROOT / '.venvs/nemo_curator/lib/python3.11/site-packages/nemo_curator/stages/deduplication/semantic'
     r['native_source_sha256'] = {n: sha_file(site / (n + '.py')) for n in ['workflow', 'kmeans', 'pairwise', 'ranking', 'identify_duplicates']}
     write_json(output / 'VALIDATION.json', r)
+    client = None
     try:
         with Monitor(output / 'GPU.jsonl'):
-            init_ray(output.parent.name + '_' + output.name)
+            client = init_ray(output.parent.name + '_' + output.name)
             # Deliberate historical duplicate: both remain eligible for Q.
             rng = np.random.default_rng(7)
             base = normalize(rng.normal(size=(256, 128)))
@@ -154,6 +165,8 @@ def smoke(output):
         raise
     finally:
         ray.shutdown()
+        if client is not None:
+            client.stop()
         write_json(output / 'VALIDATION.json', r)
 
 
