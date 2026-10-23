@@ -2,7 +2,7 @@
 
 更新日期：2026-10-23。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
 
-**Similarity join优势验证（2026-10-23）：** 用户已确认开启机制与空间/总成本验证，计划 `baseline/SIMILARITY_JOIN_ADVANTAGE_PLAN.md`。首轮T2I/SIFT定点阶段分析已完成（第18节）；复用历史完整曲线，未重测CAGRA、未改生产kernel。其余消融/显存网格后续明确确认。
+**Similarity join优势验证（2026-10-23）：** 用户已确认开启机制与空间/总成本验证，计划 `baseline/SIMILARITY_JOIN_ADVANTAGE_PLAN.md`。首轮T2I/SIFT阶段分析及第二阶段T2I融合top10消融已完成（第18节）；融合相对本次非融合对照在两个batch为1.135×/1.349×。复用历史完整曲线，未重测CAGRA、未改生产kernel。多query共享/完整显存网格后续明确确认。
 
 **新增任务（2026-10-22）：** 用户已确认开始固定历史库的增量阈值去重规则验证与独立校准，比较 Ours 与官方 NeMo Curator；详见第17节及 `baseline/incremental_dedup/PROTOCOL.md`。本任务优先采用用户最新确认的现有 base/query 文件。正式速度扫描等待校准后锁定 tau 和 NeMo pairwise_batch_size；不沿用09-30自写cross-only适配器或旧ANNS计时。
 
@@ -760,3 +760,12 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - T2I部署点扫描量约23802/23768每query接近，tile填充率.600→.939，histogram CUPTI扫描约2.353→1.179us/query；支持批量执行效率提高，但不能独立归因于共享。路由event在四场景均下降，而相同场景扫描kernel时间接近。
 - 小batch部分正式pipeline组在反序后仍有波动（SIFT histogram最大/最小1.504），全部保留并标注，不覆盖历史性能曲线。逻辑读取量不是物理DRAM字节；本轮没有新跨baseline速度结论、显存结论或单query/非融合消融。
 - 产物`V100/similarity_join_analysis/20261023_stage_v1/`：REPORT、STAGE_TIMES.csv、QUERY_STAGE_TIMES.png、FIXED_QUERY_BATCH.png、VALIDATION及完整原始工作量/trace。后续优先多query共享、融合top10消融和三方法显存审计，具体网格另行确认。生产kernel和原版保持不变，已有未提交建索引文件保留，仅记录SHA。
+
+### 18.1 T2I 融合 top-10 消融完成（2026-10-23）
+
+- 用户明确确认T2I1M、batch1000/10000、P0索引、top_c48、cosineGT/k10；v6q32 alias、histogram、无context，单GPU5。先进行融合消融；多query共享仍为下一项。
+- 实现`baseline/similarity_join_analysis/fusion/`：非融合写出实际候选分数、每query–cluster一个warp独立top10；相同WMMA与候选，同分稳定按原顺序。正式融合对照直接使用生产v6。24项合成检查和memcheck（0 errors）通过；正式P0七张量指纹、候选、局部/最终ID及分数一致，Recall .95390/.95030。
+- 完整连续查询六组正反序均值：融合2.964/13.623ms，非融合3.363/18.380ms，吞吐倍率1.135×/1.349×；各组最大/最小≤1.006。计入预处理/选簇/元数据/路由/全部动态分配/评分/局部与全局top10。该回放连续计时不替换历史split-sum QPS。
+- 非融合有效候选分数90.80/906.68MiB、安全容量218.81/2188.07MiB；共同局部输出3.66/36.62MiB。容量只用索引最大48簇长度计算，静态准备5.373ms单列，查询仍动态分配和计算前缀。此空间证据只针对当前对照，不代表三方法完整显存优势。
+- CUPTI诊断：非融合评分1.990/10.424ms＋独立选择.613/5.918ms，融合扫描2.315/11.782ms。评分解耦本身更快，完整查询仍较慢；不能把所有差值归于物理DRAM流量或直接解释CAGRA差距。
+- 结果`V100/similarity_join_analysis/20261023_fusion_v1/`：REPORT、FUSION_ABLATION.png、原始JSON、工作量/CUPTI gzip、GPU监控和检查记录。生产kernel/default未改；下一步多query共享公平消融及完整显存对照，新增网格先确认。

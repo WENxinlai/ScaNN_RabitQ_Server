@@ -37,4 +37,8 @@ python -m baseline.similarity_join_analysis.summarize --results "$out"
 
 `V100/similarity_join_analysis/20261023_stage_v1/`：8个部署阶段点＋4个固定query调度点，24项合同验证通过。固定query整批相对分批T2I2.262×、SIFT1.895×；小batch若干组计时仍有波动，报告全部原始/反序组，不替换历史性能曲线。
 
-尚未开展新的单query、非融合、普通CUDA内积消融及三方法显存对照。当前结果不能归因于某个单一设计，也不产生新的跨方法优势结论。
+首轮本身不能归因于某个单一设计，也不产生新的跨方法优势结论。
+
+第二阶段T2I融合top10消融已完成：代码和协议在`fusion/`；结果`V100/similarity_join_analysis/20261023_fusion_v1/`。固定P0/c48/v6q32/histogram，两batch当前融合相对写候选分数后独立选择为1.135×/1.349×，局部及最终ID/分数一致。24项合成检查、memcheck通过。完整连续查询计时与历史split-sum分开；实际中间分数空间与预分配容量分开报告。
+
+单query/共享、普通CUDA内积消融及三方法完整显存对照尚未完成。生产扫描与默认配置保持不变。

@@ -124,4 +124,24 @@ self-join需单独协议：全库query、按ID排除自身、统一最终输出�
 
 报告：`V100/similarity_join_analysis/20261023_stage_v1/REPORT.md`；图：`QUERY_STAGE_TIMES.png`、`FIXED_QUERY_BATCH.png`。
 
+### 10.2 第二阶段首项完成：T2I 融合 top-10（2026-10-23）
+
+用户进一步确认先做T2I1M、batch1000/10000、P0索引、top_c48、cosineGT/k10，保持v6 q32 alias与histogram。先落实融合消融，便于保持相同矩阵评分和候选；多query共享仍待后续独立设计，不能用空WMMA行填充的低效单query对照制造优势。
+
+代码：`baseline/similarity_join_analysis/fusion/`；具体协议`PROTOCOL.md`。新增非融合分支以连续线程写出实际候选分数，每个query–cluster任务用一个warp独立选择，稳定处理同分。正式融合对照直接调用当前生产v6；生产kernel/default未改。
+
+| T2I batch | 当前融合完整查询(ms) | 写分数后独立选择(ms) | 融合吞吐倍率 | 非融合有效分数(MiB) |
+|---|---:|---:|---:|---:|
+| 1000 | 2.964 | 3.363 | 1.135× | 90.80 |
+| 10000 | 13.623 | 18.380 | 1.349× | 906.68 |
+
+- 预热2次＋3×3，正反序六组全部保留；组最大/最小≤1.006。这里为同一回放路径的完整连续查询墙钟，不替换历史split-sum QPS。
+- P0七张量指纹一致；两方法候选、局部top10、最终ID/分数一致，Recall分别.95390/.95030。24项合成检查及compute-sanitizer memcheck通过（0 errors）。
+- 独立CUPTI：非融合评分1.990/10.424ms，独立选择额外.613/5.918ms；当前融合扫描2.315/11.782ms。拆开评分本身较快，但独立选择和中间处理使完整查询更慢。该差异包含实现/寄存器/调度变化，不能全归因于带宽。
+- 非融合实际分数90.80/906.68MiB；为避免动态尺寸D2H同步，按索引最大48个簇之和分配安全容量218.81/2188.07MiB。上界准备5.373ms单列；动态分配和前缀每次计时。融合省去候选分数缓冲，两者仍输出共同的局部top10（3.66/36.62MiB）。这不是三方法完整显存比较。
+- 结论：本次T2I代表点支持融合top10同时降低完整查询时间和中间空间；不能直接当作对CAGRA的因果解释，也不能外推其他数据集/预算。
+- 下一步：多query共享的公平对照；随后完整常驻/查询/构建显存审计。具体新增网格仍须确认，生产优化仅在完整质量和预算回归后接纳。
+
+结果：`V100/similarity_join_analysis/20261023_fusion_v1/REPORT.md`、`FUSION_ABLATION.png`，原始时间、工作量、CUPTI、GPU监控和正确性一并归档。
+
 参考分析角度：[CAGRA](https://arxiv.org/html/2308.15136v1)、[GPU Faiss](https://arxiv.org/abs/1702.08734)、[cuVS IVF-RaBitQ](https://arxiv.org/html/2602.23999v2)、[BANG](https://arxiv.org/abs/2401.11324)、[Fusion-ANNS](https://www.usenix.org/system/files/fast25-tian-bing.pdf)。一般性的IVF压缩/规则访问优势不自动构成独特贡献。

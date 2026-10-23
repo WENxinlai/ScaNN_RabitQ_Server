@@ -22,7 +22,7 @@ def query_config(backend, routing):
 
 
 def replay(b, q, top_c, backend, routing, context=None, events=None,
-           annotate=False, metadata=False):
+           annotate=False, metadata=False, scan_launcher=None):
     """IDs/scores must match full_pipeline_search_from_raw_queries exactly.
 
     Events measure stream intervals, including CPU launch gaps. scan_wrapper
@@ -85,7 +85,10 @@ def replay(b, q, top_c, backend, routing, context=None, events=None,
     with label(5):
         args = (b.codes, offsets, qr, qids, ranks, ptrs, clusters,
                 b.scales, b.norms, bias, sorted_scores, ids_i, top_c, nq, 10)
-        raw_scores, raw_ids = i.module.launch_fused(*args) if backend == 'reference' else launch(backend, *args)
+        if scan_launcher is not None:
+            raw_scores, raw_ids = scan_launcher(*args)
+        else:
+            raw_scores, raw_ids = i.module.launch_fused(*args) if backend == 'reference' else launch(backend, *args)
     boundary(6)
     with label(6):
         scores, indices = raw_scores.topk(10, dim=1)
