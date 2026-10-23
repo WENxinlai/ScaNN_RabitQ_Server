@@ -84,6 +84,10 @@ def main():
             status.update(status='failed',reason='Runner failed; inspect attempt log');save(folder/'QUEUE_STATUS.json',status);return
         with (dest/'SUMMARY.log').open('x') as log:
             summary=subprocess.run([sys.executable,'-m','baseline.similarity_join_analysis.sharing.summarize','--results',str(dest)],cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT)
+        # Generated report stdout may have a second final newline. Normalize
+        # that text-only log so the archive's whitespace check can pass.
+        summary_log=dest/'SUMMARY.log'
+        summary_log.write_text(summary_log.read_text().rstrip()+'\n')
         if summary.returncode:
             if 'Other process on measured GPU' in (dest/'SUMMARY.log').read_text():
                 previous=set();continue

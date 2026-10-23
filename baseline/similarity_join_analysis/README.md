@@ -44,3 +44,5 @@ python -m baseline.similarity_join_analysis.summarize --results "$out"
 单query/共享、普通CUDA内积消融及三方法完整显存对照尚未完成。生产扫描与默认配置保持不变。
 
 第三阶段`sharing/`已实现16/32-query共享三对照，24组合成正确性及memcheck通过；正式网格已获确认，八卡占用时由`queue.py`等待稳定空闲窗口。状态见`20261023_sharing_v1/QUEUE_STATUS.json`，成功产物见`RESULT_POINTER.json`。本轮只验证16→32共享，单query对照仍待设计。
+
+第三阶段现已完成：最终`formal_attempt_002`在GPU2通过全部审计，GPU7的`formal_attempt_001`受竞争而排除。同容量共享倍率1.086×/1.105×，当前较小容量整体方案1.229×/1.320×；小batch当前版9组有11.1%最大/最小波动，完整保留并标注。详细报告按实验目的、对照、结果、解释与限制分项说明。

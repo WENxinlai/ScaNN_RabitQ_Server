@@ -2,7 +2,7 @@
 
 更新日期：2026-10-23。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
 
-**Similarity join优势验证（2026-10-23）：** 用户已确认开启机制与空间/总成本验证，计划 `baseline/SIMILARITY_JOIN_ADVANTAGE_PLAN.md`。首轮T2I/SIFT阶段分析及第二阶段T2I融合top10消融已完成（第18节）；融合相对本次非融合对照在两个batch为1.135×/1.349×。复用历史完整曲线，未重测CAGRA、未改生产kernel。多query共享/完整显存网格后续明确确认。
+**Similarity join优势验证（2026-10-23）：** 已完成T2I/SIFT阶段分析、T2I融合top10以及16/32-query共享消融（第18节），计划 `baseline/SIMILARITY_JOIN_ADVANTAGE_PLAN.md`。融合相对本次非融合对照为1.135×/1.349×；共享在相同片上容量下为1.086×/1.105×，当前较小容量整体方案为1.229×/1.320×，小batch当前版计时有波动。复用历史曲线、未重测CAGRA、未改生产kernel；单query对照和完整显存仍待开展。
 
 **新增任务（2026-10-22）：** 用户已确认开始固定历史库的增量阈值去重规则验证与独立校准，比较 Ours 与官方 NeMo Curator；详见第17节及 `baseline/incremental_dedup/PROTOCOL.md`。本任务优先采用用户最新确认的现有 base/query 文件。正式速度扫描等待校准后锁定 tau 和 NeMo pairwise_batch_size；不沿用09-30自写cross-only适配器或旧ANNS计时。
 
@@ -777,3 +777,9 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 实验代码`baseline/similarity_join_analysis/sharing/`已实现；24组合成局部及最终ID/分数一致，memcheck零错误。GPU2/6正式启动前均被其他任务占用，独占保护退出，历史尝试保留。当前正式运行状态见`V100/similarity_join_analysis/20261023_sharing_v1/T2I.json`；尚未归档成功结果时不能宣称得到加速。
 - 新报告将区分同容量复用效果、容量影响和当前整体方案效果，并报告逻辑加载/共享内存/寄存器。逻辑加载不是物理DRAM流量；只检验16→32条共享，不是完整单query消融。生产kernel/default未改。
 - 因八卡持续占用，新增`sharing/queue.py`后台等待稳定空闲窗口（两次相隔15秒），最多12小时；独立尝试目录、正确性和同卡竞争审计通过才生成报告。实际状态看结果根目录`QUEUE_STATUS.json`；成功后`RESULT_POINTER.json`指向最终报告/图，不要把本文的实现完成当成测量完成。结果自动Git仅包含该运行目录，其他暂存或分支变化则停止同步；同步状态在`.cache/sharing_ablation/20261023_sharing_v1_git_sync.json`。
+
+**本轮最终状态：已完成。** GPU7的`formal_attempt_001`监控发现同卡其他进程，整次排除；GPU2的`formal_attempt_002`独占审计通过，为最终结果，队列已结束。T2I小/大batch，当前32条共享3.002/13.621ms、同容量32条共享3.396/16.273ms、两组16条独立加载3.690/17.974ms。ID/分数/Recall及候选一致；Recall .95390/.95030。
+
+- 同容量共享吞吐收益1.086×/1.105×；当前24KiB相对同容量控制32KiB为1.131×/1.195×；整体相对独立加载1.229×/1.320×。三个kernel每线程寄存器均72；逻辑编码加载减少36.0%/48.3%。既有重复加载/解码减少，也有更小片上工作区的收益，不能全部归因于带宽；没有实测DRAM/实际occupancy。
+- 小batch当前版本正反序追加后9组最大/最小1.111，全部保留，不把1.229×作为精确稳定常数；其余两小batch控制最大/最小≤1.010，大batch三版本≤1.004。完整连续墙钟不能直接替换历史split-sum曲线，也不能和融合收益相加。
+- 结果报告/PNG在`V100/similarity_join_analysis/20261023_sharing_v1/formal_attempt_002/`；原始受干扰尝试保留。源码在运行时的hash及验证记录保留，后续仅修复队列生成文本日志末尾空行导致Git检查失败的问题，不改CUDA或评测逻辑。计划下一步优先三方法完整显存审计，具体网格再确认。
