@@ -1,6 +1,8 @@
 # GPU ANNS 项目记忆
 
-更新日期：2026-10-22。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
+更新日期：2026-10-23。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
+
+**Similarity join优势验证（2026-10-23）：** 用户已确认开启机制与空间/总成本验证，计划 `baseline/SIMILARITY_JOIN_ADVANTAGE_PLAN.md`。首轮T2I/SIFT定点阶段分析已完成（第18节）；复用历史完整曲线，未重测CAGRA、未改生产kernel。其余消融/显存网格后续明确确认。
 
 **新增任务（2026-10-22）：** 用户已确认开始固定历史库的增量阈值去重规则验证与独立校准，比较 Ours 与官方 NeMo Curator；详见第17节及 `baseline/incremental_dedup/PROTOCOL.md`。本任务优先采用用户最新确认的现有 base/query 文件。正式速度扫描等待校准后锁定 tau 和 NeMo pairwise_batch_size；不沿用09-30自写cross-only适配器或旧ANNS计时。
 
@@ -748,3 +750,13 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 同一GPU0串行完成84个配置、588次含预热运行；全部落盘Q删除标记已独立重算TP/FP/FN/TN，官方Q覆盖及得分审计、Ours reference一致性检查通过。
 - 完整报告、两张PNG、配置/IQR/目标质量表、初始及累计成本在`V100/semantic_dedup_incremental/20261022_formal_v1/`。阈值与参数均按LOCK冻结，90/95/99%只从满足精确率门槛的实测配置选择，未达到则注明，不外推。
 - LAION10000样本不足；LAION/T2I仍为用户确认的跨模态向量阈值匹配。累计成本是初始准备加1至5次固定Q重算，不声称测过不同到达批次。具体质量/速度以REPORT和TARGETS为准，不能把不等质量点直接称为加速比。
+
+## 18. Similarity join优势验证（2026-10-23）
+
+- 用户同意将最新版计划落盘并开始执行；定位为PyTorch＋自定义CUDA的GPU IVF-RaBitQ，解释性能来源、显存/完整任务成本及适用边界。计划`baseline/SIMILARITY_JOIN_ADVANTAGE_PLAN.md`完整列出P1/P2/可选任务，已有完整曲线复用，不重复扫描。
+- 首轮具体网格已明确确认：T2I/SIFT各1M、同GPU5、独立进程串行、P0固定索引/cosineGT/k10。T2I两batch top_c48/v6q32/no-context；SIFT小batch40/v9q32、大batch32/v8q64/context；仅比较当前扫描backend的reference/histogram路由。
+- 新代码`baseline/similarity_join_analysis/`补齐histogram阶段回放。24项合成正确性通过；正式8个部署阶段点及4个固定10K调度点完成，ID/分数与原查询一致，索引指纹一致。GPU采样未见同卡其他进程；CUPTI/event与正式计时分离，回放ID cast归入metadata阶段且回放墙钟另列。
+- 固定同一10K query/backend/top_c/context，10×1000 vs 1×10000：T2I30.792/13.613ms（2.262×），SIFT11.738/6.194ms（1.895×）。候选簇/ID/分数逐元素相同，正反序所有组保留，最大/最小组比≤1.008。输出缓冲共同预分配，写回GPU输出copy计时；不同于历史split-sum QPS。
+- T2I部署点扫描量约23802/23768每query接近，tile填充率.600→.939，histogram CUPTI扫描约2.353→1.179us/query；支持批量执行效率提高，但不能独立归因于共享。路由event在四场景均下降，而相同场景扫描kernel时间接近。
+- 小batch部分正式pipeline组在反序后仍有波动（SIFT histogram最大/最小1.504），全部保留并标注，不覆盖历史性能曲线。逻辑读取量不是物理DRAM字节；本轮没有新跨baseline速度结论、显存结论或单query/非融合消融。
+- 产物`V100/similarity_join_analysis/20261023_stage_v1/`：REPORT、STAGE_TIMES.csv、QUERY_STAGE_TIMES.png、FIXED_QUERY_BATCH.png、VALIDATION及完整原始工作量/trace。后续优先多query共享、融合top10消融和三方法显存审计，具体网格另行确认。生产kernel和原版保持不变，已有未提交建索引文件保留，仅记录SHA。
