@@ -736,3 +736,8 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - LAION NeMo全部10配置已完成：Q100五档召回均0；Q1000仅K8000找到1/481个正例，召回.002079，其他四档0。无误删，零删除配置precision N/A；不能据此计算95%目标等质量加速比。Ours主GPU0的LAION14配置、T2I21配置完成，SIFT辅助GPU1已有14配置。
 - 已在确认空闲的同一GPU0恢复原网格。新增独立后台监督器及NeMo恢复入口；完整配置逐字保留，不完整配置/旧GPU日志移入`20261023_recovery_v1/`，使用新工作目录重新执行2预热+5次，不复用旧最终答案。恢复初始化成本与源码版本单列；算法文件哈希与中断前一致。临时夹具验证完整配置文件哈希不变、不完整输出归档、仅缺失配置重测及启动费用分离均通过。完成后仍执行全部标记审计、绘图和受限Git同步。
 - 原`20261022_ours_parallel_v1/OURS_QPS_RECALL.png`只含GPU1补跑T2I/SIFT，未包含此前GPU0的LAION，数据未丢失。新增`20261023_ours_overview_v1/OURS_QPS_RECALL_ALL.png`含三数据集，明确LAION/T2I来自正式GPU0、SIFT来自辅助GPU1；49配置343次标记复算通过，源文件路径与SHA已记录。原图保留；混合卡预览不代替双方同卡主图。LAION10000仍因去重后1739条而缺失。
+
+### 17.5.3 后台运行与断联检查（2026-10-23）
+
+- 用户要求类似nohup的后台运行以避免SSH断联影响。只读确认当前监督器PID1092405的PPID=1、SID=PGID=1092405、TTY为空，stdin为/dev/null，stdout/stderr均指向缓存recovery_supervisor.log；已独立运行，未中断重启。恢复后的T2I NeMo已完成2/15配置，证明前次聊天结束后仍在推进。
+- 新增`baseline/incremental_dedup/start_formal_background.sh`，使用nohup+setsid、三流脱离终端、独立日志与PID文件；检查运行锁防止重复启动，启动前确认原GPU0空闲及LOCK授权。已有任务时只返回状态。普通SSH断联通常不影响该进程，但不能抵御服务器重启、OOM/SIGKILL或系统清理整个用户/作业组；上次中断原因仍未确定。

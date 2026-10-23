@@ -144,3 +144,10 @@ GPU0上正在进行的NeMo不被中断，原主实验保留GPU0双方同卡计�
 恢复使用新的Ray会话、历史输入文件和逐次临时目录，不覆盖中断时留下的中间产物。
 恢复初始化费用在RESULTS.resumptions中单列，原初始成本表保留；最终报告披露跨重启测量。
 独立监督进程刷新进度并在全部配置完成后调用原最终审计、报告和同步流程。
+
+后台启动入口为 `bash baseline/incremental_dedup/start_formal_background.sh`，默认上述正式目录。
+入口使用 `nohup setsid`，标准输入接 `/dev/null`、输出写入忽略缓存中的独立日志，保存PID。
+若监督器持有运行锁，则直接报告已有任务，避免重复运行；新启动前检查同一GPU0空闲。
+2026-10-23已运行的恢复任务使用等效的Python `start_new_session=True`和标准流重定向，
+检查确认PPID=1、SID=PID、无控制终端，不为更换启动命令而中断当前测量。
+这能应对普通SSH断联；不能保证抵御重启、OOM、SIGKILL或系统按用户/作业组清理进程。
