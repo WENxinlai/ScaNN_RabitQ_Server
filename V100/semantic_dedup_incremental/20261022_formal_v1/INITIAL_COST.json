@@ -1,0 +1,185 @@
+[
+  {
+    "dataset": "LAION",
+    "method": "ours",
+    "base_host_load_s": 1.6578481514006853,
+    "init_including_import_jit_upload_s": 2.265180878341198,
+    "build_s": 24.611093782819808,
+    "static_context_s": 0.0005466155707836151,
+    "context_bytes": 4024004,
+    "original_vectors_location": "GPU FP32; host source separately retained",
+    "original_vectors_gpu_bytes": 2048000000,
+    "original_vectors_host_bytes": 2048000000,
+    "details": {
+      "compile_import_s": 1.6493835924193263,
+      "partition_s": 23.7623433470726,
+      "quantize_s": 0.7930959686636925,
+      "layout_s": 0.05521268118172884,
+      "index_backend": "cuda_cached",
+      "index_options": {
+        "batch_size": 16384,
+        "cluster_tile": 2000,
+        "solve_batch": 128,
+        "refresh_interval": 20
+      },
+      "quantize_backend": "fused",
+      "build_params": {
+        "clusters": 2000,
+        "max_iters": 100,
+        "T": 0.1,
+        "seed": 100,
+        "bits_per_dim": 8,
+        "rounding": "floor",
+        "t_candidates": 128,
+        "quantize_chunk": 1000
+      },
+      "code_storage_bytes": 512000000,
+      "auxiliary_storage_bytes": 22572288
+    },
+    "index_write_s": 2.3009677547961473,
+    "index_load_and_upload_s": 0.4070778973400593,
+    "loaded_context_s": 0.0006643040105700493,
+    "index_tensor_sha256": {
+      "p": "c512da11f7a71849c8da7eb7cd188057e27bc55c81c5444203dfee7a890d3812",
+      "centers": "064fb2a794e636c5b6c8909766b6b6024cbe5dada0bfa6d71ee6fd0d71f6531d",
+      "codes": "43f2694ed784f92cb90dd8506c28fbe56fd3b8452a64e5ce5ccff31b8cdfaade",
+      "scales": "4d19e0f433fff38c5b57bd56a911ea32189c78debcb5598f511d0ccf2b535478",
+      "norms": "d5423e346b9e77b4dfc88e2dfe4e62c7eb9606cde2bee3838fd2f2ebffc189d6",
+      "ids": "b2569e6a49e99fc899d1ec9ce18b625a58c5e78a3f3acc92fa4c4256074231b4",
+      "assignments": "958f8041b5880e599a766b64472d48a1aaa9679bcd7ec16416b9131afbb0761e"
+    },
+    "index_file_bytes": 534575077,
+    "reload_hashes_equal": true,
+    "fresh_start_s": 28.534669428132474
+  },
+  {
+    "dataset": "LAION",
+    "method": "nemo",
+    "base_host_load_s": 1.3792225709185004,
+    "ray_initialization_s": 9.084850620478392,
+    "history_serialization_s": 8.204386685974896,
+    "fresh_start_s": 18.668459877371788
+  },
+  {
+    "dataset": "T2I",
+    "method": "ours",
+    "base_host_load_s": 0.329986747354269,
+    "init_including_import_jit_upload_s": 1.7339363740757108,
+    "build_s": 11.070572931319475,
+    "static_context_s": 0.0004874821752309799,
+    "context_bytes": 4024004,
+    "original_vectors_location": "GPU FP32; host source separately retained",
+    "original_vectors_gpu_bytes": 800000000,
+    "original_vectors_host_bytes": 800000000,
+    "details": {
+      "compile_import_s": 1.3847979754209518,
+      "partition_s": 10.528514156118035,
+      "quantize_s": 0.49555355962365866,
+      "layout_s": 0.04615520220249891,
+      "index_backend": "cuda_cached",
+      "index_options": {
+        "batch_size": 16384,
+        "cluster_tile": 2000,
+        "solve_batch": 128,
+        "refresh_interval": 20
+      },
+      "quantize_backend": "fused",
+      "build_params": {
+        "clusters": 2000,
+        "max_iters": 100,
+        "T": 0.1,
+        "seed": 100,
+        "bits_per_dim": 8,
+        "rounding": "floor",
+        "t_candidates": 128,
+        "quantize_chunk": 1000
+      },
+      "code_storage_bytes": 256000000,
+      "auxiliary_storage_bytes": 21155072
+    },
+    "index_write_s": 1.0986874792724848,
+    "index_load_and_upload_s": 0.2497818386182189,
+    "loaded_context_s": 0.0004985984414815903,
+    "index_tensor_sha256": {
+      "p": "40ef966373053a7fd1bc63abde97b7bd475a8223e2354ca4355bc1d4d7871c82",
+      "centers": "f6f062273640c291d79037219888747fbac7c5f410fadecfc8d6bf1c5e977c77",
+      "codes": "dc41f967c06e5eba77b56135369c9b493251f2371b5a02fcc355ad6482a20339",
+      "scales": "2476ccda0c696b5c607c0ba3bb2945324c50d216ac6f4898af70a3c53cd79c77",
+      "norms": "a4859bf8b161691913ea698b4b2e2d12d69fd8ca0a35e5ae29b67dbfe51e39f3",
+      "ids": "6d3c0487f2a3d9df31ab5269415a7d6bbd8e372ec17f930c4f2893295849f0fa",
+      "assignments": "42439aa3e26631a7d79129660403275639db6fecbfa5976c780481afffb81fe3"
+    },
+    "index_file_bytes": 277157861,
+    "reload_hashes_equal": true,
+    "fresh_start_s": 13.134983534924686
+  },
+  {
+    "dataset": "T2I",
+    "method": "nemo",
+    "base_host_load_s": 0.29891368839889765,
+    "ray_initialization_s": 9.097235100343823,
+    "history_serialization_s": 3.5373261338099837,
+    "fresh_start_s": 12.933474922552705
+  },
+  {
+    "dataset": "SIFT",
+    "method": "ours",
+    "base_host_load_s": 0.6436261394992471,
+    "init_including_import_jit_upload_s": 2.2575571835041046,
+    "build_s": 10.521209410391748,
+    "static_context_s": 0.0006325533613562584,
+    "context_bytes": 4024004,
+    "original_vectors_location": "GPU FP32; host source separately retained",
+    "original_vectors_gpu_bytes": 512000000,
+    "original_vectors_host_bytes": 512000000,
+    "details": {
+      "compile_import_s": 1.8293878193944693,
+      "partition_s": 9.803209204226732,
+      "quantize_s": 0.6652464279904962,
+      "layout_s": 0.0518971960991621,
+      "index_backend": "cuda_cached",
+      "index_options": {
+        "batch_size": 16384,
+        "cluster_tile": 2000,
+        "solve_batch": 128,
+        "refresh_interval": 20
+      },
+      "quantize_backend": "fused",
+      "build_params": {
+        "clusters": 2000,
+        "max_iters": 100,
+        "T": 0.1,
+        "seed": 100,
+        "bits_per_dim": 8,
+        "rounding": "floor",
+        "t_candidates": 128,
+        "quantize_chunk": 1000
+      },
+      "code_storage_bytes": 128000000,
+      "auxiliary_storage_bytes": 20544768
+    },
+    "index_write_s": 0.5889758579432964,
+    "index_load_and_upload_s": 0.1603876445442438,
+    "loaded_context_s": 0.0006807213649153709,
+    "index_tensor_sha256": {
+      "p": "aa5184acaa456f1b51ee3f0c356ca795ec27d5230bd4113fd93c1809b7ae45c0",
+      "centers": "1003832b481738844f000bcd01bcf75f61ea11fda9bc21114dd45501ba471238",
+      "codes": "5c48f140feb46dfc43221358bb3932dea278de6e3d9e3368c4dc3d5c6ba3976a",
+      "scales": "1ca554f8ccde5408d1b933088382756d7c66e98654d21802ae21289a581de167",
+      "norms": "c44d090e31ae7bcd5a576f1e924ed5bba0a6135e4469c36f47d717f9db1972c0",
+      "ids": "4ce39de08e70386d0089977db7864354e9d48eed42aecc1d558dc6ca8be34e25",
+      "assignments": "45cb17d34b71b352cc21e6c860f2659b3801449bd9e1cf664ec2fd3455737819"
+    },
+    "index_file_bytes": 148547557,
+    "reload_hashes_equal": true,
+    "fresh_start_s": 13.423025286756456
+  },
+  {
+    "dataset": "SIFT",
+    "method": "nemo",
+    "base_host_load_s": 0.27011448238044977,
+    "ray_initialization_s": 14.168810985051095,
+    "history_serialization_s": 4.406909551471472,
+    "fresh_start_s": 18.845835018903017
+  }
+]

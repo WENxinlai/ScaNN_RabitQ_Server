@@ -741,3 +741,10 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 
 - 用户要求类似nohup的后台运行以避免SSH断联影响。只读确认当前监督器PID1092405的PPID=1、SID=PGID=1092405、TTY为空，stdin为/dev/null，stdout/stderr均指向缓存recovery_supervisor.log；已独立运行，未中断重启。恢复后的T2I NeMo已完成2/15配置，证明前次聊天结束后仍在推进。
 - 新增`baseline/incremental_dedup/start_formal_background.sh`，使用nohup+setsid、三流脱离终端、独立日志与PID文件；检查运行锁防止重复启动，启动前确认原GPU0空闲及LOCK授权。已有任务时只返回状态。普通SSH断联通常不影响该进程，但不能抵御服务器重启、OOM/SIGKILL或系统清理整个用户/作业组；上次中断原因仍未确定。
+
+
+### 17.6 正式增量去重网格完成（20261022_formal_v1）
+
+- 同一GPU0串行完成84个配置、588次含预热运行；全部落盘Q删除标记已独立重算TP/FP/FN/TN，官方Q覆盖及得分审计、Ours reference一致性检查通过。
+- 完整报告、两张PNG、配置/IQR/目标质量表、初始及累计成本在`V100/semantic_dedup_incremental/20261022_formal_v1/`。阈值与参数均按LOCK冻结，90/95/99%只从满足精确率门槛的实测配置选择，未达到则注明，不外推。
+- LAION10000样本不足；LAION/T2I仍为用户确认的跨模态向量阈值匹配。累计成本是初始准备加1至5次固定Q重算，不声称测过不同到达批次。具体质量/速度以REPORT和TARGETS为准，不能把不等质量点直接称为加速比。
