@@ -2,7 +2,7 @@
 
 更新日期：2026-10-23。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
 
-**Similarity join优势验证（2026-10-23）：** 已完成T2I/SIFT阶段分析、T2I融合top10以及16/32-query共享消融（第18节），计划 `baseline/SIMILARITY_JOIN_ADVANTAGE_PLAN.md`。融合相对本次非融合对照为1.135×/1.349×；共享在相同片上容量下为1.086×/1.105×，当前较小容量整体方案为1.229×/1.320×，小batch当前版计时有波动。复用历史曲线、未重测CAGRA、未改生产kernel；单query对照和完整显存仍待开展。
+**Similarity join优势验证（2026-10-23）：** 已完成T2I/SIFT阶段分析、T2I融合top10、16/32-query共享消融，以及T2I Ours/CAGRA首轮显存比较（第18节）。计划 `baseline/SIMILARITY_JOIN_ADVANTAGE_PLAN.md`。T2I两侧Recall≥.95，Ours释放无用原向量后常驻活跃分配272.44MiB、CAGRA885.01MiB；查询峰值更低，但构建峰值更高（9267.18/1770.02MiB），不能宣称全面省显存。PyTorch预留池仍约9924MiB，尚未优化生产释放策略。未改生产kernel；本轮只重测T2I两个固定CAGRA点，未重扫曲线。cuVS IVF-RaBitQ同口径显存接入仍待完成。
 
 **新增任务（2026-10-22）：** 用户已确认开始固定历史库的增量阈值去重规则验证与独立校准，比较 Ours 与官方 NeMo Curator；详见第17节及 `baseline/incremental_dedup/PROTOCOL.md`。本任务优先采用用户最新确认的现有 base/query 文件。正式速度扫描等待校准后锁定 tau 和 NeMo pairwise_batch_size；不沿用09-30自写cross-only适配器或旧ANNS计时。
 
@@ -783,3 +783,15 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 同容量共享吞吐收益1.086×/1.105×；当前24KiB相对同容量控制32KiB为1.131×/1.195×；整体相对独立加载1.229×/1.320×。三个kernel每线程寄存器均72；逻辑编码加载减少36.0%/48.3%。既有重复加载/解码减少，也有更小片上工作区的收益，不能全部归因于带宽；没有实测DRAM/实际occupancy。
 - 小batch当前版本正反序追加后9组最大/最小1.111，全部保留，不把1.229×作为精确稳定常数；其余两小batch控制最大/最小≤1.010，大batch三版本≤1.004。完整连续墙钟不能直接替换历史split-sum曲线，也不能和融合收益相加。
 - 结果报告/PNG在`V100/similarity_join_analysis/20261023_sharing_v1/formal_attempt_002/`；原始受干扰尝试保留。源码在运行时的hash及验证记录保留，后续仅修复队列生成文本日志末尾空行导致Git检查失败的问题，不改CUDA或评测逻辑。计划下一步优先三方法完整显存审计，具体网格再确认。
+
+### 18.3 T2I 完整显存首轮（Ours/CAGRA，2026-10-23）
+
+- 用户明确同意先做T2I1M、两个batch、cosine GT/k10、Recall≥.95，单空闲V100独立进程串行；Ours固定P0/v6q32alias/histogram/no-context/c48，CAGRA复用历史达标最快配置(128,48,4)/(512,192,1)，建图32/64/NNDescent20不变。协议/入口在`baseline/similarity_join_analysis/memory/`。
+- GPU0完成每方法3次fresh-build显存诊断和额外独立无RMM插桩查询计时准备。两方法均通过质量门槛：Ours .95390/.95030，CAGRA全部检查小batch .95000–.95120、大batch .95827–.95882。未声称实际Recall完全相同；CAGRA重复搜索存在自然非确定性，逐次记录并以CPU原向量核对距离。
+- Ours结构存储264.32MiB，query-ready活跃272.44MiB；原程序保留FP32 base时1035.38MiB，释放后同索引ID/分数严格不变。CAGRA直接借用FP32输入，必须保留owner；数据+图885.01MiB。错误释放输入及过严重复搜索确定性检查的开发失败均保留，正式入口已修复。
+- 分配器可见查询峰值：Ours小/大287.52/383.86MiB，CAGRA885.85/893.44MiB，相对减少67.5%/57.0%；额外动态空间Ours14.32/103.79MiB，CAGRA .08/.80MiB，空间收益主要来自较小常驻表示，不能归因于Ours动态任务数组更小。
+- 三次构建峰值相同：Ours9267.18MiB、CAGRA1770.02MiB；Ours约5.24×。池预留仍为9924.00/2037.88MiB，活跃分配少不等于当前进程把所有空闲池内存交还GPU。未改变生产释放策略，后续可在索引交付边界审计一次清理成本。
+- 独立连续查询计时Ours2.998/13.565ms、CAGRA4.549/72.644ms，333.6/737.2k vs219.8/137.7k QPS，3组max/min≤1.012。本次完整墙钟不覆盖原split-sum曲线；单次无插桩准备构建时间11.095/16.865s仅作附带记录，不替代历史三次建索引结论。
+- 已知1MiB分配、释放、峰值及torch storage去重检查通过；GPU监控未见同卡其他进程，P0指纹一致。PyTorch/RMM各统计经过其资源的分配，CUDA context/库及绕过资源的分配可能不覆盖；进程采样峰值只作下界，不能叫完整物理显存精确峰值。
+- 正式结果`V100/similarity_join_analysis/20261023_memory_v1/formal_002/`：REPORT、PNG、CSV、AUDIT和八个worker原始结果。Ours复用formal_001成功worker；首次CAGRA在测量前因监控辅助函数间接导入torch失败，改独立监控检查后完成；旧runner源码快照、SHA、选择映射保留。
+- cuVS IVF-RaBitQ审计：本地有C++可执行文件/源API，无Python对应接口；旧SIFT原始L2和T2I低召回结果不能直接用于同cosine门槛比较。源码大量cudaMallocAsync绕过RMM，须额外审计异步CUDA池计数。当前完成可行性/计数覆盖审计，尚未实现/跑完该baseline的新正式显存worker；SIFT/LAION扩展也未启动。

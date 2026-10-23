@@ -170,3 +170,30 @@ GPU空闲窗口频繁被其他作业使用，新增`sharing/queue.py`等待稳�
 下一步优先完整显存审计，区分常驻索引/查询峰值/构建峰值及allocator预留。单query对照仍未完成，当前仅检验16→32共享；本轮为已有设计验证，未新增生产加速。
 
 参考分析角度：[CAGRA](https://arxiv.org/html/2308.15136v1)、[GPU Faiss](https://arxiv.org/abs/1702.08734)、[cuVS IVF-RaBitQ](https://arxiv.org/html/2602.23999v2)、[BANG](https://arxiv.org/abs/2401.11324)、[Fusion-ANNS](https://www.usenix.org/system/files/fast25-tian-bing.pdf)。一般性的IVF压缩/规则访问优势不自动构成独特贡献。
+
+### 10.4 第四阶段首轮完成：T2I Ours / CAGRA 显存（2026-10-23）
+
+**目的。** 检验查询速度以外的空间价值，分别测长期查询状态、一次查询峰值、fresh-build峰值。本轮完成已有实现的诊断，不修改生产kernel或宣称新的查询加速。
+
+**设置。** 用户确认T2I1M、独立query1000/10000、cosine精确GT/k10、Recall≥.95；GPU0、每方法三个独立进程fresh build。Ours固定P0/c48/v6q32alias/histogram/no-context；CAGRA建图32/64/NNDescent20，搜索(itopk,max_iterations,width)=(128,48,4)/(512,192,1)。查询计时使用另外的无内存计数插桩进程，预热2次＋3×3；不重扫曲线。详细协议在`baseline/similarity_join_analysis/memory/PROTOCOL.md`。
+
+| 指标（MiB，分配器可见） | Ours | CAGRA | 观察 |
+|---|---:|---:|---|
+| 索引结构存储 | 264.32 | 885.01 | Ours唯一storage；CAGRA逻辑数据+图 |
+| 释放无用数据后的常驻活跃量 | 272.44 | 885.01 | Ours减少69.2% |
+| batch1000查询活跃峰值 | 287.52 | 885.85 | Ours减少67.5% |
+| batch10000查询活跃峰值 | 383.86 | 893.44 | Ours减少57.0% |
+| 三次fresh-build活跃峰值（均值=最大值） | 9267.18 | 1770.02 | Ours约5.24×，构建空间更大 |
+| 构建后未清理的内存池预留 | 9924.00 | 2037.88 | 不能用活跃量代替进程占用 |
+
+**质量与时间。** Ours Recall .95390/.95030，CAGRA实测范围 .95000–.95120/.95827–.95882，全部检查满足.95；Ours释放输入前后ID/分数一致，P0指纹一致。CAGRA重复搜索可非确定，逐次保存Recall并以原向量验证返回距离。独立连续查询Ours2.998/13.565ms、CAGRA4.549/72.644ms（333.6/737.2k vs219.8/137.7k QPS），时间组max/min≤1.012；不替换历史拆分计时曲线。
+
+**原因分析。** 当前量化索引用uint8编码，T2I从200补齐到256维后编码约244.14MiB；加scales/norms、ID、分配、中心及旋转后约264.32MiB。CAGRA必须持有约762.94MiB FP32原向量和122.07MiB图。实验发现CAGRA构建借用输入地址，保留owner必不可少；Ours独立query不依赖原始base，可在建好索引后释放约762.94MiB。
+
+这里支持的空间优势主要来自压缩表示与索引结构。Ours查询额外动态峰值14.32/103.79MiB，CAGRA .08/.80MiB，不能说我们的任务准备或临时数组也更小。构建期的全精度输入和中间工作区使Ours峰值较大，具体哪个构建算子贡献最大仍需另行分阶段分析。
+
+**边界。** 当前生产程序仍保留`self.x`，本轮仅在测量worker验证释放；PyTorch池也仍预留约9.7GiB。论文可报告“查询必需活跃存储更小”，暂不能用这组数据声称未清理程序的物理显存更低或能直接容纳更大数据。计数不覆盖所有CUDA/库分配，进程监控峰值是采样下界；未测试压缩CAGRA、其他数据集和高Recall区间。
+
+**产物与检查。** `V100/similarity_join_analysis/20261023_memory_v1/formal_002/REPORT.md`、`MEMORY_COMPARISON.png`、两张CSV与AUDIT；原始八个worker、监控、失败尝试及修复前runner源码SHA齐全。已知分配大小/峰值/释放和别名storage检查通过。同卡无其他GPU进程。正式阶段仅修复监控辅助函数对torch的不必要依赖，Ours有效结果直接复用。
+
+**后续。** 首先补cuVS IVF-RaBitQ同cosine/GT与.95配置；其C++实现大量cudaMallocAsync，需要同时审计CUDA异步池与RMM覆盖，不能直接套用Python统计。再扩SIFT/LAION。另一个明确的工程方向是在索引交付边界释放无用base和闲置缓存，分别测释放成本、实际进程显存和后续QPS；避免把清缓存放进查询循环。新增性能网格仍先确认。
