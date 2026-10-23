@@ -180,6 +180,10 @@ def main():
         lines += ['## 用户授权的并行验证记录', '',
             f"期间在GPU{parallel['gpu']}另行执行了Ours提前验证，产物位于 `{parallel['run']}`。主图仍只使用本目录GPU0双方结果。",
             '并行验证与主实验共享主机CPU和文件系统；开始/结束时间记录在PROVENANCE.json，不能宣称整个测量期间主机上没有其他计算。', '']
+    for recovery in provenance.get('recoveries', []):
+        lines += ['## 中断恢复记录', '',
+            f"原队列中断后按原协议在GPU0恢复，证据及不完整配置位于 `{recovery['archive']}`。完整配置保留，不完整配置重新预热并测量。",
+            '恢复启动成本另存对应RESULTS.json的resumptions/recovery_preparation，不混入请求计时；原始初始成本表保留。跨重启测量可能受主机状态变化影响。', '']
     (root/'REPORT.md').write_text('\n'.join(lines))
     write_json(root/'FINAL_AUDIT.json',dict(status='passed',configurations=len(rows),trials=len(audit_rows),
         all_flags_recomputed=True,all_configurations_complete=True,source_sha256=source_manifest()))

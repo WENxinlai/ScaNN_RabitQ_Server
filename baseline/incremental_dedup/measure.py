@@ -86,13 +86,35 @@ def main():
     p.add_argument('--dataset', choices=['LAION', 'T2I', 'SIFT'], required=True)
     p.add_argument('--method', choices=['ours', 'nemo'], required=True)
     p.add_argument('--run', type=Path, required=True)
+    p.add_argument('--resume-archive', type=Path, help='Preserve an interrupted NeMo attempt here; repeat its incomplete configs')
     a = p.parse_args()
     lock = json.loads((a.run / 'LOCK.json').read_text()); assert lock['user_confirmed']
     data = json.loads((a.run / a.dataset / 'data/DATA.json').read_text()); assert data['status']=='complete'
     cache = Path(data['cache']); out = a.run / a.dataset / a.method
-    out.mkdir(parents=True, exist_ok=False)
-    r = dict(status='running', dataset=a.dataset, method=a.method, source_sha256=source_manifest(),
-             data_manifest_sha256=sha_file(a.run / a.dataset / 'data/DATA.json'), lock=lock, configs=[])
+    attempt = ''
+    if a.resume_archive:
+        assert a.method == 'nemo', 'Only interrupted NeMo jobs support resume'
+        r = json.loads((out / 'RESULTS.json').read_text())
+        assert r['status'] != 'complete' and r['lock'] == lock
+        assert r['data_manifest_sha256'] == sha_file(a.run / a.dataset / 'data/DATA.json')
+        archive = a.resume_archive / a.dataset / a.method
+        archive.mkdir(parents=True, exist_ok=False)
+        shutil.copy2(out / 'RESULTS.json', archive / 'RESULTS.json')
+        complete = [c for c in r['configs'] if c['status'] == 'complete']
+        keep = {f'b{c["batch"]}_k{c["knob"]}_r{t["rep"]}{suffix}.csv'
+                for c in complete for t in c['trials'] for suffix in ['', '_scores']}
+        for path in out.iterdir():
+            if path.name == 'GPU.jsonl' or (path.suffix == '.csv' and path.name not in keep):
+                shutil.move(str(path), str(archive / path.name))
+        attempt = '_resume_' + str(time.time_ns())
+        r.update(status='running', configs=complete)
+        r.setdefault('resumptions', []).append(dict(archive=str(archive), attempt=attempt,
+            started_unix=time.time(), source_sha256=source_manifest(),
+            policy='Completed configs retained; incomplete configs archived and repeated with fresh warmups'))
+    else:
+        out.mkdir(parents=True, exist_ok=False)
+        r = dict(status='running', dataset=a.dataset, method=a.method, source_sha256=source_manifest(),
+                 data_manifest_sha256=sha_file(a.run / a.dataset / 'data/DATA.json'), lock=lock, configs=[])
     client = None
     try:
         with Monitor(out / 'GPU.jsonl'):
@@ -113,13 +135,18 @@ def main():
                 knobs = lock['top_c']
             else:
                 from baseline.incremental_dedup.nemo_native import init_ray, write_embeddings, execute
-                start = time.perf_counter(); client = init_ray(a.run.name + a.dataset + '_formal')
+                start = time.perf_counter(); client = init_ray(a.run.name + a.dataset + '_formal' + attempt)
                 init_s = time.perf_counter()-start
                 start = time.perf_counter()
-                write_embeddings(cache / 'nemo_history', base, np.arange(len(base), dtype='i8'), 0)
+                history = cache / ('nemo_history' + attempt)
+                write_embeddings(history, base, np.arange(len(base), dtype='i8'), 0)
                 write_s = time.perf_counter()-start
-                r['preparation'] = dict(base_host_load_s=base_load_s, ray_initialization_s=init_s,
+                preparation = dict(base_host_load_s=base_load_s, ray_initialization_s=init_s,
                     history_serialization_s=write_s, fresh_start_s=base_load_s+init_s+write_s)
+                if attempt:
+                    r['resumptions'][-1]['recovery_preparation'] = preparation
+                else:
+                    r['preparation'] = preparation
                 knobs = lock['n_clusters']
             write_json(out / 'RESULTS.json', r)
             for entry in data['batches']:
@@ -127,6 +154,8 @@ def main():
                     continue
                 batch = entry['requested']; q = np.ascontiguousarray(query[:batch]); qids = ids[:batch]
                 for knob in knobs:
+                    if any(c['batch']==batch and c['knob']==knob and c['status']=='complete' for c in r['configs']):
+                        continue
                     config = dict(batch=batch, knob=knob, tau=tau, trials=[], status='running')
                     r['configs'].append(config)
                     print(a.dataset, a.method, batch, knob, flush=True)
@@ -147,8 +176,8 @@ def main():
                             audit = dict(invalid_candidates_filtered=int((~valid).sum()), repeat_decisions_equal=True)
                             save_flags(out / (stem+'.csv'), qids, pred, truth[:batch], score_cpu, witness_cpu)
                         else:
-                            folder = cache / 'nemo_trials' / stem
-                            pred, _, seconds, _ = execute(cache / 'nemo_history', q, len(base)+qids, folder,
+                            folder = cache / 'nemo_trials' / (stem + attempt)
+                            pred, _, seconds, _ = execute(history, q, len(base)+qids, folder,
                                 clusters=knob, batch=lock['pairwise_batch_size'][a.dataset], tau=tau)
                             save_flags(out / (stem+'.csv'), qids, pred, truth[:batch])
                             audit = native_query_audit(folder, len(base)+qids, q, base, pred, tau, out / (stem+'_scores.csv'))
@@ -160,7 +189,7 @@ def main():
                             # Only this newly created trial's reproducible intermediates.
                             # All flags, Q scores, quality, timings and audit are already durable.
                             assert folder.parent == cache / 'nemo_trials'
-                            assert folder.name == stem and not folder.is_symlink()
+                            assert folder.name == stem + attempt and not folder.is_symlink()
                             shutil.rmtree(folder)
                             trial['own_intermediate_parquet_removed_after_audit'] = True
                     measured = [x for x in config['trials'] if not x['warmup']]
