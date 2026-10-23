@@ -144,4 +144,18 @@ self-join需单独协议：全库query、按ID排除自身、统一最终输出�
 
 结果：`V100/similarity_join_analysis/20261023_fusion_v1/REPORT.md`、`FUSION_ABLATION.png`，原始时间、工作量、CUPTI、GPU监控和正确性一并归档。
 
+### 10.3 第三阶段：16/32条query共享对照（2026-10-23）
+
+用户已明确确认T2I1M、batch1000/10000、固定P0索引、top_c48、独立query/cosineGT/k10、单张空闲V100。仍用v6q32/128线程/histogram/no-context/融合top10。代码与协议在`baseline/similarity_join_analysis/sharing/`。
+
+本轮暂不实现单query矩阵填充对照。保持两个16-query WMMA计算组，比较三个模式：当前32条共享一份候选tile（24KiB共享内存）、共享但预留32KiB控制、两组16条独立加载/解码（32KiB）。相同共享容量下的后两个模式用于观察数据复用；前两个用于观察容量的影响。尾组不足16条时不重复加载第二份无效tile，所有模式计算量和融合top10一致。
+
+24组合成局部/最终ID和分数检查通过，覆盖D128/D256、1/17/65 query、空/短/长簇及同分；memcheck 0 errors。正式测量前GPU2、GPU6分别被其他任务占用，独占检查退出，记录保留。当前正式状态以`V100/similarity_join_analysis/20261023_sharing_v1/T2I.json`为准；未生成成功报告前不宣称性能结论。
+
+采用完整连续查询、预热2次＋3×3正反序，计入动态准备/分配及全部计算，排除IO/归一化/传输/GT/JIT/build。阶段/CUPTI另测；保留原始时间、kernel资源和逻辑加载字节，不能将逻辑字节当作实测DRAM流量。当前检验只涉及16→32条共享，不能外推单query/多query全部收益或CAGRA差距。
+
+**报告约定（用户补充）：** 后续每轮采用“实验目的→对照设置→实测结果→原因分析→结论与限制→下一步”，提供足够细节；明确这是验证已有设计还是新增生产优化，避免只报告倍率。任何未完成/受干扰测量均单独说明。
+
+GPU空闲窗口频繁被其他作业使用，新增`sharing/queue.py`等待稳定空闲卡后串行执行并审计。以`20261023_sharing_v1/QUEUE_STATUS.json`和完成后的`RESULT_POINTER.json`为实际状态；每次正式尝试新建目录，保留受干扰记录。成功结果单独提交/推送，其他暂存工作或分支变化会阻止自动Git操作。当前实现/正确性完成不等于正式性能完成。
+
 参考分析角度：[CAGRA](https://arxiv.org/html/2308.15136v1)、[GPU Faiss](https://arxiv.org/abs/1702.08734)、[cuVS IVF-RaBitQ](https://arxiv.org/html/2602.23999v2)、[BANG](https://arxiv.org/abs/2401.11324)、[Fusion-ANNS](https://www.usenix.org/system/files/fast25-tian-bing.pdf)。一般性的IVF压缩/规则访问优势不自动构成独特贡献。

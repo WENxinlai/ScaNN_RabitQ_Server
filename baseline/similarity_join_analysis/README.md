@@ -42,3 +42,5 @@ python -m baseline.similarity_join_analysis.summarize --results "$out"
 第二阶段T2I融合top10消融已完成：代码和协议在`fusion/`；结果`V100/similarity_join_analysis/20261023_fusion_v1/`。固定P0/c48/v6q32/histogram，两batch当前融合相对写候选分数后独立选择为1.135×/1.349×，局部及最终ID/分数一致。24项合成检查、memcheck通过。完整连续查询计时与历史split-sum分开；实际中间分数空间与预分配容量分开报告。
 
 单query/共享、普通CUDA内积消融及三方法完整显存对照尚未完成。生产扫描与默认配置保持不变。
+
+第三阶段`sharing/`已实现16/32-query共享三对照，24组合成正确性及memcheck通过；正式网格已获确认，八卡占用时由`queue.py`等待稳定空闲窗口。状态见`20261023_sharing_v1/QUEUE_STATUS.json`，成功产物见`RESULT_POINTER.json`。本轮只验证16→32共享，单query对照仍待设计。
