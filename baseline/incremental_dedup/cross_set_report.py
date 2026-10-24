@@ -26,6 +26,7 @@ def main():
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
+    from matplotlib.ticker import LogLocator, LogFormatterMathtext, NullFormatter
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--run',type=Path,required=True)
     p.add_argument('--sift-supplement',type=Path)
     a=p.parse_args();root=a.run;original=root
@@ -119,6 +120,14 @@ def main():
                     ax.errorbar(x,y,yerr=[y-low,high-y],marker='o' if valid else 'x',linestyle='-' if valid else 'none',
                         capsize=3,label='Ours' if valid else 'Ours (precision below gate or N/A)')
                 ax.set_xlabel('Duplicate recall');ax.set_ylabel('QPS' if metric=='QPS' else 'Batch processing time (ms)')
+                if metric == 'QPS':
+                    ax.set_yscale('log', base=10)
+                    lower = min(b/r['q3_s'] for r in v)
+                    upper = max(b/r['q1_s'] for r in v)
+                    ax.set_ylim(10**np.floor(np.log10(lower)), 10**np.ceil(np.log10(upper)))
+                    ax.yaxis.set_major_locator(LogLocator(base=10, subs=(1.0,)))
+                    ax.yaxis.set_major_formatter(LogFormatterMathtext(base=10))
+                    ax.yaxis.set_minor_formatter(NullFormatter())
                 ax.grid(alpha=.2);ax.legend(fontsize=8)
         fig.suptitle(f'Raw-query cross-set deduplication | fixed S=1M | GPU {lock["gpu"]} | precision gate 99.9%')
         if a.sift_supplement:
