@@ -1,0 +1,28 @@
+{
+  "user_confirmed": true,
+  "confirmation": "User approved implementing the single-cluster candidate coverage diagnostic.",
+  "base_rows": 1000000,
+  "query_rows": 10000,
+  "datasets": {
+    "LAION": "20261024_cross_set_ours_v1",
+    "T2I": "20261024_cross_set_ours_v1",
+    "SIFT": "20261024_sift_full10k_v1"
+  },
+  "tau": {
+    "LAION": 0.35,
+    "T2I": 0.55,
+    "SIFT": 0.95
+  },
+  "n_clusters": [
+    500,
+    1000,
+    2000,
+    4000,
+    8000
+  ],
+  "fit_input": "S union Q using the existing official NeMo KMeans stage, full-data fit, max_iter300/tol1e-4/seed100/n_init1",
+  "repetitions": 1,
+  "metric": "Positive Q with any qualifying S member in its own cluster / all positive Q",
+  "scope": "Diagnostic: fixed-partition candidate coverage and potential Q-Q false deletions; no formal QPS or static-S adapted result",
+  "precision": "Original normalized FP32; TF32 disabled; same-cluster max near tau +/-1e-4 resolved in FP64"
+}

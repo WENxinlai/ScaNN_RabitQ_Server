@@ -769,6 +769,15 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 新目录`V100/semantic_dedup_incremental/20261024_sift_full10k_v1/`的QPS_RECALL.png/TIME_RECALL.png已补齐SIFT10000面板，其他56个配置引用此前原始Q运行，不重复测量。合并63配置441次标记重新审计通过，REPORT_SOURCES记录来源；旧图和数据不变，未重测NeMo。
 - 同日按用户要求，将该目录QPS_RECALL.png纵轴改为以10为底的对数刻度，主刻度显示10的整数次幂；原线性图备份为QPS_RECALL_LINEAR.png。仅从既有结果重绘，原始测量和TIME_RECALL.png不变。
 
+### 17.9 官方 NeMo 单簇候选覆盖率诊断完成（2026-10-24）
+
+- 用户明确批准实施单簇覆盖率诊断。三数据集S各1M、Q各10000：LAION/T2I沿用原始Q评测ID，SIFT全部原query；tau固定.35/.55/.95。通过现有NeMo 1.3.0原始KMeans阶段对S∪Q聚类，K=500/1000/2000/4000/8000，每配置一次，沿用seed100/max_iter300/tol1e-4/k-means||/n_init1/全量fit。GPU0后台串行完成15配置，诊断墙钟1359.485秒；不作QPS比较。
+- 覆盖率定义：完整S参考正例中，所在簇的全部S里存在任意达标样本的比例。全库top1跨簇时仍穷举同簇其他S，避免用top1标签近似；原始归一化FP32、关闭TF32、阈值附近FP64。分区ID全部恰一次，合成规则与官方pairwise函数核对、32条/配置CPU FP64穷举抽查及全部落盘S/Q witness CPU FP64复算通过；15万query记录独立审计通过。
+- 按K递增的覆盖率：LAION **0/0/0/0/0%**（正例5549）；T2I **40.69/41.94/33.02/25.56/22.40%**（正例1929）；SIFT **81.94/78.99/78.36/77.84/76.24%**（正例2685）。本次分区下均未达90%。LAION多数正例进入无历史S的簇，例如K1000/4000/8000全部5549个正例均如此；反映该联合分簇对现有文本Q/图片S任务的候选范围问题。
+- 另精确比较同簇较早Q，推演潜在Q-Q误删数量：LAION每档4292–4384、T2I5709–5965、SIFT19–29。该项是原始向量上的规则诊断，未运行完整官方pairwise，不作为官方端到端实测质量。全库top1在簇外但另有S达标的案例已单列，例如T2I K1000有111条。
+- 结论仅适用于这15个单次官方S∪Q分区；不是NeMo所有配置的理论上限，不能当作S-only静态适配版结果。仅去掉Q-Q能纠正该类误删，簇外漏检仍需调整候选生成；建议先验证S-only分区与必要的多簇搜索覆盖率，再投入正式速度比较，尚未执行这些新变体。
+- 结果`V100/semantic_dedup_incremental/20261024_cluster_coverage_v1/`含REPORT、SUMMARY、CLUSTER_COVERAGE.png、逐Q证据、每簇统计、环境/源码/分区哈希和审计。协议`baseline/incremental_dedup/CLUSTER_COVERAGE_PROTOCOL.md`；入口`cluster_coverage.py`及自动进度/审计绘图`cluster_coverage_report.py`。大向量/百万分区标签留在忽略缓存，提取标签后仅清理本次官方分区副本，历史数据未改。
+
 ## 18. Similarity join优势验证（2026-10-23）
 
 - 用户同意将最新版计划落盘并开始执行；定位为PyTorch＋自定义CUDA的GPU IVF-RaBitQ，解释性能来源、显存/完整任务成本及适用边界。计划`baseline/SIMILARITY_JOIN_ADVANTAGE_PLAN.md`完整列出P1/P2/可选任务，已有完整曲线复用，不重复扫描。

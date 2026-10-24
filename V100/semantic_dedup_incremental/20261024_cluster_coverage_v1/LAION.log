@@ -1,0 +1,295 @@
+bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)
+2026-10-24 23:27:27.153 | INFO     | nemo_curator.core.utils:init_cluster:212 - Ray start command: ray start --head --node-ip-address 127.0.0.1 --port 6380 --metrics-export-port 8082 --dashboard-host 127.0.0.1 --dashboard-port 8266 --ray-client-server-port 20000 --temp-dir /home/lwx/.cache/ir/e1ea2091 --object-store-memory 1073741824 --disable-usage-stats --num-gpus 1 --num-cpus 8 --block
+2026-10-24 23:27:40,926	INFO worker.py:1833 -- Connecting to existing Ray cluster at address: 10.254.30.57:6380...
+2026-10-24 23:27:41,040	INFO worker.py:2015 -- Connected to Ray cluster. View the dashboard at [1m[32mhttp://127.0.0.1:8266 [39m[22m
+2026-10-24 23:27:41.550 | WARNING  | nemo_curator.stages.deduplication.semantic.workflow:_validate_config:207 - n_clusters=500 is less than 1000. For large datasets, this may result in out-of-memory errors since each cluster must fit in memory. Consider using n_clusters >= 1000 for large datasets.
+2026-10-24 23:27:41.551 | WARNING  | nemo_curator.stages.deduplication.semantic.workflow:_validate_config:230 - distance_metric and which_to_keep are not used when ranking_strategy is provided
+LAION 500 official kmeans
+2026-10-24 23:27:41.552 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_run_kmeans_stage:253 - Starting K-means clustering stage (RayActorPoolExecutor)...
+2026-10-24 23:27:41.552 | INFO     | nemo_curator.pipeline.pipeline:add_stage:86 - Added stage 'ProcessingStage' to pipeline 'semantic_dedup_kmeans'
+2026-10-24 23:27:41.552 | INFO     | nemo_curator.pipeline.pipeline:build:95 - Planning pipeline: semantic_dedup_kmeans
+2026-10-24 23:27:41.553 | INFO     | nemo_curator.pipeline.pipeline:_decompose_stages:156 - Decomposing composite stage: ProcessingStage
+2026-10-24 23:27:41.553 | INFO     | nemo_curator.pipeline.pipeline:_decompose_stages:170 - Expanded 'ProcessingStage' into 2 execution stages
+2026-10-24 23:27:41,566	INFO worker.py:1683 -- Using address 127.0.0.1:6380 set in the environment variable RAY_ADDRESS
+2026-10-24 23:27:41,567	INFO worker.py:1833 -- Connecting to existing Ray cluster at address: 10.254.30.57:6380...
+2026-10-24 23:27:41,567	INFO worker.py:1847 -- Calling ray.init() again after it has already been called.
+2026-10-24 23:27:41.568 | INFO     | nemo_curator.backends.utils:execute_setup_on_node:222 - Executing setup on node 6351a742fcc71714bce7ecfcac654bb9c3c2ba17e3d7221ec17eb1af for 2 stages
+[33m(raylet)[0m bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)
+2026-10-24 23:27:48.820 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:103 - Setup on node complete for all stages. Starting Ray Actor Pool pipeline with 2 stages
+2026-10-24 23:27:48.820 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:110 - 
+Processing stage 1/2: FilePartitioningStage(file_paths=['/home/lwx/.cache/semantic_dedup_incremental/20261024_cluster_coverage_v1/LAION/history', '/home/lwx/.cache/semantic_dedup_incremental/20261024_cluster_coverage_v1/LAION/query'], files_per_partition=1, blocksize=None, file_extensions=['.parquet'], storage_options={}, limit=None, name='file_partitioning')
+2026-10-24 23:27:48.820 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:111 -   Input tasks: 1
+2026-10-24 23:27:49.022 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:128 -  FilePartitioningStage(file_paths=['/home/lwx/.cache/semantic_dedup_incremental/20261024_cluster_coverage_v1/LAION/history', '/home/lwx/.cache/semantic_dedup_incremental/20261024_cluster_coverage_v1/LAION/query'], files_per_partition=1, blocksize=None, file_extensions=['.parquet'], storage_options={}, limit=None, name='file_partitioning') - Creating 1 actors (CPUs: 0.5, GPUs: 0.0)
+2026-10-24 23:27:49.055 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:141 - Created actor pool for file_partitioning with 1 actors
+[33m(raylet)[0m bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)[32m [repeated 2x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+2026-10-24 23:27:50.368 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_process_stage_with_pool:308 - Broke down 1 tasks into batches of 1 for a total of 1 batches for file_partitioning
+Processing file_partitioning:   0%|          | 0/1 [00:00<?, ?it/s]Processing file_partitioning: 100%|██████████| 1/1 [00:00<00:00, 317.32it/s]
+2026-10-24 23:27:50.376 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:151 -   Output tasks: 17
+2026-10-24 23:27:50.376 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:110 - 
+Processing stage 2/2: KMeansReadFitWriteStage
+2026-10-24 23:27:50.376 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:111 -   Input tasks: 17
+[36m(FilePartitioningStage pid=721475)[0m 2026-10-24 23:27:50.371 | INFO     | nemo_curator.stages.file_partitioning:process:120 - Found 17 files
+[36m(FilePartitioningStage pid=721475)[0m 2026-10-24 23:27:50.372 | INFO     | nemo_curator.stages.file_partitioning:process:189 - Created 17 file groups from 17 files
+2026-10-24 23:27:50.577 | INFO     | nemo_curator.backends.ray_actor_pool.utils:calculate_optimal_actors_for_stage:82 -     Resource calculation: CPU limit=8, GPU limit=1
+2026-10-24 23:27:50.578 | INFO     | nemo_curator.backends.ray_actor_pool.utils:calculate_optimal_actors_for_stage:83 -     Available: 8.0 CPUs, 1.0 GPUs
+2026-10-24 23:27:50.578 | INFO     | nemo_curator.backends.ray_actor_pool.utils:calculate_optimal_actors_for_stage:84 -     Stage requirements: 1.0 CPUs, 1.0 GPUs
+2026-10-24 23:27:50.578 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:128 -  KMeansReadFitWriteStage - Creating 1 actors (CPUs: 1.0, GPUs: 1.0)
+2026-10-24 23:27:50.578 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:134 -   Creating RAFT actor pool for stage: KMeansStage
+2026-10-24 23:27:50.578 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_create_raft_actor_pool:188 -     Initializing RAFT actor pool with 1 actors
+2026-10-24 23:27:50.612 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_create_raft_actor_pool:211 -     Setting up RAFT communication...
+[33m(raylet)[0m [2026-10-24 23:27:51,038 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0599 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+2026-10-24 23:27:59.016 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_create_raft_actor_pool:221 -     RAFT setup complete
+2026-10-24 23:27:59.017 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:141 - Created actor pool for KMeansStage with 1 actors
+2026-10-24 23:27:59.019 | WARNING  | nemo_curator.backends.ray_actor_pool.executor:_process_stage_with_pool:294 - Stage KMeansStage is a RAFT stage but has a batch size of 1. Ignoring batch size.
+2026-10-24 23:27:59.020 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_process_stage_with_pool:304 - Distributed 17 tasks evenly across 1 actors for RAFT stage KMeansStage
+Processing KMeansStage:   0%|          | 0/1 [00:00<?, ?it/s][33m(raylet)[0m bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)
+[33m(raylet)[0m [2026-10-24 23:28:01,045 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0636 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:28:11,052 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.063 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[36m(KMeansReadFitWriteStage pid=721642)[0m 2026-10-24 23:28:14.488 | INFO     | nemo_curator.stages.deduplication.semantic.kmeans:_process_batch_single_pass:222 - KMeans fit+predict time: 13.77 seconds
+Processing KMeansStage: 100%|██████████| 1/1 [00:21<00:00, 21.46s/it]Processing KMeansStage: 100%|██████████| 1/1 [00:21<00:00, 21.46s/it]
+2026-10-24 23:28:20.481 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:151 -   Output tasks: 1
+2026-10-24 23:28:20.481 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:159 - 
+Pipeline completed. Final results: 1 tasks
+2026-10-24 23:28:20.481 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:164 - Shutting down Ray to clean up all resources...
+LAION 500 exact coverage
+LAION 500 coverage 0.0 QQ false deletions 4377
+2026-10-24 23:29:04.880 | WARNING  | nemo_curator.stages.deduplication.semantic.workflow:_validate_config:230 - distance_metric and which_to_keep are not used when ranking_strategy is provided
+LAION 1000 official kmeans
+2026-10-24 23:29:04.880 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_run_kmeans_stage:253 - Starting K-means clustering stage (RayActorPoolExecutor)...
+2026-10-24 23:29:04.880 | INFO     | nemo_curator.pipeline.pipeline:add_stage:86 - Added stage 'ProcessingStage' to pipeline 'semantic_dedup_kmeans'
+2026-10-24 23:29:04.880 | INFO     | nemo_curator.pipeline.pipeline:build:95 - Planning pipeline: semantic_dedup_kmeans
+2026-10-24 23:29:04.881 | INFO     | nemo_curator.pipeline.pipeline:_decompose_stages:156 - Decomposing composite stage: ProcessingStage
+2026-10-24 23:29:04.881 | INFO     | nemo_curator.pipeline.pipeline:_decompose_stages:170 - Expanded 'ProcessingStage' into 2 execution stages
+2026-10-24 23:29:04,883	INFO worker.py:1683 -- Using address 127.0.0.1:6380 set in the environment variable RAY_ADDRESS
+2026-10-24 23:29:04,884	INFO worker.py:1833 -- Connecting to existing Ray cluster at address: 10.254.30.57:6380...
+2026-10-24 23:29:04,946	INFO worker.py:2015 -- Connected to Ray cluster. View the dashboard at [1m[32mhttp://127.0.0.1:8266 [39m[22m
+2026-10-24 23:29:04.969 | INFO     | nemo_curator.backends.utils:execute_setup_on_node:222 - Executing setup on node 6351a742fcc71714bce7ecfcac654bb9c3c2ba17e3d7221ec17eb1af for 2 stages
+[33m(raylet)[0m bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)
+[33m(raylet)[0m [2026-10-24 23:29:11,099 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0611 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)
+2026-10-24 23:29:12.297 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:103 - Setup on node complete for all stages. Starting Ray Actor Pool pipeline with 2 stages
+2026-10-24 23:29:12.297 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:110 - 
+Processing stage 1/2: FilePartitioningStage(file_paths=['/home/lwx/.cache/semantic_dedup_incremental/20261024_cluster_coverage_v1/LAION/history', '/home/lwx/.cache/semantic_dedup_incremental/20261024_cluster_coverage_v1/LAION/query'], files_per_partition=1, blocksize=None, file_extensions=['.parquet'], storage_options={}, limit=None, name='file_partitioning')
+2026-10-24 23:29:12.297 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:111 -   Input tasks: 1
+2026-10-24 23:29:12.499 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:128 -  FilePartitioningStage(file_paths=['/home/lwx/.cache/semantic_dedup_incremental/20261024_cluster_coverage_v1/LAION/history', '/home/lwx/.cache/semantic_dedup_incremental/20261024_cluster_coverage_v1/LAION/query'], files_per_partition=1, blocksize=None, file_extensions=['.parquet'], storage_options={}, limit=None, name='file_partitioning') - Creating 1 actors (CPUs: 0.5, GPUs: 0.0)
+2026-10-24 23:29:12.531 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:141 - Created actor pool for file_partitioning with 1 actors
+[33m(raylet)[0m bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)
+2026-10-24 23:29:13.827 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_process_stage_with_pool:308 - Broke down 1 tasks into batches of 1 for a total of 1 batches for file_partitioning
+Processing file_partitioning:   0%|          | 0/1 [00:00<?, ?it/s]Processing file_partitioning: 100%|██████████| 1/1 [00:00<00:00, 265.85it/s]
+2026-10-24 23:29:13.834 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:151 -   Output tasks: 17
+2026-10-24 23:29:13.834 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:110 - 
+Processing stage 2/2: KMeansReadFitWriteStage
+2026-10-24 23:29:13.834 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:111 -   Input tasks: 17
+[36m(FilePartitioningStage pid=724935)[0m 2026-10-24 23:29:13.830 | INFO     | nemo_curator.stages.file_partitioning:process:120 - Found 17 files
+[36m(FilePartitioningStage pid=724935)[0m 2026-10-24 23:29:13.830 | INFO     | nemo_curator.stages.file_partitioning:process:189 - Created 17 file groups from 17 files
+2026-10-24 23:29:14.036 | INFO     | nemo_curator.backends.ray_actor_pool.utils:calculate_optimal_actors_for_stage:82 -     Resource calculation: CPU limit=8, GPU limit=1
+2026-10-24 23:29:14.036 | INFO     | nemo_curator.backends.ray_actor_pool.utils:calculate_optimal_actors_for_stage:83 -     Available: 8.0 CPUs, 1.0 GPUs
+2026-10-24 23:29:14.036 | INFO     | nemo_curator.backends.ray_actor_pool.utils:calculate_optimal_actors_for_stage:84 -     Stage requirements: 1.0 CPUs, 1.0 GPUs
+2026-10-24 23:29:14.036 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:128 -  KMeansReadFitWriteStage - Creating 1 actors (CPUs: 1.0, GPUs: 1.0)
+2026-10-24 23:29:14.036 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:134 -   Creating RAFT actor pool for stage: KMeansStage
+2026-10-24 23:29:14.036 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_create_raft_actor_pool:188 -     Initializing RAFT actor pool with 1 actors
+2026-10-24 23:29:14.069 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_create_raft_actor_pool:211 -     Setting up RAFT communication...
+[33m(raylet)[0m [2026-10-24 23:29:21,109 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0587 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)
+2026-10-24 23:29:22.054 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_create_raft_actor_pool:221 -     RAFT setup complete
+2026-10-24 23:29:22.054 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:141 - Created actor pool for KMeansStage with 1 actors
+2026-10-24 23:29:22.056 | WARNING  | nemo_curator.backends.ray_actor_pool.executor:_process_stage_with_pool:294 - Stage KMeansStage is a RAFT stage but has a batch size of 1. Ignoring batch size.
+2026-10-24 23:29:22.057 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_process_stage_with_pool:304 - Distributed 17 tasks evenly across 1 actors for RAFT stage KMeansStage
+Processing KMeansStage:   0%|          | 0/1 [00:00<?, ?it/s][33m(raylet)[0m [2026-10-24 23:29:31,118 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0548 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:29:41,128 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0527 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:29:51,135 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0521 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[36m(KMeansReadFitWriteStage pid=726108)[0m 2026-10-24 23:29:57.751 | INFO     | nemo_curator.stages.deduplication.semantic.kmeans:_process_batch_single_pass:222 - KMeans fit+predict time: 33.07 seconds
+[33m(raylet)[0m [2026-10-24 23:30:01,143 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0443 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[36m(KMeansReadFitWriteStage pid=726108)[0m 2026-10-24 23:30:05.287 | INFO     | nemo_curator.stages.deduplication.semantic.kmeans:_process_batch_single_pass:259 - Write time: 7.54 seconds
+Processing KMeansStage: 100%|██████████| 1/1 [00:43<00:00, 43.24s/it]Processing KMeansStage: 100%|██████████| 1/1 [00:43<00:00, 43.24s/it]
+2026-10-24 23:30:05.296 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:151 -   Output tasks: 1
+2026-10-24 23:30:05.296 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:159 - 
+Pipeline completed. Final results: 1 tasks
+2026-10-24 23:30:05.297 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:164 - Shutting down Ray to clean up all resources...
+LAION 1000 exact coverage
+LAION 1000 coverage 0.0 QQ false deletions 4384
+2026-10-24 23:30:23.930 | WARNING  | nemo_curator.stages.deduplication.semantic.workflow:_validate_config:230 - distance_metric and which_to_keep are not used when ranking_strategy is provided
+LAION 2000 official kmeans
+2026-10-24 23:30:23.931 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_run_kmeans_stage:253 - Starting K-means clustering stage (RayActorPoolExecutor)...
+2026-10-24 23:30:23.931 | INFO     | nemo_curator.pipeline.pipeline:add_stage:86 - Added stage 'ProcessingStage' to pipeline 'semantic_dedup_kmeans'
+2026-10-24 23:30:23.931 | INFO     | nemo_curator.pipeline.pipeline:build:95 - Planning pipeline: semantic_dedup_kmeans
+2026-10-24 23:30:23.932 | INFO     | nemo_curator.pipeline.pipeline:_decompose_stages:156 - Decomposing composite stage: ProcessingStage
+2026-10-24 23:30:23.932 | INFO     | nemo_curator.pipeline.pipeline:_decompose_stages:170 - Expanded 'ProcessingStage' into 2 execution stages
+2026-10-24 23:30:23,933	INFO worker.py:1683 -- Using address 127.0.0.1:6380 set in the environment variable RAY_ADDRESS
+2026-10-24 23:30:23,935	INFO worker.py:1833 -- Connecting to existing Ray cluster at address: 10.254.30.57:6380...
+2026-10-24 23:30:23,992	INFO worker.py:2015 -- Connected to Ray cluster. View the dashboard at [1m[32mhttp://127.0.0.1:8266 [39m[22m
+2026-10-24 23:30:24.008 | INFO     | nemo_curator.backends.utils:execute_setup_on_node:222 - Executing setup on node 6351a742fcc71714bce7ecfcac654bb9c3c2ba17e3d7221ec17eb1af for 2 stages
+[33m(raylet)[0m bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)
+2026-10-24 23:30:30.794 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:103 - Setup on node complete for all stages. Starting Ray Actor Pool pipeline with 2 stages
+2026-10-24 23:30:30.795 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:110 - 
+Processing stage 1/2: FilePartitioningStage(file_paths=['/home/lwx/.cache/semantic_dedup_incremental/20261024_cluster_coverage_v1/LAION/history', '/home/lwx/.cache/semantic_dedup_incremental/20261024_cluster_coverage_v1/LAION/query'], files_per_partition=1, blocksize=None, file_extensions=['.parquet'], storage_options={}, limit=None, name='file_partitioning')
+2026-10-24 23:30:30.795 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:111 -   Input tasks: 1
+2026-10-24 23:30:30.996 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:128 -  FilePartitioningStage(file_paths=['/home/lwx/.cache/semantic_dedup_incremental/20261024_cluster_coverage_v1/LAION/history', '/home/lwx/.cache/semantic_dedup_incremental/20261024_cluster_coverage_v1/LAION/query'], files_per_partition=1, blocksize=None, file_extensions=['.parquet'], storage_options={}, limit=None, name='file_partitioning') - Creating 1 actors (CPUs: 0.5, GPUs: 0.0)
+2026-10-24 23:30:31.027 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:141 - Created actor pool for file_partitioning with 1 actors
+[33m(raylet)[0m [2026-10-24 23:30:31,158 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0465 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)
+[33m(raylet)[0m bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)
+2026-10-24 23:30:32.280 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_process_stage_with_pool:308 - Broke down 1 tasks into batches of 1 for a total of 1 batches for file_partitioning
+Processing file_partitioning:   0%|          | 0/1 [00:00<?, ?it/s]Processing file_partitioning: 100%|██████████| 1/1 [00:00<00:00, 269.19it/s]
+2026-10-24 23:30:32.287 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:151 -   Output tasks: 17
+2026-10-24 23:30:32.287 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:110 - 
+Processing stage 2/2: KMeansReadFitWriteStage
+2026-10-24 23:30:32.288 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:111 -   Input tasks: 17
+[36m(FilePartitioningStage pid=844727)[0m 2026-10-24 23:30:32.283 | INFO     | nemo_curator.stages.file_partitioning:process:120 - Found 17 files
+[36m(FilePartitioningStage pid=844727)[0m 2026-10-24 23:30:32.283 | INFO     | nemo_curator.stages.file_partitioning:process:189 - Created 17 file groups from 17 files
+2026-10-24 23:30:32.489 | INFO     | nemo_curator.backends.ray_actor_pool.utils:calculate_optimal_actors_for_stage:82 -     Resource calculation: CPU limit=8, GPU limit=1
+2026-10-24 23:30:32.489 | INFO     | nemo_curator.backends.ray_actor_pool.utils:calculate_optimal_actors_for_stage:83 -     Available: 8.0 CPUs, 1.0 GPUs
+2026-10-24 23:30:32.489 | INFO     | nemo_curator.backends.ray_actor_pool.utils:calculate_optimal_actors_for_stage:84 -     Stage requirements: 1.0 CPUs, 1.0 GPUs
+2026-10-24 23:30:32.489 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:128 -  KMeansReadFitWriteStage - Creating 1 actors (CPUs: 1.0, GPUs: 1.0)
+2026-10-24 23:30:32.489 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:134 -   Creating RAFT actor pool for stage: KMeansStage
+2026-10-24 23:30:32.489 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_create_raft_actor_pool:188 -     Initializing RAFT actor pool with 1 actors
+2026-10-24 23:30:32.523 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_create_raft_actor_pool:211 -     Setting up RAFT communication...
+2026-10-24 23:30:40.419 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_create_raft_actor_pool:221 -     RAFT setup complete
+2026-10-24 23:30:40.419 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:141 - Created actor pool for KMeansStage with 1 actors
+2026-10-24 23:30:40.421 | WARNING  | nemo_curator.backends.ray_actor_pool.executor:_process_stage_with_pool:294 - Stage KMeansStage is a RAFT stage but has a batch size of 1. Ignoring batch size.
+2026-10-24 23:30:40.422 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_process_stage_with_pool:304 - Distributed 17 tasks evenly across 1 actors for RAFT stage KMeansStage
+Processing KMeansStage:   0%|          | 0/1 [00:00<?, ?it/s][33m(raylet)[0m [2026-10-24 23:30:41,164 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.046 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)
+[33m(raylet)[0m [2026-10-24 23:30:51,170 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0459 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:31:01,177 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0457 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:31:11,182 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0452 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:31:21,188 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0448 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:31:31,195 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0441 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[36m(KMeansReadFitWriteStage pid=844820)[0m 2026-10-24 23:31:31.284 | INFO     | nemo_curator.stages.deduplication.semantic.kmeans:_process_batch_single_pass:222 - KMeans fit+predict time: 49.51 seconds
+[33m(raylet)[0m [2026-10-24 23:31:41,201 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 94.1072 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+Processing KMeansStage: 100%|██████████| 1/1 [01:00<00:00, 60.97s/it]Processing KMeansStage: 100%|██████████| 1/1 [01:00<00:00, 60.97s/it]
+2026-10-24 23:31:41.399 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:151 -   Output tasks: 1
+2026-10-24 23:31:41.399 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:159 - 
+Pipeline completed. Final results: 1 tasks
+2026-10-24 23:31:41.400 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:164 - Shutting down Ray to clean up all resources...
+LAION 2000 exact coverage
+LAION 2000 coverage 0.0 QQ false deletions 4367
+2026-10-24 23:31:54.890 | WARNING  | nemo_curator.stages.deduplication.semantic.workflow:_validate_config:230 - distance_metric and which_to_keep are not used when ranking_strategy is provided
+LAION 4000 official kmeans
+2026-10-24 23:31:54.891 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_run_kmeans_stage:253 - Starting K-means clustering stage (RayActorPoolExecutor)...
+2026-10-24 23:31:54.891 | INFO     | nemo_curator.pipeline.pipeline:add_stage:86 - Added stage 'ProcessingStage' to pipeline 'semantic_dedup_kmeans'
+2026-10-24 23:31:54.891 | INFO     | nemo_curator.pipeline.pipeline:build:95 - Planning pipeline: semantic_dedup_kmeans
+2026-10-24 23:31:54.891 | INFO     | nemo_curator.pipeline.pipeline:_decompose_stages:156 - Decomposing composite stage: ProcessingStage
+2026-10-24 23:31:54.891 | INFO     | nemo_curator.pipeline.pipeline:_decompose_stages:170 - Expanded 'ProcessingStage' into 2 execution stages
+2026-10-24 23:31:54,893	INFO worker.py:1683 -- Using address 127.0.0.1:6380 set in the environment variable RAY_ADDRESS
+2026-10-24 23:31:54,894	INFO worker.py:1833 -- Connecting to existing Ray cluster at address: 10.254.30.57:6380...
+2026-10-24 23:31:54,952	INFO worker.py:2015 -- Connected to Ray cluster. View the dashboard at [1m[32mhttp://127.0.0.1:8266 [39m[22m
+2026-10-24 23:31:54.967 | INFO     | nemo_curator.backends.utils:execute_setup_on_node:222 - Executing setup on node 6351a742fcc71714bce7ecfcac654bb9c3c2ba17e3d7221ec17eb1af for 2 stages
+[33m(raylet)[0m bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)
+[33m(raylet)[0m [2026-10-24 23:32:01,215 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0393 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)
+2026-10-24 23:32:01.924 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:103 - Setup on node complete for all stages. Starting Ray Actor Pool pipeline with 2 stages
+2026-10-24 23:32:01.924 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:110 - 
+Processing stage 1/2: FilePartitioningStage(file_paths=['/home/lwx/.cache/semantic_dedup_incremental/20261024_cluster_coverage_v1/LAION/history', '/home/lwx/.cache/semantic_dedup_incremental/20261024_cluster_coverage_v1/LAION/query'], files_per_partition=1, blocksize=None, file_extensions=['.parquet'], storage_options={}, limit=None, name='file_partitioning')
+2026-10-24 23:32:01.925 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:111 -   Input tasks: 1
+2026-10-24 23:32:02.126 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:128 -  FilePartitioningStage(file_paths=['/home/lwx/.cache/semantic_dedup_incremental/20261024_cluster_coverage_v1/LAION/history', '/home/lwx/.cache/semantic_dedup_incremental/20261024_cluster_coverage_v1/LAION/query'], files_per_partition=1, blocksize=None, file_extensions=['.parquet'], storage_options={}, limit=None, name='file_partitioning') - Creating 1 actors (CPUs: 0.5, GPUs: 0.0)
+2026-10-24 23:32:02.157 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:141 - Created actor pool for file_partitioning with 1 actors
+[33m(raylet)[0m bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)
+2026-10-24 23:32:03.441 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_process_stage_with_pool:308 - Broke down 1 tasks into batches of 1 for a total of 1 batches for file_partitioning
+Processing file_partitioning:   0%|          | 0/1 [00:00<?, ?it/s]Processing file_partitioning: 100%|██████████| 1/1 [00:00<00:00, 240.14it/s]
+2026-10-24 23:32:03.448 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:151 -   Output tasks: 17
+2026-10-24 23:32:03.449 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:110 - 
+Processing stage 2/2: KMeansReadFitWriteStage
+2026-10-24 23:32:03.449 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:111 -   Input tasks: 17
+[36m(FilePartitioningStage pid=847379)[0m 2026-10-24 23:32:03.444 | INFO     | nemo_curator.stages.file_partitioning:process:120 - Found 17 files
+[36m(FilePartitioningStage pid=847379)[0m 2026-10-24 23:32:03.444 | INFO     | nemo_curator.stages.file_partitioning:process:189 - Created 17 file groups from 17 files
+2026-10-24 23:32:03.650 | INFO     | nemo_curator.backends.ray_actor_pool.utils:calculate_optimal_actors_for_stage:82 -     Resource calculation: CPU limit=8, GPU limit=1
+2026-10-24 23:32:03.650 | INFO     | nemo_curator.backends.ray_actor_pool.utils:calculate_optimal_actors_for_stage:83 -     Available: 8.0 CPUs, 1.0 GPUs
+2026-10-24 23:32:03.650 | INFO     | nemo_curator.backends.ray_actor_pool.utils:calculate_optimal_actors_for_stage:84 -     Stage requirements: 1.0 CPUs, 1.0 GPUs
+2026-10-24 23:32:03.650 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:128 -  KMeansReadFitWriteStage - Creating 1 actors (CPUs: 1.0, GPUs: 1.0)
+2026-10-24 23:32:03.651 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:134 -   Creating RAFT actor pool for stage: KMeansStage
+2026-10-24 23:32:03.651 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_create_raft_actor_pool:188 -     Initializing RAFT actor pool with 1 actors
+2026-10-24 23:32:03.684 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_create_raft_actor_pool:211 -     Setting up RAFT communication...
+[33m(raylet)[0m [2026-10-24 23:32:11,223 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0389 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)
+2026-10-24 23:32:11.630 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_create_raft_actor_pool:221 -     RAFT setup complete
+2026-10-24 23:32:11.631 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:141 - Created actor pool for KMeansStage with 1 actors
+2026-10-24 23:32:11.633 | WARNING  | nemo_curator.backends.ray_actor_pool.executor:_process_stage_with_pool:294 - Stage KMeansStage is a RAFT stage but has a batch size of 1. Ignoring batch size.
+2026-10-24 23:32:11.633 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_process_stage_with_pool:304 - Distributed 17 tasks evenly across 1 actors for RAFT stage KMeansStage
+Processing KMeansStage:   0%|          | 0/1 [00:00<?, ?it/s][33m(raylet)[0m [2026-10-24 23:32:21,229 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0378 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:32:31,235 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0378 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:32:41,241 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0377 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:32:51,247 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0375 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:33:01,253 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0375 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:33:11,259 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0374 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:33:21,267 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0374 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:33:31,273 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0373 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[36m(KMeansReadFitWriteStage pid=847510)[0m 2026-10-24 23:33:37.363 | INFO     | nemo_curator.stages.deduplication.semantic.kmeans:_process_batch_single_pass:222 - KMeans fit+predict time: 84.45 seconds
+[33m(raylet)[0m [2026-10-24 23:33:41,280 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0218 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:33:51,288 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 94.8163 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+Processing KMeansStage: 100%|██████████| 1/1 [01:41<00:00, 101.76s/it]Processing KMeansStage: 100%|██████████| 1/1 [01:41<00:00, 101.76s/it]
+2026-10-24 23:33:53.397 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:151 -   Output tasks: 1
+2026-10-24 23:33:53.398 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:159 - 
+Pipeline completed. Final results: 1 tasks
+2026-10-24 23:33:53.398 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:164 - Shutting down Ray to clean up all resources...
+LAION 4000 exact coverage
+LAION 4000 coverage 0.0 QQ false deletions 4355
+2026-10-24 23:34:07.839 | WARNING  | nemo_curator.stages.deduplication.semantic.workflow:_validate_config:230 - distance_metric and which_to_keep are not used when ranking_strategy is provided
+LAION 8000 official kmeans
+2026-10-24 23:34:07.840 | INFO     | nemo_curator.stages.deduplication.semantic.workflow:_run_kmeans_stage:253 - Starting K-means clustering stage (RayActorPoolExecutor)...
+2026-10-24 23:34:07.840 | INFO     | nemo_curator.pipeline.pipeline:add_stage:86 - Added stage 'ProcessingStage' to pipeline 'semantic_dedup_kmeans'
+2026-10-24 23:34:07.840 | INFO     | nemo_curator.pipeline.pipeline:build:95 - Planning pipeline: semantic_dedup_kmeans
+2026-10-24 23:34:07.840 | INFO     | nemo_curator.pipeline.pipeline:_decompose_stages:156 - Decomposing composite stage: ProcessingStage
+2026-10-24 23:34:07.840 | INFO     | nemo_curator.pipeline.pipeline:_decompose_stages:170 - Expanded 'ProcessingStage' into 2 execution stages
+2026-10-24 23:34:07,842	INFO worker.py:1683 -- Using address 127.0.0.1:6380 set in the environment variable RAY_ADDRESS
+2026-10-24 23:34:07,843	INFO worker.py:1833 -- Connecting to existing Ray cluster at address: 10.254.30.57:6380...
+2026-10-24 23:34:07,902	INFO worker.py:2015 -- Connected to Ray cluster. View the dashboard at [1m[32mhttp://127.0.0.1:8266 [39m[22m
+2026-10-24 23:34:07.919 | INFO     | nemo_curator.backends.utils:execute_setup_on_node:222 - Executing setup on node 6351a742fcc71714bce7ecfcac654bb9c3c2ba17e3d7221ec17eb1af for 2 stages
+[33m(raylet)[0m bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)
+[33m(raylet)[0m [2026-10-24 23:34:11,304 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0317 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+2026-10-24 23:34:14.595 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:103 - Setup on node complete for all stages. Starting Ray Actor Pool pipeline with 2 stages
+2026-10-24 23:34:14.597 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:110 - 
+Processing stage 1/2: FilePartitioningStage(file_paths=['/home/lwx/.cache/semantic_dedup_incremental/20261024_cluster_coverage_v1/LAION/history', '/home/lwx/.cache/semantic_dedup_incremental/20261024_cluster_coverage_v1/LAION/query'], files_per_partition=1, blocksize=None, file_extensions=['.parquet'], storage_options={}, limit=None, name='file_partitioning')
+2026-10-24 23:34:14.597 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:111 -   Input tasks: 1
+2026-10-24 23:34:14.798 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:128 -  FilePartitioningStage(file_paths=['/home/lwx/.cache/semantic_dedup_incremental/20261024_cluster_coverage_v1/LAION/history', '/home/lwx/.cache/semantic_dedup_incremental/20261024_cluster_coverage_v1/LAION/query'], files_per_partition=1, blocksize=None, file_extensions=['.parquet'], storage_options={}, limit=None, name='file_partitioning') - Creating 1 actors (CPUs: 0.5, GPUs: 0.0)
+2026-10-24 23:34:14.826 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:141 - Created actor pool for file_partitioning with 1 actors
+[33m(raylet)[0m bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)[32m [repeated 2x across cluster][0m
+2026-10-24 23:34:16.052 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_process_stage_with_pool:308 - Broke down 1 tasks into batches of 1 for a total of 1 batches for file_partitioning
+Processing file_partitioning:   0%|          | 0/1 [00:00<?, ?it/s]Processing file_partitioning: 100%|██████████| 1/1 [00:00<00:00, 261.80it/s]
+2026-10-24 23:34:16.059 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:151 -   Output tasks: 17
+2026-10-24 23:34:16.059 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:110 - 
+Processing stage 2/2: KMeansReadFitWriteStage
+2026-10-24 23:34:16.060 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:111 -   Input tasks: 17
+[36m(FilePartitioningStage pid=850486)[0m 2026-10-24 23:34:16.055 | INFO     | nemo_curator.stages.file_partitioning:process:120 - Found 17 files
+[36m(FilePartitioningStage pid=850486)[0m 2026-10-24 23:34:16.055 | INFO     | nemo_curator.stages.file_partitioning:process:189 - Created 17 file groups from 17 files
+2026-10-24 23:34:16.261 | INFO     | nemo_curator.backends.ray_actor_pool.utils:calculate_optimal_actors_for_stage:82 -     Resource calculation: CPU limit=8, GPU limit=1
+2026-10-24 23:34:16.261 | INFO     | nemo_curator.backends.ray_actor_pool.utils:calculate_optimal_actors_for_stage:83 -     Available: 8.0 CPUs, 1.0 GPUs
+2026-10-24 23:34:16.261 | INFO     | nemo_curator.backends.ray_actor_pool.utils:calculate_optimal_actors_for_stage:84 -     Stage requirements: 1.0 CPUs, 1.0 GPUs
+2026-10-24 23:34:16.261 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:128 -  KMeansReadFitWriteStage - Creating 1 actors (CPUs: 1.0, GPUs: 1.0)
+2026-10-24 23:34:16.262 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:134 -   Creating RAFT actor pool for stage: KMeansStage
+2026-10-24 23:34:16.262 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_create_raft_actor_pool:188 -     Initializing RAFT actor pool with 1 actors
+2026-10-24 23:34:16.296 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_create_raft_actor_pool:211 -     Setting up RAFT communication...
+[33m(raylet)[0m [2026-10-24 23:34:21,313 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.031 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m bash: /home/lwx/.conda/envs/TCR/lib/libtinfo.so.6: no version information available (required by bash)
+2026-10-24 23:34:23.986 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_create_raft_actor_pool:221 -     RAFT setup complete
+2026-10-24 23:34:23.987 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:141 - Created actor pool for KMeansStage with 1 actors
+2026-10-24 23:34:23.989 | WARNING  | nemo_curator.backends.ray_actor_pool.executor:_process_stage_with_pool:294 - Stage KMeansStage is a RAFT stage but has a batch size of 1. Ignoring batch size.
+2026-10-24 23:34:23.989 | INFO     | nemo_curator.backends.ray_actor_pool.executor:_process_stage_with_pool:304 - Distributed 17 tasks evenly across 1 actors for RAFT stage KMeansStage
+Processing KMeansStage:   0%|          | 0/1 [00:00<?, ?it/s][33m(raylet)[0m [2026-10-24 23:34:31,320 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.031 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:34:41,327 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0309 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:34:51,333 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0309 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:35:01,339 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0309 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:35:11,347 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0307 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:35:21,354 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0307 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:35:31,361 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0306 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:35:41,367 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0305 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:35:51,374 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0305 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:36:01,380 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0305 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:36:11,387 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0304 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:36:21,394 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0304 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:36:31,401 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0303 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:36:41,407 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0302 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:36:51,414 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0301 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:37:01,421 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 96.0301 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[36m(KMeansReadFitWriteStage pid=850631)[0m 2026-10-24 23:37:04.987 | INFO     | nemo_curator.stages.deduplication.semantic.kmeans:_process_batch_single_pass:222 - KMeans fit+predict time: 159.71 seconds
+[33m(raylet)[0m [2026-10-24 23:37:11,428 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 95.9991 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2026-10-24 23:37:21,435 E 720138 720165] (raylet) file_system_monitor.cc:116: /home/lwx/.cache/ir/e1ea2091/session_2026-10-24_23-27-28_349972_719276 is over 95% full, available space: 95.999 GB; capacity: 3754.47 GB. Object creation will fail if spilling is required.
+Processing KMeansStage: 100%|██████████| 1/1 [03:07<00:00, 187.05s/it]Processing KMeansStage: 100%|██████████| 1/1 [03:07<00:00, 187.05s/it]
+2026-10-24 23:37:31.046 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:151 -   Output tasks: 1
+2026-10-24 23:37:31.047 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:159 - 
+Pipeline completed. Final results: 1 tasks
+2026-10-24 23:37:31.047 | INFO     | nemo_curator.backends.ray_actor_pool.executor:execute:164 - Shutting down Ray to clean up all resources...
+LAION 8000 exact coverage
+LAION 8000 coverage 0.0 QQ false deletions 4292
+2026-10-24 23:37:52.982 | INFO     | nemo_curator.core.client:stop:205 - NeMo Curator has stopped the Ray cluster it started by killing the Ray GCS process. It is advised to wait for a few seconds before running any Ray commands to ensure Ray can cleanup other processes.If you are seeing any Ray commands like `ray status` failing, please ensure /home/lwx/.cache/ir/e1ea2091/ray_current_cluster has correct information.
