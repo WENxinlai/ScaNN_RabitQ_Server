@@ -48,3 +48,14 @@ QPS=实际Q条数/完整每批耗时；重复召回TP/(TP+FN)，精确率TP/(TP+
 启动时使用nohup+setsid及stdin=/dev/null、文件日志；STATUS.json记录PID、阶段及心跳。
 只接受新运行目录，失败记录保留。新QPS_RECALL.png/TIME_RECALL.png按三数据集展示，同一GPU结果。
 旧NeMo曲线不混入本轮原始Q图。大向量/索引只保留在忽略缓存，源码SHA及小型结果按项目Git流程同步。
+
+## SIFT 全部 10000 条 query 补测（2026-10-24）
+
+用户明确要求直接使用SIFT全部10000条query，不再为这一批预留校准集。
+补测使用原文件ID 0..9999各一次，固定tau=.95，无批内去重；包含此前校准的2000条，记录该重叠且不重新选择阈值。
+历史S仍为1M；完整S精确参考、FP64核验、top_c七档、target_k10、2预热+5次和主存到主存计时均沿用。
+SIFT大batch显式沿用已接纳的scan_v8_q64_prefetch、histogram及静态context，逐档与reference核对。
+使用原GPU0独立后台执行，仅补测这7个配置；原三数据集56个配置保留。
+新图合并原运行与补测，通过REPORT_SOURCES.json记录来源及哈希，所有63配置重新审计；SIFT100/1000的ID顺序仍沿用此前独立池。
+结果目录：`V100/semantic_dedup_incremental/20261024_sift_full10k_v1/`。
+入口：`bash baseline/incremental_dedup/run.sh 0 prepare -B -m baseline.incremental_dedup.sift_full_query --run V100/semantic_dedup_incremental/20261024_sift_full10k_v1 --original V100/semantic_dedup_incremental/20261024_cross_set_ours_v1`。

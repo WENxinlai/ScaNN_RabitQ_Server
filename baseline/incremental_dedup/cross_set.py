@@ -68,7 +68,15 @@ def prepare(run, dataset):
             pool=np.load(calcache/'test_pool_ids.npy'); calibration_ids=np.load(calcache/'calibration_ids.npy')
             assert sha_array(pool)==cal['test_pool_id_sha256']
             raw=read_vectors(ROOT/DATA[dataset][1])
-            query,ids=select_queries(raw,pool,calibration_ids,max(lock['batches'][dataset]))
+            all_sift = lock.get('query_selection_mode') == 'all_sift_queries'
+            if all_sift:
+                assert dataset == 'SIFT' and len(raw) == 10000
+                assert lock['batches'][dataset] == [10000]
+                pool = np.arange(len(raw), dtype=np.int64)
+                ids = pool.copy()
+                query = normalize(raw)
+            else:
+                query,ids=select_queries(raw,pool,calibration_ids,max(lock['batches'][dataset]))
             tau=lock['tau'][dataset]
             print(dataset, 'raw queries',len(query),'full-S reference',flush=True)
             gt=reference(base,query,[tau]); truth=gt['score']>=tau
@@ -84,9 +92,10 @@ def prepare(run, dataset):
                 w.writerows(zip(ids,gt['score_fp32'],gt['score'],gt['witness'],gt['fp64_checked'],truth))
             record.update(status='complete',base_path=str(base_path),base_sha256=cal['base_sha256'],
                 base_rows=len(base), source_dimension=query.shape[1],pool_count=len(pool),
-                calibration_count=len(calibration_ids),calibration_ids_disjoint=True,
+                calibration_count=len(calibration_ids),calibration_ids_disjoint=not all_sift,
+                calibration_overlap_count=int(np.intersect1d(ids,calibration_ids).size),
                 pool_id_sha256=sha_array(pool),query_sha256=sha_array(query),query_id_sha256=sha_array(ids),
-                selected=len(query), selection='Ascending original IDs, prefix of existing calibration-disjoint test pool; no within-Q filtering',
+                selected=len(query), selection=('All 10000 original SIFT query rows; includes prior 2000 calibration queries; tau fixed at .95 without recalibration' if all_sift else 'Ascending original IDs, prefix of existing calibration-disjoint test pool; no within-Q filtering'),
                 tau=tau,fp64_spot_check=dict(count=32,max_error=float(np.max(abs(fp64-gt['score'][spots]))),
                     witness_equal=int((witness==gt['witness'][spots]).sum()),decisions_equal=True),
                 preparation_and_reference_s=time.perf_counter()-started,
