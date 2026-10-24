@@ -2,6 +2,7 @@
 import argparse
 import csv
 import json
+import os
 from pathlib import Path
 import shutil
 import statistics
@@ -116,6 +117,7 @@ def main():
         r = dict(status='running', dataset=a.dataset, method=a.method, source_sha256=source_manifest(),
                  data_manifest_sha256=sha_file(a.run / a.dataset / 'data/DATA.json'), lock=lock, configs=[])
     client = None
+    r['pid'] = os.getpid()
     try:
         with Monitor(out / 'GPU.jsonl'):
             query = np.load(cache / 'query.npy'); ids = np.load(cache / 'query_ids.npy')
