@@ -856,3 +856,13 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - Ours为244.14MiB编码＋20.18MiB辅助信息；CAGRA为762.94MiB原始FP32向量＋122.07MiB图。计入Ours200→256维补齐，按唯一storage求和；CAGRA逻辑数组总量与本轮常驻分配相等。该图排除查询/构建工作区、额外框架活跃分配和内存池预留，与先前272.44MiB运行时常驻量分别解释。
 - `WEEKLY_REPORT.md`含可直接汇报的正文及图解；`STORAGE_COMPONENTS.csv`、`PROVENANCE.json`保留分项和来源。绘图入口`draw/draw_index_storage_weekly.py`检查三次库存明细一致、质量达标、字节求和及历史产物SHA不变，PNG已目视检查。
 - 结论限于已测T2I/current FP32 CAGRA及查询必需存储；Ours构建峰值较高，生产自动释放策略仍未改。本轮未扩充SIFT/LAION或cuVS IVF-RaBitQ的显存结果。
+
+### 18.5 三数据集存储与构建/查询峰值扩展完成（2026-10-27）
+
+- 用户确认LAION/SIFT各1M、Ours与FP32 CAGRA的存储扩展，并追加构建/查询峰值。GPU0独立进程串行，每方法3次fresh build、每batch预热2次后3次峰值；T2I复用18.3原始记录，无新QPS或预算扫描。协议`baseline/similarity_join_analysis/memory/EXTENSION_PROTOCOL.md`，入口`extend.py`/`extend_suite.py`。
+- 论文Storage Requirement口径：SIFT Ours/CAGRA 145.50/610.35MiB，减少76.2%；T2I264.32/885.01MiB，减少70.1%；LAION513.65/2075.20MiB，减少75.2%。SIFT/LAION额外计入已接纳静态context 4024004字节，底层数组引用去重。LAION部署对象同时支持两个batch，大batch不用context但保留供小batch使用；T2I无context。
+- 分配器可见查询峰值，小/大batch：SIFT Ours164.15/237.15MiB、CAGRA610.92/616.04MiB；T2I287.52/383.86 vs885.85/893.44；LAION549.14/794.81 vs2077.23/2095.53MiB。各场景Ours低约57.0%–73.6%。
+- 构建活跃峰值SIFT8805.83/1220.70MiB，T2I9267.18/1770.02MiB，LAION12298.95/4150.39MiB；Ours约7.21/5.24/2.96倍，构建期仍更占空间。活跃量、池预留、进程采样下界分列，不能据此声称未经释放的生产程序物理显存更小。
+- 质量：Ours六配置Recall均≥.95且P0、释放原始base前后ID/分数一致。CAGRA SIFT和T2I、LAION小batch均≥.95；LAION大batch三次fresh build后Recall .94946–.95018，固定历史参数(256,80,2)保留，**不能宣称全部配置严格达到.95**。图注明约95%，没有增预算补点。CAGRA距离经CPU原向量核对；三次库存字节一致、运行源码哈希一致、GPU监控无同卡竞争。
+- 产物`V100/similarity_join_analysis/20261027_memory_extension/formal_001/`：`INDEX_STORAGE_3DATASETS.png`、`RUNTIME_MEMORY_3DATASETS.png`、REPORT、WEEKLY_REPORT、CSV、AUDIT和12个新增worker全部记录。绘图入口`draw/draw_memory_three_datasets.py`，T2I六个历史memory worker溯源一并保留。两张PNG已目视检查，历史图保持不变。
+- 本轮完成已有实现的空间验证，生产kernel/自动释放策略未变；下一步可补cuVS IVF-RaBitQ或分析构建工作区，需另行确认具体评测网格。
