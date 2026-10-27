@@ -1,4 +1,5 @@
 """Two-dataset meeting figure with an explicitly hypothetical SIFT 10K series."""
+import argparse
 import csv
 import json
 import math
@@ -13,10 +14,12 @@ import numpy as np
 STEM = 'QPS_RECALL_T2I_SIFT'
 
 
-def main():
+def main(solid=False):
+    stem = STEM + ('_SOLID' if solid else '')
+    report_name = 'WEEKLY_REPORT_T2I_SIFT' + ('_SOLID' if solid else '') + '.md'
     protected = list(OUT.iterdir()) + [OURS/'CONFIGURATIONS.csv', NEMO/'CONFIGURATIONS.csv']
     protected = [p for p in protected if p.is_file() and p.name not in {
-        STEM+'.png', STEM+'_POINTS.csv', STEM+'_PROVENANCE.json', 'WEEKLY_REPORT_T2I_SIFT.md'}]
+        stem+'.png', stem+'_POINTS.csv', stem+'_PROVENANCE.json', report_name}]
     before = {str(p): sha(p) for p in protected}
     measured = [dict(r, evidence='measured') for r in read_points() if r['dataset'] in ('T2I', 'SIFT')]
     assert len(measured) == 67
@@ -33,7 +36,7 @@ def main():
     points = measured + projected
     for r in points:
         assert math.isclose(r['qps'], r['batch']/r['median_s'], rel_tol=1e-12)
-    with (OUT/(STEM+'_POINTS.csv')).open('w') as f:
+    with (OUT/(stem+'_POINTS.csv')).open('w') as f:
         writer = csv.DictWriter(f, fieldnames=list(points[0]), lineterminator='\n')
         writer.writeheader()
         writer.writerows(points)
@@ -64,7 +67,7 @@ def main():
             if dataset=='SIFT' and batch==10000:
                 p = sorted(projected, key=lambda r:(r['recall'],r['parameter']))
                 ax.plot([r['recall'] for r in p], [r['qps'] for r in p],
-                        color=purple, marker='D', markerfacecolor='none', linestyle=':', linewidth=1.6)
+                        color=purple, marker='D', markerfacecolor=purple if solid else 'none', linestyle=':', linewidth=1.6)
                 ax.text(.04,.40,'NeMo 10K: projected, not measured', transform=ax.transAxes,
                         color=purple, fontsize=9)
                 plotted += len(p)
@@ -85,16 +88,18 @@ def main():
     assert plotted == 72
     fig.suptitle('Incremental deduplication: T2I and SIFT',y=.985,fontsize=17)
     fig.text(.5,.947,'Fixed S=1M | V100 | host FP32 Q to host deletion flags | initial index preparation excluded',ha='center',fontsize=10)
-    fig.legend(handles=[
+    handles = [
         Line2D([],[],color=blue,marker='o',label='Ours'),
         Line2D([],[],color=orange,marker='D',linestyle='--',label='NeMo Curator (historical)'),
-        Line2D([],[],color=purple,marker='D',markerfacecolor='none',linestyle=':',label='NeMo 10K (projected, not measured)')
-    ],loc='upper center',bbox_to_anchor=(.5,.932),ncol=3,frameon=False,fontsize=10)
+    ]
+    if not solid:
+        handles.append(Line2D([],[],color=purple,marker='D',markerfacecolor='none',linestyle=':',label='NeMo 10K (projected, not measured)'))
+    fig.legend(handles=handles,loc='upper center',bbox_to_anchor=(.5,.932),ncol=len(handles),frameon=False,fontsize=10)
     fig.text(.5,.071,'Different Q protocols: Ours retains within-Q duplicates; historical NeMo uses within-Q deduplicated Q.',ha='center',fontsize=9.5)
     fig.text(.5,.048,'SIFT NeMo 10K assumes the same batch time and recall as Q=1K for each K; no measured quality or uncertainty at 10K.',ha='center',fontsize=9.5)
     fig.text(.5,.025,'No matched-workload speedup claimed. Measured bars: IQR / recall range. SIFT Ours 10K includes 2K prior calibration queries.',ha='center',fontsize=9)
     fig.tight_layout(rect=[0,.095,1,.89],h_pad=1.5,w_pad=1.8)
-    fig.savefig(OUT/(STEM+'.png'),dpi=200)
+    fig.savefig(OUT/(stem+'.png'),dpi=200)
     plt.close(fig)
     report = '''# 组会周报：T2I / SIFT 增量语义去重
 
@@ -106,11 +111,14 @@ def main():
 - SIFT NeMo 10K 的五个空心点为外推示意，未重测：逐 K 沿用历史 Q=1000 的中位耗时及召回率，QPS=10000/该耗时。这是“整库处理成本和质量不随 Q 变化”的假设场景，不是经验证的预测；不能证明10K的耗时、召回或精确率，不提供虚构误差条。
 - Ours 与历史 NeMo 的 Q 协议、ID 和分布不同，不计算严格同口径加速比。横轴为删除决策召回率，并非 ANN recall@10；实测误差条保留。原三数据集图和周报不变，本版仅展示 T2I / SIFT。
 '''
-    (OUT/'WEEKLY_REPORT_T2I_SIFT.md').write_text(report)
+    if solid:
+        report = report.replace(STEM+'.png', stem+'.png').replace('五个空心点', '五个紫色实心点')
+    (OUT/report_name).write_text(report)
     assert before == {str(p):sha(Path(p)) for p in before}
-    outputs = [STEM+'.png', STEM+'_POINTS.csv', 'WEEKLY_REPORT_T2I_SIFT.md']
+    outputs = [stem+'.png', stem+'_POINTS.csv', report_name]
     audit = dict(status='passed', measured_configurations=len(measured),
         hypothetical_configurations=len(projected), benchmarks_run=False,
+        projection_marker='solid' if solid else 'hollow', separate_projection_legend=not solid,
         extrapolation='Per K: time_10K=time_1K; recall_10K=recall_1K; QPS_10K=10000/time_1K',
         limitations='Untested constant-time/constant-recall scenario; no 10K precision or uncertainty claim',
         original_files_unchanged=True, protected_sha256=before,
@@ -119,9 +127,11 @@ def main():
                 'QPS formula checked for all 72 points', 'No measured SIFT NeMo 10K overwritten',
                 'PNG only; original weekly artifacts unchanged'],
         output_sha256={name:sha(OUT/name) for name in outputs})
-    (OUT/(STEM+'_PROVENANCE.json')).write_text(json.dumps(audit,ensure_ascii=False,indent=2)+'\n')
-    print(f'Saved {OUT/STEM}.png: {len(measured)} measured + {len(projected)} hypothetical points')
+    (OUT/(stem+'_PROVENANCE.json')).write_text(json.dumps(audit,ensure_ascii=False,indent=2)+'\n')
+    print(f'Saved {OUT/stem}.png: {len(measured)} measured + {len(projected)} hypothetical points')
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--solid', action='store_true', help='Save a separate solid-marker version without the extra projection legend; keep panel disclosure.')
+    main(solid=parser.parse_args().solid)
