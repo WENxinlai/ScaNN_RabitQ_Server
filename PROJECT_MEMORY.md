@@ -787,6 +787,14 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - GPU0独立后台完成聚类/覆盖计算约232秒。独立CPU单步Lloyd/球面校验、3个新分区各10128条FP64中心分配（全Q+128S）、全部有效S witness、每分区32条簇内穷举抽查通过；40000条保存记录、轨迹、来源哈希和同卡进程审计通过。百万标签/中心留在忽略缓存。
 - 结果`V100/semantic_dedup_incremental/20261027_spherical_control_v1/`，含REPORT、SUMMARY、CLUSTERING_CONTROL.png、逐Q/逐簇证据与审计；协议`baseline/incremental_dedup/SPHERICAL_CONTROL_PROTOCOL.md`。绘图因NeMo环境缺少matplotlib首次失败，计算结果完整保留；用现有TCR完成CPU绘图并加入回退，未重测或安装依赖。测量源码快照、失败记录和报告恢复记录均保留。
 
+### 17.11 组会周报与新旧协议曲线合图（2026-10-27）
+
+- 用户要求将最新Ours（三数据集九面板、含SIFT全部10K）与最初正式NeMo结果合为一图，并简要总结增量场景下重复全量处理、单簇漏检和LAION跨模态分簇问题。仅复用实测CSV，不启动新评测。
+- 新图`V100/semantic_dedup_incremental/20261027_weekly_v1/QPS_RECALL.png`包含最新Ours63配置及历史NeMo35配置，纵轴log10并显示10的幂，保留IQR/召回范围与精确率N/A标记。NeMo LAION/SIFT 10K缺测明确标注；旧图与原始结果的哈希不变。
+- 图例/脚注明确Ours为原始Q、NeMo为批内去重后的Q，两轮ID及分布不同，属于探索性合图，不计算同口径加速倍数。横轴保持去重删除决策召回率，不用ANN recall@10。初始准备费用与每批计时分离。
+- `WEEKLY_REPORT.md`给出简洁分点汇报及Ours Q10K/召回≥95%的最快实测表：LAION97.06%/32.12万QPS，T2I97.72%/115.30万，SIFT96.57%/247.09万；删除精确率均1。结论限定于已测官方流程和工作负载，保留球面聚类仅2/5549覆盖的证据。
+- 绘图入口`draw/draw_incremental_weekly.py`；98配置、QPS公式、IQR/召回范围、来源和输出哈希检查通过，PNG已目视检查。来源与检查在PROVENANCE，完整合图数据在PLOT_POINTS。
+
 ## 18. Similarity join优势验证（2026-10-23）
 
 - 用户同意将最新版计划落盘并开始执行；定位为PyTorch＋自定义CUDA的GPU IVF-RaBitQ，解释性能来源、显存/完整任务成本及适用边界。计划`baseline/SIMILARITY_JOIN_ADVANTAGE_PLAN.md`完整列出P1/P2/可选任务，已有完整曲线复用，不重复扫描。
