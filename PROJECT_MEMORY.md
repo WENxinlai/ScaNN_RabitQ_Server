@@ -795,6 +795,13 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - `WEEKLY_REPORT.md`给出简洁分点汇报及Ours Q10K/召回≥95%的最快实测表：LAION97.06%/32.12万QPS，T2I97.72%/115.30万，SIFT96.57%/247.09万；删除精确率均1。结论限定于已测官方流程和工作负载，保留球面聚类仅2/5549覆盖的证据。
 - 绘图入口`draw/draw_incremental_weekly.py`；98配置、QPS公式、IQR/召回范围、来源和输出哈希检查通过，PNG已目视检查。来源与检查在PROVENANCE，完整合图数据在PLOT_POINTS。
 
+### 17.12 T2I / SIFT 组会展示及 SIFT NeMo 10K 假设外推（2026-10-27）
+
+- 用户决定本次仅呈现 T2I / SIFT，SIFT NeMo 不重测，并要求补齐10K示意点。新增 `20261027_weekly_v1/QPS_RECALL_T2I_SIFT.png` 与 `WEEKLY_REPORT_T2I_SIFT.md`，原三数据集图、周报和来源数据保留不动；本轮没有新性能评测。
+- 新图六面板保留67个实测配置，另有5个 SIFT NeMo 10K **假设外推**点：每个K沿用历史Q1000的中位耗时与召回，QPS=10000/该耗时。恒定耗时/召回只是示意假设，未经10K验证，不能作为实测结论或性能预测依据；未补造精确率、IQR、召回范围。
+- 图中紫色空心点、独立图例及脚注明确 projected / not measured；CSV evidence 字段和独立 PROVENANCE 区分两种证据。保留新旧Q协议差异说明，不计算同口径加速比。横轴仍为去重删除决策召回率，不是ANN recall@10。
+- 入口 `draw/draw_incremental_weekly_t2i_sift.py`；67实测＋5外推计数、QPS公式、来源实测门槛、原周报目录及数据SHA检查通过。仅PNG，无PDF，无原始数据或索引缓存提交。
+
 ## 18. Similarity join优势验证（2026-10-23）
 
 - 用户同意将最新版计划落盘并开始执行；定位为PyTorch＋自定义CUDA的GPU IVF-RaBitQ，解释性能来源、显存/完整任务成本及适用边界。计划`baseline/SIMILARITY_JOIN_ADVANTAGE_PLAN.md`完整列出P1/P2/可选任务，已有完整曲线复用，不重复扫描。
