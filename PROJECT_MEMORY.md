@@ -778,6 +778,15 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 结论仅适用于这15个单次官方S∪Q分区；不是NeMo所有配置的理论上限，不能当作S-only静态适配版结果。仅去掉Q-Q能纠正该类误删，簇外漏检仍需调整候选生成；建议先验证S-only分区与必要的多簇搜索覆盖率，再投入正式速度比较，尚未执行这些新变体。
 - 结果`V100/semantic_dedup_incremental/20261024_cluster_coverage_v1/`含REPORT、SUMMARY、CLUSTER_COVERAGE.png、逐Q证据、每簇统计、环境/源码/分区哈希和审计。协议`baseline/incremental_dedup/CLUSTER_COVERAGE_PROTOCOL.md`；入口`cluster_coverage.py`及自动进度/审计绘图`cluster_coverage_report.py`。大向量/百万分区标签留在忽略缓存，提取标签后仅清理本次官方分区副本，历史数据未改。
 
+### 17.10 LAION 球面 K-means 聚类方式对照完成（2026-10-27）
+
+- 用户明确批准仅改变聚类方式的对照。固定原始 Q 协议 LAION 图片 S=1M、文本 Q=10K、K=1000、tau=.35、seed100，仍对 S∪Q 联合聚类，Q 内重复保留。完整 S 正例5549；输入、ID、标签均与此前诊断一致。
+- 现有 NeMo 1.3.0 stage.setup 创建同一 cuML 后端；共同 k-means|| 初始化后单位化，成对 L2/球面从相同中心出发，每次调用一次 Lloyd 更新，仅球面每轮重新单位化中心。统一位移平方和≤1e-4、最多300轮；L2第249轮、球面第256轮达到停止条件。共同初始中心不同于旧官方运行，旧官方分区仅作历史参照；另增加同初始化的一次原生 L2 fit 锚点。未修改第三方安装或生产查询代码。
+- **改善很小**：成对 L2 1/10000条Q进入含S簇，0/5549正例覆盖；球面9/10000进入含S簇，2/5549覆盖（0.03604%），净增加2条。球面仍有9991条Q进入完全无S簇，其中5545条为正例；其余2条正例虽有同簇S，达标对象仍在簇外。原生L2锚点也是1条Q有S、0覆盖；历史官方L2为0条Q有S、0覆盖。
+- 此结果表明本次 LAION 工作点仅改余弦球面聚类不足以解决漏检；大量文本Q与图片S仍分开。单簇穷举覆盖诊断不代表完整官方端到端质量/吞吐，也不外推全部种子、簇数或其他数据集。S-only分区及多簇查询仍未在本任务执行。
+- GPU0独立后台完成聚类/覆盖计算约232秒。独立CPU单步Lloyd/球面校验、3个新分区各10128条FP64中心分配（全Q+128S）、全部有效S witness、每分区32条簇内穷举抽查通过；40000条保存记录、轨迹、来源哈希和同卡进程审计通过。百万标签/中心留在忽略缓存。
+- 结果`V100/semantic_dedup_incremental/20261027_spherical_control_v1/`，含REPORT、SUMMARY、CLUSTERING_CONTROL.png、逐Q/逐簇证据与审计；协议`baseline/incremental_dedup/SPHERICAL_CONTROL_PROTOCOL.md`。绘图因NeMo环境缺少matplotlib首次失败，计算结果完整保留；用现有TCR完成CPU绘图并加入回退，未重测或安装依赖。测量源码快照、失败记录和报告恢复记录均保留。
+
 ## 18. Similarity join优势验证（2026-10-23）
 
 - 用户同意将最新版计划落盘并开始执行；定位为PyTorch＋自定义CUDA的GPU IVF-RaBitQ，解释性能来源、显存/完整任务成本及适用边界。计划`baseline/SIMILARITY_JOIN_ADVANTAGE_PLAN.md`完整列出P1/P2/可选任务，已有完整曲线复用，不重复扫描。
