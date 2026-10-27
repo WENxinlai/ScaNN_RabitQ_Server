@@ -14,9 +14,11 @@ import numpy as np
 STEM = 'QPS_RECALL_T2I_SIFT'
 
 
-def main(solid=False):
-    stem = STEM + ('_SOLID' if solid else '')
-    report_name = 'WEEKLY_REPORT_T2I_SIFT' + ('_SOLID' if solid else '') + '.md'
+def main(solid=False, title_note=False):
+    solid = solid or title_note
+    suffix = '_TITLE' if title_note else ('_SOLID' if solid else '')
+    stem = STEM + suffix
+    report_name = 'WEEKLY_REPORT_T2I_SIFT' + suffix + '.md'
     protected = list(OUT.iterdir()) + [OURS/'CONFIGURATIONS.csv', NEMO/'CONFIGURATIONS.csv']
     protected = [p for p in protected if p.is_file() and p.name not in {
         stem+'.png', stem+'_POINTS.csv', stem+'_PROVENANCE.json', report_name}]
@@ -44,6 +46,7 @@ def main(solid=False):
     plt.rcParams.update({'font.size':11, 'axes.titlesize':12})
     fig, axes = plt.subplots(2, 3, figsize=(15, 8.5))
     blue, orange, purple = '#0072B2', '#D55E00', '#8E44AD'
+    projection_color = orange if title_note else purple
     plotted = 0
     for i, dataset in enumerate(('T2I', 'SIFT')):
         for j, batch in enumerate((100, 1000, 10000)):
@@ -67,9 +70,10 @@ def main(solid=False):
             if dataset=='SIFT' and batch==10000:
                 p = sorted(projected, key=lambda r:(r['recall'],r['parameter']))
                 ax.plot([r['recall'] for r in p], [r['qps'] for r in p],
-                        color=purple, marker='D', markerfacecolor=purple if solid else 'none', linestyle=':', linewidth=1.6)
-                ax.text(.04,.40,'NeMo 10K: projected, not measured', transform=ax.transAxes,
-                        color=purple, fontsize=9)
+                        color=projection_color, marker='D', markerfacecolor=projection_color if solid else 'none', linestyle=':', linewidth=1.6)
+                if not title_note:
+                    ax.text(.04,.40,'NeMo 10K: projected, not measured', transform=ax.transAxes,
+                            color=purple, fontsize=9)
                 plotted += len(p)
             column = [r for r in points if r['batch']==batch]
             bottom = min(batch/(r['q3_s'] or r['median_s']) for r in column)
@@ -86,7 +90,10 @@ def main(solid=False):
             ax.yaxis.set_minor_formatter(NullFormatter())
             ax.grid(which='major',alpha=.16)
     assert plotted == 72
-    fig.suptitle('Incremental deduplication: T2I and SIFT',y=.985,fontsize=17)
+    title = 'Incremental deduplication: T2I and SIFT'
+    if title_note:
+        title += ' (SIFT NeMo 10K projected, not measured)'
+    fig.suptitle(title,y=.985,fontsize=15 if title_note else 17)
     fig.text(.5,.947,'Fixed S=1M | V100 | host FP32 Q to host deletion flags | initial index preparation excluded',ha='center',fontsize=10)
     handles = [
         Line2D([],[],color=blue,marker='o',label='Ours'),
@@ -96,7 +103,8 @@ def main(solid=False):
         handles.append(Line2D([],[],color=purple,marker='D',markerfacecolor='none',linestyle=':',label='NeMo 10K (projected, not measured)'))
     fig.legend(handles=handles,loc='upper center',bbox_to_anchor=(.5,.932),ncol=len(handles),frameon=False,fontsize=10)
     fig.text(.5,.071,'Different Q protocols: Ours retains within-Q duplicates; historical NeMo uses within-Q deduplicated Q.',ha='center',fontsize=9.5)
-    fig.text(.5,.048,'SIFT NeMo 10K assumes the same batch time and recall as Q=1K for each K; no measured quality or uncertainty at 10K.',ha='center',fontsize=9.5)
+    if not title_note:
+        fig.text(.5,.048,'SIFT NeMo 10K assumes the same batch time and recall as Q=1K for each K; no measured quality or uncertainty at 10K.',ha='center',fontsize=9.5)
     fig.text(.5,.025,'No matched-workload speedup claimed. Measured bars: IQR / recall range. SIFT Ours 10K includes 2K prior calibration queries.',ha='center',fontsize=9)
     fig.tight_layout(rect=[0,.095,1,.89],h_pad=1.5,w_pad=1.8)
     fig.savefig(OUT/(stem+'.png'),dpi=200)
@@ -112,13 +120,14 @@ def main(solid=False):
 - Ours 与历史 NeMo 的 Q 协议、ID 和分布不同，不计算严格同口径加速比。横轴为删除决策召回率，并非 ANN recall@10；实测误差条保留。原三数据集图和周报不变，本版仅展示 T2I / SIFT。
 '''
     if solid:
-        report = report.replace(STEM+'.png', stem+'.png').replace('五个空心点', '五个紫色实心点')
+        report = report.replace(STEM+'.png', stem+'.png').replace('五个空心点', '五个橙色实心点' if title_note else '五个紫色实心点')
     (OUT/report_name).write_text(report)
     assert before == {str(p):sha(Path(p)) for p in before}
     outputs = [stem+'.png', stem+'_POINTS.csv', report_name]
     audit = dict(status='passed', measured_configurations=len(measured),
         hypothetical_configurations=len(projected), benchmarks_run=False,
         projection_marker='solid' if solid else 'hollow', separate_projection_legend=not solid,
+        projection_color=projection_color, projection_disclosure='title' if title_note else 'panel and footnote',
         extrapolation='Per K: time_10K=time_1K; recall_10K=recall_1K; QPS_10K=10000/time_1K',
         limitations='Untested constant-time/constant-recall scenario; no 10K precision or uncertainty claim',
         original_files_unchanged=True, protected_sha256=before,
@@ -134,4 +143,6 @@ def main(solid=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--solid', action='store_true', help='Save a separate solid-marker version without the extra projection legend; keep panel disclosure.')
-    main(solid=parser.parse_args().solid)
+    parser.add_argument('--title-note', action='store_true', help='Save orange solid projections with disclosure in the title only.')
+    args = parser.parse_args()
+    main(solid=args.solid, title_note=args.title_note)
