@@ -848,3 +848,11 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 已知1MiB分配、释放、峰值及torch storage去重检查通过；GPU监控未见同卡其他进程，P0指纹一致。PyTorch/RMM各统计经过其资源的分配，CUDA context/库及绕过资源的分配可能不覆盖；进程采样峰值只作下界，不能叫完整物理显存精确峰值。
 - 正式结果`V100/similarity_join_analysis/20261023_memory_v1/formal_002/`：REPORT、PNG、CSV、AUDIT和八个worker原始结果。Ours复用formal_001成功worker；首次CAGRA在测量前因监控辅助函数间接导入torch失败，改独立监控检查后完成；旧runner源码快照、SHA、选择映射保留。
 - cuVS IVF-RaBitQ审计：本地有C++可执行文件/源API，无Python对应接口；旧SIFT原始L2和T2I低召回结果不能直接用于同cosine门槛比较。源码大量cudaMallocAsync绕过RMM，须额外审计异步CUDA池计数。当前完成可行性/计数覆盖审计，尚未实现/跑完该baseline的新正式显存worker；SIFT/LAION扩展也未启动。
+
+### 18.4 论文口径索引存储图与周报（2026-10-27）
+
+- 用户要求按cuVS IVF-RaBitQ的Storage Requirement口径复用既有数据绘图，并生成组会周报；本次无新GPU评测。
+- 新图`V100/similarity_join_analysis/20261027_storage_weekly/INDEX_STORAGE_COMPARISON.png`：T2I1M，两方法已测Recall均≥.95，Ours索引数据264.32MiB、CAGRA885.01MiB，比例29.9%、减少70.1%。堆叠区分原始向量、量化编码、辅助数据和图结构。
+- Ours为244.14MiB编码＋20.18MiB辅助信息；CAGRA为762.94MiB原始FP32向量＋122.07MiB图。计入Ours200→256维补齐，按唯一storage求和；CAGRA逻辑数组总量与本轮常驻分配相等。该图排除查询/构建工作区、额外框架活跃分配和内存池预留，与先前272.44MiB运行时常驻量分别解释。
+- `WEEKLY_REPORT.md`含可直接汇报的正文及图解；`STORAGE_COMPONENTS.csv`、`PROVENANCE.json`保留分项和来源。绘图入口`draw/draw_index_storage_weekly.py`检查三次库存明细一致、质量达标、字节求和及历史产物SHA不变，PNG已目视检查。
+- 结论限于已测T2I/current FP32 CAGRA及查询必需存储；Ours构建峰值较高，生产自动释放策略仍未改。本轮未扩充SIFT/LAION或cuVS IVF-RaBitQ的显存结果。

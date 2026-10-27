@@ -1,0 +1,96 @@
+{
+  "status": "passed",
+  "new_gpu_measurements": false,
+  "scope": "search-required stored index arrays",
+  "dataset": "T2I 1M",
+  "unit": "MiB = 2^20 bytes",
+  "components": [
+    {
+      "method": "Ours",
+      "raw_vectors": 0,
+      "quantized_codes": 256000000,
+      "auxiliary": 21155072,
+      "graph": 0,
+      "total_bytes": 277155072
+    },
+    {
+      "method": "CAGRA",
+      "raw_vectors": 800000000,
+      "quantized_codes": 0,
+      "auxiliary": 0,
+      "graph": 128000000,
+      "total_bytes": 928000000
+    }
+  ],
+  "ours_fraction_of_cagra": 0.29865848275862067,
+  "recall_ranges": {
+    "ours": {
+      "1000": [
+        0.9539000000000001,
+        0.9539000000000001
+      ],
+      "10000": [
+        0.9503,
+        0.9503
+      ]
+    },
+    "cagra": {
+      "1000": [
+        0.95,
+        0.9512
+      ],
+      "10000": [
+        0.95847,
+        0.9588200000000001
+      ]
+    }
+  },
+  "checks": [
+    "three inventory repeats identical",
+    "unique Ours storage summed once",
+    "CAGRA logical arrays match measured live bytes",
+    "all archived recall checks meet .95",
+    "all original artifacts unchanged"
+  ],
+  "source_sha256": {
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/SUMMARY_BEFORE_LF_FIX.txt": "95386e2b33969d694d1332f7dc2726719d00fba9e0c6d8b02c757ba4c87da5d0",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/ours_memory_0.gpu.jsonl": "8e7aadc1166c459eeadf51db8493623b9d3d82ae940650637a5f507b5a999baa",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/cagra_memory_0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/ours_memory_0.json": "5defe62827b096a4d775142cea2a83574c34f8e7bb88fa80cb0e40b8b0cb5779",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/AUDIT.json": "45241e510f7bca8e6a00650e2d6d429d4a88baac87a19694195a367df9aab659",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/STATUS.json": "69e3424151f6e4e6bf6054d6ec539a3d1baebfff1fc0106680f1eb06652aa87f",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/cagra_timing_0.gpu.jsonl": "e6c9d029482eabe5c9f3e41d11abae81f07ff4138ed1d347fe96413fa47a5bd7",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/ours_memory_1.json": "be2d4518fe8c00c2ddd7aec2e7c8ef7d29d46f8300ce2613604422b831e5eb59",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/ours_memory_1.gpu.jsonl": "c04c89eadd1beae226cd7ffded090085d42d57fbae2aa96068a8ad33fabd48a2",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/ours_memory_1.log": "31f4c0649a64d15b88ff5d313bb3bfe689f0493a1f11f933e22c9855da92f488",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/cagra_memory_0.gpu.jsonl": "11a225ea0abc48facddcc59ee93a24fff65f39e69126167f5d814d6523cba68d",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/ours_timing_0.log": "1f729424fe641479811737c37e75bf26ed6aea7a9dfe41dbde9eff44127bc3e3",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/cagra_memory_2.gpu.jsonl": "30699a49f2e9ef41189f437e5c6ec1e2de726ad9b614103147d0bf1076994eda",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/RUNNER_OURS_ORIGINAL.txt": "4a0a1a60f3c9794c71fd23b91a5ed886de3d02eb2043330469575b60e3fc664a",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/SELECTION.json": "b05bb10590f6d3f8e77e457cb70ebdc38705f077c4ca3270e98530ccd396d8c2",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/REPORT.md": "00e522d40ec62e122da95ddeeda0c041490d78020cb829c76b739875dbcef662",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/cagra_memory_2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/cagra_memory_1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/cagra_memory_2.json": "3a73208e6e8273d116e1bdfc1bfc014ae74c93e9da86f9ba8ab0b157973bb888",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/SOURCE_SNAPSHOTS.json": "6ff108179768306b6d35190519fe53cac43ef4c8a7efb7201ba00e888c2620dd",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/ours_memory_2.gpu.jsonl": "79dfeb9746681616fe1c2276a1f974ba3045889ac3b6cfb3cdd4e1bc735f8530",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/ours_memory_0.log": "616959333291f800d9d2c42ba7510ca6bcefc0d3827e2e55897f90f10a8e2719",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/ours_memory_2.json": "6308479fc9d92e1f78a74c1a8e743ce74f1d1624df3249125afe615537fe3879",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/ours_memory_2.log": "09af28532c14fad44fb0f1cce3fdbdfed6b17bf36209df3731a419aac2bbbbc6",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/cagra_memory_1.json": "bf3db3ae6f24d5b21991cdf408435f6714bee87109772256a5809d2fe3d13aab",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/cagra_timing_0.json": "a054d74ac3362db3a993c069b165f9a37ddfc9453ce87188f31b5cc6a772e537",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/BUILD_MEMORY.csv": "4f5d1b985532ba88559754798695b4ef6cd3d8a0dfa1d59cfa9a361600a7a6ac",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/ours_timing_0.json": "5a7dedb78185fc6d86f505b2008aeb6e3cf03421325c6cdee61b81499b55d3db",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/cagra_memory_0.json": "79b7a52986acad1c9da281d8889d0f74d9b0e244bdd7a744a489cd3187c4f6fd",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/MEMORY_COMPARISON.csv": "e586ba62d2e54272b5fbede33035822f9ae72b16c8336a0937615da6adac6ffe",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/cagra_timing_0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/cagra_memory_1.gpu.jsonl": "cba89fb0516292643796c1be16b606df0d4b74e172b7626676a6ce83b3db15df",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/MEMORY_COMPARISON.png": "81ea718f583788efd4d0ce4dd2d1b1858d5d996c8f48fc0a8e30e9847c9ccf8a",
+    "V100/similarity_join_analysis/20261023_memory_v1/formal_002/ours_timing_0.gpu.jsonl": "a89a463bcbb5c6cfdcde00ff3b060e649fe5d2a3661970a3d4f6f562932d922e"
+  },
+  "output_sha256": {
+    "INDEX_STORAGE_COMPARISON.png": "c6f74c647f26c8244d3b10f819094465e02873984371dd079d58edd56e356cd2",
+    "WEEKLY_REPORT.md": "a7ec8267f26802647ecb7d534256fce86ff73784bb84c7d6a26daceb097d3833",
+    "STORAGE_COMPONENTS.csv": "756996981c823bc2d3b8a9f23435ed0313e3c9863c5edc934ec220349c07eb50"
+  }
+}
