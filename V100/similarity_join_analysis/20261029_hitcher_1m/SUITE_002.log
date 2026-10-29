@@ -1,0 +1,15 @@
+HITCHER 1000 1 27467 0.3472
+HITCHER 1000 2 28288 0.4854
+HITCHER 1000 4 28257 0.624
+HITCHER 1000 8 33950 0.7341
+HITCHER 1000 16 18530 0.8253999999999999
+HITCHER 1000 32 10705 0.9004
+HITCHER 1000 64 6394 0.9473
+Traceback (most recent call last):
+  File "/home/lwx/baseline/hitcher_adapter/suite.py", line 86, in <module>
+    if __name__=='__main__':main()
+  File "/home/lwx/baseline/hitcher_adapter/suite.py", line 70, in main
+    run(tag,[BIN,'query',cfg,out]);lines=[json.loads(s) for s in Path(str(out)+'.timings.jsonl').read_text().splitlines()]
+  File "/home/lwx/baseline/hitcher_adapter/suite.py", line 51, in run
+    if gpu:assert not interference,'GPU competition invalidates '+tag
+AssertionError: GPU competition invalidates hitcher_b1000_p128

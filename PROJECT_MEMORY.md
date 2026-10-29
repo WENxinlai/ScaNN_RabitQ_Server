@@ -876,3 +876,12 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 接入代码 `baseline/hitcher_adapter/`，`prepare_source.py` 从归档应用 `result_completion.patch`；保留官方CC距离kernel和hitch-ride调度。归档中的CC局部top-k调用被注释、CPU/GPU最终结果合并未接通；补丁恢复现成局部选择、打包输出容量/完整回传、query和原始ID映射、线程安全合并后再完成任务，并限制无用缓存页。另有oneTBB/CUDA头文件兼容修复。后续必须披露适配并把选择/传输/合并全部计时。
 - V100/CUDA12.4/sm70编译成功，官方benchmark_stream与正确性入口均可用。最终 `V100/similarity_join_analysis/20261029_integration/correctness_002/`：合成4096 base、65 query、128/200/512维、5配置×2重复，共30项通过；全簇/部分簇、pack1/8、CPU分担、大簇512向量分页均覆盖。精确候选top10 ID一致率100%，FP64 cosine附加核对也100%；最大L2分数误差3.96e-7，重复ID哈希一致，相同向量不同ID保留。CPU确实执行任务，memcheck零错误。
 - `REPORT.md`/`AUDIT.json`/来源manifest/原始日志完整归档。当前仅验证单GPU FP32归一化L2/cosine排名的CC路径；未测百万性能、多GPU、int8、QC或超显存换入换出。correctness_001也成功，最终链接后重跑002确保运行前后共享库和代码哈希一致。没有新的跨baseline性能结论。
+
+
+### 19.1 T2I 百万规模 host-to-host 首轮已启动（2026-10-29）
+
+- 用户在正确性接入后明确要求开始百万规模验证，沿用此前提出的T2I网格，完整协议`baseline/hitcher_adapter/FORMAL_PROTOCOL.md`。1M/独立query1000和10000/cosine GT/k10；同GPU2、24逻辑核亲和性；Hitcher nlist1000/100K训练/20轮/seed100，官方FP32 CC/hitch-ride/CPU offload，nprobe1/2/4/8/16/32/64/128/256/512/1000；Ours固定P0、v6q32 alias/histogram/no-context，历史25档top_c。预热2次+测量5次，host query提交到host完整结果，报告中位数/IQR，所有选择/合并/传输计入；旧GPU-only图不替换。
+- 新计时入口28项小规模正确性通过，输入/GT指纹一致。Hitcher单次准备22.184s（CPU训练14.894/分配6.321/布局.347/写出.582），索引`.cache/hitcher_1m/T2I/hitcher_n1000.*`及manifest已保存，后续预算复用。Ours单次准备11.667s，七张量P0一致，缓存`ours_p0.pt`；单次记录不替代历史三次构建结论。
+- Ours50配置完成，Hitcher小batch前7档完成（probe32/64 Recall .9004/.9473）。formal_001因Ours环境PATH缺ninja在测量前失败，修复环境后formal_002续跑；probe128时GPU2出现其他进程，保守排除该配置并停止后续。有效配置与受干扰尝试全部保留，尚不能称完成百万网格。
+- `baseline/hitcher_adapter/queue.py`后台等GPU2独占窗口，最长12小时，使用同卡/同CPU亲和性/同索引/同数值实现，继承已通过监控的50+7配置、补15配置，再次竞争则另存尝试继续；无授权的新参数不扩展。结果根`V100/similarity_join_analysis/20261029_hitcher_1m/`，看`QUEUE_STATUS.json`及current_run的WAIT/STATUS；成功后RESULT_POINTER指向最终报告/PNG，自动只提交本任务结果目录。当前实际完成状态以这些文件为准。
+- Hitcher的官方10ms top组批等待及本地补齐的主存合并可能影响有限batch吞吐，当前未做阶段profiling，不把整体差距归因于kernel。构建/加载/缓存准备单列，内存仅CPU/GPU进程采样下界。LAION/SIFT/Jasper/self-join本轮未扩展。

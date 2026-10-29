@@ -93,3 +93,20 @@ cmake --build .cache/similarity_join_20261029/check_build -j 2
 ## 本轮最终状态（2026-10-29）
 
 已完成：官方 `benchmark_stream` 与正确性入口均编译成功，最终 `correctness_002` 共30项检查通过，GPU memcheck零错误；运行前后共享库及代码哈希一致。详细结果见 `V100/similarity_join_analysis/20261029_integration/REPORT.md` 和 `AUDIT.json`。后续请使用新的输出目录复现，避免覆盖本次结果。
+
+
+## 百万规模入口
+
+正式范围见 `FORMAL_PROTOCOL.md`，当前进度见 `V100/similarity_join_analysis/20261029_hitcher_1m/PROGRESS.md`。`formal_driver.cpp`增加持久化索引准备和完整host-to-host计时，独立于原`check_driver.cpp`；`test_formal.py`先检查该入口，再运行`suite.py`。`queue.py`支持同卡断点续跑，仅继承无竞争且数值实现哈希一致的配置。原始索引和邻居输出留在`.cache/hitcher_1m/T2I/`。
+
+恢复命令（选择未使用的输出目录，GPU2空闲后运行；正在运行的队列无需重复启动）：
+
+```bash
+/home/lwx/.conda/envs/TCR/bin/python baseline/hitcher_adapter/suite.py \
+  --gpu 2 --cache .cache/hitcher_1m/T2I \
+  --output V100/similarity_join_analysis/20261029_hitcher_1m/formal_new \
+  --resume-from V100/similarity_join_analysis/20261029_hitcher_1m/formal_002 \
+  --wait-seconds 43200 --approved
+```
+
+完成后的汇总入口：`draw/draw_hitcher_1m.py --run <最终运行目录>`。只使用已完成、质量通过且GPU监控无竞争的结果；保留全部实测点和逐次时间，未完成时不绘制假完整曲线。

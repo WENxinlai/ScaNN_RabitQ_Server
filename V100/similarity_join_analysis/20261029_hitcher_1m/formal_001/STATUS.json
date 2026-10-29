@@ -1,0 +1,82 @@
+{
+  "status": "failed",
+  "gpu": "2",
+  "gpu_uuid": "GPU-9b172911-bc43-8e00-d748-d2d92671fd66",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "protocol_sha256": "2801ca6f65f12da692e5eea62bba2a5b1e09d133b569a5e1b758a3b849440364",
+  "authorization": "User requested next million-scale validation after correctness; unchanged previously proposed T2I grid",
+  "runs": [
+    {
+      "tag": "hitcher_prepare",
+      "exit_code": 0,
+      "wall_seconds": 22.94853103440255,
+      "cpu_rss_sample_peak_bytes": 1097601024,
+      "cpu_hwm_max_observed_bytes": 1097601024,
+      "gpu_process_sample_peak_mib": 0,
+      "interference": false,
+      "log": "/home/lwx/V100/similarity_join_analysis/20261029_hitcher_1m/formal_001/hitcher_prepare.log",
+      "monitor": "/home/lwx/V100/similarity_join_analysis/20261029_hitcher_1m/formal_001/hitcher_prepare.monitor.jsonl"
+    },
+    {
+      "tag": "ours",
+      "exit_code": 1,
+      "wall_seconds": 6.310573146678507,
+      "cpu_rss_sample_peak_bytes": 456282112,
+      "cpu_hwm_max_observed_bytes": 456282112,
+      "gpu_process_sample_peak_mib": 0,
+      "interference": false,
+      "log": "/home/lwx/V100/similarity_join_analysis/20261029_hitcher_1m/formal_001/ours.log",
+      "monitor": "/home/lwx/V100/similarity_join_analysis/20261029_hitcher_1m/formal_001/ours.monitor.jsonl"
+    }
+  ],
+  "measurements": [],
+  "index_reused": false,
+  "hitcher_index": {
+    "base_sha256": "e4c38d25d258d807afae057722ba7e1031fbf10d72c39e5a8e0bcaaecc61bd1e",
+    "train_ids_sha256": "1cb743c03881a0660e5d4b9c1b7732bb39244059da1dc10433c3063b76187eeb",
+    "prepare": {
+      "n": 1000000,
+      "dim": 200,
+      "nlist": 1000,
+      "train_rows": 100000,
+      "seed": 100,
+      "iterations": 20,
+      "train_s": 14.894239482,
+      "assignment_s": 6.32140334,
+      "layout_s": 0.346771164,
+      "serialization_s": 0.581774942,
+      "total_prepare_s": 22.184001441
+    },
+    "files": {
+      "/home/lwx/.cache/hitcher_1m/T2I/hitcher_n1000.index": "9396f7a3085e4294e57ee3310282d81ef82a0b098616bad16c6dd3f4e11b7ea3",
+      "/home/lwx/.cache/hitcher_1m/T2I/hitcher_n1000.id": "c8e85d59bce0a286cd5f1e6e161d853f81017f2b007add77d442a8d27b9c0e27",
+      "/home/lwx/.cache/hitcher_1m/T2I/hitcher_n1000.vec": "b6790bc0042c8afe19a2df28c71a4fe1ef5c0ddd41bcf7cbab87a7c3f49ed60f"
+    }
+  },
+  "error": "AssertionError('ours failed, inspect /home/lwx/V100/similarity_join_analysis/20261029_hitcher_1m/formal_001/ours.log')"
+}
