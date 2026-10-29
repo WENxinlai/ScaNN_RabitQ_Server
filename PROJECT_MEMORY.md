@@ -866,3 +866,13 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 质量：Ours六配置Recall均≥.95且P0、释放原始base前后ID/分数一致。CAGRA SIFT和T2I、LAION小batch均≥.95；LAION大batch三次fresh build后Recall .94946–.95018，固定历史参数(256,80,2)保留，**不能宣称全部配置严格达到.95**。图注明约95%，没有增预算补点。CAGRA距离经CPU原向量核对；三次库存字节一致、运行源码哈希一致、GPU监控无同卡竞争。
 - 产物`V100/similarity_join_analysis/20261027_memory_extension/formal_001/`：`INDEX_STORAGE_3DATASETS.png`、`RUNTIME_MEMORY_3DATASETS.png`、REPORT、WEEKLY_REPORT、CSV、AUDIT和12个新增worker全部记录。绘图入口`draw/draw_memory_three_datasets.py`，T2I六个历史memory worker溯源一并保留。两张PNG已目视检查，历史图保持不变。
 - 本轮完成已有实现的空间验证，生产kernel/自动释放策略未变；下一步可补cuVS IVF-RaBitQ或分析构建工作区，需另行确认具体评测网格。
+
+
+## 19. 新 similarity join 计划与 Hitcher 正确性接入（2026-10-29）
+
+- 用户区分导航图与 kNN 图：导航邻接表不能直接作为 self-join 结果。新计划 `V100/similarity_join_analysis/Similarity_Join_Evaluation_Plan.md` 将跨集合 Ours/Hitcher/Jasper 与 self-join Ours/cuVS NN-Descent/Tagore GNN-Descent 分开，后者提取剪枝前近邻图并输出全部 N×k、排除相同 ID。旧 GPU-only QPS 与新 host-to-host 完整输出口径分开；self-join 的 SIFT L2 尚需与既有 cosine 流水线明确对齐，不能直接混用。
+- 用户最新要求：先完成 Hitcher 正确性接入，**直接使用论文 Zenodo DOI `10.5281/zenodo.18065757`**。当前正式1M性能网格尚未获确认，不能将此前提出的 T2I sweep 视为已授权。Jasper/NN-Descent/Tagore 未启动。
+- 该 DOI 对应 Init Release 版本18065758，zip SHA256 `250cb6dedd1df82cd09a3a8d598d74b6f3ad34828e0b596899a3ce124ae751a0`。744文件逐项校验，归档原件在 `.cache/similarity_join_20261029/zenodo_original/`，工作源码在同级 `Hitcher/`。GitHub匹配核对只作来源记录，版本由Zenodo固定。
+- 接入代码 `baseline/hitcher_adapter/`，`prepare_source.py` 从归档应用 `result_completion.patch`；保留官方CC距离kernel和hitch-ride调度。归档中的CC局部top-k调用被注释、CPU/GPU最终结果合并未接通；补丁恢复现成局部选择、打包输出容量/完整回传、query和原始ID映射、线程安全合并后再完成任务，并限制无用缓存页。另有oneTBB/CUDA头文件兼容修复。后续必须披露适配并把选择/传输/合并全部计时。
+- V100/CUDA12.4/sm70编译成功，官方benchmark_stream与正确性入口均可用。最终 `V100/similarity_join_analysis/20261029_integration/correctness_002/`：合成4096 base、65 query、128/200/512维、5配置×2重复，共30项通过；全簇/部分簇、pack1/8、CPU分担、大簇512向量分页均覆盖。精确候选top10 ID一致率100%，FP64 cosine附加核对也100%；最大L2分数误差3.96e-7，重复ID哈希一致，相同向量不同ID保留。CPU确实执行任务，memcheck零错误。
+- `REPORT.md`/`AUDIT.json`/来源manifest/原始日志完整归档。当前仅验证单GPU FP32归一化L2/cosine排名的CC路径；未测百万性能、多GPU、int8、QC或超显存换入换出。correctness_001也成功，最终链接后重跑002确保运行前后共享库和代码哈希一致。没有新的跨baseline性能结论。

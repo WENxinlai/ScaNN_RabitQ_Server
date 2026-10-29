@@ -1,0 +1,212 @@
+diff --git a/faiss/CMakeLists.txt b/faiss/CMakeLists.txt
+index bb9d092..0ac5c4e 100644
+--- a/faiss/CMakeLists.txt
++++ b/faiss/CMakeLists.txt
+@@ -316,6 +316,8 @@ endif()
+ target_compile_definitions(faiss_avx2 PRIVATE FINTEGER=int)
+ target_compile_definitions(faiss_avx512 PRIVATE FINTEGER=int)
+ 
++target_include_directories(faiss PUBLIC ${CMAKE_CUDA_TOOLKIT_INCLUDE_DIRECTORIES})
++
+ find_package(OpenMP REQUIRED)
+ target_link_libraries(faiss PRIVATE OpenMP::OpenMP_CXX)
+ target_link_libraries(faiss_avx2 PRIVATE OpenMP::OpenMP_CXX)
+diff --git a/faiss/gpu/hitcher/gpu_worker.cu b/faiss/gpu/hitcher/gpu_worker.cu
+index e381766..caad6d1 100644
+--- a/faiss/gpu/hitcher/gpu_worker.cu
++++ b/faiss/gpu/hitcher/gpu_worker.cu
+@@ -106,6 +106,8 @@ void Cache::init(cudaStream_t stream) {
+     ele_bytes = (storage_ptr->dtype == "float32") ? 4 : 1;
+     size_t page_size = kNumVecPerCluster * ele_bytes * storage_ptr->dim;
+     size_t num_page = cache_gpu_memory / page_size;
++    // Never allocate unused pages beyond the number of actual split clusters.
++    num_page = std::min(num_page, storage_ptr->cluster_sizes.size());
+     total_num_pages = num_page;
+     cudaMalloc((void **)&d_cache_memory, page_size * num_page);
+     d_cluster_sizes.resize(num_page, stream);
+@@ -266,8 +268,8 @@ GPUWorker::GPUWorker(StoragePtr storage_ptr, int k, int gpu_id, int max_query_ba
+     hitch_ride_cnt_per_cls_transfer_ready_task_.resize(storage_ptr->cluster_access_cnt.size(), 0);
+     peek_ready_task_per_cls_.resize(storage_ptr->cluster_access_cnt.size());
+     peek_transfered_ready_task_per_cls_.resize(storage_ptr->cluster_access_cnt.size());
+-    size_t distances_buffer_size = max_bottom_batch_size_ * k_ * sizeof(float);
+-    indices_buffer_size = max_bottom_batch_size_ * k_ * sizeof(faiss::idx_t);
++    size_t distances_buffer_size = size_t(max_bottom_batch_size_) * max_pack_num_ * k_ * sizeof(float);
++    indices_buffer_size = size_t(max_bottom_batch_size_) * max_pack_num_ * k_ * sizeof(faiss::idx_t);
+     cudaMallocHost((void **)&pin_bottom_buffer_, distances_buffer_size + indices_buffer_size);
+     pin_bottom_distances_buffer_ = (float*)pin_bottom_buffer_;
+     pin_bottom_indices_buffer_ = (faiss::idx_t*)(pin_bottom_buffer_ + distances_buffer_size);
+@@ -450,7 +452,7 @@ void GPUWorker::searchBottomCC(BatchInfo &batch) {
+         gpu_res_.bottom_stream
+     );
+     // copy result back to cpu
+-    bs = std::min(bs, max_bottom_batch_size_);
++    FAISS_ASSERT(bs <= max_bottom_batch_size_ * max_pack_num_);
+     cudaMemcpyAsync(pin_bottom_distances_buffer_, distances.data(), bs * k_ * sizeof(float), cudaMemcpyDeviceToHost, stream);
+     cudaMemcpyAsync(pin_bottom_indices_buffer_, indices.data(), bs * k_ * sizeof(idx_t), cudaMemcpyDeviceToHost, stream);
+     // BatchPartialResult batch_partial_result;
+@@ -530,7 +532,16 @@ void GPUWorker::searchBottomQC(BatchInfo &batch) {
+ 
+ void GPUWorker::syncSearchBottom(BatchInfo &batch) {
+     auto stream = gpu_res_.bottom_stream;
+-    cudaStreamSynchronize(stream);
++    CUDA_VERIFY(cudaStreamSynchronize(stream));
++    FAISS_ASSERT(kernel_mode_ == KernelMode::CC); // QC result path not audited by this adapter.
++    for (size_t seg=0; seg<batch.cids.size(); ++seg) {
++        idx_t cid = gpu_cache_->pid2cid.at(batch.cids[seg]);
++        for (idx_t row=batch.offsets[seg]; row<batch.offsets[seg+1]; ++row) {
++            float* ptr = batch.unique_query_address.at(batch.qids[row]);
++            idx_t qid = (ptr - storage_ptr_->query_vecs_float32) / storage_ptr_->dim;
++            storage_ptr_->mergeLocal(qid, cid, pin_bottom_distances_buffer_ + row*k_, pin_bottom_indices_buffer_ + row*k_, k_);
++        }
++    }
+     finish_search_task_que_.enqueue_bulk(batch.tasks.begin(), batch.tasks.size());
+ }
+ 
+diff --git a/faiss/gpu/impl/IVFFlatScan.cu b/faiss/gpu/impl/IVFFlatScan.cu
+index 76df26d..192eff2 100644
+--- a/faiss/gpu/impl/IVFFlatScan.cu
++++ b/faiss/gpu/impl/IVFFlatScan.cu
+@@ -915,15 +915,15 @@ void runIVFFlatScanTileHCC(
+ #undef HANDLE_METRICS
+ #undef RUN_IVF_FLAT
+ 
+-    // runPass1SelectListsH2(
+-    //         prefixSumOffsets,
+-    //         allDistances,
+-    //         k,
+-    //         use64BitSelection,
+-    //         metricToSortDirection(metricType),
+-    //         outDistances,
+-    //         outIndices,
+-    //         stream);
++    runPass1SelectListsH2(
++            prefixSumOffsets,
++            allDistances,
++            k,
++            use64BitSelection,
++            metricToSortDirection(metricType),
++            outDistances,
++            outIndices,
++            stream);
+ 
+ }
+ 
+diff --git a/faiss/hitcher/common.h b/faiss/hitcher/common.h
+index e1229f9..9a02160 100644
+--- a/faiss/hitcher/common.h
++++ b/faiss/hitcher/common.h
+@@ -3,7 +3,7 @@
+ 
+ #include <tbb/concurrent_queue.h>
+ #include <tbb/concurrent_priority_queue.h>
+-#include <tbb/concurrent_map.h>
++#include <mutex>
+ #include "concurrentqueue.h"
+ #include <random>
+ #include <chrono>
+@@ -31,8 +31,7 @@ using ConcurrentPriorityQueue = tbb::concurrent_priority_queue<T1, T2>;
+ template <typename T>
+ using FastConcurrentQueue = moodycamel::ConcurrentQueue<T>;
+ 
+-template <typename T1, typename T2>
+-using ConcurrentMultiMap = tbb::concurrent_multimap<T1, T2>;
++// Unused legacy concurrent_multimap alias removed for oneTBB compatibility.
+ 
+ class SpinLock {
+   private:
+diff --git a/faiss/hitcher/storage.cpp b/faiss/hitcher/storage.cpp
+index 1fd8d02..64e8bed 100644
+--- a/faiss/hitcher/storage.cpp
++++ b/faiss/hitcher/storage.cpp
+@@ -1,4 +1,7 @@
+ #include <faiss/hitcher/storage.h>
++#include <faiss/utils/Heap.h>
++#include <cmath>
++#include <stdexcept>
+ 
+ namespace faiss{
+ 
+@@ -91,6 +94,12 @@ Storage::Storage(Configure &config)
+     for (int i=0; i<nq; i++) {
+         queries[i] = new Query();
+         queries[i]->query_id = i;
++        queries[i]->distances.resize(config.topk);
++        queries[i]->result_indices.resize(config.topk);
++        if (metric_type == METRIC_INNER_PRODUCT)
++            minheap_heapify(config.topk, queries[i]->distances.data(), queries[i]->result_indices.data());
++        else
++            maxheap_heapify(config.topk, queries[i]->distances.data(), queries[i]->result_indices.data());
+     }
+     printf("finish reading %d queries vectors with dim %d\n", nq, dim);
+ }
+@@ -158,6 +167,23 @@ faiss::idx_t* Storage::getClusterIds(faiss::idx_t cluster_id) {
+     return cluster_ids_ptrs[cluster_id];
+ }
+ 
++// Adapter completion: merge actual local results before publishing task completion.
++void Storage::mergeLocal(idx_t qid, idx_t cid, const float* scores, const idx_t* offsets, int k) {
++    Query& q = *queries.at(qid);
++    std::lock_guard<std::mutex> lock(q.result_mutex);
++    const auto size = getClusterSize(cid);
++    const auto ids = getClusterIds(cid);
++    const bool ip = index->metric_type == METRIC_INNER_PRODUCT;
++    for (int j=0; j<k; ++j) {
++        idx_t off = offsets[j];
++        if (off < 0 || off >= idx_t(size)) continue;
++        float v = scores[j];
++        if (!std::isfinite(v)) throw std::runtime_error("Nonfinite valid candidate score");
++        if (ip && v > q.distances[0]) minheap_replace_top(k, q.distances.data(), q.result_indices.data(), v, ids[off]);
++        if (!ip && v < q.distances[0]) maxheap_replace_top(k, q.distances.data(), q.result_indices.data(), v, ids[off]);
++    }
++}
++
+ void Storage::addQuery(faiss::idx_t query_id) {
+     queries[query_id]->arrival_time = omp_get_wtime();
+     top_ready_queries.enqueue(query_id);
+diff --git a/faiss/hitcher/storage.h b/faiss/hitcher/storage.h
+index 38d05bd..1760c3b 100644
+--- a/faiss/hitcher/storage.h
++++ b/faiss/hitcher/storage.h
+@@ -58,6 +58,7 @@ struct Storage {
+     int8_t* getClusterCodes(faiss::idx_t cluster_id);
+     faiss::idx_t* getClusterIds(faiss::idx_t cluster_id);
+     void addQuery(faiss::idx_t query_id);
++    void mergeLocal(idx_t qid, idx_t cid, const float* scores, const idx_t* offsets, int k);
+     void getStats(int num_skip, int num_queries, int num_gpu = 0);
+     void count_unique_access_cluster_rate(std::vector<faiss::idx_t>& query_batch);
+ };
+diff --git a/faiss/hitcher/task.h b/faiss/hitcher/task.h
+index eaf19eb..6d0184a 100644
+--- a/faiss/hitcher/task.h
++++ b/faiss/hitcher/task.h
+@@ -29,6 +29,7 @@ struct Task {
+ };
+ 
+ struct Query {
++    std::mutex result_mutex;
+     faiss::idx_t query_id;
+     double arrival_time;
+     double top_execution_start_time;
+diff --git a/faiss/hitcher/worker.cpp b/faiss/hitcher/worker.cpp
+index 8dc1172..61466e2 100644
+--- a/faiss/hitcher/worker.cpp
++++ b/faiss/hitcher/worker.cpp
+@@ -159,7 +159,9 @@ void CPUWorker::searchBottom(Task &task) {
+     init_result(distances.data(), indices.data());
+     for (idx_t i=0; i<cluster_size; i++) {
+         float dis = computed_distances[i];
+-        if (dis < distances[0]) {
++        if (metric_type == METRIC_INNER_PRODUCT) {
++            if (dis > distances[0]) faiss::minheap_replace_top(k_, distances.data(), indices.data(), dis, i);
++        } else if (dis < distances[0]) {
+             faiss::maxheap_replace_top(k_, distances.data(), indices.data(), dis, i);
+         }
+     }
+@@ -174,6 +176,7 @@ void CPUWorker::searchBottom(Task &task) {
+     // reorder_result(distances.data(), indices.data());
+     // storage_ptr_->addQueryResult(task.query_id, result);
+     // storage_ptr_->addPartialResult(result);
++    storage_ptr_->mergeLocal(task.query_id, task.cluster_id, distances.data(), indices.data(), k_);
+     storage_ptr_->finish_tasks.enqueue(task);
+ }
+ 
