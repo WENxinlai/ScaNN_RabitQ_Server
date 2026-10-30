@@ -16,6 +16,12 @@
 using faiss::idx_t;
 using namespace faiss::hitcher;
 using Clock=std::chrono::steady_clock;
+#ifndef HITCHER_FORMAL_REPEATS
+#define HITCHER_FORMAL_REPEATS 5
+#endif
+#ifndef HITCHER_SAVE_WARMUP_OUTPUTS
+#define HITCHER_SAVE_WARMUP_OUTPUTS 1
+#endif
 double seconds(Clock::time_point t){return std::chrono::duration<double>(Clock::now()-t).count();}
 void require(bool v,const char* m){if(!v)throw std::runtime_error(m);}
 template<class T>void save(const std::string& p,const std::vector<T>& v){std::ofstream f(p,std::ios::binary);require(bool(f),"Cannot open output");f.write((const char*)v.data(),v.size()*sizeof(T));require(bool(f),"Cannot write output");}
@@ -43,7 +49,7 @@ int main(int argc,char**argv){try{
  auto cpu=std::make_shared<CPUWorker>(storage,10,cfg.num_cpu_threads,cfg.cpu_offload,gpus);Reducer reducer(storage,10,2,false);Scheduler scheduler(storage,cpu,gpus,false);
  require(cudaDeviceSynchronize()==cudaSuccess,"CUDA initialization failed");double load_s=seconds(load_start);
  std::string prefix=argv[3];std::ofstream log(prefix+".timings.jsonl");require(bool(log),"Cannot open timings");log<<std::setprecision(17)<<"{\"kind\":\"load\",\"seconds\":"<<load_s<<",\"split_clusters\":"<<storage->cluster_sizes.size()<<"}\n";log.flush();
- for(int rep=-2;rep<5;++rep){
+ for(int rep=-2;rep<HITCHER_FORMAL_REPEATS;++rep){
   require(cudaDeviceSynchronize()==cudaSuccess,"CUDA pre-sync failed");auto start=Clock::now();
   for(auto*q:storage->queries){q->tasks.clear();q->cids.clear();q->remain_cluster=0;faiss::maxheap_heapify(10,q->distances.data(),q->result_indices.data());}
   storage->num_finished_queries=0;for(int i=0;i<storage->nq;++i)storage->addQuery(i);
@@ -52,7 +58,8 @@ int main(int argc,char**argv){try{
   require(cudaDeviceSynchronize()==cudaSuccess,"CUDA query failed");
   std::vector<idx_t>ids(size_t(storage->nq)*10);std::vector<float>scores(ids.size());
   for(int row=0;row<storage->nq;++row){auto*q=storage->queries[row];int order[10];std::iota(order,order+10,0);std::sort(order,order+10,[&](int a,int b){return q->distances[a]!=q->distances[b]?q->distances[a]<q->distances[b]:q->result_indices[a]<q->result_indices[b];});for(int j=0;j<10;++j){ids[row*10+j]=q->result_indices[order[j]];scores[row*10+j]=q->distances[order[j]];}}
-  double elapsed=seconds(start);std::string stem=prefix+"_"+std::to_string(rep);save(stem+".ids",ids);save(stem+".scores",scores);
+  double elapsed=seconds(start);std::string stem=prefix+"_"+std::to_string(rep);
+  if(rep>=0||HITCHER_SAVE_WARMUP_OUTPUTS){save(stem+".ids",ids);save(stem+".scores",scores);}
   std::vector<idx_t>probes;for(auto*q:storage->queries){require(q->cids.size()==size_t(cfg.nprobe),"Incomplete probes");probes.insert(probes.end(),q->cids.begin(),q->cids.end());}
   if(storage->nb<100000)save(stem+".probes",probes); // Small adapter oracle only; large outputs remain O(Qk).
   log<<"{\"kind\":\"query\",\"rep\":"<<rep<<",\"batch\":"<<storage->nq<<",\"nprobe\":"<<cfg.nprobe<<",\"seconds\":"<<elapsed<<"}\n";log.flush();std::cout<<"COMPLETE rep="<<rep<<" seconds="<<elapsed<<std::endl;

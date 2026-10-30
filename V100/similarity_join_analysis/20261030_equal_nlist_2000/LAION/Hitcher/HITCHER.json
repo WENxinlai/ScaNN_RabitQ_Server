@@ -1,0 +1,226 @@
+{
+  "status": "failed",
+  "method": "Hitcher",
+  "dataset": "LAION",
+  "n_base": 1000000,
+  "dim": 512,
+  "nlist": 2000,
+  "train_rows": 100000,
+  "train_seed": 100,
+  "train_iterations": 20,
+  "nprobes": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    1536,
+    2000
+  ],
+  "metric": "cosine via normalized FP32 L2 ranking",
+  "physical_gpu": "0",
+  "gpu_uuid": "GPU-b784bec4-8a6c-c644-f478-271d959a084f",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "cpu_threads": {
+    "openmp": 24,
+    "Hitcher_workers": 16
+  },
+  "source_sha256": {
+    "baseline/hitcher_adapter/formal_driver.cpp": "0b98a0a2db61e58e7eeb8be3bf5a1f8d1606150819f23b91ba471f5605288dc6",
+    "baseline/hitcher_adapter/CMakeLists.txt": "5ba21072fff27e8d0385f1720c8bbeb8a9c0dd1f7019a705f6cafc1a34efe263",
+    "baseline/hitcher_adapter/suite_equal_nlist.py": "5417cd2e5f7d0b222cd50d4b27acb668dc2f66c4363bc29216a1c0a4a1437c3a",
+    "baseline/hitcher_adapter/result_completion.patch": "715833707727931e031e51bbf3cd79bd5ac810a6c65141abfa6b8fd1156963b4",
+    ".cache/similarity_join_20261029/Hitcher/build_v100/faiss/libfaiss.so": "36eee69ca4675e6b2022fcc063d3373ac6e5a232aefda18d6351b0cac0707c2e",
+    ".cache/similarity_join_20261029/check_build/hitcher_formal3": "3ebf3ba065b04fc8999ac5ceab50ec729ebf558d9f75009ee99fe9d36674f5ac"
+  },
+  "data_source": ".cache/hitcher_equal_nlist_20261030/LAION/DATA.json",
+  "timing": {
+    "boundary": "host query submission to host complete top-10 IDs and scores",
+    "warmups": 2,
+    "formal_trials": 3,
+    "statistic": "median",
+    "includes": [
+      "query scheduling",
+      "CPU/GPU coordination",
+      "H2D and candidate processing",
+      "local top-k",
+      "final merge and host result arrays",
+      "synchronization"
+    ],
+    "excludes": [
+      "file IO",
+      "normalization",
+      "index build",
+      "GT validation",
+      "result file writes"
+    ]
+  },
+  "measurements": [],
+  "runs": [
+    {
+      "tag": "hitcher_build_rep0",
+      "exit_code": 0,
+      "wall_seconds": 50.894634324125946,
+      "cpu_rss_sample_peak_bytes": 4522696704,
+      "gpu_process_sample_peak_mib": 0,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/LAION/Hitcher/hitcher_build_rep0.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/LAION/Hitcher/hitcher_build_rep0.gpu.jsonl"
+    },
+    {
+      "tag": "hitcher_build_rep1",
+      "exit_code": 0,
+      "wall_seconds": 56.35369356535375,
+      "cpu_rss_sample_peak_bytes": 4522782720,
+      "gpu_process_sample_peak_mib": 0,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/LAION/Hitcher/hitcher_build_rep1.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/LAION/Hitcher/hitcher_build_rep1.gpu.jsonl"
+    },
+    {
+      "tag": "hitcher_build_rep2",
+      "exit_code": 0,
+      "wall_seconds": 55.20584635157138,
+      "cpu_rss_sample_peak_bytes": 4522811392,
+      "gpu_process_sample_peak_mib": 0,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/LAION/Hitcher/hitcher_build_rep2.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/LAION/Hitcher/hitcher_build_rep2.gpu.jsonl"
+    },
+    {
+      "tag": "b1000_p1",
+      "exit_code": 0,
+      "wall_seconds": 13.006515390239656,
+      "cpu_rss_sample_peak_bytes": 2964164608,
+      "gpu_process_sample_peak_mib": 3718,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/LAION/Hitcher/b1000_p1.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/LAION/Hitcher/b1000_p1.gpu.jsonl"
+    }
+  ],
+  "index_reused": false,
+  "index_build": {
+    "base_sha256": "f1c6f52a722e5637ac89d902d3fd1fa68c2eb4c4f559873b7cf5ab6c43c5c0a7",
+    "train_ids_sha256": "1cb743c03881a0660e5d4b9c1b7732bb39244059da1dc10433c3063b76187eeb",
+    "builds": [
+      {
+        "rep": 0,
+        "n": 1000000,
+        "dim": 512,
+        "nlist": 2000,
+        "train_rows": 100000,
+        "seed": 100,
+        "iterations": 20,
+        "train_s": 31.915443335,
+        "assignment_s": 14.945943537,
+        "layout_s": 0.82346762,
+        "serialization_s": 1.386004121,
+        "total_prepare_s": 49.169033424,
+        "run": {
+          "tag": "hitcher_build_rep0",
+          "exit_code": 0,
+          "wall_seconds": 50.894634324125946,
+          "cpu_rss_sample_peak_bytes": 4522696704,
+          "gpu_process_sample_peak_mib": 0,
+          "interference": false,
+          "interfering_process_samples": [],
+          "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/LAION/Hitcher/hitcher_build_rep0.log",
+          "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/LAION/Hitcher/hitcher_build_rep0.gpu.jsonl"
+        }
+      },
+      {
+        "rep": 1,
+        "n": 1000000,
+        "dim": 512,
+        "nlist": 2000,
+        "train_rows": 100000,
+        "seed": 100,
+        "iterations": 20,
+        "train_s": 31.95172986,
+        "assignment_s": 15.415523539,
+        "layout_s": 0.839204554,
+        "serialization_s": 6.521053789,
+        "total_prepare_s": 54.826901628,
+        "run": {
+          "tag": "hitcher_build_rep1",
+          "exit_code": 0,
+          "wall_seconds": 56.35369356535375,
+          "cpu_rss_sample_peak_bytes": 4522782720,
+          "gpu_process_sample_peak_mib": 0,
+          "interference": false,
+          "interfering_process_samples": [],
+          "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/LAION/Hitcher/hitcher_build_rep1.log",
+          "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/LAION/Hitcher/hitcher_build_rep1.gpu.jsonl"
+        }
+      },
+      {
+        "rep": 2,
+        "n": 1000000,
+        "dim": 512,
+        "nlist": 2000,
+        "train_rows": 100000,
+        "seed": 100,
+        "iterations": 20,
+        "train_s": 31.150062888,
+        "assignment_s": 15.038112606,
+        "layout_s": 0.804323248,
+        "serialization_s": 6.582953546,
+        "total_prepare_s": 53.674711554,
+        "run": {
+          "tag": "hitcher_build_rep2",
+          "exit_code": 0,
+          "wall_seconds": 55.20584635157138,
+          "cpu_rss_sample_peak_bytes": 4522811392,
+          "gpu_process_sample_peak_mib": 0,
+          "interference": false,
+          "interfering_process_samples": [],
+          "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/LAION/Hitcher/hitcher_build_rep2.log",
+          "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/LAION/Hitcher/hitcher_build_rep2.gpu.jsonl"
+        }
+      }
+    ],
+    "median_total_prepare_s": 53.674711554,
+    "index_files": {
+      "/home/lwx/.cache/hitcher_equal_nlist_20261030/LAION/hitcher_n2000.index": "5274a27f86dba6d087deb9620d336abc70ed2f227edffd6ce193936198560731",
+      "/home/lwx/.cache/hitcher_equal_nlist_20261030/LAION/hitcher_n2000.id": "e6c96328ee2ff5bcaa7bb0e902f0e32fd39e4d334c518b4cc4fedcbbf06c4a0a",
+      "/home/lwx/.cache/hitcher_equal_nlist_20261030/LAION/hitcher_n2000.vec": "82b927c9ae1ca603cf0c09796b3498f66071c8722b9d366f0cff5755efdaa8f9"
+    }
+  },
+  "error": "AssertionError()",
+  "finished_at": "2026-10-30T12:27:49+0800"
+}

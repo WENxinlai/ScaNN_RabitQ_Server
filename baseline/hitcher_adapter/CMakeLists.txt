@@ -10,3 +10,7 @@ target_link_libraries(hitcher_check PRIVATE ${HITCHER_LIBRARY} CUDA::cudart CUDA
 add_executable(hitcher_formal formal_driver.cpp)
 target_include_directories(hitcher_formal PRIVATE ${HITCHER_SOURCE})
 target_link_libraries(hitcher_formal PRIVATE ${HITCHER_LIBRARY} CUDA::cudart CUDA::cublas OpenMP::OpenMP_CXX TBB::tbb pthread)
+add_executable(hitcher_formal3 formal_driver.cpp)
+target_compile_definitions(hitcher_formal3 PRIVATE HITCHER_FORMAL_REPEATS=3 HITCHER_SAVE_WARMUP_OUTPUTS=0)
+target_include_directories(hitcher_formal3 PRIVATE ${HITCHER_SOURCE})
+target_link_libraries(hitcher_formal3 PRIVATE ${HITCHER_LIBRARY} CUDA::cudart CUDA::cublas OpenMP::OpenMP_CXX TBB::tbb pthread)

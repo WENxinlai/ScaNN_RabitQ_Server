@@ -1,0 +1,2477 @@
+{
+  "status": "complete",
+  "method": "Hitcher",
+  "dataset": "T2I",
+  "n_base": 1000000,
+  "dim": 200,
+  "nlist": 2000,
+  "train_rows": 100000,
+  "train_seed": 100,
+  "train_iterations": 20,
+  "nprobes": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    1536,
+    2000
+  ],
+  "metric": "cosine via normalized FP32 L2 ranking",
+  "physical_gpu": "0",
+  "gpu_uuid": "GPU-b784bec4-8a6c-c644-f478-271d959a084f",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "cpu_threads": {
+    "openmp": 24,
+    "Hitcher_workers": 16
+  },
+  "source_sha256": {
+    "baseline/hitcher_adapter/formal_driver.cpp": "0b98a0a2db61e58e7eeb8be3bf5a1f8d1606150819f23b91ba471f5605288dc6",
+    "baseline/hitcher_adapter/CMakeLists.txt": "5ba21072fff27e8d0385f1720c8bbeb8a9c0dd1f7019a705f6cafc1a34efe263",
+    "baseline/hitcher_adapter/suite_equal_nlist.py": "5417cd2e5f7d0b222cd50d4b27acb668dc2f66c4363bc29216a1c0a4a1437c3a",
+    "baseline/hitcher_adapter/result_completion.patch": "715833707727931e031e51bbf3cd79bd5ac810a6c65141abfa6b8fd1156963b4",
+    ".cache/similarity_join_20261029/Hitcher/build_v100/faiss/libfaiss.so": "36eee69ca4675e6b2022fcc063d3373ac6e5a232aefda18d6351b0cac0707c2e",
+    ".cache/similarity_join_20261029/check_build/hitcher_formal3": "3ebf3ba065b04fc8999ac5ceab50ec729ebf558d9f75009ee99fe9d36674f5ac"
+  },
+  "data_source": ".cache/hitcher_equal_nlist_20261030/T2I/DATA.json",
+  "timing": {
+    "boundary": "host query submission to host complete top-10 IDs and scores",
+    "warmups": 2,
+    "formal_trials": 3,
+    "statistic": "median",
+    "includes": [
+      "query scheduling",
+      "CPU/GPU coordination",
+      "H2D and candidate processing",
+      "local top-k",
+      "final merge and host result arrays",
+      "synchronization"
+    ],
+    "excludes": [
+      "file IO",
+      "normalization",
+      "index build",
+      "GT validation",
+      "result file writes"
+    ]
+  },
+  "measurements": [
+    {
+      "batch_size": 1000,
+      "nprobe": 1,
+      "query_load": {
+        "kind": "load",
+        "seconds": 1.029473711,
+        "split_clusters": 2874
+      },
+      "timings": {
+        "median_s": 0.036190708,
+        "q25_s": 0.0360822535,
+        "q75_s": 0.036321486,
+        "min_s": 0.035973799,
+        "max_s": 0.036452264,
+        "raw_s": [
+          0.036452264,
+          0.036190708,
+          0.035973799
+        ]
+      },
+      "qps": 27631.40196096744,
+      "recall_at_10": 0.2967,
+      "trials": [
+        {
+          "rep": 0,
+          "seconds": 0.036452264,
+          "recall_at_10": 0.2967,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.741882998424927e-07,
+          "ids_sha256": "e812dee87587c60005c21bf6aa5a421d1455d4b4d555555059201f1de1f97594",
+          "scores_sha256": "a956d76346da774775b4a03a6a627f8ad3abf9a15c1c06ecc4407ce562e30f50",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p1_0.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p1_0.scores"
+        },
+        {
+          "rep": 1,
+          "seconds": 0.036190708,
+          "recall_at_10": 0.2967,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.741882998424927e-07,
+          "ids_sha256": "e812dee87587c60005c21bf6aa5a421d1455d4b4d555555059201f1de1f97594",
+          "scores_sha256": "f561557d06ef015bf814541092c8af39c3fb3b3ae4693e49746f069c1f003603",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p1_1.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p1_1.scores"
+        },
+        {
+          "rep": 2,
+          "seconds": 0.035973799,
+          "recall_at_10": 0.2967,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.741882998424927e-07,
+          "ids_sha256": "e812dee87587c60005c21bf6aa5a421d1455d4b4d555555059201f1de1f97594",
+          "scores_sha256": "fa939e7dd3bb17f80a48d8b4013614d0c596e8fd6513e4b9eab778a73f9c26a1",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p1_2.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p1_2.scores"
+        }
+      ],
+      "run": {
+        "tag": "b1000_p1",
+        "exit_code": 0,
+        "wall_seconds": 11.94454010669142,
+        "cpu_rss_sample_peak_bytes": 1703751680,
+        "gpu_process_sample_peak_mib": 1772,
+        "interference": false,
+        "interfering_process_samples": [],
+        "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p1.log",
+        "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p1.gpu.jsonl"
+      },
+      "config_sha256": "f30461ecc458328b974b382cb7b953f085c1913afe351fed693e43923e0fab13"
+    },
+    {
+      "batch_size": 1000,
+      "nprobe": 2,
+      "query_load": {
+        "kind": "load",
+        "seconds": 0.953269071,
+        "split_clusters": 2874
+      },
+      "timings": {
+        "median_s": 0.037336763,
+        "q25_s": 0.0371150465,
+        "q75_s": 0.037408491,
+        "min_s": 0.03689333,
+        "max_s": 0.037480219,
+        "raw_s": [
+          0.03689333,
+          0.037336763,
+          0.037480219
+        ]
+      },
+      "qps": 26783.253813406373,
+      "recall_at_10": 0.4288,
+      "trials": [
+        {
+          "rep": 0,
+          "seconds": 0.03689333,
+          "recall_at_10": 0.4288,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.5938739467434857e-07,
+          "ids_sha256": "c164e14153c8d3f77a3908d63edb62729984db83b1af14388391b9b8fd2c398b",
+          "scores_sha256": "513bc644fcd29308df207cea7277c0cf2e64ead38032abd3f9e943361f8a0de3",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p2_0.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p2_0.scores"
+        },
+        {
+          "rep": 1,
+          "seconds": 0.037336763,
+          "recall_at_10": 0.4288,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.399831113830686e-07,
+          "ids_sha256": "c164e14153c8d3f77a3908d63edb62729984db83b1af14388391b9b8fd2c398b",
+          "scores_sha256": "34c5999858eab4eaefe927953a1dba166011cf21e7b76291040ccc54f363583e",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p2_1.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p2_1.scores"
+        },
+        {
+          "rep": 2,
+          "seconds": 0.037480219,
+          "recall_at_10": 0.4288,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.399831113830686e-07,
+          "ids_sha256": "c164e14153c8d3f77a3908d63edb62729984db83b1af14388391b9b8fd2c398b",
+          "scores_sha256": "ada9db5340b7e72d5d52f1cd5935011702fbcd4ae32a5f4042376ddbf009d7f9",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p2_2.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p2_2.scores"
+        }
+      ],
+      "run": {
+        "tag": "b1000_p2",
+        "exit_code": 0,
+        "wall_seconds": 11.921805419959128,
+        "cpu_rss_sample_peak_bytes": 1713668096,
+        "gpu_process_sample_peak_mib": 1772,
+        "interference": false,
+        "interfering_process_samples": [],
+        "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p2.log",
+        "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p2.gpu.jsonl"
+      },
+      "config_sha256": "e3d9a8b457af1337928febca5ae9e97afe65cf53a431fedd1bc261a0448cc4b7"
+    },
+    {
+      "batch_size": 1000,
+      "nprobe": 4,
+      "query_load": {
+        "kind": "load",
+        "seconds": 0.939521434,
+        "split_clusters": 2874
+      },
+      "timings": {
+        "median_s": 0.034748684,
+        "q25_s": 0.0345453595,
+        "q75_s": 0.034766884,
+        "min_s": 0.034342035,
+        "max_s": 0.034785084,
+        "raw_s": [
+          0.034342035,
+          0.034785084,
+          0.034748684
+        ]
+      },
+      "qps": 28778.06825720364,
+      "recall_at_10": 0.5592,
+      "trials": [
+        {
+          "rep": 0,
+          "seconds": 0.034342035,
+          "recall_at_10": 0.5592,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.741882998424927e-07,
+          "ids_sha256": "79697486a7b326e8538e34cd4fc943a295c02f947ae70942628e5eec42188815",
+          "scores_sha256": "05d400313a1bc96649f5eda32cf4c54efe698edd804bbe1456861095ec1aec8d",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p4_0.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p4_0.scores"
+        },
+        {
+          "rep": 1,
+          "seconds": 0.034785084,
+          "recall_at_10": 0.5592,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.741882998424927e-07,
+          "ids_sha256": "79697486a7b326e8538e34cd4fc943a295c02f947ae70942628e5eec42188815",
+          "scores_sha256": "25d2dd1a48855d7dc3691df1dd69a33724555e6deb290e9ee1dc3ecfa565184c",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p4_1.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p4_1.scores"
+        },
+        {
+          "rep": 2,
+          "seconds": 0.034748684,
+          "recall_at_10": 0.5592,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.7048579243071913e-07,
+          "ids_sha256": "79697486a7b326e8538e34cd4fc943a295c02f947ae70942628e5eec42188815",
+          "scores_sha256": "57025696ce7a2f3b58d5055d8940f486bf52afee707c4a66e83cfc4800cd3d68",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p4_2.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p4_2.scores"
+        }
+      ],
+      "run": {
+        "tag": "b1000_p4",
+        "exit_code": 0,
+        "wall_seconds": 11.932137775234878,
+        "cpu_rss_sample_peak_bytes": 1711894528,
+        "gpu_process_sample_peak_mib": 1772,
+        "interference": false,
+        "interfering_process_samples": [],
+        "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p4.log",
+        "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p4.gpu.jsonl"
+      },
+      "config_sha256": "15d81fff3255d3df675f87a7cc0a2474bd79eb81136386a070ef9af371ae5212"
+    },
+    {
+      "batch_size": 1000,
+      "nprobe": 8,
+      "query_load": {
+        "kind": "load",
+        "seconds": 0.934944827,
+        "split_clusters": 2874
+      },
+      "timings": {
+        "median_s": 0.035578278,
+        "q25_s": 0.035478871999999995,
+        "q75_s": 0.0362637615,
+        "min_s": 0.035379466,
+        "max_s": 0.036949245,
+        "raw_s": [
+          0.036949245,
+          0.035379466,
+          0.035578278
+        ]
+      },
+      "qps": 28107.03767056967,
+      "recall_at_10": 0.673,
+      "trials": [
+        {
+          "rep": 0,
+          "seconds": 0.036949245,
+          "recall_at_10": 0.673,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.7048579243071913e-07,
+          "ids_sha256": "a4f72f03a38b2546ce97055ba6cbe5d791c73febab7af08fd40f9f136dc61812",
+          "scores_sha256": "090f3bd036ceef48c84c36f26be50bae105bf1836b5bb70c9bb1d7430e18678d",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p8_0.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p8_0.scores"
+        },
+        {
+          "rep": 1,
+          "seconds": 0.035379466,
+          "recall_at_10": 0.673,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.7048579243071913e-07,
+          "ids_sha256": "a4f72f03a38b2546ce97055ba6cbe5d791c73febab7af08fd40f9f136dc61812",
+          "scores_sha256": "2f0763f474553fa3cce26a15e77e3f4fa64b2fbacb341befe78fc5a6d4e095fb",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p8_1.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p8_1.scores"
+        },
+        {
+          "rep": 2,
+          "seconds": 0.035578278,
+          "recall_at_10": 0.673,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.7048579243071913e-07,
+          "ids_sha256": "a4f72f03a38b2546ce97055ba6cbe5d791c73febab7af08fd40f9f136dc61812",
+          "scores_sha256": "e99cd923f1def56d81dff31ff8e19871520ff49385bc5fef96837304b90c831d",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p8_2.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p8_2.scores"
+        }
+      ],
+      "run": {
+        "tag": "b1000_p8",
+        "exit_code": 0,
+        "wall_seconds": 11.961824959143996,
+        "cpu_rss_sample_peak_bytes": 1709342720,
+        "gpu_process_sample_peak_mib": 1772,
+        "interference": false,
+        "interfering_process_samples": [],
+        "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p8.log",
+        "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p8.gpu.jsonl"
+      },
+      "config_sha256": "78f9dc7e2daf9b04ee7d662561a2dcd295a2758d73b8144e97fb3e9a10465025"
+    },
+    {
+      "batch_size": 1000,
+      "nprobe": 16,
+      "query_load": {
+        "kind": "load",
+        "seconds": 0.944169656,
+        "split_clusters": 2874
+      },
+      "timings": {
+        "median_s": 0.038941992,
+        "q25_s": 0.0387997695,
+        "q75_s": 0.039034069500000004,
+        "min_s": 0.038657547,
+        "max_s": 0.039126147,
+        "raw_s": [
+          0.038657547,
+          0.038941992,
+          0.039126147
+        ]
+      },
+      "qps": 25679.220518560014,
+      "recall_at_10": 0.7787000000000001,
+      "trials": [
+        {
+          "rep": 0,
+          "seconds": 0.038657547,
+          "recall_at_10": 0.7787,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.363554305606641e-07,
+          "ids_sha256": "0e4a70cc902980f0288ffeb52552eb3e3dcc89dbd940c65a9a6307ffcf6bc65d",
+          "scores_sha256": "5f59aa7cd1e472f47307567c89fc17fc5303cf1c7e045164bbfe80c83ef24ca4",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p16_0.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p16_0.scores"
+        },
+        {
+          "rep": 1,
+          "seconds": 0.038941992,
+          "recall_at_10": 0.7787,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.363554305606641e-07,
+          "ids_sha256": "0e4a70cc902980f0288ffeb52552eb3e3dcc89dbd940c65a9a6307ffcf6bc65d",
+          "scores_sha256": "d27cc17983b05a62528b5dc9a35c263c79bd4705a2a932880e69761e25332f26",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p16_1.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p16_1.scores"
+        },
+        {
+          "rep": 2,
+          "seconds": 0.039126147,
+          "recall_at_10": 0.7787,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.363554305606641e-07,
+          "ids_sha256": "0e4a70cc902980f0288ffeb52552eb3e3dcc89dbd940c65a9a6307ffcf6bc65d",
+          "scores_sha256": "771a3b0ee10d264eb199def38aae6794d88172af55148cfb95fcf12384f0cf17",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p16_2.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p16_2.scores"
+        }
+      ],
+      "run": {
+        "tag": "b1000_p16",
+        "exit_code": 0,
+        "wall_seconds": 11.950115364044905,
+        "cpu_rss_sample_peak_bytes": 1711132672,
+        "gpu_process_sample_peak_mib": 1772,
+        "interference": false,
+        "interfering_process_samples": [],
+        "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p16.log",
+        "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p16.gpu.jsonl"
+      },
+      "config_sha256": "b95776d5591c6257e30ad7efac7727e4e2240327b3a544e07c11e1dcf1754575"
+    },
+    {
+      "batch_size": 1000,
+      "nprobe": 32,
+      "query_load": {
+        "kind": "load",
+        "seconds": 0.940508937,
+        "split_clusters": 2874
+      },
+      "timings": {
+        "median_s": 0.05472103,
+        "q25_s": 0.054704524,
+        "q75_s": 0.054737548999999996,
+        "min_s": 0.054688018,
+        "max_s": 0.054754068,
+        "raw_s": [
+          0.054688018,
+          0.05472103,
+          0.054754068
+        ]
+      },
+      "qps": 18274.50981825452,
+      "recall_at_10": 0.8597,
+      "trials": [
+        {
+          "rep": 0,
+          "seconds": 0.054688018,
+          "recall_at_10": 0.8597,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.3813619320911528e-07,
+          "ids_sha256": "49946185dfab55ee1ebedd00519c9db26e26fdc6cd98193b7f9ed48cb858716e",
+          "scores_sha256": "282be677fcf644384e2e99480e337fcfced4de9fa850f25b5e8e8f5dcfe13ad2",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p32_0.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p32_0.scores"
+        },
+        {
+          "rep": 1,
+          "seconds": 0.05472103,
+          "recall_at_10": 0.8597,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.3813619320911528e-07,
+          "ids_sha256": "49946185dfab55ee1ebedd00519c9db26e26fdc6cd98193b7f9ed48cb858716e",
+          "scores_sha256": "df1895f64927fc22ea416e50afa7293c11336224c1503707e2d48ec122624c4b",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p32_1.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p32_1.scores"
+        },
+        {
+          "rep": 2,
+          "seconds": 0.054754068,
+          "recall_at_10": 0.8597,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.3813619320911528e-07,
+          "ids_sha256": "49946185dfab55ee1ebedd00519c9db26e26fdc6cd98193b7f9ed48cb858716e",
+          "scores_sha256": "ad7fb0e4105223bae0f286d54f8a86607ca9bd10b5e16efbafab769c0b405358",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p32_2.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p32_2.scores"
+        }
+      ],
+      "run": {
+        "tag": "b1000_p32",
+        "exit_code": 0,
+        "wall_seconds": 11.906660234555602,
+        "cpu_rss_sample_peak_bytes": 1718714368,
+        "gpu_process_sample_peak_mib": 1772,
+        "interference": false,
+        "interfering_process_samples": [],
+        "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p32.log",
+        "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p32.gpu.jsonl"
+      },
+      "config_sha256": "7f0d9e6625c1153fa7ef43766158fc15477bdde51c862b25eed423f44b7b839b"
+    },
+    {
+      "batch_size": 1000,
+      "nprobe": 64,
+      "query_load": {
+        "kind": "load",
+        "seconds": 0.943892773,
+        "split_clusters": 2874
+      },
+      "timings": {
+        "median_s": 0.095793277,
+        "q25_s": 0.095637803,
+        "q75_s": 0.095805112,
+        "min_s": 0.095482329,
+        "max_s": 0.095816947,
+        "raw_s": [
+          0.095793277,
+          0.095482329,
+          0.095816947
+        ]
+      },
+      "qps": 10439.145953843921,
+      "recall_at_10": 0.9137999999999998,
+      "trials": [
+        {
+          "rep": 0,
+          "seconds": 0.095793277,
+          "recall_at_10": 0.9138,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.8332891515981942e-07,
+          "ids_sha256": "926617d616485041d27ef067fe4c9b168b0a926a28e74e3c6790851340addc16",
+          "scores_sha256": "8d7922aa184a995785b4494060e4035aaa221e10d95e725dd48dce335ea6b49c",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p64_0.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p64_0.scores"
+        },
+        {
+          "rep": 1,
+          "seconds": 0.095482329,
+          "recall_at_10": 0.9138,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.8332891515981942e-07,
+          "ids_sha256": "926617d616485041d27ef067fe4c9b168b0a926a28e74e3c6790851340addc16",
+          "scores_sha256": "8d7922aa184a995785b4494060e4035aaa221e10d95e725dd48dce335ea6b49c",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p64_1.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p64_1.scores"
+        },
+        {
+          "rep": 2,
+          "seconds": 0.095816947,
+          "recall_at_10": 0.9138,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.8332891515981942e-07,
+          "ids_sha256": "926617d616485041d27ef067fe4c9b168b0a926a28e74e3c6790851340addc16",
+          "scores_sha256": "8d7922aa184a995785b4494060e4035aaa221e10d95e725dd48dce335ea6b49c",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p64_2.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p64_2.scores"
+        }
+      ],
+      "run": {
+        "tag": "b1000_p64",
+        "exit_code": 0,
+        "wall_seconds": 11.94683307223022,
+        "cpu_rss_sample_peak_bytes": 1729617920,
+        "gpu_process_sample_peak_mib": 1772,
+        "interference": false,
+        "interfering_process_samples": [],
+        "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p64.log",
+        "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p64.gpu.jsonl"
+      },
+      "config_sha256": "4cc2e3b6feb3a8768fa3a403f8b50371d286b2178af8d849366afc8a69384842"
+    },
+    {
+      "batch_size": 1000,
+      "nprobe": 128,
+      "query_load": {
+        "kind": "load",
+        "seconds": 0.967494894,
+        "split_clusters": 2874
+      },
+      "timings": {
+        "median_s": 0.172652768,
+        "q25_s": 0.172647665,
+        "q75_s": 0.17268348,
+        "min_s": 0.172642562,
+        "max_s": 0.172714192,
+        "raw_s": [
+          0.172652768,
+          0.172714192,
+          0.172642562
+        ]
+      },
+      "qps": 5791.972011708494,
+      "recall_at_10": 0.9566,
+      "trials": [
+        {
+          "rep": 0,
+          "seconds": 0.172652768,
+          "recall_at_10": 0.9566,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.5957009780187548e-07,
+          "ids_sha256": "1e7d20760628dcb208522528342058f952bf1d6d9c44eb146e268e085b5634ca",
+          "scores_sha256": "44606694d7bc4c0d357b36b0ba0ea2d3f7a89ecb6646c7115a81cbb403521510",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p128_0.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p128_0.scores"
+        },
+        {
+          "rep": 1,
+          "seconds": 0.172714192,
+          "recall_at_10": 0.9566,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.5957009780187548e-07,
+          "ids_sha256": "1e7d20760628dcb208522528342058f952bf1d6d9c44eb146e268e085b5634ca",
+          "scores_sha256": "44606694d7bc4c0d357b36b0ba0ea2d3f7a89ecb6646c7115a81cbb403521510",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p128_1.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p128_1.scores"
+        },
+        {
+          "rep": 2,
+          "seconds": 0.172642562,
+          "recall_at_10": 0.9566,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.5957009780187548e-07,
+          "ids_sha256": "1e7d20760628dcb208522528342058f952bf1d6d9c44eb146e268e085b5634ca",
+          "scores_sha256": "44606694d7bc4c0d357b36b0ba0ea2d3f7a89ecb6646c7115a81cbb403521510",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p128_2.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p128_2.scores"
+        }
+      ],
+      "run": {
+        "tag": "b1000_p128",
+        "exit_code": 0,
+        "wall_seconds": 13.016519027762115,
+        "cpu_rss_sample_peak_bytes": 1754886144,
+        "gpu_process_sample_peak_mib": 1772,
+        "interference": false,
+        "interfering_process_samples": [],
+        "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p128.log",
+        "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p128.gpu.jsonl"
+      },
+      "config_sha256": "a49414b0b2dad77813da6b745baa60d0e8326a3141fe099cc8af89e41a99017d"
+    },
+    {
+      "batch_size": 1000,
+      "nprobe": 256,
+      "query_load": {
+        "kind": "load",
+        "seconds": 1.028070516,
+        "split_clusters": 2874
+      },
+      "timings": {
+        "median_s": 0.409865646,
+        "q25_s": 0.4097755705,
+        "q75_s": 0.41089082,
+        "min_s": 0.409685495,
+        "max_s": 0.411915994,
+        "raw_s": [
+          0.409865646,
+          0.409685495,
+          0.411915994
+        ]
+      },
+      "qps": 2439.823902684442,
+      "recall_at_10": 0.9834999999999999,
+      "trials": [
+        {
+          "rep": 0,
+          "seconds": 0.409865646,
+          "recall_at_10": 0.9835,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.5957009780187548e-07,
+          "ids_sha256": "24aca924b1de9389f10d1ad765370e2b37b1ae9e12c830655cd1d41f3f44abca",
+          "scores_sha256": "9b6ac05e369e2368c92f361b719514e277af7aef03c2d24ea14290506dbce8b7",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p256_0.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p256_0.scores"
+        },
+        {
+          "rep": 1,
+          "seconds": 0.409685495,
+          "recall_at_10": 0.9835,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.5957009780187548e-07,
+          "ids_sha256": "24aca924b1de9389f10d1ad765370e2b37b1ae9e12c830655cd1d41f3f44abca",
+          "scores_sha256": "9b6ac05e369e2368c92f361b719514e277af7aef03c2d24ea14290506dbce8b7",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p256_1.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p256_1.scores"
+        },
+        {
+          "rep": 2,
+          "seconds": 0.411915994,
+          "recall_at_10": 0.9835,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.5957009780187548e-07,
+          "ids_sha256": "24aca924b1de9389f10d1ad765370e2b37b1ae9e12c830655cd1d41f3f44abca",
+          "scores_sha256": "9b6ac05e369e2368c92f361b719514e277af7aef03c2d24ea14290506dbce8b7",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p256_2.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p256_2.scores"
+        }
+      ],
+      "run": {
+        "tag": "b1000_p256",
+        "exit_code": 0,
+        "wall_seconds": 14.104471961036325,
+        "cpu_rss_sample_peak_bytes": 1820164096,
+        "gpu_process_sample_peak_mib": 1772,
+        "interference": false,
+        "interfering_process_samples": [],
+        "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p256.log",
+        "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p256.gpu.jsonl"
+      },
+      "config_sha256": "6c4b58c770b7b73a4298c4e5788ab14ede06ab8c8ce30419c57da01e0630d69a"
+    },
+    {
+      "batch_size": 1000,
+      "nprobe": 512,
+      "query_load": {
+        "kind": "load",
+        "seconds": 0.936433043,
+        "split_clusters": 2874
+      },
+      "timings": {
+        "median_s": 0.700600234,
+        "q25_s": 0.699808107,
+        "q75_s": 0.7048849955000001,
+        "min_s": 0.69901598,
+        "max_s": 0.709169757,
+        "raw_s": [
+          0.700600234,
+          0.709169757,
+          0.69901598
+        ]
+      },
+      "qps": 1427.347510706084,
+      "recall_at_10": 0.9932,
+      "trials": [
+        {
+          "rep": 0,
+          "seconds": 0.700600234,
+          "recall_at_10": 0.9932,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.5957009780187548e-07,
+          "ids_sha256": "273edd0ca5d81fe27f67001106ec600997fb77f3b2344dee0661b96f4fc857ee",
+          "scores_sha256": "4b54679da3b3280d572cd242d4a08996a8076aca728fbb7368f301c0e5063bd8",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p512_0.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p512_0.scores"
+        },
+        {
+          "rep": 1,
+          "seconds": 0.709169757,
+          "recall_at_10": 0.9932,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.5957009780187548e-07,
+          "ids_sha256": "273edd0ca5d81fe27f67001106ec600997fb77f3b2344dee0661b96f4fc857ee",
+          "scores_sha256": "4b54679da3b3280d572cd242d4a08996a8076aca728fbb7368f301c0e5063bd8",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p512_1.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p512_1.scores"
+        },
+        {
+          "rep": 2,
+          "seconds": 0.69901598,
+          "recall_at_10": 0.9932,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.5957009780187548e-07,
+          "ids_sha256": "273edd0ca5d81fe27f67001106ec600997fb77f3b2344dee0661b96f4fc857ee",
+          "scores_sha256": "4b54679da3b3280d572cd242d4a08996a8076aca728fbb7368f301c0e5063bd8",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p512_2.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p512_2.scores"
+        }
+      ],
+      "run": {
+        "tag": "b1000_p512",
+        "exit_code": 0,
+        "wall_seconds": 15.176219423301518,
+        "cpu_rss_sample_peak_bytes": 1928048640,
+        "gpu_process_sample_peak_mib": 1772,
+        "interference": false,
+        "interfering_process_samples": [],
+        "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p512.log",
+        "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p512.gpu.jsonl"
+      },
+      "config_sha256": "34a2130e75f09db47d5c5400afd01547346805fffd7df48d942a031604978237"
+    },
+    {
+      "batch_size": 1000,
+      "nprobe": 1024,
+      "query_load": {
+        "kind": "load",
+        "seconds": 0.953886491,
+        "split_clusters": 2874
+      },
+      "timings": {
+        "median_s": 1.586986989,
+        "q25_s": 1.578771193,
+        "q75_s": 1.5903795015,
+        "min_s": 1.570555397,
+        "max_s": 1.593772014,
+        "raw_s": [
+          1.570555397,
+          1.593772014,
+          1.586986989
+        ]
+      },
+      "qps": 630.1248888184805,
+      "recall_at_10": 0.9983,
+      "trials": [
+        {
+          "rep": 0,
+          "seconds": 1.570555397,
+          "recall_at_10": 0.9983,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.5957009780187548e-07,
+          "ids_sha256": "651434a72724a63dff53b289f1718162a0631fd6ca2d6efdf6b0f61c59e489d6",
+          "scores_sha256": "489519dafcb40f5b9cb95d52f47b322c4f82b38cbb6eb79acef9b11cba028b4a",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p1024_0.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p1024_0.scores"
+        },
+        {
+          "rep": 1,
+          "seconds": 1.593772014,
+          "recall_at_10": 0.9983,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.5957009780187548e-07,
+          "ids_sha256": "651434a72724a63dff53b289f1718162a0631fd6ca2d6efdf6b0f61c59e489d6",
+          "scores_sha256": "489519dafcb40f5b9cb95d52f47b322c4f82b38cbb6eb79acef9b11cba028b4a",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p1024_1.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p1024_1.scores"
+        },
+        {
+          "rep": 2,
+          "seconds": 1.586986989,
+          "recall_at_10": 0.9983,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.5957009780187548e-07,
+          "ids_sha256": "651434a72724a63dff53b289f1718162a0631fd6ca2d6efdf6b0f61c59e489d6",
+          "scores_sha256": "489519dafcb40f5b9cb95d52f47b322c4f82b38cbb6eb79acef9b11cba028b4a",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p1024_2.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p1024_2.scores"
+        }
+      ],
+      "run": {
+        "tag": "b1000_p1024",
+        "exit_code": 0,
+        "wall_seconds": 19.50784587673843,
+        "cpu_rss_sample_peak_bytes": 2095763456,
+        "gpu_process_sample_peak_mib": 1772,
+        "interference": false,
+        "interfering_process_samples": [],
+        "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p1024.log",
+        "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p1024.gpu.jsonl"
+      },
+      "config_sha256": "775661d24158c3bc1b5f99eaac9de15153144879862de70a51cc28391d0fab52"
+    },
+    {
+      "batch_size": 1000,
+      "nprobe": 1536,
+      "query_load": {
+        "kind": "load",
+        "seconds": 0.932644371,
+        "split_clusters": 2874
+      },
+      "timings": {
+        "median_s": 2.174696775,
+        "q25_s": 2.1729852175,
+        "q75_s": 2.209694659,
+        "min_s": 2.17127366,
+        "max_s": 2.244692543,
+        "raw_s": [
+          2.17127366,
+          2.174696775,
+          2.244692543
+        ]
+      },
+      "qps": 459.834222175641,
+      "recall_at_10": 0.9998999999999999,
+      "trials": [
+        {
+          "rep": 0,
+          "seconds": 2.17127366,
+          "recall_at_10": 0.9999,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.5957009780187548e-07,
+          "ids_sha256": "b0fc9cb94c76c6d42e6c00ab3d82cd013b6ed3b11eaee74038c9bd59c768ef9b",
+          "scores_sha256": "a82ec8ad1e34a2e667f6a0fe07147523004c6df74baca35f7de77dd3c7cfe322",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p1536_0.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p1536_0.scores"
+        },
+        {
+          "rep": 1,
+          "seconds": 2.174696775,
+          "recall_at_10": 0.9999,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.5957009780187548e-07,
+          "ids_sha256": "b0fc9cb94c76c6d42e6c00ab3d82cd013b6ed3b11eaee74038c9bd59c768ef9b",
+          "scores_sha256": "a82ec8ad1e34a2e667f6a0fe07147523004c6df74baca35f7de77dd3c7cfe322",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p1536_1.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p1536_1.scores"
+        },
+        {
+          "rep": 2,
+          "seconds": 2.244692543,
+          "recall_at_10": 0.9999,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.5957009780187548e-07,
+          "ids_sha256": "b0fc9cb94c76c6d42e6c00ab3d82cd013b6ed3b11eaee74038c9bd59c768ef9b",
+          "scores_sha256": "a82ec8ad1e34a2e667f6a0fe07147523004c6df74baca35f7de77dd3c7cfe322",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p1536_2.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p1536_2.scores"
+        }
+      ],
+      "run": {
+        "tag": "b1000_p1536",
+        "exit_code": 0,
+        "wall_seconds": 22.786114876158535,
+        "cpu_rss_sample_peak_bytes": 2222133248,
+        "gpu_process_sample_peak_mib": 1772,
+        "interference": false,
+        "interfering_process_samples": [],
+        "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p1536.log",
+        "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p1536.gpu.jsonl"
+      },
+      "config_sha256": "b3be3f1a53586d2d2c24324f18b11fb3b8214d8c3738a5329b1a1fcc7a864e44"
+    },
+    {
+      "batch_size": 1000,
+      "nprobe": 2000,
+      "query_load": {
+        "kind": "load",
+        "seconds": 0.994869991,
+        "split_clusters": 2874
+      },
+      "timings": {
+        "median_s": 2.956912688,
+        "q25_s": 2.956290182,
+        "q75_s": 2.9812695435,
+        "min_s": 2.955667676,
+        "max_s": 3.005626399,
+        "raw_s": [
+          2.955667676,
+          3.005626399,
+          2.956912688
+        ]
+      },
+      "qps": 338.19057426290834,
+      "recall_at_10": 1.0,
+      "trials": [
+        {
+          "rep": 0,
+          "seconds": 2.955667676,
+          "recall_at_10": 1.0,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.5957009780187548e-07,
+          "ids_sha256": "853bd5ec208981327ce5d315fa577de3f83e41af53495abc372cd385ccf8b1b6",
+          "scores_sha256": "34920ab12fdf6c304f33ba44d4494f39bdb3656206082c69113c56dc53aa0d31",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p2000_0.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p2000_0.scores"
+        },
+        {
+          "rep": 1,
+          "seconds": 3.005626399,
+          "recall_at_10": 1.0,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.5957009780187548e-07,
+          "ids_sha256": "853bd5ec208981327ce5d315fa577de3f83e41af53495abc372cd385ccf8b1b6",
+          "scores_sha256": "34920ab12fdf6c304f33ba44d4494f39bdb3656206082c69113c56dc53aa0d31",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p2000_1.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p2000_1.scores"
+        },
+        {
+          "rep": 2,
+          "seconds": 2.956912688,
+          "recall_at_10": 1.0,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.5957009780187548e-07,
+          "ids_sha256": "853bd5ec208981327ce5d315fa577de3f83e41af53495abc372cd385ccf8b1b6",
+          "scores_sha256": "34920ab12fdf6c304f33ba44d4494f39bdb3656206082c69113c56dc53aa0d31",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p2000_2.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b1000_p2000_2.scores"
+        }
+      ],
+      "run": {
+        "tag": "b1000_p2000",
+        "exit_code": 0,
+        "wall_seconds": 27.148584599606693,
+        "cpu_rss_sample_peak_bytes": 2352603136,
+        "gpu_process_sample_peak_mib": 1772,
+        "interference": false,
+        "interfering_process_samples": [],
+        "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p2000.log",
+        "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p2000.gpu.jsonl"
+      },
+      "config_sha256": "fe9f5a5fb30a294ed59e4fdcb11f8af055e0f6bc417769c97e76bd126d47520c"
+    },
+    {
+      "batch_size": 10000,
+      "nprobe": 1,
+      "query_load": {
+        "kind": "load",
+        "seconds": 0.969332206,
+        "split_clusters": 2874
+      },
+      "timings": {
+        "median_s": 0.070241205,
+        "q25_s": 0.07022698,
+        "q75_s": 0.0703509925,
+        "min_s": 0.070212755,
+        "max_s": 0.07046078,
+        "raw_s": [
+          0.07046078,
+          0.070212755,
+          0.070241205
+        ]
+      },
+      "qps": 142366.57813601004,
+      "recall_at_10": 0.29628,
+      "trials": [
+        {
+          "rep": 0,
+          "seconds": 0.07046078,
+          "recall_at_10": 0.29628,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.645303309734004e-07,
+          "ids_sha256": "605675b54827059c9918500683d62f8a13be0c931cc3762b6fb2a177132980a2",
+          "scores_sha256": "7f6e168ec4a926ca9883d2daf871de69ac8e4e17a69c9a6779c57c41cf028abb",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p1_0.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p1_0.scores"
+        },
+        {
+          "rep": 1,
+          "seconds": 0.070212755,
+          "recall_at_10": 0.29628,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.645303309734004e-07,
+          "ids_sha256": "605675b54827059c9918500683d62f8a13be0c931cc3762b6fb2a177132980a2",
+          "scores_sha256": "789095a41940d5e6658ce0db571e067281bea6f65f91f9033eb05548ee7614ec",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p1_1.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p1_1.scores"
+        },
+        {
+          "rep": 2,
+          "seconds": 0.070241205,
+          "recall_at_10": 0.29628,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.645303309734004e-07,
+          "ids_sha256": "605675b54827059c9918500683d62f8a13be0c931cc3762b6fb2a177132980a2",
+          "scores_sha256": "3e30a1da404185a9c4c9e34baae2a2ce5ed97cd35b7107a3179d6d91c6ef66f4",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p1_2.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p1_2.scores"
+        }
+      ],
+      "run": {
+        "tag": "b10000_p1",
+        "exit_code": 0,
+        "wall_seconds": 11.926533765159547,
+        "cpu_rss_sample_peak_bytes": 1718116352,
+        "gpu_process_sample_peak_mib": 1772,
+        "interference": false,
+        "interfering_process_samples": [],
+        "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p1.log",
+        "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p1.gpu.jsonl"
+      },
+      "config_sha256": "f2cbb71c445039b1401047f76c0628af30c5182f2a1425f3f71a0f901304b8c4"
+    },
+    {
+      "batch_size": 10000,
+      "nprobe": 2,
+      "query_load": {
+        "kind": "load",
+        "seconds": 0.957408042,
+        "split_clusters": 2874
+      },
+      "timings": {
+        "median_s": 0.065758274,
+        "q25_s": 0.06438855900000001,
+        "q75_s": 0.0672950865,
+        "min_s": 0.063018844,
+        "max_s": 0.068831899,
+        "raw_s": [
+          0.068831899,
+          0.063018844,
+          0.065758274
+        ]
+      },
+      "qps": 152072.11795127104,
+      "recall_at_10": 0.4221,
+      "trials": [
+        {
+          "rep": 0,
+          "seconds": 0.068831899,
+          "recall_at_10": 0.4221,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.741882998424927e-07,
+          "ids_sha256": "8d282ce734aece9a3731ffb4a6b3d072ab99f7aed5123dceacd0100261ac215e",
+          "scores_sha256": "1ffc3c20fcc5a47d3af57088bb9007377a4bf91bf984dd1b4a217649fa4f6944",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p2_0.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p2_0.scores"
+        },
+        {
+          "rep": 1,
+          "seconds": 0.063018844,
+          "recall_at_10": 0.4221,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.741882998424927e-07,
+          "ids_sha256": "8d282ce734aece9a3731ffb4a6b3d072ab99f7aed5123dceacd0100261ac215e",
+          "scores_sha256": "b4f61e1b3f4537cc1b3613e0be9909d36eaef8757846a14baca73fcfa30bc289",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p2_1.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p2_1.scores"
+        },
+        {
+          "rep": 2,
+          "seconds": 0.065758274,
+          "recall_at_10": 0.4221,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.741882998424927e-07,
+          "ids_sha256": "8d282ce734aece9a3731ffb4a6b3d072ab99f7aed5123dceacd0100261ac215e",
+          "scores_sha256": "927ae09e1868a326c12d75b4e4866a9f862415b79f2cdef1b43c2a50c3828faf",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p2_2.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p2_2.scores"
+        }
+      ],
+      "run": {
+        "tag": "b10000_p2",
+        "exit_code": 0,
+        "wall_seconds": 11.932989366352558,
+        "cpu_rss_sample_peak_bytes": 1720602624,
+        "gpu_process_sample_peak_mib": 1772,
+        "interference": false,
+        "interfering_process_samples": [],
+        "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p2.log",
+        "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p2.gpu.jsonl"
+      },
+      "config_sha256": "5c98756b42365d5c742feefdc899d01e951dec27f4d719bec7ab64106e540341"
+    },
+    {
+      "batch_size": 10000,
+      "nprobe": 4,
+      "query_load": {
+        "kind": "load",
+        "seconds": 1.017918482,
+        "split_clusters": 2874
+      },
+      "timings": {
+        "median_s": 0.071431312,
+        "q25_s": 0.066914381,
+        "q75_s": 0.0714525815,
+        "min_s": 0.06239745,
+        "max_s": 0.071473851,
+        "raw_s": [
+          0.06239745,
+          0.071431312,
+          0.071473851
+        ]
+      },
+      "qps": 139994.62868608657,
+      "recall_at_10": 0.55043,
+      "trials": [
+        {
+          "rep": 0,
+          "seconds": 0.06239745,
+          "recall_at_10": 0.55043,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.4467170134379046e-07,
+          "ids_sha256": "40944cc38643786a48b03abffafad1b00a7684b7c2250b8dba54e113d61196ce",
+          "scores_sha256": "29b2b5d7730e8a33f2c185d8f85e0fb2bf907b543995f1db9e34945a64b3c521",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p4_0.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p4_0.scores"
+        },
+        {
+          "rep": 1,
+          "seconds": 0.071431312,
+          "recall_at_10": 0.55043,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.4467170134379046e-07,
+          "ids_sha256": "1adf0fd1610c2eb384de8812e37cd10eb966a709270c5eac7218cc6cbebb834c",
+          "scores_sha256": "29b2b5d7730e8a33f2c185d8f85e0fb2bf907b543995f1db9e34945a64b3c521",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p4_1.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p4_1.scores"
+        },
+        {
+          "rep": 2,
+          "seconds": 0.071473851,
+          "recall_at_10": 0.55043,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.4467170134379046e-07,
+          "ids_sha256": "1adf0fd1610c2eb384de8812e37cd10eb966a709270c5eac7218cc6cbebb834c",
+          "scores_sha256": "252aef7b68bc41978314e6914d04decc5ebcde38a95b846e33dc276b69e9be8e",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p4_2.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p4_2.scores"
+        }
+      ],
+      "run": {
+        "tag": "b10000_p4",
+        "exit_code": 0,
+        "wall_seconds": 11.967056029476225,
+        "cpu_rss_sample_peak_bytes": 1730408448,
+        "gpu_process_sample_peak_mib": 1772,
+        "interference": false,
+        "interfering_process_samples": [],
+        "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p4.log",
+        "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p4.gpu.jsonl"
+      },
+      "config_sha256": "3f9f03091446958376b5a11d1f0e1ad744bec943f565e65422d8c4a9974851d7"
+    },
+    {
+      "batch_size": 10000,
+      "nprobe": 8,
+      "query_load": {
+        "kind": "load",
+        "seconds": 0.980233244,
+        "split_clusters": 2874
+      },
+      "timings": {
+        "median_s": 0.108721857,
+        "q25_s": 0.108649377,
+        "q75_s": 0.108814402,
+        "min_s": 0.108576897,
+        "max_s": 0.108906947,
+        "raw_s": [
+          0.108906947,
+          0.108721857,
+          0.108576897
+        ]
+      },
+      "qps": 91977.82558110647,
+      "recall_at_10": 0.67036,
+      "trials": [
+        {
+          "rep": 0,
+          "seconds": 0.108906947,
+          "recall_at_10": 0.67036,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.4467170134379046e-07,
+          "ids_sha256": "c49ad98e3db6ffc3cd5b1579ac8f7489b83f778c17e26ed56537b6a73436b9c6",
+          "scores_sha256": "9ff1cabe9c21ea3837665d9b4a259134ae27268a7bcb77b1d3b135ac6b00c023",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p8_0.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p8_0.scores"
+        },
+        {
+          "rep": 1,
+          "seconds": 0.108721857,
+          "recall_at_10": 0.67036,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.4467170134379046e-07,
+          "ids_sha256": "c49ad98e3db6ffc3cd5b1579ac8f7489b83f778c17e26ed56537b6a73436b9c6",
+          "scores_sha256": "9ff1cabe9c21ea3837665d9b4a259134ae27268a7bcb77b1d3b135ac6b00c023",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p8_1.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p8_1.scores"
+        },
+        {
+          "rep": 2,
+          "seconds": 0.108576897,
+          "recall_at_10": 0.67036,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 2.4467170134379046e-07,
+          "ids_sha256": "c49ad98e3db6ffc3cd5b1579ac8f7489b83f778c17e26ed56537b6a73436b9c6",
+          "scores_sha256": "9ff1cabe9c21ea3837665d9b4a259134ae27268a7bcb77b1d3b135ac6b00c023",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p8_2.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p8_2.scores"
+        }
+      ],
+      "run": {
+        "tag": "b10000_p8",
+        "exit_code": 0,
+        "wall_seconds": 11.955796631984413,
+        "cpu_rss_sample_peak_bytes": 1743261696,
+        "gpu_process_sample_peak_mib": 1772,
+        "interference": false,
+        "interfering_process_samples": [],
+        "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p8.log",
+        "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p8.gpu.jsonl"
+      },
+      "config_sha256": "4307584a9705f946a206facd2fa164ec0284461fa8825527b63e14d5bdffc263"
+    },
+    {
+      "batch_size": 10000,
+      "nprobe": 16,
+      "query_load": {
+        "kind": "load",
+        "seconds": 0.953755357,
+        "split_clusters": 2874
+      },
+      "timings": {
+        "median_s": 0.23534505,
+        "q25_s": 0.2350300045,
+        "q75_s": 0.2375308685,
+        "min_s": 0.234714959,
+        "max_s": 0.239716687,
+        "raw_s": [
+          0.234714959,
+          0.239716687,
+          0.23534505
+        ]
+      },
+      "qps": 42490.80233469963,
+      "recall_at_10": 0.77326,
+      "trials": [
+        {
+          "rep": 0,
+          "seconds": 0.234714959,
+          "recall_at_10": 0.77326,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.9481036761526127e-07,
+          "ids_sha256": "9cfa2a8a08b8ec175e3c3b821376a00b551ee54fbc13061a61b13d0e174f0030",
+          "scores_sha256": "4fa59189d80d6c0988dc57be6a3106d2b56ba0b9e659a3f635652a361ac7aaed",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p16_0.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p16_0.scores"
+        },
+        {
+          "rep": 1,
+          "seconds": 0.239716687,
+          "recall_at_10": 0.77326,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.9481036761526127e-07,
+          "ids_sha256": "9cfa2a8a08b8ec175e3c3b821376a00b551ee54fbc13061a61b13d0e174f0030",
+          "scores_sha256": "4fa59189d80d6c0988dc57be6a3106d2b56ba0b9e659a3f635652a361ac7aaed",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p16_1.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p16_1.scores"
+        },
+        {
+          "rep": 2,
+          "seconds": 0.23534505,
+          "recall_at_10": 0.77326,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.9481036761526127e-07,
+          "ids_sha256": "9cfa2a8a08b8ec175e3c3b821376a00b551ee54fbc13061a61b13d0e174f0030",
+          "scores_sha256": "4fa59189d80d6c0988dc57be6a3106d2b56ba0b9e659a3f635652a361ac7aaed",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p16_2.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p16_2.scores"
+        }
+      ],
+      "run": {
+        "tag": "b10000_p16",
+        "exit_code": 0,
+        "wall_seconds": 13.030190331861377,
+        "cpu_rss_sample_peak_bytes": 1796509696,
+        "gpu_process_sample_peak_mib": 1772,
+        "interference": false,
+        "interfering_process_samples": [],
+        "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p16.log",
+        "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p16.gpu.jsonl"
+      },
+      "config_sha256": "11c48c4dc7f9bc62d953a54ef9b207688f56fe9e1eee53d0a0e3c88638da172a"
+    },
+    {
+      "batch_size": 10000,
+      "nprobe": 32,
+      "query_load": {
+        "kind": "load",
+        "seconds": 0.960004646,
+        "split_clusters": 2874
+      },
+      "timings": {
+        "median_s": 0.456847022,
+        "q25_s": 0.4507417715,
+        "q75_s": 0.457250116,
+        "min_s": 0.444636521,
+        "max_s": 0.45765321,
+        "raw_s": [
+          0.456847022,
+          0.444636521,
+          0.45765321
+        ]
+      },
+      "qps": 21889.1653407779,
+      "recall_at_10": 0.85699,
+      "trials": [
+        {
+          "rep": 0,
+          "seconds": 0.456847022,
+          "recall_at_10": 0.85699,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.8332891515981942e-07,
+          "ids_sha256": "2fb8a6f9520e403bf25d58a25cd512b86ad210e25a9ea61bb178291ddff02433",
+          "scores_sha256": "40c9d11983cc1dd8afa3e2e726eb04b0448e37c450faec51f06578a9c0230b3d",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p32_0.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p32_0.scores"
+        },
+        {
+          "rep": 1,
+          "seconds": 0.444636521,
+          "recall_at_10": 0.85699,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.8332891515981942e-07,
+          "ids_sha256": "2fb8a6f9520e403bf25d58a25cd512b86ad210e25a9ea61bb178291ddff02433",
+          "scores_sha256": "40c9d11983cc1dd8afa3e2e726eb04b0448e37c450faec51f06578a9c0230b3d",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p32_1.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p32_1.scores"
+        },
+        {
+          "rep": 2,
+          "seconds": 0.45765321,
+          "recall_at_10": 0.85699,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.8332891515981942e-07,
+          "ids_sha256": "2fb8a6f9520e403bf25d58a25cd512b86ad210e25a9ea61bb178291ddff02433",
+          "scores_sha256": "40c9d11983cc1dd8afa3e2e726eb04b0448e37c450faec51f06578a9c0230b3d",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p32_2.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p32_2.scores"
+        }
+      ],
+      "run": {
+        "tag": "b10000_p32",
+        "exit_code": 0,
+        "wall_seconds": 14.108785390853882,
+        "cpu_rss_sample_peak_bytes": 1860792320,
+        "gpu_process_sample_peak_mib": 1772,
+        "interference": false,
+        "interfering_process_samples": [],
+        "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p32.log",
+        "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p32.gpu.jsonl"
+      },
+      "config_sha256": "09fa9ee60883779e83ae3ed051fa8d279d6434855955db42a8885f41dc6ca6f5"
+    },
+    {
+      "batch_size": 10000,
+      "nprobe": 64,
+      "query_load": {
+        "kind": "load",
+        "seconds": 0.933670018,
+        "split_clusters": 2874
+      },
+      "timings": {
+        "median_s": 0.858647479,
+        "q25_s": 0.8541116200000001,
+        "q75_s": 0.8594779045000001,
+        "min_s": 0.849575761,
+        "max_s": 0.86030833,
+        "raw_s": [
+          0.849575761,
+          0.858647479,
+          0.86030833
+        ]
+      },
+      "qps": 11646.222978079692,
+      "recall_at_10": 0.91858,
+      "trials": [
+        {
+          "rep": 0,
+          "seconds": 0.849575761,
+          "recall_at_10": 0.91858,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.8332891515981942e-07,
+          "ids_sha256": "14195535e71f319a62f56c7deb792d2cabbd7cdc2c5e12ee9040329ee105e60e",
+          "scores_sha256": "a57c5ce8974ca7d5afa02ee6b6929e7b2065bc6c060950387cb8bde9b9a0b512",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p64_0.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p64_0.scores"
+        },
+        {
+          "rep": 1,
+          "seconds": 0.858647479,
+          "recall_at_10": 0.91858,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.8332891515981942e-07,
+          "ids_sha256": "14195535e71f319a62f56c7deb792d2cabbd7cdc2c5e12ee9040329ee105e60e",
+          "scores_sha256": "a57c5ce8974ca7d5afa02ee6b6929e7b2065bc6c060950387cb8bde9b9a0b512",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p64_1.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p64_1.scores"
+        },
+        {
+          "rep": 2,
+          "seconds": 0.86030833,
+          "recall_at_10": 0.91858,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.8332891515981942e-07,
+          "ids_sha256": "14195535e71f319a62f56c7deb792d2cabbd7cdc2c5e12ee9040329ee105e60e",
+          "scores_sha256": "a57c5ce8974ca7d5afa02ee6b6929e7b2065bc6c060950387cb8bde9b9a0b512",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p64_2.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p64_2.scores"
+        }
+      ],
+      "run": {
+        "tag": "b10000_p64",
+        "exit_code": 0,
+        "wall_seconds": 16.28906223550439,
+        "cpu_rss_sample_peak_bytes": 1994567680,
+        "gpu_process_sample_peak_mib": 1772,
+        "interference": false,
+        "interfering_process_samples": [],
+        "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p64.log",
+        "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p64.gpu.jsonl"
+      },
+      "config_sha256": "09c3fafe2927d473875c9056f1f8df3078ffad636339b6c71ebf67a1ed815d38"
+    },
+    {
+      "batch_size": 10000,
+      "nprobe": 128,
+      "query_load": {
+        "kind": "load",
+        "seconds": 1.016579999,
+        "split_clusters": 2874
+      },
+      "timings": {
+        "median_s": 2.042521158,
+        "q25_s": 2.0392849745,
+        "q75_s": 2.049576852,
+        "min_s": 2.036048791,
+        "max_s": 2.056632546,
+        "raw_s": [
+          2.056632546,
+          2.036048791,
+          2.042521158
+        ]
+      },
+      "qps": 4895.91011619768,
+      "recall_at_10": 0.95982,
+      "trials": [
+        {
+          "rep": 0,
+          "seconds": 2.056632546,
+          "recall_at_10": 0.95982,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.7545319619394206e-07,
+          "ids_sha256": "7fb6985b105d5795860366c2979018bd31155df01832b12b9ae1cf184468377e",
+          "scores_sha256": "87a01e0e4f8c314be1b6610c287174501a909c5d761582b74cbc37a82d7aab9a",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p128_0.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p128_0.scores"
+        },
+        {
+          "rep": 1,
+          "seconds": 2.036048791,
+          "recall_at_10": 0.95982,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.7545319619394206e-07,
+          "ids_sha256": "7fb6985b105d5795860366c2979018bd31155df01832b12b9ae1cf184468377e",
+          "scores_sha256": "87a01e0e4f8c314be1b6610c287174501a909c5d761582b74cbc37a82d7aab9a",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p128_1.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p128_1.scores"
+        },
+        {
+          "rep": 2,
+          "seconds": 2.042521158,
+          "recall_at_10": 0.95982,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.7545319619394206e-07,
+          "ids_sha256": "7fb6985b105d5795860366c2979018bd31155df01832b12b9ae1cf184468377e",
+          "scores_sha256": "87a01e0e4f8c314be1b6610c287174501a909c5d761582b74cbc37a82d7aab9a",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p128_2.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p128_2.scores"
+        }
+      ],
+      "run": {
+        "tag": "b10000_p128",
+        "exit_code": 0,
+        "wall_seconds": 21.691135998815298,
+        "cpu_rss_sample_peak_bytes": 2137980928,
+        "gpu_process_sample_peak_mib": 1772,
+        "interference": false,
+        "interfering_process_samples": [],
+        "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p128.log",
+        "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p128.gpu.jsonl"
+      },
+      "config_sha256": "df6137f672a4b8573626b6638e194eec427e1426bf89f2da5cd675ff5ce50d04"
+    },
+    {
+      "batch_size": 10000,
+      "nprobe": 256,
+      "query_load": {
+        "kind": "load",
+        "seconds": 0.971992791,
+        "split_clusters": 2874
+      },
+      "timings": {
+        "median_s": 3.416153397,
+        "q25_s": 3.4034558905,
+        "q75_s": 3.4297760185,
+        "min_s": 3.390758384,
+        "max_s": 3.44339864,
+        "raw_s": [
+          3.44339864,
+          3.416153397,
+          3.390758384
+        ]
+      },
+      "qps": 2927.2690180662867,
+      "recall_at_10": 0.9840300000000001,
+      "trials": [
+        {
+          "rep": 0,
+          "seconds": 3.44339864,
+          "recall_at_10": 0.98403,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.7545319619394206e-07,
+          "ids_sha256": "9ed72a49277a39ba8a8da2318fef4ebbd9f895673fdc43fe7a3fb5d8c8964a65",
+          "scores_sha256": "87bce8065045c60c1c93281a0d886ba90266169ae60e946e1c29c6fc13510a30",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p256_0.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p256_0.scores"
+        },
+        {
+          "rep": 1,
+          "seconds": 3.416153397,
+          "recall_at_10": 0.98403,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.7545319619394206e-07,
+          "ids_sha256": "9ed72a49277a39ba8a8da2318fef4ebbd9f895673fdc43fe7a3fb5d8c8964a65",
+          "scores_sha256": "87bce8065045c60c1c93281a0d886ba90266169ae60e946e1c29c6fc13510a30",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p256_1.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p256_1.scores"
+        },
+        {
+          "rep": 2,
+          "seconds": 3.390758384,
+          "recall_at_10": 0.98403,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.7545319619394206e-07,
+          "ids_sha256": "9ed72a49277a39ba8a8da2318fef4ebbd9f895673fdc43fe7a3fb5d8c8964a65",
+          "scores_sha256": "87bce8065045c60c1c93281a0d886ba90266169ae60e946e1c29c6fc13510a30",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p256_2.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p256_2.scores"
+        }
+      ],
+      "run": {
+        "tag": "b10000_p256",
+        "exit_code": 0,
+        "wall_seconds": 29.287079002708197,
+        "cpu_rss_sample_peak_bytes": 2543026176,
+        "gpu_process_sample_peak_mib": 1772,
+        "interference": false,
+        "interfering_process_samples": [],
+        "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p256.log",
+        "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p256.gpu.jsonl"
+      },
+      "config_sha256": "ed59fff154d4bcf27507563451059860d32350cc0a5020f211777adafabc1e85"
+    },
+    {
+      "batch_size": 10000,
+      "nprobe": 512,
+      "query_load": {
+        "kind": "load",
+        "seconds": 0.950930676,
+        "split_clusters": 2874
+      },
+      "timings": {
+        "median_s": 7.90352339,
+        "q25_s": 7.8528640785,
+        "q75_s": 7.9054850309999996,
+        "min_s": 7.802204767,
+        "max_s": 7.907446672,
+        "raw_s": [
+          7.90352339,
+          7.802204767,
+          7.907446672
+        ]
+      },
+      "qps": 1265.258481129136,
+      "recall_at_10": 0.99514,
+      "trials": [
+        {
+          "rep": 0,
+          "seconds": 7.90352339,
+          "recall_at_10": 0.99514,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.7545319619394206e-07,
+          "ids_sha256": "2c36bce7a2dcf7aea3a9777cd17e5553541349fc18e10fa458e9e6d64c53eb60",
+          "scores_sha256": "203829ab2c7f5a23631da2ca56f945246a9f5d69f25874ce41ea03fe153d5371",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p512_0.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p512_0.scores"
+        },
+        {
+          "rep": 1,
+          "seconds": 7.802204767,
+          "recall_at_10": 0.99514,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.7545319619394206e-07,
+          "ids_sha256": "2c36bce7a2dcf7aea3a9777cd17e5553541349fc18e10fa458e9e6d64c53eb60",
+          "scores_sha256": "203829ab2c7f5a23631da2ca56f945246a9f5d69f25874ce41ea03fe153d5371",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p512_1.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p512_1.scores"
+        },
+        {
+          "rep": 2,
+          "seconds": 7.907446672,
+          "recall_at_10": 0.99514,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.7545319619394206e-07,
+          "ids_sha256": "2c36bce7a2dcf7aea3a9777cd17e5553541349fc18e10fa458e9e6d64c53eb60",
+          "scores_sha256": "203829ab2c7f5a23631da2ca56f945246a9f5d69f25874ce41ea03fe153d5371",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p512_2.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p512_2.scores"
+        }
+      ],
+      "run": {
+        "tag": "b10000_p512",
+        "exit_code": 0,
+        "wall_seconds": 50.914089700207114,
+        "cpu_rss_sample_peak_bytes": 3267469312,
+        "gpu_process_sample_peak_mib": 1772,
+        "interference": false,
+        "interfering_process_samples": [],
+        "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p512.log",
+        "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p512.gpu.jsonl"
+      },
+      "config_sha256": "690b4ba096b197a42399992914133f46abbb3b9f00ec7bb5dfbb40e9042d6ba8"
+    },
+    {
+      "batch_size": 10000,
+      "nprobe": 1024,
+      "query_load": {
+        "kind": "load",
+        "seconds": 0.968376004,
+        "split_clusters": 2874
+      },
+      "timings": {
+        "median_s": 17.349028737,
+        "q25_s": 17.1669489175,
+        "q75_s": 17.3639308885,
+        "min_s": 16.984869098,
+        "max_s": 17.37883304,
+        "raw_s": [
+          17.37883304,
+          16.984869098,
+          17.349028737
+        ]
+      },
+      "qps": 576.401143348916,
+      "recall_at_10": 0.99917,
+      "trials": [
+        {
+          "rep": 0,
+          "seconds": 17.37883304,
+          "recall_at_10": 0.99917,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.7545319619394206e-07,
+          "ids_sha256": "5f5d7e34e8632ad32ad63e5a3e880f6b347886db60319a033f46596bb2818475",
+          "scores_sha256": "a8287fee557b48c610bfa962428174ce6204bca962eb7b1dbdc11c1617c71c46",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p1024_0.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p1024_0.scores"
+        },
+        {
+          "rep": 1,
+          "seconds": 16.984869098,
+          "recall_at_10": 0.99917,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.7545319619394206e-07,
+          "ids_sha256": "5f5d7e34e8632ad32ad63e5a3e880f6b347886db60319a033f46596bb2818475",
+          "scores_sha256": "a8287fee557b48c610bfa962428174ce6204bca962eb7b1dbdc11c1617c71c46",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p1024_1.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p1024_1.scores"
+        },
+        {
+          "rep": 2,
+          "seconds": 17.349028737,
+          "recall_at_10": 0.99917,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.7545319619394206e-07,
+          "ids_sha256": "5f5d7e34e8632ad32ad63e5a3e880f6b347886db60319a033f46596bb2818475",
+          "scores_sha256": "a8287fee557b48c610bfa962428174ce6204bca962eb7b1dbdc11c1617c71c46",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p1024_2.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p1024_2.scores"
+        }
+      ],
+      "run": {
+        "tag": "b10000_p1024",
+        "exit_code": 0,
+        "wall_seconds": 95.40257812011987,
+        "cpu_rss_sample_peak_bytes": 4921544704,
+        "gpu_process_sample_peak_mib": 1772,
+        "interference": false,
+        "interfering_process_samples": [],
+        "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p1024.log",
+        "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p1024.gpu.jsonl"
+      },
+      "config_sha256": "ab5fedad58965cc9a668a01b236aeb0279dd4f9b62fc5c24b73ec698ccf9da8b"
+    },
+    {
+      "batch_size": 10000,
+      "nprobe": 1536,
+      "query_load": {
+        "kind": "load",
+        "seconds": 1.019610692,
+        "split_clusters": 2874
+      },
+      "timings": {
+        "median_s": 22.481446965,
+        "q25_s": 22.471668851,
+        "q75_s": 22.709629815,
+        "min_s": 22.461890737,
+        "max_s": 22.937812665,
+        "raw_s": [
+          22.461890737,
+          22.937812665,
+          22.481446965
+        ]
+      },
+      "qps": 444.8112265891245,
+      "recall_at_10": 0.99994,
+      "trials": [
+        {
+          "rep": 0,
+          "seconds": 22.461890737,
+          "recall_at_10": 0.99994,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.7545319619394206e-07,
+          "ids_sha256": "337aae00bff8d8e4394722025a442fc17ffbcdcaa6373293933530b56f4f2cd6",
+          "scores_sha256": "2dbfd7d3f72508a6b2cdd2cd29d89dff239a27f77c0585328f6f7247d4424174",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p1536_0.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p1536_0.scores"
+        },
+        {
+          "rep": 1,
+          "seconds": 22.937812665,
+          "recall_at_10": 0.99994,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.7545319619394206e-07,
+          "ids_sha256": "337aae00bff8d8e4394722025a442fc17ffbcdcaa6373293933530b56f4f2cd6",
+          "scores_sha256": "2dbfd7d3f72508a6b2cdd2cd29d89dff239a27f77c0585328f6f7247d4424174",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p1536_1.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p1536_1.scores"
+        },
+        {
+          "rep": 2,
+          "seconds": 22.481446965,
+          "recall_at_10": 0.99994,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.7545319619394206e-07,
+          "ids_sha256": "337aae00bff8d8e4394722025a442fc17ffbcdcaa6373293933530b56f4f2cd6",
+          "scores_sha256": "2dbfd7d3f72508a6b2cdd2cd29d89dff239a27f77c0585328f6f7247d4424174",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p1536_2.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p1536_2.scores"
+        }
+      ],
+      "run": {
+        "tag": "b10000_p1536",
+        "exit_code": 0,
+        "wall_seconds": 124.75171285215765,
+        "cpu_rss_sample_peak_bytes": 6445850624,
+        "gpu_process_sample_peak_mib": 1772,
+        "interference": false,
+        "interfering_process_samples": [],
+        "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p1536.log",
+        "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p1536.gpu.jsonl"
+      },
+      "config_sha256": "a9bb5b3cc7161f79795e66400f88242e39cd50a8e75fa7554d5d882dedde530b"
+    },
+    {
+      "batch_size": 10000,
+      "nprobe": 2000,
+      "query_load": {
+        "kind": "load",
+        "seconds": 0.971938419,
+        "split_clusters": 2874
+      },
+      "timings": {
+        "median_s": 30.585872446,
+        "q25_s": 30.363245833500002,
+        "q75_s": 30.621798886500002,
+        "min_s": 30.140619221,
+        "max_s": 30.657725327,
+        "raw_s": [
+          30.657725327,
+          30.140619221,
+          30.585872446
+        ]
+      },
+      "qps": 326.9483326870996,
+      "recall_at_10": 0.99999,
+      "trials": [
+        {
+          "rep": 0,
+          "seconds": 30.657725327,
+          "recall_at_10": 0.99999,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.7545319619394206e-07,
+          "ids_sha256": "7cca63944b4769533e161bd3282be882b492c91ce81876386b6bbfbc40babb19",
+          "scores_sha256": "f2e9ae0b97b1795cba2049b8f6d10c5c5415620f4363df623b33df5d1375bfeb",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p2000_0.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p2000_0.scores"
+        },
+        {
+          "rep": 1,
+          "seconds": 30.140619221,
+          "recall_at_10": 0.99999,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.7545319619394206e-07,
+          "ids_sha256": "7cca63944b4769533e161bd3282be882b492c91ce81876386b6bbfbc40babb19",
+          "scores_sha256": "f2e9ae0b97b1795cba2049b8f6d10c5c5415620f4363df623b33df5d1375bfeb",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p2000_1.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p2000_1.scores"
+        },
+        {
+          "rep": 2,
+          "seconds": 30.585872446,
+          "recall_at_10": 0.99999,
+          "invalid_ids": 0,
+          "duplicate_ids": 0,
+          "valid": true,
+          "max_score_abs_error": 1.7545319619394206e-07,
+          "ids_sha256": "7cca63944b4769533e161bd3282be882b492c91ce81876386b6bbfbc40babb19",
+          "scores_sha256": "f2e9ae0b97b1795cba2049b8f6d10c5c5415620f4363df623b33df5d1375bfeb",
+          "ids_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p2000_2.ids",
+          "scores_path": ".cache/hitcher_equal_nlist_20261030/T2I/hitcher_outputs/b10000_p2000_2.scores"
+        }
+      ],
+      "run": {
+        "tag": "b10000_p2000",
+        "exit_code": 0,
+        "wall_seconds": 162.69271559081972,
+        "cpu_rss_sample_peak_bytes": 8023453696,
+        "gpu_process_sample_peak_mib": 1772,
+        "interference": false,
+        "interfering_process_samples": [],
+        "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p2000.log",
+        "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p2000.gpu.jsonl"
+      },
+      "config_sha256": "5947401635623247f44326fc90e4b6452ee8a5127de373891d49bdd9d40dae5e"
+    }
+  ],
+  "runs": [
+    {
+      "tag": "hitcher_build_rep0",
+      "exit_code": 0,
+      "wall_seconds": 44.36497151013464,
+      "cpu_rss_sample_peak_bytes": 1899089920,
+      "gpu_process_sample_peak_mib": 0,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/hitcher_build_rep0.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/hitcher_build_rep0.gpu.jsonl"
+    },
+    {
+      "tag": "hitcher_build_rep1",
+      "exit_code": 0,
+      "wall_seconds": 43.37734193634242,
+      "cpu_rss_sample_peak_bytes": 1899126784,
+      "gpu_process_sample_peak_mib": 0,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/hitcher_build_rep1.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/hitcher_build_rep1.gpu.jsonl"
+    },
+    {
+      "tag": "hitcher_build_rep2",
+      "exit_code": 0,
+      "wall_seconds": 46.5688249040395,
+      "cpu_rss_sample_peak_bytes": 1899065344,
+      "gpu_process_sample_peak_mib": 0,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/hitcher_build_rep2.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/hitcher_build_rep2.gpu.jsonl"
+    },
+    {
+      "tag": "b1000_p1",
+      "exit_code": 0,
+      "wall_seconds": 11.94454010669142,
+      "cpu_rss_sample_peak_bytes": 1703751680,
+      "gpu_process_sample_peak_mib": 1772,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p1.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p1.gpu.jsonl"
+    },
+    {
+      "tag": "b1000_p2",
+      "exit_code": 0,
+      "wall_seconds": 11.921805419959128,
+      "cpu_rss_sample_peak_bytes": 1713668096,
+      "gpu_process_sample_peak_mib": 1772,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p2.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p2.gpu.jsonl"
+    },
+    {
+      "tag": "b1000_p4",
+      "exit_code": 0,
+      "wall_seconds": 11.932137775234878,
+      "cpu_rss_sample_peak_bytes": 1711894528,
+      "gpu_process_sample_peak_mib": 1772,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p4.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p4.gpu.jsonl"
+    },
+    {
+      "tag": "b1000_p8",
+      "exit_code": 0,
+      "wall_seconds": 11.961824959143996,
+      "cpu_rss_sample_peak_bytes": 1709342720,
+      "gpu_process_sample_peak_mib": 1772,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p8.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p8.gpu.jsonl"
+    },
+    {
+      "tag": "b1000_p16",
+      "exit_code": 0,
+      "wall_seconds": 11.950115364044905,
+      "cpu_rss_sample_peak_bytes": 1711132672,
+      "gpu_process_sample_peak_mib": 1772,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p16.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p16.gpu.jsonl"
+    },
+    {
+      "tag": "b1000_p32",
+      "exit_code": 0,
+      "wall_seconds": 11.906660234555602,
+      "cpu_rss_sample_peak_bytes": 1718714368,
+      "gpu_process_sample_peak_mib": 1772,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p32.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p32.gpu.jsonl"
+    },
+    {
+      "tag": "b1000_p64",
+      "exit_code": 0,
+      "wall_seconds": 11.94683307223022,
+      "cpu_rss_sample_peak_bytes": 1729617920,
+      "gpu_process_sample_peak_mib": 1772,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p64.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p64.gpu.jsonl"
+    },
+    {
+      "tag": "b1000_p128",
+      "exit_code": 0,
+      "wall_seconds": 13.016519027762115,
+      "cpu_rss_sample_peak_bytes": 1754886144,
+      "gpu_process_sample_peak_mib": 1772,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p128.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p128.gpu.jsonl"
+    },
+    {
+      "tag": "b1000_p256",
+      "exit_code": 0,
+      "wall_seconds": 14.104471961036325,
+      "cpu_rss_sample_peak_bytes": 1820164096,
+      "gpu_process_sample_peak_mib": 1772,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p256.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p256.gpu.jsonl"
+    },
+    {
+      "tag": "b1000_p512",
+      "exit_code": 0,
+      "wall_seconds": 15.176219423301518,
+      "cpu_rss_sample_peak_bytes": 1928048640,
+      "gpu_process_sample_peak_mib": 1772,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p512.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p512.gpu.jsonl"
+    },
+    {
+      "tag": "b1000_p1024",
+      "exit_code": 0,
+      "wall_seconds": 19.50784587673843,
+      "cpu_rss_sample_peak_bytes": 2095763456,
+      "gpu_process_sample_peak_mib": 1772,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p1024.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p1024.gpu.jsonl"
+    },
+    {
+      "tag": "b1000_p1536",
+      "exit_code": 0,
+      "wall_seconds": 22.786114876158535,
+      "cpu_rss_sample_peak_bytes": 2222133248,
+      "gpu_process_sample_peak_mib": 1772,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p1536.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p1536.gpu.jsonl"
+    },
+    {
+      "tag": "b1000_p2000",
+      "exit_code": 0,
+      "wall_seconds": 27.148584599606693,
+      "cpu_rss_sample_peak_bytes": 2352603136,
+      "gpu_process_sample_peak_mib": 1772,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p2000.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b1000_p2000.gpu.jsonl"
+    },
+    {
+      "tag": "b10000_p1",
+      "exit_code": 0,
+      "wall_seconds": 11.926533765159547,
+      "cpu_rss_sample_peak_bytes": 1718116352,
+      "gpu_process_sample_peak_mib": 1772,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p1.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p1.gpu.jsonl"
+    },
+    {
+      "tag": "b10000_p2",
+      "exit_code": 0,
+      "wall_seconds": 11.932989366352558,
+      "cpu_rss_sample_peak_bytes": 1720602624,
+      "gpu_process_sample_peak_mib": 1772,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p2.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p2.gpu.jsonl"
+    },
+    {
+      "tag": "b10000_p4",
+      "exit_code": 0,
+      "wall_seconds": 11.967056029476225,
+      "cpu_rss_sample_peak_bytes": 1730408448,
+      "gpu_process_sample_peak_mib": 1772,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p4.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p4.gpu.jsonl"
+    },
+    {
+      "tag": "b10000_p8",
+      "exit_code": 0,
+      "wall_seconds": 11.955796631984413,
+      "cpu_rss_sample_peak_bytes": 1743261696,
+      "gpu_process_sample_peak_mib": 1772,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p8.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p8.gpu.jsonl"
+    },
+    {
+      "tag": "b10000_p16",
+      "exit_code": 0,
+      "wall_seconds": 13.030190331861377,
+      "cpu_rss_sample_peak_bytes": 1796509696,
+      "gpu_process_sample_peak_mib": 1772,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p16.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p16.gpu.jsonl"
+    },
+    {
+      "tag": "b10000_p32",
+      "exit_code": 0,
+      "wall_seconds": 14.108785390853882,
+      "cpu_rss_sample_peak_bytes": 1860792320,
+      "gpu_process_sample_peak_mib": 1772,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p32.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p32.gpu.jsonl"
+    },
+    {
+      "tag": "b10000_p64",
+      "exit_code": 0,
+      "wall_seconds": 16.28906223550439,
+      "cpu_rss_sample_peak_bytes": 1994567680,
+      "gpu_process_sample_peak_mib": 1772,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p64.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p64.gpu.jsonl"
+    },
+    {
+      "tag": "b10000_p128",
+      "exit_code": 0,
+      "wall_seconds": 21.691135998815298,
+      "cpu_rss_sample_peak_bytes": 2137980928,
+      "gpu_process_sample_peak_mib": 1772,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p128.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p128.gpu.jsonl"
+    },
+    {
+      "tag": "b10000_p256",
+      "exit_code": 0,
+      "wall_seconds": 29.287079002708197,
+      "cpu_rss_sample_peak_bytes": 2543026176,
+      "gpu_process_sample_peak_mib": 1772,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p256.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p256.gpu.jsonl"
+    },
+    {
+      "tag": "b10000_p512",
+      "exit_code": 0,
+      "wall_seconds": 50.914089700207114,
+      "cpu_rss_sample_peak_bytes": 3267469312,
+      "gpu_process_sample_peak_mib": 1772,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p512.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p512.gpu.jsonl"
+    },
+    {
+      "tag": "b10000_p1024",
+      "exit_code": 0,
+      "wall_seconds": 95.40257812011987,
+      "cpu_rss_sample_peak_bytes": 4921544704,
+      "gpu_process_sample_peak_mib": 1772,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p1024.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p1024.gpu.jsonl"
+    },
+    {
+      "tag": "b10000_p1536",
+      "exit_code": 0,
+      "wall_seconds": 124.75171285215765,
+      "cpu_rss_sample_peak_bytes": 6445850624,
+      "gpu_process_sample_peak_mib": 1772,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p1536.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p1536.gpu.jsonl"
+    },
+    {
+      "tag": "b10000_p2000",
+      "exit_code": 0,
+      "wall_seconds": 162.69271559081972,
+      "cpu_rss_sample_peak_bytes": 8023453696,
+      "gpu_process_sample_peak_mib": 1772,
+      "interference": false,
+      "interfering_process_samples": [],
+      "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p2000.log",
+      "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/b10000_p2000.gpu.jsonl"
+    }
+  ],
+  "index_reused": false,
+  "index_build": {
+    "base_sha256": "e4c38d25d258d807afae057722ba7e1031fbf10d72c39e5a8e0bcaaecc61bd1e",
+    "train_ids_sha256": "1cb743c03881a0660e5d4b9c1b7732bb39244059da1dc10433c3063b76187eeb",
+    "builds": [
+      {
+        "rep": 0,
+        "n": 1000000,
+        "dim": 200,
+        "nlist": 2000,
+        "train_rows": 100000,
+        "seed": 100,
+        "iterations": 20,
+        "train_s": 28.698769801,
+        "assignment_s": 13.165011805,
+        "layout_s": 0.356830162,
+        "serialization_s": 0.561359807,
+        "total_prepare_s": 42.822074385,
+        "run": {
+          "tag": "hitcher_build_rep0",
+          "exit_code": 0,
+          "wall_seconds": 44.36497151013464,
+          "cpu_rss_sample_peak_bytes": 1899089920,
+          "gpu_process_sample_peak_mib": 0,
+          "interference": false,
+          "interfering_process_samples": [],
+          "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/hitcher_build_rep0.log",
+          "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/hitcher_build_rep0.gpu.jsonl"
+        }
+      },
+      {
+        "rep": 1,
+        "n": 1000000,
+        "dim": 200,
+        "nlist": 2000,
+        "train_rows": 100000,
+        "seed": 100,
+        "iterations": 20,
+        "train_s": 27.034393654,
+        "assignment_s": 12.853345717,
+        "layout_s": 0.365522412,
+        "serialization_s": 2.421482781,
+        "total_prepare_s": 42.714670218,
+        "run": {
+          "tag": "hitcher_build_rep1",
+          "exit_code": 0,
+          "wall_seconds": 43.37734193634242,
+          "cpu_rss_sample_peak_bytes": 1899126784,
+          "gpu_process_sample_peak_mib": 0,
+          "interference": false,
+          "interfering_process_samples": [],
+          "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/hitcher_build_rep1.log",
+          "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/hitcher_build_rep1.gpu.jsonl"
+        }
+      },
+      {
+        "rep": 2,
+        "n": 1000000,
+        "dim": 200,
+        "nlist": 2000,
+        "train_rows": 100000,
+        "seed": 100,
+        "iterations": 20,
+        "train_s": 29.366717377,
+        "assignment_s": 13.109487769,
+        "layout_s": 0.359946439,
+        "serialization_s": 2.495902895,
+        "total_prepare_s": 45.372266713,
+        "run": {
+          "tag": "hitcher_build_rep2",
+          "exit_code": 0,
+          "wall_seconds": 46.5688249040395,
+          "cpu_rss_sample_peak_bytes": 1899065344,
+          "gpu_process_sample_peak_mib": 0,
+          "interference": false,
+          "interfering_process_samples": [],
+          "log": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/hitcher_build_rep2.log",
+          "monitor": "V100/similarity_join_analysis/20261030_equal_nlist_2000/T2I/Hitcher/hitcher_build_rep2.gpu.jsonl"
+        }
+      }
+    ],
+    "median_total_prepare_s": 42.822074385,
+    "index_files": {
+      "/home/lwx/.cache/hitcher_equal_nlist_20261030/T2I/hitcher_n2000.index": "cfb37482eca9d00f9be6e033927f7d8fe47b7ad1051e44938d8f1fa10eca2f8c",
+      "/home/lwx/.cache/hitcher_equal_nlist_20261030/T2I/hitcher_n2000.id": "3c0e1c888d95dcc95cd834f6506f574de778a0043fe488daa5cf014cefd1c936",
+      "/home/lwx/.cache/hitcher_equal_nlist_20261030/T2I/hitcher_n2000.vec": "13111242c24e5e053eb872be3e736e241a16bfd6f55917e7801c85b63a9085a9"
+    }
+  },
+  "finished_at": "2026-10-30T12:21:15+0800"
+}

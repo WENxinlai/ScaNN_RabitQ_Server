@@ -894,3 +894,13 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 在有限实测配置中，达到Recall门槛的最快点：batch1000，Recall≥.90时 Ours 338,010 QPS（top_c24）、Hitcher 10,705（nprobe32）；Recall≥.95时 301,555（top_c48）vs3,100（nprobe128）；batch10000，Recall≥.90时1,041,522（top_c24）vs5,657（nprobe64）；Recall≥.95时664,157（top_c48）vs2,707（nprobe128）。Ours最高实测Recall .989（batch1K）/.98796（batch10K）；Hitcher nprobe1000 Recall1.00000/.99999。点稀疏处不插值，有限网格结论不代表全局调参最优。
 - 单次构建/准备观察值：Hitcher22.184s（训练、分配、布局、序列化），Ours11.667s（base上传、聚类、量化、布局）及额外保存缓存0.387s。它们不是重复fresh-build均值。进程采样CPU/GPU峰值见REPORT，属于采样下界。Hitcher批次组建等待、CPU分担、GPU扫描、回传和结果合并尚未分阶段profiling；不能把整体差距单独归因于某个kernel。
 - 队列完成测量及绘图后，自动提交曾因CSV CRLF被Git判为尾部空白而停止；点表已规范为LF，评测文件与记忆文档已在commit `3bf9e3a`提交并推送。`QUEUE_STATUS.json`状态为complete。
+
+### 19.3 Ours / Hitcher 同为 nlist=2000 的三数据集 host-to-host 比较完成（2026-10-30）
+
+- 用户在 Hitcher 比较中要求两种方法统一 `nlist=2000`，并最终确定按完整主存输入到主存 top-10 输出口径，T2I/LAION/SIFT各1M，独立 query 前1K/10K，cosine GT、Recall@10，每个搜索点预热2次、正式3次取中位数。8卡服务器选择 GPU0；所有正式运行按数据集、方法串行。
+- 正式产物根 `V100/similarity_join_analysis/20261030_equal_nlist_2000/`。Ours在T2I/SIFT各50点（25个历史top_c×2 batch）、LAION 88点（44个历史top_c×2 batch）；Hitcher每数据集26点（13个nprobe×2 batch）。每种方法每数据集fresh build三次。图 `QPS_RECALL_OURS_HITCHER_EQUAL_NLIST.png`，报告 `REPORT.md`，完整266点表 `ALL_POINTS.csv`，门槛摘要 `RECALL_TARGETS.json`。协议 `baseline/hitcher_adapter/EQUAL_NLIST_PROTOCOL.md`；入口为 `ours_equal_nlist.py`、`suite_equal_nlist.py`、`draw_equal_nlist.py`。
+- 查询计时都从host query提交开始，到host得到完整top-10 IDs/scores结束；包含方法所需的CPU/GPU调度、传输、预处理/任务准备、搜索、局部与最终top-k和同步，排除文件读取、归一化、GT、输出文件写入、JIT及建索引。Hitcher保留其CPU/GPU协同实现（16 worker、24 CPU核亲和）；Ours使用已接纳的GPU IVF-RaBitQ搜索路径。此结果与旧GPU-resident QPS图口径不同，不应拼接。
+- 在各自实测网格中最快且Recall≥.95的点，Ours QPS在六个数据集/batch组合都高于Hitcher；表观比值41.5×–243.0×，但LAION Hitcher nprobe点从Recall .918跳到.991，门槛比较不是严格等Recall。Recall≥.98门槛下各实测QPS比值48.2×–86.9×，实际Recall仍列在报告中。Ours最高Recall为T2I .98796–.989、LAION .98703–.9874、SIFT .98553–.9867；Hitcher高nprobe下达到 .9993–1.0，QPS更低。结论仅限已测网格。
+- 三次fresh build中位秒数，Ours/Hitcher：T2I 10.97/42.82、LAION 24.56/53.67、SIFT 9.88/45.11。Ours计入full-base H2D、聚类、量化、布局和静态上下文准备；Hitcher计入训练、分区、簇布局与索引写出，源base文件读取在计时外。
+- 正确性：Ours全部正式IDs合法、无重复，重复结果哈希稳定，三次重建指纹与接纳P0相同。Hitcher除LAION nprobe=1外所有点IDs合法无重复，返回L2分数与原始向量独立核对最大误差T2I `2.75e-7`、LAION `6.49e-7`、SIFT `8.26e-8`。LAION nprobe=1 每次b1K有4个invalid/3个重复、b10K有21个invalid/15个重复，原始值保留但不进图和门槛表。T2I首轮完整结果保留，但最终图采用 runner 更新后的全范围重跑以保持来源哈希统一。SIFT首轮因GPU竞争而保留为失败，随后同卡完整重跑；采用重跑26点，无竞争。LAION最初nprobe=1导致runner中止的失败尝试亦保留。
+- 相同nlist只控制簇数；Ours各向异性聚类与Hitcher FP32 IVF-Flat训练生成的簇中心/分区不同。`top_c`与`nprobe`也不是对应工作量。新报告没有把差异归因于纯kernel，也没有搜索协议范围外的最佳参数。
