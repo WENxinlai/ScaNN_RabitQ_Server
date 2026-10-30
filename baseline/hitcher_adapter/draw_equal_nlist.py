@@ -6,6 +6,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter
 import numpy as np
 
 
@@ -16,7 +17,7 @@ def main():
     root = a.results.resolve()
     datasets = ["T2I", "LAION", "SIFT"]
     all_rows = []
-    fig, axes = plt.subplots(3, 2, figsize=(13, 14), sharex=True)
+    fig, axes = plt.subplots(3, 2, figsize=(13, 14), sharex=False)
     colors = {"Ours": "#1f77b4", "Hitcher": "#d95f02"}
     markers = {"Ours": "o", "Hitcher": "s"}
     for i, dataset in enumerate(datasets):
@@ -59,16 +60,18 @@ def main():
                         linewidth=1.5, label=method)
             ax.set_title(f"{dataset} 1M, batch={batch}")
             ax.set_yscale("log")
+            ax.yaxis.set_major_formatter(FuncFormatter(
+                lambda value, _: f"{value / 1000:g}K" if value >= 1000 else f"{value:g}"))
             ax.grid(True, which="both", alpha=0.22)
             if col == 0:
                 ax.set_ylabel("QPS")
-            if i == 2:
-                ax.set_xlabel("recall@10")
-            if i == 0 and col == 0:
-                ax.legend(loc="best", frameon=True)
-            ax.set_xlim(left=0.0, right=1.0)
+            ax.set_xlabel("recall@10")
+            ax.tick_params(axis="x", labelbottom=True)
+            ax.legend(loc="best", frameon=True)
+            ax.set_xlim(0.85, 1.0)
+            ax.set_xticks(np.round(np.arange(0.86, 1.001, 0.02), 2))
     fig.suptitle("Ours vs Hitcher, host-to-host search, nlist=2000, 3-trial median\n"
-                 "LAION Hitcher nprobe=1 has invalid/duplicate IDs; retained in CSV, omitted from curves",
+                 "Recall@10 view: 0.85–1.00; LAION Hitcher nprobe=1 invalid/duplicate IDs are kept in CSV, omitted from curves",
                  y=0.998, fontsize=13)
     fig.tight_layout(rect=(0, 0, 1, 0.966))
     png = root / "QPS_RECALL_OURS_HITCHER_EQUAL_NLIST.png"
