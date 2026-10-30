@@ -893,4 +893,4 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 新图 `formal_004/QPS_RECALL_OURS_HITCHER.png`，结果表 `ALL_POINTS.csv`，分析 `REPORT.md`。采用论文Zenodo Hitcher、已披露输出适配、T2I 1M、独立query 1K/10K、cosine GT/k10；预热2次、正式5次，中位数QPS；host query输入到host完整近邻输出，包含传输、任务准备、搜索、局部/全局top-k和合并。
 - 在有限实测配置中，达到Recall门槛的最快点：batch1000，Recall≥.90时 Ours 338,010 QPS（top_c24）、Hitcher 10,705（nprobe32）；Recall≥.95时 301,555（top_c48）vs3,100（nprobe128）；batch10000，Recall≥.90时1,041,522（top_c24）vs5,657（nprobe64）；Recall≥.95时664,157（top_c48）vs2,707（nprobe128）。Ours最高实测Recall .989（batch1K）/.98796（batch10K）；Hitcher nprobe1000 Recall1.00000/.99999。点稀疏处不插值，有限网格结论不代表全局调参最优。
 - 单次构建/准备观察值：Hitcher22.184s（训练、分配、布局、序列化），Ours11.667s（base上传、聚类、量化、布局）及额外保存缓存0.387s。它们不是重复fresh-build均值。进程采样CPU/GPU峰值见REPORT，属于采样下界。Hitcher批次组建等待、CPU分担、GPU扫描、回传和结果合并尚未分阶段profiling；不能把整体差距单独归因于某个kernel。
-- 队列完成全部测量及绘图后，自动提交因CSV CRLF被Git判为尾部空白而停止；现将点表规范为LF，待本次提交完成。
+- 队列完成测量及绘图后，自动提交曾因CSV CRLF被Git判为尾部空白而停止；点表已规范为LF，评测文件与记忆文档已在commit `3bf9e3a`提交并推送。`QUEUE_STATUS.json`状态为complete。
