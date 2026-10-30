@@ -63,7 +63,7 @@
 - 两种方法都设置 `nlist=2000`。Ours 使用各数据集当前已接纳的 IVF-RaBitQ 聚类和搜索实现，Hitcher 使用 Zenodo 论文代码中的 IVF-Flat 聚类与 CPU/GPU 协同搜索。**簇数相同，簇中心和分区过程不相同。** Ours 扫描完整历史 `top_c` 列表；Hitcher 在同一份索引上扫描 `nprobe=1,2,4,8,16,32,64,128,256,512,1024,1536,2000`。
 - 查询计时从主存中的 query batch 提交开始，到主存得到完整 top-10 ID 和分数结束。Ours 计入 H2D、预处理、选簇、任务准备、簇内搜索和局部 top-10、全局 top-10、D2H 和同步；Hitcher 计入 query 进入任务调度后的 CPU/GPU 执行、数据传输、最终合并和同步。读取数据文件、归一化、GT、输出文件写入、JIT 和索引构建不计入查询 QPS。
 - 每个搜索配置预热 2 次、正式测 3 次，QPS=`batch_size / median(3次耗时)`。同一 GPU0 单卡串行运行，每次进程记录 GPU 活动与竞争检查；Hitcher 使用 16 个 worker，并限定 24 个 CPU 核心。
-- 结果图：`QPS_RECALL_OURS_HITCHER_EQUAL_NLIST.png`，六个子图分别显示 `recall@10` 刻度，横轴窗口为0.85–1.00；纵轴使用QPS对数刻度和K单位。Ours 有 T2I/SIFT 各50点、LAION 88点；Hitcher 每数据集26点。完整原始结果：`T2I/OURS.json`、`T2I/Hitcher/HITCHER.json`，LAION、SIFT 同理；`ALL_POINTS.csv` 包含 266 个点及有效性标记，`RECALL_TARGETS.json` 汇总 Recall 门槛下的最快有效点。
+- 结果图：`QPS_RECALL_OURS_HITCHER_EQUAL_NLIST.png`，六个子图分别显示 `recall@10` 刻度，横轴窗口为0.85–1.00；纵轴使用QPS对数刻度，并将主刻度标为 (10^n)。Ours 有 T2I/SIFT 各50点、LAION 88点；Hitcher 每数据集26点。完整原始结果：`T2I/OURS.json`、`T2I/Hitcher/HITCHER.json`，LAION、SIFT 同理；`ALL_POINTS.csv` 包含 266 个点及有效性标记，`RECALL_TARGETS.json` 汇总 Recall 门槛下的最快有效点。
 
 ## 正确性、异常点与限制
 

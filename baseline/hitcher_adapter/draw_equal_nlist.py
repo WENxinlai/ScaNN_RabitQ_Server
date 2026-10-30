@@ -6,7 +6,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.ticker import FuncFormatter
+from matplotlib.ticker import LogFormatterMathtext
 import numpy as np
 
 
@@ -60,8 +60,7 @@ def main():
                         linewidth=1.5, label=method)
             ax.set_title(f"{dataset} 1M, batch={batch}")
             ax.set_yscale("log")
-            ax.yaxis.set_major_formatter(FuncFormatter(
-                lambda value, _: f"{value / 1000:g}K" if value >= 1000 else f"{value:g}"))
+            ax.yaxis.set_major_formatter(LogFormatterMathtext(base=10))
             ax.grid(True, which="both", alpha=0.22)
             if col == 0:
                 ax.set_ylabel("QPS")
