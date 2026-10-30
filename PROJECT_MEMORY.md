@@ -885,3 +885,12 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - Ours50配置完成，Hitcher小batch前7档完成（probe32/64 Recall .9004/.9473）。formal_001因Ours环境PATH缺ninja在测量前失败，修复环境后formal_002续跑；probe128时GPU2出现其他进程，保守排除该配置并停止后续。有效配置与受干扰尝试全部保留，尚不能称完成百万网格。
 - `baseline/hitcher_adapter/queue.py`后台等GPU2独占窗口，最长12小时，使用同卡/同CPU亲和性/同索引/同数值实现，继承已通过监控的50+7配置、补15配置，再次竞争则另存尝试继续；无授权的新参数不扩展。结果根`V100/similarity_join_analysis/20261029_hitcher_1m/`，看`QUEUE_STATUS.json`及current_run的WAIT/STATUS；成功后RESULT_POINTER指向最终报告/PNG，自动只提交本任务结果目录。当前实际完成状态以这些文件为准。
 - Hitcher的官方10ms top组批等待及本地补齐的主存合并可能影响有限batch吞吐，当前未做阶段profiling，不把整体差距归因于kernel。构建/加载/缓存准备单列，内存仅CPU/GPU进程采样下界。LAION/SIFT/Jasper/self-join本轮未扩展。
+
+
+### 19.2 T2I 1M Ours / Hitcher 正式验证完成（2026-10-30）
+
+- 正式产物指针 `V100/similarity_join_analysis/20261029_hitcher_1m/RESULT_POINTER.json` 指向 `formal_004/`。Ours 50档、Hitcher 22档全部完成，所有配置输出ID合法且无重复；原始点、逐档JSON/日志、GPU监控、输入与源码指纹均保留。受GPU竞争污染的 formal_003 尝试明确标为失败/排除，受影响预算在 formal_004 重测。
+- 新图 `formal_004/QPS_RECALL_OURS_HITCHER.png`，结果表 `ALL_POINTS.csv`，分析 `REPORT.md`。采用论文Zenodo Hitcher、已披露输出适配、T2I 1M、独立query 1K/10K、cosine GT/k10；预热2次、正式5次，中位数QPS；host query输入到host完整近邻输出，包含传输、任务准备、搜索、局部/全局top-k和合并。
+- 在有限实测配置中，达到Recall门槛的最快点：batch1000，Recall≥.90时 Ours 338,010 QPS（top_c24）、Hitcher 10,705（nprobe32）；Recall≥.95时 301,555（top_c48）vs3,100（nprobe128）；batch10000，Recall≥.90时1,041,522（top_c24）vs5,657（nprobe64）；Recall≥.95时664,157（top_c48）vs2,707（nprobe128）。Ours最高实测Recall .989（batch1K）/.98796（batch10K）；Hitcher nprobe1000 Recall1.00000/.99999。点稀疏处不插值，有限网格结论不代表全局调参最优。
+- 单次构建/准备观察值：Hitcher22.184s（训练、分配、布局、序列化），Ours11.667s（base上传、聚类、量化、布局）及额外保存缓存0.387s。它们不是重复fresh-build均值。进程采样CPU/GPU峰值见REPORT，属于采样下界。Hitcher批次组建等待、CPU分担、GPU扫描、回传和结果合并尚未分阶段profiling；不能把整体差距单独归因于某个kernel。
+- 队列完成全部测量及绘图后，自动提交因CSV CRLF被Git判为尾部空白而停止；现将点表规范为LF，待本次提交完成。
