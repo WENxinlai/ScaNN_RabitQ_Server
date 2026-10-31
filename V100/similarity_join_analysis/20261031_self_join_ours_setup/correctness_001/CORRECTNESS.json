@@ -1,0 +1,81 @@
+{
+  "status": "passed",
+  "local_scan": [
+    {
+      "tile": 32,
+      "queries": 65,
+      "candidate_count": 81,
+      "clusters": 7,
+      "local_ids_exact": true,
+      "local_scores_exact": true,
+      "empty_small_partial_clusters": true,
+      "self_excluded_before_local_selection": true
+    },
+    {
+      "tile": 64,
+      "queries": 65,
+      "candidate_count": 81,
+      "clusters": 7,
+      "local_ids_exact": true,
+      "local_scores_exact": true,
+      "empty_small_partial_clusters": true,
+      "self_excluded_before_local_selection": true
+    }
+  ],
+  "sift": {
+    "n": 4096,
+    "clusters": 32,
+    "max_iterations": 10,
+    "top_c": 32,
+    "duplicate_vector_pairs": 16,
+    "cases": [
+      {
+        "tile": 32,
+        "batch": 257,
+        "quality": {
+          "shape": [
+            4096,
+            10
+          ],
+          "dtype": "int64",
+          "invalid": 0,
+          "self_ids": 0,
+          "duplicates": 0,
+          "finite": true,
+          "sorted": true,
+          "fp64_score_max_error": 0.0,
+          "valid": true
+        },
+        "recall_at10": 0.9998291015625,
+        "all_returned_distances_fp64_exact": true,
+        "candidate_rerank_exact": true
+      },
+      {
+        "tile": 64,
+        "batch": 1025,
+        "quality": {
+          "shape": [
+            4096,
+            10
+          ],
+          "dtype": "int64",
+          "invalid": 0,
+          "self_ids": 0,
+          "duplicates": 0,
+          "finite": true,
+          "sorted": true,
+          "fp64_score_max_error": 0.0,
+          "valid": true
+        },
+        "recall_at10": 0.9998291015625,
+        "all_returned_distances_fp64_exact": true,
+        "candidate_rerank_exact": true
+      }
+    ],
+    "tiles_same_output": true
+  },
+  "source_sha256": {
+    "/home/lwx/baseline/self_join_adapter/check_ours_l2.py": "04b3a774ea4e2fe093756ececfd5d9571bdd8ccc7f6ba2f07969fce01041968e",
+    "/home/lwx/baseline/self_join_adapter/ours_l2.py": "c8b80529593015b978b2ee908be38531c44c1352008718ef337fad58de41fef3"
+  }
+}

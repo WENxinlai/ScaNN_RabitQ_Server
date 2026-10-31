@@ -387,3 +387,12 @@ CPU–GPU 协同能力先通过已有路径的传输开销和资源占用分析�
 - Tagore官方sm89手写WMMA片段布局在V100上发生错位，补了sm70逻辑矩阵布局转换、反向采样边界保护及主存输入/资源释放。独立矩阵原假设248/256错误、适配后0，memcheck零错误；保留失败尝试与补丁。后续标为V100适配版。
 - 参数、计时和GT完整协议：`baseline/self_join_adapter/PROTOCOL.md`；报告/完整邻居数组：`V100/similarity_join_analysis/20261031_self_join_sift/`；源码/正确性证据：`V100/similarity_join_analysis/20261031_self_join_setup/`。
 - 长任务使用nohup＋setsid后台串行，当前两方法队列均已完成。Ours加入前先解决原始L2口径与现有cosine搜索的对齐，再确认正式参数网格和重复次数。
+
+## 十二、Ours 原始 L2 接入与重复比较准备（2026-10-31）
+
+- 用户已要求Ours接入和重复比较，具体新增网格待确认，见`baseline/self_join_adapter/L2_COMPARISON_PROTOCOL.md`。
+- Ours小规模接入通过：局部top10前加入数据库范数项并排除自身，最多64候选用原始L2精排；
+  4096行/32簇/16对重复向量，q32/q64完整输出一致，Recall .999829、全量距离FP64误差0，CUDA内存/同步检查0错误。
+- 新路径保留原始向量支持精排，主时间将计入全部准备、fresh构建、N条查询与输出；
+  不复用旧cosine独立query的质量或QPS。细节与证据见`20261031_self_join_ours_setup/REPORT.md`。
+- 后台重复队列及单点worker已实现；截至本次更新未启动100K/1M新性能扫描，未生成新的三方法耗时–Recall图。

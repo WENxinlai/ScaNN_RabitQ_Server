@@ -48,3 +48,31 @@ nohup setsid /home/lwx/.conda/envs/cuvs_env/bin/python -u \
 归档执行：`/home/lwx/.conda/envs/cuvs_env/bin/python -m baseline.self_join_adapter.archive`。
 
 本轮主机到主机完整任务时间与旧GPU常驻独立query QPS不同；不能拼入之前的ANNS查询图。
+
+## Ours 原始 L2 接入与后续重复评测
+
+新增协议：[L2_COMPARISON_PROTOCOL.md](L2_COMPARISON_PROTOCOL.md)，具体性能网格待确认。
+`ours_l2.py`实现独立L2流水线，`l2_scan.py`从已接纳q32/q64代码生成独立CUDA编译单元；
+原生产cosine kernel保持不变。`check_ours_l2.py`验证局部选择、自己ID排除、精确重排和SIFT输出。
+正确性结果见 `V100/similarity_join_analysis/20261031_self_join_ours_setup/REPORT.md`。
+
+```bash
+bash baseline/self_join_adapter/run_ours.sh baseline.self_join_adapter.check_ours_l2 \
+  --out /tmp/self_join_l2_correctness_repeat
+# 只列出队列，不启动GPU任务：
+/home/lwx/.conda/envs/TCR/bin/python -m baseline.self_join_adapter.l2_suite
+```
+
+`l2_worker.py`每进程执行一次fresh任务、全量CPU FP64距离审计并保存完整输出。
+`l2_suite.py`先执行两个100K接入门槛，再执行90次1M任务；文件来源变更时拒绝续跑旧目录。
+**用户确认网格后**可后台启动：
+
+```bash
+nohup setsid /home/lwx/.conda/envs/TCR/bin/python -u -m baseline.self_join_adapter.l2_suite \
+  --execute --gpu 0 > /tmp/self_join_l2_queue.log 2>&1 < /dev/null &
+```
+
+状态文件位于 `V100/similarity_join_analysis/20261031_self_join_l2_formal/STATUS.json`。
+当前没有启动此正式队列。完整输出暂存 `/tmp/lwx_self_join_l2/formal_arrays/`，
+JSON记录其SHA；home有空间后应转存，临时盘不视为永久归档。队列只完成测量和审计，
+完成后还需汇总重复统计、耗时–Recall PNG及最终报告。

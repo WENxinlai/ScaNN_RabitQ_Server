@@ -932,3 +932,12 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 下一步加入Ours同一self-join协议前，需要核对原始L2与现有cosine索引/搜索的适配；不能直接拼接历史独立query QPS或复用其GT。正式多配置、重复评测另行确认。
 
 - 归档审查将布局转换的块同步移至全warp公共路径，完成synccheck与memcheck复查后重跑Tagore100K/1M。最终上述数值采用同步修正版；v1结果/源码/完整输出保留在superseded_layout_v1及对应临时归档目录，不混入最终表。
+
+### 19.6 Ours 原始 L2 self-join 接入检查（2026-10-31）
+
+- 用户要求接入Ours相同原始L2 self-join，再做多次重复/完整耗时–Recall。具体新网格已通过异步问题提交确认，**截至本节更新尚未获答复，未运行100K/1M新性能评测**。协议`baseline/self_join_adapter/L2_COMPARISON_PROTOCOL.md`，不能把既有两个baseline单次授权视为新增Ours/迭代扫描的确认。
+- `ours_l2.py`独立路径：归一化副本做原各向异性分区，原始SIFT/512做8-bit残差量化；`l2_scan.py`从已接纳q32/v9和q64/v8生成单独CUDA单元。局部top10之前应用近似内积减数据库范数平方一半、排除自身ID；合并最多64近似候选，按原始FP32 L2精排并以ID打破同距。保留原始向量用于精排，因此不能直接沿用旧编码查询的内存结论。生产cosine代码未改。
+- 最终正确性`V100/similarity_join_analysis/20261031_self_join_ours_setup/correctness_002/`：65query/81候选/7簇的空、小、尾部簇局部ID/分数与CPU oracle完全一致；4096行SIFT加入16对重复向量，32簇/10轮/全簇，q32/q64均输出完整4096×10，Recall .9998291015625，ID合法/去自身/无重复，全部返回距离FP64误差0，实际量化评分公式独立核对最大误差1.693e-7。两个kernel最终ID完全一致，memcheck/synccheck均0错误。
+- `correctness_001`运行时检查脚本更新，其末尾脚本SHA不代表已加载旧脚本，仅保留过程记录；最终结论采用源码稳定的002和sanitizer。新worker用1024行核对cuVS/Tagore的2/20轮参数接口及完整输出，四例通过；未用于性能结论。
+- `l2_worker.py`与`l2_suite.py`准备重复fresh任务、全量FP64输出审计、来源指纹、断线后台续跑。队列默认只打印计划；待确认网格为两个100K门槛，1M Ours两batch×10档top_c×3次、cuVS/Tagore各5轮数×3次，共90个1M任务。队列尚未启动，统计汇总及耗时–Recall图待实际数据完成后生成。
+- 当前home仅约200MB可用，编译/完整新输出放`/tmp/lwx_self_join_l2/`，源目录记录JSON/报告/SHA。临时输出仍需后续持久归档；不上传数据集、索引或全第三方源码，不代为提交其他未完成的构建优化文件。
