@@ -941,3 +941,12 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - `correctness_001`运行时检查脚本更新，其末尾脚本SHA不代表已加载旧脚本，仅保留过程记录；最终结论采用源码稳定的002和sanitizer。新worker用1024行核对cuVS/Tagore的2/20轮参数接口及完整输出，四例通过；未用于性能结论。
 - `l2_worker.py`与`l2_suite.py`准备重复fresh任务、全量FP64输出审计、来源指纹、断线后台续跑。队列默认只打印计划；待确认网格为两个100K门槛，1M Ours两batch×10档top_c×3次、cuVS/Tagore各5轮数×3次，共90个1M任务。队列尚未启动，统计汇总及耗时–Recall图待实际数据完成后生成。
 - 当前home仅约200MB可用，编译/完整新输出放`/tmp/lwx_self_join_l2/`，源目录记录JSON/报告/SHA。临时输出仍需后续持久归档；不上传数据集、索引或全第三方源码，不代为提交其他未完成的构建优化文件。
+
+### 19.7 Ours-only SIFT L2 self-join 后台评测启动（2026-10-31）
+
+- 用户在要求继续百万评测后纠正范围：**两个baseline已测完，本轮只补Ours，复用cuVS/Tagore单次参考点**。未启动baseline重测。`L2_COMPARISON_PROTOCOL.md`已更新；旧拟定的三方法90次扫描不再是本轮范围。
+- `l2_suite.py`默认Ours-only，两个100K检查后执行1M两batch×10档top_c×3次，共60次fresh任务。既定数据/原始L2/k10/建索引参数/计时边界未变。使用GPU0、独立进程串行、nohup+setsid后台；启动PID1029344，实际状态以`V100/similarity_join_analysis/20261031_self_join_l2_formal/STATUS.json`和进程为准。
+- 100K/2000簇/top_c512门槛已通过：batch1000/10000完整时间1.08571/1.02094s，Recall均.999905；完整输出合法且所有距离FP64误差0。1M已开始输出有效配置，未完成全部重复前不写最终性能结论。
+- 两个历史参考点：cuVS NN-Descent17.23784s/Recall.999830、Tagore9.27350s/.998750，来自19.5最终同步修正版目录。本轮只读复用，图中各一个点；Ours三次中位数与范围，明确不同重复口径。
+- 新`draw/draw_self_join_l2.py`在队列完成后自动审计60份Ours+2份baseline结果，生成完整任务耗时–Recall PNG、分项图、CSV、REPORT和AUDIT。已用Ours首个1M结果及两份baseline实际数组验证审计入口通过；最终汇总图尚待完整队列完成。
+- 本轮启动时home约666MB、临时盘21GB；完整新输出继续放/tmp并记录SHA，未永久归档。源码依赖快照在/tmp的sources中，项目目录只保存小体积元数据。该进度记录是启动阶段，不能视为百万重复评测已完成。

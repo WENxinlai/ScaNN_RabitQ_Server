@@ -396,3 +396,8 @@ CPU–GPU 协同能力先通过已有路径的传输开销和资源占用分析�
 - 新路径保留原始向量支持精排，主时间将计入全部准备、fresh构建、N条查询与输出；
   不复用旧cosine独立query的质量或QPS。细节与证据见`20261031_self_join_ours_setup/REPORT.md`。
 - 后台重复队列及单点worker已实现；截至本次更新未启动100K/1M新性能扫描，未生成新的三方法耗时–Recall图。
+
+后续范围更新（2026-10-31）：用户明确仅补Ours，两个baseline复用既有单次完整任务结果。
+Ours-only后台队列已启动，100K两个batch门槛均通过（Recall .999905，完整时间1.086/1.021s），
+正进行1M两batch×10档top_c×3次。结果目录`20261031_self_join_l2_formal/`，
+完成后自动生成`SELF_JOIN_TIME_RECALL.png`，baseline各显示一个历史参考点，避免把单次数据写成重复统计。

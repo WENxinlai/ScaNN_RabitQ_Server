@@ -15,12 +15,13 @@ import time
 from .runner import ROOT,write
 
 
-def jobs():
+def jobs(methods=('ours',)):
     # Separate 100K gate before any million-scale configuration.
-    for batch in (1000,10000):
-        yield dict(method='ours',n=100000,batch=batch,top_c=512,repeat=0)
+    if 'ours' in methods:
+        for batch in (1000,10000):
+            yield dict(method='ours',n=100000,batch=batch,top_c=512,repeat=0)
     for repeat in range(3):
-        for method in ('ours','cuvs','tagore'):
+        for method in methods:
             if method=='ours':
                 for batch in (1000,10000):
                     for top_c in (1,2,4,8,16,32,64,128,256,512):
@@ -49,12 +50,19 @@ def main():
     p.add_argument('--out',type=Path,default=ROOT/'V100/similarity_join_analysis/20261031_self_join_l2_formal')
     p.add_argument('--arrays',type=Path,default=Path('/tmp/lwx_self_join_l2/formal_arrays'))
     p.add_argument('--gpu',default='0')
+    p.add_argument('--methods',nargs='+',choices=['ours','cuvs','tagore'],default=['ours'])
     p.add_argument('--execute',action='store_true')
-    a=p.parse_args(); grid=list(jobs())
+    a=p.parse_args(); grid=list(jobs(a.methods))
     if not a.execute:
         print(json.dumps(dict(status='plan_only',jobs=len(grid),grid=grid),indent=2)); return
     a.out.mkdir(parents=True,exist_ok=True)
     a.arrays.mkdir(parents=True,exist_ok=True)
+    config=dict(gpu=a.gpu,methods=a.methods,grid=grid,arrays=str(a.arrays))
+    configfile=a.out/'QUEUE_CONFIG.json'
+    if configfile.exists():
+        assert json.loads(configfile.read_text())==config,'Queue configuration changed: use a new output directory'
+    else:
+        write(configfile,config)
     manifest=sources()
     sourcefile=a.out/'SOURCE.json'
     if sourcefile.exists():
@@ -101,6 +109,9 @@ def main():
             done+=1
             print(json.dumps(dict(done=done,total=len(grid),point=relative,time_s=r['total_s'],recall=r['recall_at10'])),flush=True)
         write(a.out/'STATUS.json',dict(state='measurements_complete',done=done,total=len(grid),started=started,ended=time.time(),report_pending=True))
+        if a.methods==['ours']:
+            subprocess.run([sys.executable,str(ROOT/'draw/draw_self_join_l2.py'),'--root',str(a.out)],check=True,cwd=ROOT)
+            write(a.out/'STATUS.json',dict(state='complete',done=done,total=len(grid),started=started,ended=time.time(),report_pending=False))
     except Exception as error:
         write(a.out/'STATUS.json',dict(state='stopped',done=done,total=len(grid),error=repr(error),started=started,ended=time.time()))
         raise
