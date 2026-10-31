@@ -1,0 +1,45 @@
+--- a/src/Tagore_src.cu
++++ b/src/Tagore_src.cu
+@@ -1,3 +1,4 @@
++#include "wmma_layout.cuh"
+ #include <Tagore_src.cuh>
+ 
+ using namespace nvcuda;
+@@ -631,8 +632,8 @@
+             res_id += ((cand < val) ? halfsize : 0);
+             tmp -= halfsize;
+         }
+-        res_id += (new_nn[res_id] < val);
+-        if(new_nn[res_id] == val){
++        if (new_num > 0) res_id += (new_nn[res_id] < val);
++        if(res_id < new_num && new_nn[res_id] == val){
+             reverse_graph[bid * K + i] = 0xFFFFFFFF;
+             // hybrid_list[bid][2 * SAMPLE + i] = 0xFFFFFFFF;
+         }
+@@ -659,8 +660,8 @@
+             res_id += ((cand < val) ? halfsize : 0);
+             tmp -= halfsize;
+         }
+-        res_id += (old_nn[res_id] < val);
+-        if(old_nn[res_id] == val){
++        if (old_num > 0) res_id += (old_nn[res_id] < val);
++        if(res_id < old_num && old_nn[res_id] == val){
+             // reverse_graph_old[bid][i] = 0xFFFFFFFF;
+             reverse_graph[bid * K + SAMPLE + i] = 0xFFFFFFFF;
+         }
+@@ -745,6 +746,7 @@
+     }
+     __syncthreads();
+ 
++    tagore_canonical_fragment(acc_frag, reinterpret_cast<float*>(new_data));
+     for(unsigned i = 0; i < acc_frag.num_elements; i++){
+         if(acc_frag.x[i] < 0.01f) acc_frag.x[i] = -INF_DIS;
+     }
+@@ -944,6 +946,7 @@
+         __syncthreads();
+     }
+     __syncthreads();
++    tagore_canonical_fragment(acc_frag, reinterpret_cast<float*>(new_data));
+     if(warp_id_x <= warp_id_y){
+         // if(bid == 0 && warp_id_x == 0) printf("AA %f %f %f %f\n", acc_frag.x[0], acc_frag.x[1], acc_frag.x[2], acc_frag.x[3]);
+         for(unsigned i = 0; i < acc_frag.num_elements; i++){

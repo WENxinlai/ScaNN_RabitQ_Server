@@ -920,3 +920,15 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 六方法新图 `V100/similarity_join_analysis/20261030_jasper/QPS_RECALL_6METHODS_JASPER.png`，复用第十三轮五方法来源（SIFT小batch Ours为第十二轮），原图保留。索引PNG、REPORT、全部点CSV、门槛表、逐点返回NPZ和来源SHA均归档；x轴0.85–1且每panel有刻度，y轴10的幂次，仅PNG。当前结论为Jasper所测配置构建快、查询弱于Ours/CAGRA历史对照；未宣称完整调参最优。
 
 - 最终 `AUDIT.json`：84个正式点全部通过来源SHA、输入/GT、QPS算术、返回数组及分数核验；9次构建分项之和正确，三份缓存图SHA一致，GPU监测无其他进程竞争。已保存原始输出、计时和失败编译日志，便于复现与后续诊断。
+
+### 19.5 SIFT kNN self-join：cuVS NN-Descent / Tagore 接入完成（2026-10-31）
+
+- 用户明确确认先SIFT100K、通过后1M，原始FP32/D128、L2/k10，主存输入到完整主存N×10输出。单GPU0、方法与规模独立进程串行，每配置一次fresh build；预加载1024行独立数据只用于模块/JIT准备。未运行Ours或扩展参数扫描。新协议`baseline/self_join_adapter/PROTOCOL.md`。
+- cuVS沿用26.02.000，degree64/intermediate128/max_iterations20/termination.001/FP32距离；Tagore固定commit`110d480fb483f8a60d166d3e1e34144e57d2b3a3`，K96、两阶段各10轮，官方FP16转换/缩放，保留clock随机初始化，不执行导航图剪枝。两者统一去自身/非法/重复、用原始L2重排并回传，费用全部计入；cuVS Python graph导出D2H及整理前H2D也计入。Tagore准备包含在构图分项，不能把准备栏0解释为无需转换。
+- Tagore有重要V100适配：官方默认sm89；直接sm70运行发现反向采样空/末尾数组越界。补边界后小规模Recall仅约.302，定位为手写WMMA fragment坐标在V100上错位，独立矩阵测试248/256不匹配。通过官方矩阵store接口恢复逻辑坐标再供原后续计算，复用shared工作区，适配后0/256错位、2048行带重复向量Recall1.0、memcheck/synccheck均0错误。补丁与失败日志保留；这是Tagore V100适配版，不能称官方sm89原生性能。主存输入替代文件读取，补齐未返回临时分配释放。
+- 单次完整任务秒数/Recall@10：100K cuVS **1.711/.999978**、Tagore **.850/.999899**；1M cuVS **17.238/.999830**、Tagore **9.274/.998750**。Tagore1M边界同距宽容Recall .998770。两者质量不同且各一次，暂不宣称严格等Recall稳定加速倍数。cuVS后台队列含GT/核验墙钟51.7秒，Tagore复用GT的队列21.3秒，均已完成。
+- GT100K全量、1M固定default_rng100抽样10K对完整1M参考库，排除自身，按L2/ID升序解决边界并列；并列行79/100K与144/10K。SIFT原始整数分量保证该范围FP32 L2精确，禁TF32；每规模16条CPU FP64全库穷举核验通过。四份完整N×10输出全部ID合法/无自身/无重复/满10，所有返回距离CPU FP64复算误差0，GPU监测无外部进程。
+- 结果`V100/similarity_join_analysis/20261031_self_join_sift/`含REPORT、SUMMARY、AUDIT、全部输出NPZ/GT、逐阶段日志与监测；接入/失败/WMMA/源码/编译证据在相邻`20261031_self_join_setup/`。完整输出已压缩归档，不依赖临时盘副本；未上传SIFT数据集/完整第三方源码。后台入口`queue.py`已完成，未来可断线续跑，但修改参数应使用新目录。
+- 下一步加入Ours同一self-join协议前，需要核对原始L2与现有cosine索引/搜索的适配；不能直接拼接历史独立query QPS或复用其GT。正式多配置、重复评测另行确认。
+
+- 归档审查将布局转换的块同步移至全warp公共路径，完成synccheck与memcheck复查后重跑Tagore100K/1M。最终上述数值采用同步修正版；v1结果/源码/完整输出保留在superseded_layout_v1及对应临时归档目录，不混入最终表。

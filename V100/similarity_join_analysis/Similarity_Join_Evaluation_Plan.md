@@ -378,3 +378,12 @@ CPU–GPU 协同能力先通过已有路径的传输开销和资源占用分析�
 - 观察：本轮Jasper构建快于历史Ours/CAGRA参考均值；Recall≥.95的最快实测QPS在六个场景低于Ours/CAGRA历史门槛点。比较保留实际Recall，历史baseline未同场重测。
 - SIFT/T2I最高Recall超过.99，LAION最高仅.97480/.97457。本轮固定配置未覆盖LAION .98/.99；不能外推，也不能称为算法本身的上限。下一步若补此区间，需确认图覆盖/量化误差诊断及构建参数或位宽扩展。
 - self-join的cuVS NN-Descent/Tagore本轮未执行，保持后续计划。
+
+## 十一、self-join 首轮接入进度（2026-10-31）
+
+- 用户确认SIFT原始L2、100K→1M、k10、单GPU、每配置一次。cuVS NN-Descent和Tagore GNN-Descent均完成全量N×10主存输出；Ours尚未接入本轮。
+- 100K全量GT、1M固定抽样10K对完整1M精确GT，确定性距离/ID并列规则。所有输出ID和全部返回分数FP64核验通过。
+- 100K总时间/Recall：cuVS1.711s/.999978，Tagore.850s/.999899；1M：cuVS17.238s/.999830，Tagore9.274s/.998750。每方法每规模仅一次，属于接入观察，不能作为多次统计或严格等质量加速结论。
+- Tagore官方sm89手写WMMA片段布局在V100上发生错位，补了sm70逻辑矩阵布局转换、反向采样边界保护及主存输入/资源释放。独立矩阵原假设248/256错误、适配后0，memcheck零错误；保留失败尝试与补丁。后续标为V100适配版。
+- 参数、计时和GT完整协议：`baseline/self_join_adapter/PROTOCOL.md`；报告/完整邻居数组：`V100/similarity_join_analysis/20261031_self_join_sift/`；源码/正确性证据：`V100/similarity_join_analysis/20261031_self_join_setup/`。
+- 长任务使用nohup＋setsid后台串行，当前两方法队列均已完成。Ours加入前先解决原始L2口径与现有cosine搜索的对齐，再确认正式参数网格和重复次数。

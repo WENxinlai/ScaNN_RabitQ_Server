@@ -1,0 +1,1 @@
+Tagore布局v1观察结果已被v2替代：归档审查将块同步移到全warp共同路径，v2通过memcheck/synccheck并重跑100K/1M。v1完整输出保留于 /tmp/lwx_self_join_20261031/layout_v1/archived/；不进入最终结果表。

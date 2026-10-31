@@ -1,0 +1,119 @@
+[ 25%] Building CUDA object CMakeFiles/tagore_self_join.dir/adapter.cu.o
+[ 50%] Building CUDA object CMakeFiles/tagore_self_join.dir/Tagore_src.cu.o
+/tmp/lwx_self_join_20261031/adapter/Tagore_src.cu(1721): warning #780-D: reference is to variable "i" (declared at line 1715) -- under old for-init scoping rules it would have been variable "i" (declared at line 1717)
+          for(unsigned j = i + 1; j < K; j ++){
+                           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/tmp/lwx_self_join_20261031/adapter/Tagore_src.cu(1737): warning #780-D: reference is to variable "j" (declared at line 1721) -- under old for-init scoping rules it would have been variable "j" (declared at line 1725)
+                  if (tmp_flt < nei_distance[bid*K+j]){
+                                                   ^
+
+/tmp/lwx_self_join_20261031/adapter/Tagore_src.cu(1738): warning #780-D: reference is to variable "j" (declared at line 1721) -- under old for-init scoping rules it would have been variable "j" (declared at line 1725)
+                      atomicAdd(&detour_num[j], 1);
+                                            ^
+
+/tmp/lwx_self_join_20261031/adapter/Tagore_src.cu(1747): warning #780-D: reference is to variable "i" (declared at line 1715) -- under old for-init scoping rules it would have been variable "i" (declared at line 1717)
+          for(unsigned j = K - i; j < K; j ++){
+                               ^
+
+/tmp/lwx_self_join_20261031/adapter/Tagore_src.cu(1763): warning #780-D: reference is to variable "j" (declared at line 1747) -- under old for-init scoping rules it would have been variable "j" (declared at line 1751)
+                  if (tmp_flt < nei_distance[bid*K+j]){
+                                                   ^
+
+/tmp/lwx_self_join_20261031/adapter/Tagore_src.cu(1764): warning #780-D: reference is to variable "j" (declared at line 1747) -- under old for-init scoping rules it would have been variable "j" (declared at line 1751)
+                      atomicAdd(&detour_num[j], 1);
+                                            ^
+
+/tmp/lwx_self_join_20261031/adapter/Tagore_src.cu(159): warning #177-D: variable "laneid" was declared but never referenced
+      unsigned bid = blockIdx.x, laneid = threadIdx.x, tid = threadIdx.x + threadIdx.y * blockDim.x;
+                                 ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/tmp/lwx_self_join_20261031/adapter/Tagore_src.cu(246): warning #177-D: variable "tmp_count" was declared but never referenced
+          unsigned tmp_count = 0;
+                   ^
+
+/tmp/lwx_self_join_20261031/adapter/Tagore_src.cu(532): warning #177-D: variable "laneid" was declared but never referenced
+      unsigned bid = blockIdx.x, laneid = threadIdx.x, tid = threadIdx.x + threadIdx.y * blockDim.x;
+                                 ^
+
+/tmp/lwx_self_join_20261031/adapter/Tagore_src.cu(604): warning #177-D: variable "laneid" was declared but never referenced
+      unsigned bid = blockIdx.x, laneid = threadIdx.x, tid = threadIdx.x + threadIdx.y * blockDim.x;
+                                 ^
+
+/tmp/lwx_self_join_20261031/adapter/Tagore_src.cu(1541): warning #550-D: variable "final_dis" was set but never used
+      __attribute__((shared)) unsigned final_dis[64];
+                                       ^
+
+/tmp/lwx_self_join_20261031/adapter/Tagore_src.cu(1687): warning #177-D: variable "ori_dis" was declared but never referenced
+                  unsigned ori_dis = ((tid < K - 1 - i) ? i : (K - 1 - i)), my_dis = ((tid < K - 1 - i) ? (i + 1 + tid) : (tid + 1));
+                           ^
+
+/tmp/lwx_self_join_20261031/adapter/Tagore_src.cu(1676): warning #177-D: variable "tmp" was declared but never referenced
+          unsigned tmp = K, res_id = 0;
+                   ^
+
+/tmp/lwx_self_join_20261031/adapter/Tagore_src.cu(1721): warning #780-D: reference is to variable "i" (declared at line 1715) -- under old for-init scoping rules it would have been variable "i" (declared at line 1717)
+          for(unsigned j = i + 1; j < K; j ++){
+                           ^
+
+/tmp/lwx_self_join_20261031/adapter/Tagore_src.cu(1737): warning #780-D: reference is to variable "j" (declared at line 1721) -- under old for-init scoping rules it would have been variable "j" (declared at line 1725)
+                  if (tmp_flt < nei_distance[bid*K+j]){
+                                                   ^
+
+/tmp/lwx_self_join_20261031/adapter/Tagore_src.cu(1738): warning #780-D: reference is to variable "j" (declared at line 1721) -- under old for-init scoping rules it would have been variable "j" (declared at line 1725)
+                      atomicAdd(&detour_num[j], 1);
+                                            ^
+
+/tmp/lwx_self_join_20261031/adapter/Tagore_src.cu(1747): warning #780-D: reference is to variable "i" (declared at line 1715) -- under old for-init scoping rules it would have been variable "i" (declared at line 1717)
+          for(unsigned j = K - i; j < K; j ++){
+                               ^
+
+/tmp/lwx_self_join_20261031/adapter/Tagore_src.cu(1763): warning #780-D: reference is to variable "j" (declared at line 1747) -- under old for-init scoping rules it would have been variable "j" (declared at line 1751)
+                  if (tmp_flt < nei_distance[bid*K+j]){
+                                                   ^
+
+/tmp/lwx_self_join_20261031/adapter/Tagore_src.cu(1764): warning #780-D: reference is to variable "j" (declared at line 1747) -- under old for-init scoping rules it would have been variable "j" (declared at line 1751)
+                      atomicAdd(&detour_num[j], 1);
+                                            ^
+
+/tmp/lwx_self_join_20261031/adapter/Tagore_src.cu(1792): warning #177-D: variable "laneid" was declared but never referenced
+      unsigned tid = threadIdx.x + threadIdx.y * blockDim.x, bid = blockIdx.x, laneid = threadIdx.x;
+                                                                               ^
+
+/tmp/lwx_self_join_20261031/adapter/Tagore_src.cu(1817): warning #177-D: variable "laneid" was declared but never referenced
+      unsigned tid = threadIdx.x + threadIdx.y * blockDim.x, bid = blockIdx.x, laneid = threadIdx.x;
+                                                                               ^
+
+/tmp/lwx_self_join_20261031/adapter/Tagore_src.cu(1890): warning #550-D: variable "shared_cand" was set but never used
+      __attribute__((shared)) unsigned shared_cand[480 +96];
+                                       ^
+
+/tmp/lwx_self_join_20261031/adapter/Tagore_src.cu(1891): warning #550-D: variable "shared_dis" was set but never used
+      __attribute__((shared)) float shared_dis[480 +96];
+                                    ^
+
+/tmp/lwx_self_join_20261031/adapter/Tagore_src.cu(1892): warning #177-D: variable "cur_nei" was declared but never referenced
+      __attribute__((shared)) unsigned cur_nei;
+                                       ^
+
+/tmp/lwx_self_join_20261031/adapter/Tagore_src.cu(1893): warning #177-D: variable "tmp_id" was declared but never referenced
+      __attribute__((shared)) unsigned tmp_id;
+                                       ^
+
+/tmp/lwx_self_join_20261031/adapter/Tagore_src.cu(1894): warning #177-D: variable "cur_nei_dis" was declared but never referenced
+      __attribute__((shared)) float cur_nei_dis;
+                                    ^
+
+/tmp/lwx_self_join_20261031/adapter/adapter.cu(92): warning #177-D: variable "block4" was declared but never referenced
+      dim3 block4(32, 3, 1);
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+[ 75%] Linking CUDA device code CMakeFiles/tagore_self_join.dir/cmake_device_link.o
+[100%] Linking CUDA shared module tagore_self_join.so
+[100%] Built target tagore_self_join

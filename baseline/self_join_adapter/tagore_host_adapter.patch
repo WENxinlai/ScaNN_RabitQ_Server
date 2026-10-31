@@ -1,0 +1,36 @@
+--- official_GNN_descent
++++ host_array_GNN_descent
+@@ -1,7 +1,14 @@
+-py::tuple GNN_descent(unsigned K, unsigned POINTS, unsigned DIM, unsigned iter, char* fname){
+-    float* data_load_float = NULL;
+-    unsigned points_num, dim;
+-    load_data(fname, data_load_float, points_num, dim);
++py::tuple GNN_descent(unsigned K, unsigned POINTS, unsigned DIM, unsigned iter, py::array_t<float, py::array::c_style> input){
++    if (K != K_SIZE || DIM != DIM_SIZE || input.ndim() != 2 ||
++        input.shape(0) != POINTS || input.shape(1) != DIM || POINTS < 1024 ||
++        iter < 2 || iter % 2 != 0)
++        throw std::runtime_error("Expected contiguous FP32 N>=1024, D128, K96, even iterations");
++    const float* data_load_float = input.data();
++    unsigned points_num = POINTS, dim = DIM;
++    double first_abs = 0;
++    for (unsigned j=0; j<DIM; ++j) first_abs += std::abs(data_load_float[j]);
++    if (!(first_abs > 0) || !std::isfinite(first_abs))
++        throw std::runtime_error("Official range adjustment requires finite nonzero first row");
+     // adjust the data range
+     float tmp_ave = 0.0;
+     for(unsigned i = 0; i < dim; i++)
+@@ -111,6 +118,14 @@
+     auto end = std::chrono::high_resolution_clock::now();
+     std::chrono::duration<float> duration = end - start;
+     std::cout << "time of GNN-Descent: " << duration.count() << "s" << std::endl;
++    delete[] center;
++    delete[] center_half;
++    delete[] data_half;
++    cudaFree(nei_visit);
++    cudaFree(reverse_num_old);
++    cudaFree(new_num_global);
++    cudaFree(old_num_global);
++    cudaFree(data_power_dev);
+     return py::make_tuple(
+         py::capsule(graph_dev, [](void *ptr) { cudaFree(ptr); }),
+         py::capsule(reverse_graph_dev, [](void *ptr) { cudaFree(ptr); }),
