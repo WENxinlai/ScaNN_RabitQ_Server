@@ -1,0 +1,87 @@
+{
+  "total_s": 7.080117464996874,
+  "input_prepare_s": 0.38470829650759697,
+  "graph_and_api_export_s": 5.46597605291754,
+  "completion_and_output_s": 1.2294331155717373,
+  "raw_invalid_self_duplicates_incomplete": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "max_iterations": 4,
+  "method": "cuvs",
+  "n": 1000000,
+  "k": 10,
+  "repeat": 2,
+  "metric": "raw_sift_squared_L2",
+  "input_sha256": "ac8e11ed111b09e882bcf0ef1a77ebdd36c89f495bce8fd596603f69c35148e6",
+  "output_sha256": "5604401cb88136d6e4fee0042c88af9937443eeda73749bd03760be8e4e64c1c",
+  "versions": {
+    "cupy": "14.0.1",
+    "cuvs": "26.02.000",
+    "cuda": 12090
+  },
+  "quality": {
+    "shape": [
+      1000000,
+      10
+    ],
+    "dtype": "int64",
+    "invalid": 0,
+    "self_ids": 0,
+    "duplicates": 0,
+    "finite": true,
+    "sorted": true,
+    "fp64_score_max_error": 0.0,
+    "valid": true,
+    "all_scores_fp64_max_error": 0.0
+  },
+  "ground_truth": {
+    "n": 1000000,
+    "evaluated": 10000,
+    "sample_seed": 100,
+    "metric": "raw_sift_squared_L2",
+    "tie_rule": "distance ascending then original ID ascending",
+    "boundary_tie_rows": 144,
+    "boundary_tie_equal_count_sum": 288,
+    "fp64_exhaustive_rows": [
+      20,
+      65948,
+      130458,
+      200671,
+      266895,
+      334570,
+      399745,
+      471072,
+      537675,
+      601518,
+      668799,
+      733446,
+      796093,
+      867233,
+      933223,
+      999912
+    ],
+    "input_sha256": "ac8e11ed111b09e882bcf0ef1a77ebdd36c89f495bce8fd596603f69c35148e6",
+    "rows_sha256": "76b96c06afacb1b09729ad1c506f25a7812f393c98a1e84ae5541346cda73969",
+    "gt_sha256": "ed194b5c808b1f5991327f8896392e3959c4e8d12a111e23a614313b9bceb839",
+    "generation_s": 14.989962646737695
+  },
+  "recall_at10": 0.8639,
+  "tie_tolerant_recall_at10": 0.8640399999999999,
+  "tie_metric_definition": "exact closer hits + min(returned boundary ties, ground-truth boundary slots)",
+  "neighbors_file": "/tmp/lwx_self_join_l2/cuvs_gpu4_arrays/1000000/cuvs/iter4/rep2/NEIGHBORS.npz",
+  "neighbors_file_sha256": "b15aa9c8e82ef245537b333c61e7af15bdf44426e1b9881b0224fb25715eee61",
+  "source_sha256": {
+    "/home/lwx/baseline/self_join_adapter/l2_scan.py": "b09750b2ff54abc50dbf8d24cbac6a736a815b8487711adff89845fe9d49bee7",
+    "/home/lwx/baseline/self_join_adapter/check_ours_l2.py": "04b3a774ea4e2fe093756ececfd5d9571bdd8ccc7f6ba2f07969fce01041968e",
+    "/home/lwx/baseline/self_join_adapter/archive.py": "17cd0e79ab46d75a7facc47a687b9fcab9503663887bc777b64a2e7d40a5c0be",
+    "/home/lwx/baseline/self_join_adapter/prepare_tagore.py": "0131ad81cfcfab780555336bcf82586f5533fbc18c7a22bda2247b184da1bde7",
+    "/home/lwx/baseline/self_join_adapter/queue.py": "bb4137c0efd45c3cd6ac711fc729bbc01aec0e1926892fca60a49ffa261e94e7",
+    "/home/lwx/baseline/self_join_adapter/ours_l2.py": "c8b80529593015b978b2ee908be38531c44c1352008718ef337fad58de41fef3",
+    "/home/lwx/baseline/self_join_adapter/l2_suite.py": "9dc1b3bb42ccb134cf2d5663c87dd78f39512d0c23b2ee4c0ed3328bffb1770f",
+    "/home/lwx/baseline/self_join_adapter/runner.py": "bada531aa39714a0e32884ce1e27a463035eabab417edae44ea8fe4d7404d2d7",
+    "/home/lwx/baseline/self_join_adapter/l2_worker.py": "d9a97abd021ef5e1b560760692ca723abae4d7fe54e50ebf09e3b7ce48502b57"
+  }
+}

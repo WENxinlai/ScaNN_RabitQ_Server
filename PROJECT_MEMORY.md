@@ -959,3 +959,12 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 两方法均已成功完成首个百万输出并独立复查ID/Recall/距离/来源。2轮首测cuVS4.978s/Recall .04421、Tagore3.753s/.03909；低轮数未充分收敛，原始点保留，不能补造中高Recall点。正式结论等三次完成后汇总。
 - 新CPU-only后台`draw/watch_self_join_comparison.py --watch`（启动PID1055251）等待全部队列，审计90份新输出、生成全范围/高Recall两张耗时–Recall PNG及报告/CSV。产物目录`V100/similarity_join_analysis/20261031_self_join_comparison/`，STATUS记录等待/审计/完成/失败。原Ours-only历史参考图继续保留。
 - 当前为启动与首点核验阶段，不能称全部正式测量完成。新数组继续暂存在/tmp、以SHA溯源，未永久归档。
+
+### 19.9 SIFT 1M 三方法 self-join 正式重复评测完成（2026-10-31）
+
+- 19.7/19.8后台队列全部结束：Ours两batch×10档top_c×3次共60次百万任务，cuVS/Tagore各5档迭代数×3次共15次，另有Ours两个100K门槛。统一最终结果采用90份新测量，历史baseline单次继续单独保留。
+- 最终目录 `V100/similarity_join_analysis/20261031_self_join_comparison/`：REPORT.md、ALL_RUNS.csv、SUMMARY.csv、RECALL_TARGETS.json、AUDIT.json、SELF_JOIN_TIME_RECALL_FULL.png及SELF_JOIN_TIME_RECALL_HIGH_RECALL.png。原Ours-only目录中的图使用旧baseline单点，三方法正式对比应引用本目录。
+- 完整任务包含主存输入后的格式转换/传输、fresh建索引、Ours全部1M查询、候选整理/原始L2精排及完整主存输出；文件IO/GT/JIT/结果核验及压缩在计时外。每配置3次取中位数、误差条为最小至最大。GT仍为固定seed100抽样10K行对完整1M库，非全百万行GT。
+- Recall≥.99且三次均达标的最快实测配置：Ours batch1000/top_c128 **12.832s/.997690**；batch10000/top_c128 **11.866s/.997690**；cuVS迭代8轮 **9.594s/.996600**；Tagore迭代12轮 **6.899s/.992990**。实际Recall不同，属于达标门槛比较。Recall≥.999时Ours大batch/top_c256为13.141s/.999400，cuVS12轮12.134s/.999050；Tagore本轮网格未达标。
+- 当前SIFT原始L2完整self-join结果未显示Ours优于两种构图baseline；已有独立query搜索优势不能直接推断为fresh构建加全体自查询优势。结果沿用GPU0/4/5分卡并行，主机CPU/带宽共享，不能将小幅差距视为严格同卡串行结论。
+- 90份完整输出均通过SHA、有效ID/无自身/无重复、抽样GT Recall复算及距离核验；worker对全部返回距离做CPU FP64复算，监测无同卡外部进程竞争。完整邻居数组仍位于各RESULT.json列出的/tmp路径，当前仅归档小体积日志、元数据、报告和图；完整数组尚需迁移到持久空间。
