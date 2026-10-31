@@ -1,0 +1,4076 @@
+{
+  "status": "complete",
+  "mode": "formal",
+  "source_commit": "a0173f41a0240ff52800b42320fa0132603f9e08",
+  "ffi_sha256": "b46b79b71742affb5ab75a846431cc9ce4a12c520d2906d876466e02999193b8",
+  "runner_sha256": "6f5ea0c2c59d697dbfed8178ca663dba108e82bc5af242f68493c0d7a42da84e",
+  "torch": "2.6.0+cu124",
+  "torch_cuda": "12.4",
+  "gpu": "Tesla V100-SXM2-32GB",
+  "physical_gpu": "0",
+  "source_patch_sha256": "c874900f654e3f8a4fe9a8275a703e5e4f293bd0c957e23d312400b72f408691",
+  "dataset": "SIFT",
+  "n_base": 1000000,
+  "dim": 128,
+  "input_metadata": {
+    "task": "independent_query_anns",
+    "metric": "cosine_normalized_ip",
+    "base_shape": [
+      1000000,
+      128
+    ],
+    "query_shape": [
+      10000,
+      128
+    ],
+    "base_sha256": "63a20f112cbf534415e0c71e278cc2ac1078067b489abadd5c393321a4a54d4f",
+    "query_sha256": "2484708a9883f5ff4f2755dac87ee4768e3d65d81306e2c0916d7ab72c51a116",
+    "torch": "2.6.0+cu124",
+    "tf32": false,
+    "gt_s": 0.6720183310098946,
+    "excludes_self": false,
+    "k": 10,
+    "fp64_check": {
+      "recall_at_10": 1.0,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true
+    }
+  },
+  "history_source": "/home/lwx/V100/anns_confirmed/SIFT/ours.json",
+  "parameters": {
+    "R": 64,
+    "L_build": 64,
+    "alpha": 1.2,
+    "bits": 4,
+    "quantization_seed": 100,
+    "workspace_budget": "10GB",
+    "beam_widths": [
+      16,
+      24,
+      32,
+      48,
+      64,
+      96,
+      128,
+      192,
+      256,
+      384,
+      512,
+      768,
+      1024,
+      1536
+    ],
+    "limit": "2*beam_width"
+  },
+  "timing": "GPU-resident FP32 query through GPU top10; 2 warmups + 3x3 wall-clock average",
+  "builds": [
+    {
+      "convert_s": 0.0017096754163503647,
+      "graph_s": 2.47214312851429,
+      "quantize_s": 0.058896997943520546,
+      "total_s": 2.5327498018741608,
+      "rep": 0
+    },
+    {
+      "convert_s": 0.001462513580918312,
+      "graph_s": 2.4571165442466736,
+      "quantize_s": 0.058474321849644184,
+      "total_s": 2.517053379677236,
+      "rep": 1
+    },
+    {
+      "convert_s": 0.001512068323791027,
+      "graph_s": 2.4603018080815673,
+      "quantize_s": 0.05760718695819378,
+      "total_s": 2.519421063363552,
+      "rep": 2
+    }
+  ],
+  "measurements": [
+    {
+      "recall_at_10": 0.7734,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "c5600b12b9942054d259fe06b8eb8fb2d0b76139bbd111e298937da40c5f2503",
+      "scores_sha256": "a284d16c6973bd39b5cf29ed7495c4d2c5614cbed2f8a0791a4c6278e945a160",
+      "returned_l2_max_abs_error": 4.2044121073558927e-08,
+      "score_check_rows": [
+        0,
+        15,
+        31,
+        47,
+        63,
+        79,
+        95,
+        111,
+        126,
+        142,
+        158,
+        174,
+        190,
+        206,
+        222,
+        237,
+        253,
+        269,
+        285,
+        301,
+        317,
+        333,
+        348,
+        364,
+        380,
+        396,
+        412,
+        428,
+        444,
+        459,
+        475,
+        491,
+        507,
+        523,
+        539,
+        555,
+        570,
+        586,
+        602,
+        618,
+        634,
+        650,
+        666,
+        681,
+        697,
+        713,
+        729,
+        745,
+        761,
+        777,
+        792,
+        808,
+        824,
+        840,
+        856,
+        872,
+        888,
+        903,
+        919,
+        935,
+        951,
+        967,
+        983,
+        999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 1000,
+      "beam_width": 16,
+      "limit": 32,
+      "groups_seconds": [
+        0.0020374851301312447,
+        0.001760591131945451,
+        0.0017443566272656124
+      ],
+      "mean_seconds": 0.0018474776297807693,
+      "qps": 541278.543177091,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b1000_beam16_neighbors.npz",
+        "sha256": "9c3cb7fedd90a8e080fc6a7536b358b657ed44be3b9c1627fbfc121ec1248318"
+      }
+    },
+    {
+      "recall_at_10": 0.8395,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "e80a5f4037148a0622783f211541f356d71ce23fab3229634ec77d62f4844fb7",
+      "scores_sha256": "b88957e160bcf6c19131f5451a6a154a395bd3f0237cd264111f9539fa70821d",
+      "returned_l2_max_abs_error": 4.04761522077024e-08,
+      "score_check_rows": [
+        0,
+        15,
+        31,
+        47,
+        63,
+        79,
+        95,
+        111,
+        126,
+        142,
+        158,
+        174,
+        190,
+        206,
+        222,
+        237,
+        253,
+        269,
+        285,
+        301,
+        317,
+        333,
+        348,
+        364,
+        380,
+        396,
+        412,
+        428,
+        444,
+        459,
+        475,
+        491,
+        507,
+        523,
+        539,
+        555,
+        570,
+        586,
+        602,
+        618,
+        634,
+        650,
+        666,
+        681,
+        697,
+        713,
+        729,
+        745,
+        761,
+        777,
+        792,
+        808,
+        824,
+        840,
+        856,
+        872,
+        888,
+        903,
+        919,
+        935,
+        951,
+        967,
+        983,
+        999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 1000,
+      "beam_width": 24,
+      "limit": 48,
+      "groups_seconds": [
+        0.002343134954571724,
+        0.002240747523804506,
+        0.002037248263756434
+      ],
+      "mean_seconds": 0.002207043580710888,
+      "qps": 453094.8136864159,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b1000_beam24_neighbors.npz",
+        "sha256": "7051a89f6ae988a51443e06cbbed145cf4a6dcb2bae76ec801aa4d95bc7faaca"
+      }
+    },
+    {
+      "recall_at_10": 0.8779,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "f27137991546bfabbd61e4cc06b8553fef2692711ea2267b4f60761a6f42441a",
+      "scores_sha256": "49900923af46aa8c0961fa701f21312701b0299f49d571fc7c9bde20b3d3ddb8",
+      "returned_l2_max_abs_error": 4.04761522077024e-08,
+      "score_check_rows": [
+        0,
+        15,
+        31,
+        47,
+        63,
+        79,
+        95,
+        111,
+        126,
+        142,
+        158,
+        174,
+        190,
+        206,
+        222,
+        237,
+        253,
+        269,
+        285,
+        301,
+        317,
+        333,
+        348,
+        364,
+        380,
+        396,
+        412,
+        428,
+        444,
+        459,
+        475,
+        491,
+        507,
+        523,
+        539,
+        555,
+        570,
+        586,
+        602,
+        618,
+        634,
+        650,
+        666,
+        681,
+        697,
+        713,
+        729,
+        745,
+        761,
+        777,
+        792,
+        808,
+        824,
+        840,
+        856,
+        872,
+        888,
+        903,
+        919,
+        935,
+        951,
+        967,
+        983,
+        999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 1000,
+      "beam_width": 32,
+      "limit": 64,
+      "groups_seconds": [
+        0.0027066164960463843,
+        0.002455588740607103,
+        0.002277914434671402
+      ],
+      "mean_seconds": 0.0024800398904416296,
+      "qps": 403219.3207271059,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b1000_beam32_neighbors.npz",
+        "sha256": "a4796ffe29698d00c87762ff8004692a27a347cf7b5111dd2e2cbae314c50743"
+      }
+    },
+    {
+      "recall_at_10": 0.9183,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "2060659b9811149c84e6b092b58e0374ab63d4f1344f68be7f37e463ea690bda",
+      "scores_sha256": "099bd81404dd40d6a40db4b6b23979483eab7c7f1d6e66a7bdcd9ed767b7dbef",
+      "returned_l2_max_abs_error": 4.04761522077024e-08,
+      "score_check_rows": [
+        0,
+        15,
+        31,
+        47,
+        63,
+        79,
+        95,
+        111,
+        126,
+        142,
+        158,
+        174,
+        190,
+        206,
+        222,
+        237,
+        253,
+        269,
+        285,
+        301,
+        317,
+        333,
+        348,
+        364,
+        380,
+        396,
+        412,
+        428,
+        444,
+        459,
+        475,
+        491,
+        507,
+        523,
+        539,
+        555,
+        570,
+        586,
+        602,
+        618,
+        634,
+        650,
+        666,
+        681,
+        697,
+        713,
+        729,
+        745,
+        761,
+        777,
+        792,
+        808,
+        824,
+        840,
+        856,
+        872,
+        888,
+        903,
+        919,
+        935,
+        951,
+        967,
+        983,
+        999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 1000,
+      "beam_width": 48,
+      "limit": 96,
+      "groups_seconds": [
+        0.0033185103287299476,
+        0.002717964661618074,
+        0.0025913389399647713
+      ],
+      "mean_seconds": 0.002875937976770931,
+      "qps": 347712.6447360969,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b1000_beam48_neighbors.npz",
+        "sha256": "912234a9466e52e0ec253924b17a0ae0ea6ab46a255d3fa321cdc8d0bdbfc68c"
+      }
+    },
+    {
+      "recall_at_10": 0.9409,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "f39970fba30c7c5846f4420f9e084ff9f80cf7101da52b691a47fd9a468e9f03",
+      "scores_sha256": "9f93fee5e9075625b22f927bad18affcabab1b522f4ec5e932b389fdd79300d9",
+      "returned_l2_max_abs_error": 4.04761522077024e-08,
+      "score_check_rows": [
+        0,
+        15,
+        31,
+        47,
+        63,
+        79,
+        95,
+        111,
+        126,
+        142,
+        158,
+        174,
+        190,
+        206,
+        222,
+        237,
+        253,
+        269,
+        285,
+        301,
+        317,
+        333,
+        348,
+        364,
+        380,
+        396,
+        412,
+        428,
+        444,
+        459,
+        475,
+        491,
+        507,
+        523,
+        539,
+        555,
+        570,
+        586,
+        602,
+        618,
+        634,
+        650,
+        666,
+        681,
+        697,
+        713,
+        729,
+        745,
+        761,
+        777,
+        792,
+        808,
+        824,
+        840,
+        856,
+        872,
+        888,
+        903,
+        919,
+        935,
+        951,
+        967,
+        983,
+        999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 1000,
+      "beam_width": 64,
+      "limit": 128,
+      "groups_seconds": [
+        0.004062320726613204,
+        0.0035585854202508926,
+        0.0034129731357097626
+      ],
+      "mean_seconds": 0.003677959760857953,
+      "qps": 271889.8696615243,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b1000_beam64_neighbors.npz",
+        "sha256": "a78a7b9dd7c4ca41bd23c98620120d6bedbe54108c5cee07af38f587bb355d9a"
+      }
+    },
+    {
+      "recall_at_10": 0.9646,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "ae61bd928805f14deab47349721771328ff42f310efff9a50e7b456902e93e56",
+      "scores_sha256": "12a6766e87bfc69bb706004cbb1d831d4e733c1b983c5015adc0d8ccde199cb0",
+      "returned_l2_max_abs_error": 4.04761522077024e-08,
+      "score_check_rows": [
+        0,
+        15,
+        31,
+        47,
+        63,
+        79,
+        95,
+        111,
+        126,
+        142,
+        158,
+        174,
+        190,
+        206,
+        222,
+        237,
+        253,
+        269,
+        285,
+        301,
+        317,
+        333,
+        348,
+        364,
+        380,
+        396,
+        412,
+        428,
+        444,
+        459,
+        475,
+        491,
+        507,
+        523,
+        539,
+        555,
+        570,
+        586,
+        602,
+        618,
+        634,
+        650,
+        666,
+        681,
+        697,
+        713,
+        729,
+        745,
+        761,
+        777,
+        792,
+        808,
+        824,
+        840,
+        856,
+        872,
+        888,
+        903,
+        919,
+        935,
+        951,
+        967,
+        983,
+        999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 1000,
+      "beam_width": 96,
+      "limit": 192,
+      "groups_seconds": [
+        0.004899246928592523,
+        0.004588699899613857,
+        0.00456786435097456
+      ],
+      "mean_seconds": 0.0046852703930603135,
+      "qps": 213434.85351051905,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b1000_beam96_neighbors.npz",
+        "sha256": "303d802646bf7a3964ea504b8c141648a565e8ee190e8f69c3ebd538a2321b26"
+      }
+    },
+    {
+      "recall_at_10": 0.9737,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "1763e1d736f37bb974430c4241711c44ca38256c504d28d6a3d3e2a5ecf4bba8",
+      "scores_sha256": "f8b805a525aa9faca5ca043af7dfa0006d2e7799dba1bfd0f7e2239239c42903",
+      "returned_l2_max_abs_error": 4.04761522077024e-08,
+      "score_check_rows": [
+        0,
+        15,
+        31,
+        47,
+        63,
+        79,
+        95,
+        111,
+        126,
+        142,
+        158,
+        174,
+        190,
+        206,
+        222,
+        237,
+        253,
+        269,
+        285,
+        301,
+        317,
+        333,
+        348,
+        364,
+        380,
+        396,
+        412,
+        428,
+        444,
+        459,
+        475,
+        491,
+        507,
+        523,
+        539,
+        555,
+        570,
+        586,
+        602,
+        618,
+        634,
+        650,
+        666,
+        681,
+        697,
+        713,
+        729,
+        745,
+        761,
+        777,
+        792,
+        808,
+        824,
+        840,
+        856,
+        872,
+        888,
+        903,
+        919,
+        935,
+        951,
+        967,
+        983,
+        999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 1000,
+      "beam_width": 128,
+      "limit": 256,
+      "groups_seconds": [
+        0.006098135374486446,
+        0.005826498381793499,
+        0.005807714536786079
+      ],
+      "mean_seconds": 0.005910782764355342,
+      "qps": 169182.32996659027,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b1000_beam128_neighbors.npz",
+        "sha256": "1b89102b5eb1347fd057a34daab19c103cd500764f1c720b5e3d044205bb5069"
+      }
+    },
+    {
+      "recall_at_10": 0.9824,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "721163eaeebb47dff2438c994eb81dc54a9b1601827e074300c9048abfc23c98",
+      "scores_sha256": "b4c59ebb83f4c12eac0dc09c6752f92e071712696cd92bf3bf1180eb35d59754",
+      "returned_l2_max_abs_error": 4.04761522077024e-08,
+      "score_check_rows": [
+        0,
+        15,
+        31,
+        47,
+        63,
+        79,
+        95,
+        111,
+        126,
+        142,
+        158,
+        174,
+        190,
+        206,
+        222,
+        237,
+        253,
+        269,
+        285,
+        301,
+        317,
+        333,
+        348,
+        364,
+        380,
+        396,
+        412,
+        428,
+        444,
+        459,
+        475,
+        491,
+        507,
+        523,
+        539,
+        555,
+        570,
+        586,
+        602,
+        618,
+        634,
+        650,
+        666,
+        681,
+        697,
+        713,
+        729,
+        745,
+        761,
+        777,
+        792,
+        808,
+        824,
+        840,
+        856,
+        872,
+        888,
+        903,
+        919,
+        935,
+        951,
+        967,
+        983,
+        999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 1000,
+      "beam_width": 192,
+      "limit": 384,
+      "groups_seconds": [
+        0.013535907802482447,
+        0.013455063104629517,
+        0.013604163192212582
+      ],
+      "mean_seconds": 0.013531711366441514,
+      "qps": 73900.48257162714,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b1000_beam192_neighbors.npz",
+        "sha256": "50909798f98dbb786f0a42455dd12aee53b4d133b103f026e998cb046d92d745"
+      }
+    },
+    {
+      "recall_at_10": 0.9855,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "50e4667983e7451e49b21ee1de49cef675c935ca52facc34c5c1f0ec2d245e2a",
+      "scores_sha256": "d54df62d932b908720b8f3fb4bea513f918eded71fb83fb3f3f272b138e8e85b",
+      "returned_l2_max_abs_error": 4.04761522077024e-08,
+      "score_check_rows": [
+        0,
+        15,
+        31,
+        47,
+        63,
+        79,
+        95,
+        111,
+        126,
+        142,
+        158,
+        174,
+        190,
+        206,
+        222,
+        237,
+        253,
+        269,
+        285,
+        301,
+        317,
+        333,
+        348,
+        364,
+        380,
+        396,
+        412,
+        428,
+        444,
+        459,
+        475,
+        491,
+        507,
+        523,
+        539,
+        555,
+        570,
+        586,
+        602,
+        618,
+        634,
+        650,
+        666,
+        681,
+        697,
+        713,
+        729,
+        745,
+        761,
+        777,
+        792,
+        808,
+        824,
+        840,
+        856,
+        872,
+        888,
+        903,
+        919,
+        935,
+        951,
+        967,
+        983,
+        999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 1000,
+      "beam_width": 256,
+      "limit": 512,
+      "groups_seconds": [
+        0.016537019051611423,
+        0.016458327881991863,
+        0.01655067006746928
+      ],
+      "mean_seconds": 0.016515339000357523,
+      "qps": 60549.771335505255,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b1000_beam256_neighbors.npz",
+        "sha256": "b07bfd91d46e3fee73849f50fab2a038f1caac4e83ace4cc67f0dfbadf046beb"
+      }
+    },
+    {
+      "recall_at_10": 0.9879,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "47b40b4b1f96c0e370ff137e2ffd4c1ec81c242a32f6b8de8b3e7bd19021d940",
+      "scores_sha256": "2b48475a495f8bbb1c31a9c5f95c86c7a39d3bd78be2cf3c20642c0d761e8ab2",
+      "returned_l2_max_abs_error": 4.04761522077024e-08,
+      "score_check_rows": [
+        0,
+        15,
+        31,
+        47,
+        63,
+        79,
+        95,
+        111,
+        126,
+        142,
+        158,
+        174,
+        190,
+        206,
+        222,
+        237,
+        253,
+        269,
+        285,
+        301,
+        317,
+        333,
+        348,
+        364,
+        380,
+        396,
+        412,
+        428,
+        444,
+        459,
+        475,
+        491,
+        507,
+        523,
+        539,
+        555,
+        570,
+        586,
+        602,
+        618,
+        634,
+        650,
+        666,
+        681,
+        697,
+        713,
+        729,
+        745,
+        761,
+        777,
+        792,
+        808,
+        824,
+        840,
+        856,
+        872,
+        888,
+        903,
+        919,
+        935,
+        951,
+        967,
+        983,
+        999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 1000,
+      "beam_width": 384,
+      "limit": 768,
+      "groups_seconds": [
+        0.02352313759426276,
+        0.02337798507263263,
+        0.02349233627319336
+      ],
+      "mean_seconds": 0.023464486313362915,
+      "qps": 42617.596083085984,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b1000_beam384_neighbors.npz",
+        "sha256": "ec7f02831e762f9fdfa5821b096445dcd54ec1209b4bba13d56014cb6391e814"
+      }
+    },
+    {
+      "recall_at_10": 0.9889,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "12c3ea50ce41c659e6702271e310bba7e2e9d6b38509e34fbc263a22ecbcbc14",
+      "scores_sha256": "ecf08682f7c9363e7716fb214065907ca523183437e8e8fa24808d3add36141b",
+      "returned_l2_max_abs_error": 4.04761522077024e-08,
+      "score_check_rows": [
+        0,
+        15,
+        31,
+        47,
+        63,
+        79,
+        95,
+        111,
+        126,
+        142,
+        158,
+        174,
+        190,
+        206,
+        222,
+        237,
+        253,
+        269,
+        285,
+        301,
+        317,
+        333,
+        348,
+        364,
+        380,
+        396,
+        412,
+        428,
+        444,
+        459,
+        475,
+        491,
+        507,
+        523,
+        539,
+        555,
+        570,
+        586,
+        602,
+        618,
+        634,
+        650,
+        666,
+        681,
+        697,
+        713,
+        729,
+        745,
+        761,
+        777,
+        792,
+        808,
+        824,
+        840,
+        856,
+        872,
+        888,
+        903,
+        919,
+        935,
+        951,
+        967,
+        983,
+        999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 1000,
+      "beam_width": 512,
+      "limit": 1024,
+      "groups_seconds": [
+        0.07192285607258479,
+        0.07169475095967452,
+        0.07172764216860135
+      ],
+      "mean_seconds": 0.07178174973362023,
+      "qps": 13931.11764077872,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b1000_beam512_neighbors.npz",
+        "sha256": "cc016b5505516fa811fc03333de0096e985b9df5033e48769d256bd3782c9e01"
+      }
+    },
+    {
+      "recall_at_10": 0.9898,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "b6272c14ef42e33a15f69a70402421e5b15a7498901fb3055fcde187280bbba0",
+      "scores_sha256": "8433f61ecc6ecbdb0413a42984fa67f3699c5b83535e73dda3a8ed6bcef0d086",
+      "returned_l2_max_abs_error": 4.04761522077024e-08,
+      "score_check_rows": [
+        0,
+        15,
+        31,
+        47,
+        63,
+        79,
+        95,
+        111,
+        126,
+        142,
+        158,
+        174,
+        190,
+        206,
+        222,
+        237,
+        253,
+        269,
+        285,
+        301,
+        317,
+        333,
+        348,
+        364,
+        380,
+        396,
+        412,
+        428,
+        444,
+        459,
+        475,
+        491,
+        507,
+        523,
+        539,
+        555,
+        570,
+        586,
+        602,
+        618,
+        634,
+        650,
+        666,
+        681,
+        697,
+        713,
+        729,
+        745,
+        761,
+        777,
+        792,
+        808,
+        824,
+        840,
+        856,
+        872,
+        888,
+        903,
+        919,
+        935,
+        951,
+        967,
+        983,
+        999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 1000,
+      "beam_width": 768,
+      "limit": 1536,
+      "groups_seconds": [
+        0.12129306917389233,
+        0.12163473013788462,
+        0.1202934654429555
+      ],
+      "mean_seconds": 0.12107375491824415,
+      "qps": 8259.428318509297,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b1000_beam768_neighbors.npz",
+        "sha256": "fc8b7dbc2907c60ec1c51e6ccdf835dd53be2bf1fc64cc062b631ad1354d8073"
+      }
+    },
+    {
+      "recall_at_10": 0.9899,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "a734193ff29bc72bf9a36a837bbf24a57d161da5249d0b50b0273ce31f1f5a3c",
+      "scores_sha256": "90b458af3d3ba8f8fdf1c532e4405bd564317438c4ed847b8fb9c585c92ee6f1",
+      "returned_l2_max_abs_error": 4.04761522077024e-08,
+      "score_check_rows": [
+        0,
+        15,
+        31,
+        47,
+        63,
+        79,
+        95,
+        111,
+        126,
+        142,
+        158,
+        174,
+        190,
+        206,
+        222,
+        237,
+        253,
+        269,
+        285,
+        301,
+        317,
+        333,
+        348,
+        364,
+        380,
+        396,
+        412,
+        428,
+        444,
+        459,
+        475,
+        491,
+        507,
+        523,
+        539,
+        555,
+        570,
+        586,
+        602,
+        618,
+        634,
+        650,
+        666,
+        681,
+        697,
+        713,
+        729,
+        745,
+        761,
+        777,
+        792,
+        808,
+        824,
+        840,
+        856,
+        872,
+        888,
+        903,
+        919,
+        935,
+        951,
+        967,
+        983,
+        999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 1000,
+      "beam_width": 1024,
+      "limit": 2048,
+      "groups_seconds": [
+        0.36527693054328364,
+        0.36312072444707155,
+        0.36419771052896976
+      ],
+      "mean_seconds": 0.36419845517310834,
+      "qps": 2745.7557433204565,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b1000_beam1024_neighbors.npz",
+        "sha256": "db2bd1929b5f8302037b21641d3ff1f47b8a5413c95d4e96b3533a98cb000c95"
+      }
+    },
+    {
+      "recall_at_10": 0.9906,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "ab4b0527e74836ebe0498de44acde6b08aea7c11f3c5cb3caa9cb0c79b2f9895",
+      "scores_sha256": "e4f2a179615764e0de8dda425208ac34aec60dd81dbae37ff55db01508c6d5db",
+      "returned_l2_max_abs_error": 4.04761522077024e-08,
+      "score_check_rows": [
+        0,
+        15,
+        31,
+        47,
+        63,
+        79,
+        95,
+        111,
+        126,
+        142,
+        158,
+        174,
+        190,
+        206,
+        222,
+        237,
+        253,
+        269,
+        285,
+        301,
+        317,
+        333,
+        348,
+        364,
+        380,
+        396,
+        412,
+        428,
+        444,
+        459,
+        475,
+        491,
+        507,
+        523,
+        539,
+        555,
+        570,
+        586,
+        602,
+        618,
+        634,
+        650,
+        666,
+        681,
+        697,
+        713,
+        729,
+        745,
+        761,
+        777,
+        792,
+        808,
+        824,
+        840,
+        856,
+        872,
+        888,
+        903,
+        919,
+        935,
+        951,
+        967,
+        983,
+        999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 1000,
+      "beam_width": 1536,
+      "limit": 3072,
+      "groups_seconds": [
+        0.5536923871065179,
+        0.5535779284934202,
+        0.5532157756388187
+      ],
+      "mean_seconds": 0.5534953637462523,
+      "qps": 1806.6998668817141,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b1000_beam1536_neighbors.npz",
+        "sha256": "4ec894c1dd03e1eaa8151fa18823f5ec41f98e2cf5ee3202189426e5406c1bb3"
+      }
+    },
+    {
+      "recall_at_10": 0.77465,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "efa96abd1a569d91bd0749f847012784d4d0b8ed98e58f0fc24bb2610c6194ed",
+      "scores_sha256": "e071df5fe71855ddf3ad9c8cfe863fa0bc0acd36ea619767ee313dfa9164e4cb",
+      "returned_l2_max_abs_error": 3.525929059833288e-08,
+      "score_check_rows": [
+        0,
+        158,
+        317,
+        476,
+        634,
+        793,
+        952,
+        1111,
+        1269,
+        1428,
+        1587,
+        1745,
+        1904,
+        2063,
+        2222,
+        2380,
+        2539,
+        2698,
+        2856,
+        3015,
+        3174,
+        3333,
+        3491,
+        3650,
+        3809,
+        3967,
+        4126,
+        4285,
+        4444,
+        4602,
+        4761,
+        4920,
+        5078,
+        5237,
+        5396,
+        5555,
+        5713,
+        5872,
+        6031,
+        6189,
+        6348,
+        6507,
+        6666,
+        6824,
+        6983,
+        7142,
+        7300,
+        7459,
+        7618,
+        7777,
+        7935,
+        8094,
+        8253,
+        8411,
+        8570,
+        8729,
+        8888,
+        9046,
+        9205,
+        9364,
+        9522,
+        9681,
+        9840,
+        9999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 10000,
+      "beam_width": 16,
+      "limit": 32,
+      "groups_seconds": [
+        0.006739368972678979,
+        0.006460571351150672,
+        0.006383420589069526
+      ],
+      "mean_seconds": 0.006527786970966392,
+      "qps": 1531912.7361963487,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b10000_beam16_neighbors.npz",
+        "sha256": "10c387d815aed1e788b0ed001eb0c501b3a1a619af8b841e6578b4b1014dc646"
+      }
+    },
+    {
+      "recall_at_10": 0.84154,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "a02635e523f21ec8d3ac3bc81faf38bc740e4cbbe416bc25b93e121d6998956f",
+      "scores_sha256": "870597ee202c58ae8dcae68c410e6d6c6d500028ec554c557c9b73807e85813a",
+      "returned_l2_max_abs_error": 3.559762262739241e-08,
+      "score_check_rows": [
+        0,
+        158,
+        317,
+        476,
+        634,
+        793,
+        952,
+        1111,
+        1269,
+        1428,
+        1587,
+        1745,
+        1904,
+        2063,
+        2222,
+        2380,
+        2539,
+        2698,
+        2856,
+        3015,
+        3174,
+        3333,
+        3491,
+        3650,
+        3809,
+        3967,
+        4126,
+        4285,
+        4444,
+        4602,
+        4761,
+        4920,
+        5078,
+        5237,
+        5396,
+        5555,
+        5713,
+        5872,
+        6031,
+        6189,
+        6348,
+        6507,
+        6666,
+        6824,
+        6983,
+        7142,
+        7300,
+        7459,
+        7618,
+        7777,
+        7935,
+        8094,
+        8253,
+        8411,
+        8570,
+        8729,
+        8888,
+        9046,
+        9205,
+        9364,
+        9522,
+        9681,
+        9840,
+        9999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 10000,
+      "beam_width": 24,
+      "limit": 48,
+      "groups_seconds": [
+        0.009141091878215471,
+        0.009742035840948423,
+        0.008614753372967243
+      ],
+      "mean_seconds": 0.009165960364043713,
+      "qps": 1090993.153235537,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b10000_beam24_neighbors.npz",
+        "sha256": "e8c6c3fa20d50e0091e128df42b146525086f39da9fad5ac52041e33ba971791"
+      }
+    },
+    {
+      "recall_at_10": 0.87933,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "e46bf112a36665bffad004280be05e26023e499f74db4c19895b466494d42bba",
+      "scores_sha256": "7b5847c8a17b57cf12e596c9afb5c7751a1c7c8a417c1b9bfdd235ed0b01bfe4",
+      "returned_l2_max_abs_error": 3.559762262739241e-08,
+      "score_check_rows": [
+        0,
+        158,
+        317,
+        476,
+        634,
+        793,
+        952,
+        1111,
+        1269,
+        1428,
+        1587,
+        1745,
+        1904,
+        2063,
+        2222,
+        2380,
+        2539,
+        2698,
+        2856,
+        3015,
+        3174,
+        3333,
+        3491,
+        3650,
+        3809,
+        3967,
+        4126,
+        4285,
+        4444,
+        4602,
+        4761,
+        4920,
+        5078,
+        5237,
+        5396,
+        5555,
+        5713,
+        5872,
+        6031,
+        6189,
+        6348,
+        6507,
+        6666,
+        6824,
+        6983,
+        7142,
+        7300,
+        7459,
+        7618,
+        7777,
+        7935,
+        8094,
+        8253,
+        8411,
+        8570,
+        8729,
+        8888,
+        9046,
+        9205,
+        9364,
+        9522,
+        9681,
+        9840,
+        9999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 10000,
+      "beam_width": 32,
+      "limit": 64,
+      "groups_seconds": [
+        0.010014150912563006,
+        0.009536184991399447,
+        0.009449751737217108
+      ],
+      "mean_seconds": 0.009666695880393187,
+      "qps": 1034479.6323098205,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b10000_beam32_neighbors.npz",
+        "sha256": "0b95a67ff59bfdf0547b17bd1ca5eaaee43639ee069317b4804fdfc0a96f1be1"
+      }
+    },
+    {
+      "recall_at_10": 0.9214,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "12d2cf20fa16c9cff79ba0b314ef7efd69d4c73d8a351bf63e3d3becf2511067",
+      "scores_sha256": "436309a2621341d63de004f9e7edb2df1d964f0a140febd68ccbee47a4718e67",
+      "returned_l2_max_abs_error": 3.559762262739241e-08,
+      "score_check_rows": [
+        0,
+        158,
+        317,
+        476,
+        634,
+        793,
+        952,
+        1111,
+        1269,
+        1428,
+        1587,
+        1745,
+        1904,
+        2063,
+        2222,
+        2380,
+        2539,
+        2698,
+        2856,
+        3015,
+        3174,
+        3333,
+        3491,
+        3650,
+        3809,
+        3967,
+        4126,
+        4285,
+        4444,
+        4602,
+        4761,
+        4920,
+        5078,
+        5237,
+        5396,
+        5555,
+        5713,
+        5872,
+        6031,
+        6189,
+        6348,
+        6507,
+        6666,
+        6824,
+        6983,
+        7142,
+        7300,
+        7459,
+        7618,
+        7777,
+        7935,
+        8094,
+        8253,
+        8411,
+        8570,
+        8729,
+        8888,
+        9046,
+        9205,
+        9364,
+        9522,
+        9681,
+        9840,
+        9999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 10000,
+      "beam_width": 48,
+      "limit": 96,
+      "groups_seconds": [
+        0.012947547249495983,
+        0.012847367053230604,
+        0.0127521101385355
+      ],
+      "mean_seconds": 0.012849008147087362,
+      "qps": 778270.1890703385,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b10000_beam48_neighbors.npz",
+        "sha256": "577a235b096baf186a65305f83669a5501b12908b4a607b905cdab9c7063647b"
+      }
+    },
+    {
+      "recall_at_10": 0.9428,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "c7b5bb66ab6da123df18aee7320ad9ba8d7bf58fce067a4f28489ca53c021838",
+      "scores_sha256": "63e1912a39dd9e44b8328d393eb2df9eca9ee712e0eb395e3bf39622e0ed5bf5",
+      "returned_l2_max_abs_error": 3.559762262739241e-08,
+      "score_check_rows": [
+        0,
+        158,
+        317,
+        476,
+        634,
+        793,
+        952,
+        1111,
+        1269,
+        1428,
+        1587,
+        1745,
+        1904,
+        2063,
+        2222,
+        2380,
+        2539,
+        2698,
+        2856,
+        3015,
+        3174,
+        3333,
+        3491,
+        3650,
+        3809,
+        3967,
+        4126,
+        4285,
+        4444,
+        4602,
+        4761,
+        4920,
+        5078,
+        5237,
+        5396,
+        5555,
+        5713,
+        5872,
+        6031,
+        6189,
+        6348,
+        6507,
+        6666,
+        6824,
+        6983,
+        7142,
+        7300,
+        7459,
+        7618,
+        7777,
+        7935,
+        8094,
+        8253,
+        8411,
+        8570,
+        8729,
+        8888,
+        9046,
+        9205,
+        9364,
+        9522,
+        9681,
+        9840,
+        9999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 10000,
+      "beam_width": 64,
+      "limit": 128,
+      "groups_seconds": [
+        0.018315342565377552,
+        0.018226389462749164,
+        0.018099555745720863
+      ],
+      "mean_seconds": 0.018213762591282528,
+      "qps": 549035.3764019193,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b10000_beam64_neighbors.npz",
+        "sha256": "6bd65e87aa6da14519ce2c638757d07b63c8b73c53a7270e64789d09070132c0"
+      }
+    },
+    {
+      "recall_at_10": 0.96398,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "c927a17cd66aa3cd6f3365623547d4078ab3d9233258a1a318774c6995abd386",
+      "scores_sha256": "4fc8210c518cc9d848d9c477c6fa1a0f0e0d40ab4cdf9bd2e221cdfb6b21f7cc",
+      "returned_l2_max_abs_error": 3.559762262739241e-08,
+      "score_check_rows": [
+        0,
+        158,
+        317,
+        476,
+        634,
+        793,
+        952,
+        1111,
+        1269,
+        1428,
+        1587,
+        1745,
+        1904,
+        2063,
+        2222,
+        2380,
+        2539,
+        2698,
+        2856,
+        3015,
+        3174,
+        3333,
+        3491,
+        3650,
+        3809,
+        3967,
+        4126,
+        4285,
+        4444,
+        4602,
+        4761,
+        4920,
+        5078,
+        5237,
+        5396,
+        5555,
+        5713,
+        5872,
+        6031,
+        6189,
+        6348,
+        6507,
+        6666,
+        6824,
+        6983,
+        7142,
+        7300,
+        7459,
+        7618,
+        7777,
+        7935,
+        8094,
+        8253,
+        8411,
+        8570,
+        8729,
+        8888,
+        9046,
+        9205,
+        9364,
+        9522,
+        9681,
+        9840,
+        9999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 10000,
+      "beam_width": 96,
+      "limit": 192,
+      "groups_seconds": [
+        0.031105953889588516,
+        0.02732144606610139,
+        0.028829110475877922
+      ],
+      "mean_seconds": 0.029085503477189276,
+      "qps": 343813.88679905934,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b10000_beam96_neighbors.npz",
+        "sha256": "a1dd09a1213492663e35cf0d86d780d61f357954f3be46980a22163524b85274"
+      }
+    },
+    {
+      "recall_at_10": 0.97385,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "87c56d93387e1cd7bccc0294791c066bdbbc429259548aa92ca9a60c09be627f",
+      "scores_sha256": "8138798b830e99b4541aa3ef553be5cec4e94f325925410a0e4dc93688518bd6",
+      "returned_l2_max_abs_error": 3.559762262739241e-08,
+      "score_check_rows": [
+        0,
+        158,
+        317,
+        476,
+        634,
+        793,
+        952,
+        1111,
+        1269,
+        1428,
+        1587,
+        1745,
+        1904,
+        2063,
+        2222,
+        2380,
+        2539,
+        2698,
+        2856,
+        3015,
+        3174,
+        3333,
+        3491,
+        3650,
+        3809,
+        3967,
+        4126,
+        4285,
+        4444,
+        4602,
+        4761,
+        4920,
+        5078,
+        5237,
+        5396,
+        5555,
+        5713,
+        5872,
+        6031,
+        6189,
+        6348,
+        6507,
+        6666,
+        6824,
+        6983,
+        7142,
+        7300,
+        7459,
+        7618,
+        7777,
+        7935,
+        8094,
+        8253,
+        8411,
+        8570,
+        8729,
+        8888,
+        9046,
+        9205,
+        9364,
+        9522,
+        9681,
+        9840,
+        9999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 10000,
+      "beam_width": 128,
+      "limit": 256,
+      "groups_seconds": [
+        0.03502489998936653,
+        0.034523697569966316,
+        0.034270954628785454
+      ],
+      "mean_seconds": 0.034606517396039434,
+      "qps": 288962.9108170375,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b10000_beam128_neighbors.npz",
+        "sha256": "d25d30081b064bdedeb1aa550a898b5d754947d6a5fc11cfe02b8860526ebcfc"
+      }
+    },
+    {
+      "recall_at_10": 0.9822,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "68dc739faba8423968f3333a0b3ab45e6a71fa99294d9548a91c7bc6327d1505",
+      "scores_sha256": "5ed97c96d1679ce77f34978836af92d62f6fc49bd4662615ac24911dc68d08cd",
+      "returned_l2_max_abs_error": 3.559762262739241e-08,
+      "score_check_rows": [
+        0,
+        158,
+        317,
+        476,
+        634,
+        793,
+        952,
+        1111,
+        1269,
+        1428,
+        1587,
+        1745,
+        1904,
+        2063,
+        2222,
+        2380,
+        2539,
+        2698,
+        2856,
+        3015,
+        3174,
+        3333,
+        3491,
+        3650,
+        3809,
+        3967,
+        4126,
+        4285,
+        4444,
+        4602,
+        4761,
+        4920,
+        5078,
+        5237,
+        5396,
+        5555,
+        5713,
+        5872,
+        6031,
+        6189,
+        6348,
+        6507,
+        6666,
+        6824,
+        6983,
+        7142,
+        7300,
+        7459,
+        7618,
+        7777,
+        7935,
+        8094,
+        8253,
+        8411,
+        8570,
+        8729,
+        8888,
+        9046,
+        9205,
+        9364,
+        9522,
+        9681,
+        9840,
+        9999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 10000,
+      "beam_width": 192,
+      "limit": 384,
+      "groups_seconds": [
+        0.08811214131613572,
+        0.08819588584204514,
+        0.08805859306206305
+      ],
+      "mean_seconds": 0.08812220674008131,
+      "qps": 113478.77419247176,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b10000_beam192_neighbors.npz",
+        "sha256": "d61b25028dbc45390e1731425dc48bb2ca3a4290054d278244dffba5aca800d1"
+      }
+    },
+    {
+      "recall_at_10": 0.98614,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "33ec5040d64232ae04f3134f4b22a87d193981b98a2026378f878355f44d700c",
+      "scores_sha256": "b7baab669167dd020c374fa78511ce52ee1943805fa2a0b50f6c99d58f95c5c9",
+      "returned_l2_max_abs_error": 3.559762262739241e-08,
+      "score_check_rows": [
+        0,
+        158,
+        317,
+        476,
+        634,
+        793,
+        952,
+        1111,
+        1269,
+        1428,
+        1587,
+        1745,
+        1904,
+        2063,
+        2222,
+        2380,
+        2539,
+        2698,
+        2856,
+        3015,
+        3174,
+        3333,
+        3491,
+        3650,
+        3809,
+        3967,
+        4126,
+        4285,
+        4444,
+        4602,
+        4761,
+        4920,
+        5078,
+        5237,
+        5396,
+        5555,
+        5713,
+        5872,
+        6031,
+        6189,
+        6348,
+        6507,
+        6666,
+        6824,
+        6983,
+        7142,
+        7300,
+        7459,
+        7618,
+        7777,
+        7935,
+        8094,
+        8253,
+        8411,
+        8570,
+        8729,
+        8888,
+        9046,
+        9205,
+        9364,
+        9522,
+        9681,
+        9840,
+        9999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 10000,
+      "beam_width": 256,
+      "limit": 512,
+      "groups_seconds": [
+        0.11793913288662831,
+        0.11811420942346255,
+        0.11773039866238832
+      ],
+      "mean_seconds": 0.11792791365749307,
+      "qps": 84797.56564712706,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b10000_beam256_neighbors.npz",
+        "sha256": "c7d80c97f15dd59ba9127a2a65ded33f1dff3be39b077ed03fb2176166cf4fdc"
+      }
+    },
+    {
+      "recall_at_10": 0.98912,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "f5ea37ad7ebc3427c3507182907ddd5ad325394e275acd5545f1abfac7afa862",
+      "scores_sha256": "5933f998970765ad6c86464df08f25d63adf277ae45293c942fac3e3163842f4",
+      "returned_l2_max_abs_error": 3.559762262739241e-08,
+      "score_check_rows": [
+        0,
+        158,
+        317,
+        476,
+        634,
+        793,
+        952,
+        1111,
+        1269,
+        1428,
+        1587,
+        1745,
+        1904,
+        2063,
+        2222,
+        2380,
+        2539,
+        2698,
+        2856,
+        3015,
+        3174,
+        3333,
+        3491,
+        3650,
+        3809,
+        3967,
+        4126,
+        4285,
+        4444,
+        4602,
+        4761,
+        4920,
+        5078,
+        5237,
+        5396,
+        5555,
+        5713,
+        5872,
+        6031,
+        6189,
+        6348,
+        6507,
+        6666,
+        6824,
+        6983,
+        7142,
+        7300,
+        7459,
+        7618,
+        7777,
+        7935,
+        8094,
+        8253,
+        8411,
+        8570,
+        8729,
+        8888,
+        9046,
+        9205,
+        9364,
+        9522,
+        9681,
+        9840,
+        9999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 10000,
+      "beam_width": 384,
+      "limit": 768,
+      "groups_seconds": [
+        0.18176345682392517,
+        0.18125861790031195,
+        0.18071972330411276
+      ],
+      "mean_seconds": 0.18124726600944996,
+      "qps": 55173.246031080074,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b10000_beam384_neighbors.npz",
+        "sha256": "860264a8dbf9ac7eb90a9e8be56f97bf3cdfdfe968ee737e1bafcb5a07d8b982"
+      }
+    },
+    {
+      "recall_at_10": 0.99046,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "6ecd20abd773417f223da47032b4d739764d9f2eeda463e37482d99cf1eae7d9",
+      "scores_sha256": "7b104a4be5ef1f49d7cda6c8cc1a3a8060b4c3fda88db004fdf28c18dedb61a1",
+      "returned_l2_max_abs_error": 3.559762262739241e-08,
+      "score_check_rows": [
+        0,
+        158,
+        317,
+        476,
+        634,
+        793,
+        952,
+        1111,
+        1269,
+        1428,
+        1587,
+        1745,
+        1904,
+        2063,
+        2222,
+        2380,
+        2539,
+        2698,
+        2856,
+        3015,
+        3174,
+        3333,
+        3491,
+        3650,
+        3809,
+        3967,
+        4126,
+        4285,
+        4444,
+        4602,
+        4761,
+        4920,
+        5078,
+        5237,
+        5396,
+        5555,
+        5713,
+        5872,
+        6031,
+        6189,
+        6348,
+        6507,
+        6666,
+        6824,
+        6983,
+        7142,
+        7300,
+        7459,
+        7618,
+        7777,
+        7935,
+        8094,
+        8253,
+        8411,
+        8570,
+        8729,
+        8888,
+        9046,
+        9205,
+        9364,
+        9522,
+        9681,
+        9840,
+        9999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 10000,
+      "beam_width": 512,
+      "limit": 1024,
+      "groups_seconds": [
+        0.641932936074833,
+        0.6417143220702807,
+        0.6431649830192327
+      ],
+      "mean_seconds": 0.6422707470547822,
+      "qps": 15569.757840998253,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b10000_beam512_neighbors.npz",
+        "sha256": "2e78023d26ea8b592c897e18db93fa9b5bd30f4071d7b62fb6045061911df5e2"
+      }
+    },
+    {
+      "recall_at_10": 0.99149,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "7f5b3cae9387b9e8b085f60b00a06d403ae75b3b987f950e492982f61bde111b",
+      "scores_sha256": "a8aa391a2adfa458920028683577b3ca653c540328b6540ede4c4c3011e95106",
+      "returned_l2_max_abs_error": 3.559762262739241e-08,
+      "score_check_rows": [
+        0,
+        158,
+        317,
+        476,
+        634,
+        793,
+        952,
+        1111,
+        1269,
+        1428,
+        1587,
+        1745,
+        1904,
+        2063,
+        2222,
+        2380,
+        2539,
+        2698,
+        2856,
+        3015,
+        3174,
+        3333,
+        3491,
+        3650,
+        3809,
+        3967,
+        4126,
+        4285,
+        4444,
+        4602,
+        4761,
+        4920,
+        5078,
+        5237,
+        5396,
+        5555,
+        5713,
+        5872,
+        6031,
+        6189,
+        6348,
+        6507,
+        6666,
+        6824,
+        6983,
+        7142,
+        7300,
+        7459,
+        7618,
+        7777,
+        7935,
+        8094,
+        8253,
+        8411,
+        8570,
+        8729,
+        8888,
+        9046,
+        9205,
+        9364,
+        9522,
+        9681,
+        9840,
+        9999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 10000,
+      "beam_width": 768,
+      "limit": 1536,
+      "groups_seconds": [
+        1.0129537762453158,
+        1.0144157552470763,
+        1.0152664259076118
+      ],
+      "mean_seconds": 1.0142119858000014,
+      "qps": 9859.871644202754,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b10000_beam768_neighbors.npz",
+        "sha256": "fbbf58519c78969723802e6da5c98eed07f169b4d3c39afee7160d172d1141f5"
+      }
+    },
+    {
+      "recall_at_10": 0.9918,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "e25589c8c975d6e2a117b49f9eacf941bc9c3302fb255813b4db10ef1f0f934b",
+      "scores_sha256": "67b3109fbb4ae1ac1eaae8e7bed237b38349a59433ada935a9fbf9fe4149af7c",
+      "returned_l2_max_abs_error": 3.559762262739241e-08,
+      "score_check_rows": [
+        0,
+        158,
+        317,
+        476,
+        634,
+        793,
+        952,
+        1111,
+        1269,
+        1428,
+        1587,
+        1745,
+        1904,
+        2063,
+        2222,
+        2380,
+        2539,
+        2698,
+        2856,
+        3015,
+        3174,
+        3333,
+        3491,
+        3650,
+        3809,
+        3967,
+        4126,
+        4285,
+        4444,
+        4602,
+        4761,
+        4920,
+        5078,
+        5237,
+        5396,
+        5555,
+        5713,
+        5872,
+        6031,
+        6189,
+        6348,
+        6507,
+        6666,
+        6824,
+        6983,
+        7142,
+        7300,
+        7459,
+        7618,
+        7777,
+        7935,
+        8094,
+        8253,
+        8411,
+        8570,
+        8729,
+        8888,
+        9046,
+        9205,
+        9364,
+        9522,
+        9681,
+        9840,
+        9999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 10000,
+      "beam_width": 1024,
+      "limit": 2048,
+      "groups_seconds": [
+        3.205417043529451,
+        3.203852504491806,
+        3.2042040710027018
+      ],
+      "mean_seconds": 3.2044912063413196,
+      "qps": 3120.6202033605678,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b10000_beam1024_neighbors.npz",
+        "sha256": "7ab35de2960a7dff1e48070cf6aebf47521c592b1d5198345fa47ea07564754a"
+      }
+    },
+    {
+      "recall_at_10": 0.99233,
+      "invalid_ids": 0,
+      "duplicate_ids": 0,
+      "valid": true,
+      "finite_scores": true,
+      "sorted_scores": true,
+      "ids_sha256": "0d4bbf903745c932b27a96e843a8b6cc2a0ed1b3e692ad7f3e3c91bd7d1374da",
+      "scores_sha256": "2c46163fde2580c4409830809a6346f9420b88c221175db5ad6a0c203926de7d",
+      "returned_l2_max_abs_error": 3.559762262739241e-08,
+      "score_check_rows": [
+        0,
+        158,
+        317,
+        476,
+        634,
+        793,
+        952,
+        1111,
+        1269,
+        1428,
+        1587,
+        1745,
+        1904,
+        2063,
+        2222,
+        2380,
+        2539,
+        2698,
+        2856,
+        3015,
+        3174,
+        3333,
+        3491,
+        3650,
+        3809,
+        3967,
+        4126,
+        4285,
+        4444,
+        4602,
+        4761,
+        4920,
+        5078,
+        5237,
+        5396,
+        5555,
+        5713,
+        5872,
+        6031,
+        6189,
+        6348,
+        6507,
+        6666,
+        6824,
+        6983,
+        7142,
+        7300,
+        7459,
+        7618,
+        7777,
+        7935,
+        8094,
+        8253,
+        8411,
+        8570,
+        8729,
+        8888,
+        9046,
+        9205,
+        9364,
+        9522,
+        9681,
+        9840,
+        9999
+      ],
+      "repeat_ids_equal": true,
+      "repeat_scores_equal": true,
+      "batch_size": 10000,
+      "beam_width": 1536,
+      "limit": 3072,
+      "groups_seconds": [
+        4.877502889061968,
+        4.886835235481461,
+        4.890112324617803
+      ],
+      "mean_seconds": 4.884816816387077,
+      "qps": 2047.1596737165326,
+      "outputs": {
+        "path": "/home/lwx/V100/similarity_join_analysis/20261030_jasper/SIFT/SIFT_b10000_beam1536_neighbors.npz",
+        "sha256": "a85bc27e312d48fe35c06bdea824904cb7698aeb64e8366c235f1cbd703778db"
+      }
+    }
+  ],
+  "library_warmup_s": 0.18233189918100834,
+  "saved_index": {
+    "path": "/tmp/lwx_jasper_indexes_20261030/SIFT.graph",
+    "bytes": 645125040,
+    "sha256": "ba65eb29ac786ae8dd274b6df943cf3e15f7ea4b1514f83308a80d2d2af6302d",
+    "save_s": 2.873037850484252,
+    "note": "Graph/FP16 vectors saved; regenerate RaBitQ with seed100 when loading"
+  },
+  "gpu_monitor": [
+    {
+      "time": 1793363868.239369,
+      "processes": [],
+      "foreign": []
+    },
+    {
+      "time": 1793363870.3142042,
+      "processes": [],
+      "foreign": []
+    },
+    {
+      "time": 1793363871.1682963,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 884
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363872.3913946,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1896
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363873.7811916,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1856
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363874.4645584,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1896
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363876.437223,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1856
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363876.5813534,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1896
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363878.6649258,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1896
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363879.090605,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1856
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363880.743253,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1856
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363882.0434015,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1856
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363882.266293,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363882.3408923,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363882.456624,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363882.5368567,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363882.667478,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363882.7503698,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363882.8226001,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363882.8787384,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363882.9611325,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363883.0999901,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363883.1841826,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363883.3290958,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363883.4115775,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363883.5653098,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363883.6392095,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363883.8871613,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363883.9617407,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363884.2460809,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363884.325547,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363884.697313,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363884.7779903,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363884.9019146,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363885.7282495,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363885.8087409,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363886.9755478,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363887.3411095,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363887.419101,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363889.0570345,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363891.1296318,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363891.8759186,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363891.9607008,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363893.205517,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363895.290817,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363897.3640997,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363898.6864007,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363898.7664533,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1858
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363898.9949813,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363899.0712087,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363899.314626,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363899.3935192,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363899.441007,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363899.6467075,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363899.7246892,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363900.0170255,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363900.0938628,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363900.4504976,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363900.5288267,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363901.0437524,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363901.143987,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363901.5158458,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363901.6961799,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363901.7750437,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363902.9704282,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363903.0505865,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363903.5900652,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363904.6030538,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363904.682329,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363905.663695,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363906.9981952,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363907.079908,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363907.7383966,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363909.819149,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363911.8922606,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363913.9689028,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363914.924177,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363915.0032141,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363916.0490344,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363918.1226332,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363920.1970112,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363922.2762077,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363924.350419,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363926.4246273,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363927.3224435,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363927.4045055,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363928.4969535,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363930.5703466,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363932.6445894,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363934.7189555,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363936.8048549,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363938.8783746,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363940.9539008,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363943.033797,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363945.1124785,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363947.1861343,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363949.264273,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363951.336514,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363953.4098654,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363955.48174,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363957.5637984,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363959.637879,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363961.7115955,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363963.7843423,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363965.8648636,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363965.9910507,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363966.075695,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363967.9372911,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363970.0400634,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363972.1132488,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363974.1901927,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363976.2682617,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363978.3492498,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363980.423574,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363982.5018775,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363984.576115,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363986.6546302,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363988.7279615,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363990.8106265,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363992.8831744,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363994.9651704,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363997.0435348,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793363999.1162922,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793364001.1888819,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793364003.2722027,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793364005.3456693,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793364007.4184632,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793364009.4906611,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793364011.5652132,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793364013.637554,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793364015.7109168,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793364017.7866135,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793364019.8599598,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793364021.931579,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793364024.0121624,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1868
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793364024.8500416,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1860
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793364024.939904,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1134
+        }
+      ],
+      "foreign": []
+    },
+    {
+      "time": 1793364025.0140057,
+      "processes": [
+        {
+          "pid": 3334185,
+          "memory_mib": 1134
+        }
+      ],
+      "foreign": []
+    }
+  ]
+}

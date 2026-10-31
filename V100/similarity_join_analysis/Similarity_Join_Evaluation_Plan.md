@@ -366,3 +366,15 @@ CPU–GPU 协同能力先通过已有路径的传输开销和资源占用分析�
 - **GPU NN-Descent，CIKM 2021**：[论文 DOI](https://doi.org/10.1145/3459637.3482344)。直接构建近似 kNN 图的早期代表工作。
 - **cuVS NN-Descent**：[官方文档](https://docs.nvidia.com/cuvs/user-guide/api-guides/indexing-guide/nn-descent)。独立的近邻图构建接口。
 - **Tagore，SIGMOD 2026**：[论文](https://arxiv.org/abs/2508.08744)｜[官方代码](https://github.com/ZJU-DAILY/Tagore)。本计划使用其 GNN-Descent 阶段。
+
+
+## 十、Jasper 首轮执行结果（2026-10-31归档）
+
+用户已确认本轮沿用既有ANNS图的GPU常驻查询口径，三数据集1M、独立query前1000/10000、共同FP32 cosine GT、k10；预热2次＋3×3平均，完整参数见 `baseline/jasper_adapter/FORMAL_PROTOCOL.md`。该口径为本计划4.3节允许单列的GPU查询对照，Hitcher host-to-host结果保留独立。
+
+- 官方Jasper `a0173f4`、R64/L_build64/alpha1.2、4-bit RaBitQ及FP16精排，14档beam×两个batch×三个数据集，共84点，全部完成并通过审计。
+- 三次fresh-build均值：SIFT 2.523s、T2I 7.494s、LAION21.194s，计入FP16转换、建图、量化及同步。
+- 六方法汇总图：`20261030_jasper/QPS_RECALL_6METHODS_JASPER.png`；完整报告：`20261030_jasper/REPORT.md`，保留旧五方法图，原始点、结果数组、来源SHA与索引缓存均已保存。
+- 观察：本轮Jasper构建快于历史Ours/CAGRA参考均值；Recall≥.95的最快实测QPS在六个场景低于Ours/CAGRA历史门槛点。比较保留实际Recall，历史baseline未同场重测。
+- SIFT/T2I最高Recall超过.99，LAION最高仅.97480/.97457。本轮固定配置未覆盖LAION .98/.99；不能外推，也不能称为算法本身的上限。下一步若补此区间，需确认图覆盖/量化误差诊断及构建参数或位宽扩展。
+- self-join的cuVS NN-Descent/Tagore本轮未执行，保持后续计划。

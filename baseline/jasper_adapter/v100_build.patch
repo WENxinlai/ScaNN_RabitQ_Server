@@ -1,0 +1,44 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index d6397c1..497dac6 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -125,7 +125,7 @@ if(JASPER_BUILD_CMD)
+     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
+   )
+   set_target_properties(sweep_batch_size PROPERTIES
+-    CUDA_ARCHITECTURES "80;89;90;120"
++    CUDA_ARCHITECTURES "70"
+     CUDA_SEPARABLE_COMPILATION ON
+   )
+ 
+@@ -254,7 +254,7 @@ if(JASPER_BUILD_FFI)
+ 
+   # Set CUDA arch — adjust to your target GPU
+   set_target_properties(jasper_ffi PROPERTIES
+-    CUDA_ARCHITECTURES "80;89;90;120"
++    CUDA_ARCHITECTURES "70"
+     CUDA_SEPARABLE_COMPILATION ON
+   )
+ 
+diff --git a/ffi/jasper_ffi.cu b/ffi/jasper_ffi.cu
+index 81f5108..03cde7d 100644
+--- a/ffi/jasper_ffi.cu
++++ b/ffi/jasper_ffi.cu
+@@ -17,15 +17,8 @@ namespace ffi = tvm::ffi;
+ // ── Enumerate all configs ──────────────────────────────────────
+ // (CONFIG_ID, INDEX_T, N_NEIGHBORS, DATA_T, DISTANCE_T, DIST_FUNC)
+ 
+-#define JASPER_FOR_EACH_CONFIG(X)                                              \
+-  X(f16_r8_l2,    uint32_t, 8,  __half, float, jasper::distance_func::L2)      \
+-  X(f16_r16_l2,   uint32_t, 16, __half, float, jasper::distance_func::L2)      \
+-  X(f16_r32_l2,   uint32_t, 32, __half, float, jasper::distance_func::L2)      \
+-  X(f16_r64_l2,   uint32_t, 64, __half, float, jasper::distance_func::L2)      \
+-  X(f16_r8_ip,    uint32_t, 8,  __half, float, jasper::distance_func::INNER_PRODUCT) \
+-  X(f16_r16_ip,   uint32_t, 16, __half, float, jasper::distance_func::INNER_PRODUCT) \
+-  X(f16_r32_ip,   uint32_t, 32, __half, float, jasper::distance_func::INNER_PRODUCT) \
+-  X(f16_r64_ip,   uint32_t, 64, __half, float, jasper::distance_func::INNER_PRODUCT)
++#define JASPER_FOR_EACH_CONFIG(X) \
++  X(f16_r64_l2, uint32_t, 64, __half, float, jasper::distance_func::L2)
+ 
+ // ── Generate graph config types ────────────────────────────────
+ #define DECLARE_CONFIG(id, IDX, R, DAT, DIST, FUNC) \

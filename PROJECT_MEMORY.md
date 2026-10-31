@@ -904,4 +904,19 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 三次fresh build中位秒数，Ours/Hitcher：T2I 10.97/42.82、LAION 24.56/53.67、SIFT 9.88/45.11。Ours计入full-base H2D、聚类、量化、布局和静态上下文准备；Hitcher计入训练、分区、簇布局与索引写出，源base文件读取在计时外。
 - 正确性：Ours全部正式IDs合法、无重复，重复结果哈希稳定，三次重建指纹与接纳P0相同。Hitcher除LAION nprobe=1外所有点IDs合法无重复，返回L2分数与原始向量独立核对最大误差T2I `2.75e-7`、LAION `6.49e-7`、SIFT `8.26e-8`。LAION nprobe=1 每次b1K有4个invalid/3个重复、b10K有21个invalid/15个重复，原始值保留但不进图和门槛表。T2I首轮完整结果保留，但最终图采用 runner 更新后的全范围重跑以保持来源哈希统一。SIFT首轮因GPU竞争而保留为失败，随后同卡完整重跑；采用重跑26点，无竞争。LAION最初nprobe=1导致runner中止的失败尝试亦保留。
 - 相同nlist只控制簇数；Ours各向异性聚类与Hitcher FP32 IVF-Flat训练生成的簇中心/分区不同。`top_c`与`nprobe`也不是对应工作量。新报告没有把差异归因于纯kernel，也没有搜索协议范围外的最佳参数。
-- 用户要求图风格参考六面板例图，更新绘图脚本：每个子图都显示 recall@10 刻度与标签，横轴裁到0.85–1.00，纵轴保留QPS对数刻度并以K显示；数据与266个原始点不变。
+- 用户要求图风格参考六面板例图，更新绘图脚本：每个子图都显示 recall@10 刻度与标签，横轴裁到0.85–1.00，纵轴保留QPS对数刻度，用户随后要求主刻度显示为10的幂次；数据与266个原始点不变。
+
+
+### 19.4 Jasper 三数据集 GPU 常驻查询评测完成（2026-10-30测量，10-31归档）
+
+- 用户要求按新similarity join计划接入Jasper，并将结果加入最新五方法ANNS图，另报建索引时间；已明确同意具体三数据集1M/两个batch/14档beam/3次fresh build网格，见 `baseline/jasper_adapter/FORMAL_PROTOCOL.md`。本轮采用GPU常驻口径以匹配原五方法图；Hitcher host-to-host结果继续单列。
+- 官方commit `a0173f41a0240ff52800b42320fa0132603f9e08`，使用R64/L_build64/alpha1.2、4-bit RaBitQ、量化seed100、FP16图向量和官方末尾精排。固定beam16/24/32/48/64/96/128/192/256/384/512/768/1024/1536，limit=2×beam；独立query、原FP32归一化cosine GT、k10，预热2次＋3×3平均。
+- 已用现有CUDA12.9编译sm70，TVM FFI隔离安装，生产Ours代码未改。补丁仅涉及目标架构与R64/L2模板裁剪，官方搜索/构建算法保持。24项小规模正确性通过：128/200/512维、低高beam、重复输出、save/load均核对，返回FP16存储向量L2分数的FP64核验最大误差3.86e-7。
+- 运行入口 `baseline/jasper_adapter/runner.py` / `run.sh`，来源和编译证据 `V100/similarity_join_analysis/20261030_jasper_setup/`；正式结果根 `V100/similarity_join_analysis/20261030_jasper/`。GPU0数据集串行，SIFT/T2I/LAION三个数据集均已完成28个正式点（共84点）和3次fresh build。
+
+- 正式三次构建均值（含FP16转换、图构建、RaBitQ量化，不含初始H2D）：SIFT **2.523s**、T2I **7.494s**、LAION **21.194s**。三次原值、构建分项与索引保存+校验时间完整保留；查询使用各自第3次固定图。缓存图保存于 `/tmp/lwx_jasper_indexes_20261030/`，RaBitQ重载需用seed100重建。
+- Recall≥.95的最快Jasper点，小/大batch QPS：SIFT **213435/343814**（实际Recall .96460/.96398），T2I **68634/95788**（.96270/.96022），LAION **11563/14531**（.95660/.95426）。对应历史Ours/CAGRA门槛点在本轮表中均更快；此为门槛比较，非严格等Recall同场复测。
+- Jasper最大Recall，小/大batch：SIFT .99060/.99233，T2I .99740/.99650，LAION **.97480/.97457**。LAION本轮未达到.98/.99，图止于实测上限，不能补线或认定为方法固有上限。R/构建L/位宽等尚未扩网格。
+- 六方法新图 `V100/similarity_join_analysis/20261030_jasper/QPS_RECALL_6METHODS_JASPER.png`，复用第十三轮五方法来源（SIFT小batch Ours为第十二轮），原图保留。索引PNG、REPORT、全部点CSV、门槛表、逐点返回NPZ和来源SHA均归档；x轴0.85–1且每panel有刻度，y轴10的幂次，仅PNG。当前结论为Jasper所测配置构建快、查询弱于Ours/CAGRA历史对照；未宣称完整调参最优。
+
+- 最终 `AUDIT.json`：84个正式点全部通过来源SHA、输入/GT、QPS算术、返回数组及分数核验；9次构建分项之和正确，三份缓存图SHA一致，GPU监测无其他进程竞争。已保存原始输出、计时和失败编译日志，便于复现与后续诊断。
