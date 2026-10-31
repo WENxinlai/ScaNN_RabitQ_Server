@@ -401,3 +401,8 @@ CPU–GPU 协同能力先通过已有路径的传输开销和资源占用分析�
 Ours-only后台队列已启动，100K两个batch门槛均通过（Recall .999905，完整时间1.086/1.021s），
 正进行1M两batch×10档top_c×3次。结果目录`20261031_self_join_l2_formal/`，
 完成后自动生成`SELF_JOIN_TIME_RECALL.png`，baseline各显示一个历史参考点，避免把单次数据写成重复统计。
+
+进一步更新（同日）：用户在核对总计划后同意补齐两个baseline的正式迭代扫描，要求使用不同空闲GPU。
+cuVS在GPU4、Tagore在GPU5各执行2/4/8/12/20轮×3次；Ours/GPU0继续，三方法间并行。
+新结果`20261031_self_join_baselines_parallel/`；完成后`20261031_self_join_comparison/`生成三方法重复统计汇总。
+原单次结果和旧图保留，新正式统计不混入旧单次。GPU/CPU配置、异卡和共享主机资源限制在协议/报告列明。

@@ -950,3 +950,12 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 两个历史参考点：cuVS NN-Descent17.23784s/Recall.999830、Tagore9.27350s/.998750，来自19.5最终同步修正版目录。本轮只读复用，图中各一个点；Ours三次中位数与范围，明确不同重复口径。
 - 新`draw/draw_self_join_l2.py`在队列完成后自动审计60份Ours+2份baseline结果，生成完整任务耗时–Recall PNG、分项图、CSV、REPORT和AUDIT。已用Ours首个1M结果及两份baseline实际数组验证审计入口通过；最终汇总图尚待完整队列完成。
 - 本轮启动时home约666MB、临时盘21GB；完整新输出继续放/tmp并记录SHA，未永久归档。源码依赖快照在/tmp的sources中，项目目录只保存小体积元数据。该进度记录是启动阶段，不能视为百万重复评测已完成。
+
+### 19.8 两个self-join baseline分卡正式扫描启动（2026-10-31）
+
+- 用户追问首轮单次与总计划的区别后，明确要求两个baseline现在使用另外的空闲GPU测量。按已说明网格启动cuVS/GPU4、Tagore/GPU5，分别2/4/8/12/20轮×3次，共30次新1M任务；Ours/GPU0原队列继续。旧单次不计入新增重复统计。
+- 每个方法内部独立进程串行、nohup+setsid脱离会话；启动PID cuVS1050006、Tagore1050167。cuVS CPU亲和性24–35/72–83，Tagore36–47/84–95（各24逻辑CPU/12物理核）；Ours保持0–95。两新CPU核组分开，但与Ours和主机带宽仍可能共享。三卡同为V100-SXM2-32GB，比较需注明异卡并行和Ours前期点在baseline启动前完成。
+- 输入/GT/完整主存计时边界及整理逻辑均沿用已核对版本；源码不变，避免触发运行中队列的来源保护。协议更新`baseline/self_join_adapter/L2_COMPARISON_PROTOCOL.md`。新结果根`V100/similarity_join_analysis/20261031_self_join_baselines_parallel/`，各子目录STATUS给实际进度；LAUNCH/HARDWARE记录GPU UUID、CPU绑定及Tagore库/源码指纹。
+- 两方法均已成功完成首个百万输出并独立复查ID/Recall/距离/来源。2轮首测cuVS4.978s/Recall .04421、Tagore3.753s/.03909；低轮数未充分收敛，原始点保留，不能补造中高Recall点。正式结论等三次完成后汇总。
+- 新CPU-only后台`draw/watch_self_join_comparison.py --watch`（启动PID1055251）等待全部队列，审计90份新输出、生成全范围/高Recall两张耗时–Recall PNG及报告/CSV。产物目录`V100/similarity_join_analysis/20261031_self_join_comparison/`，STATUS记录等待/审计/完成/失败。原Ours-only历史参考图继续保留。
+- 当前为启动与首点核验阶段，不能称全部正式测量完成。新数组继续暂存在/tmp、以SHA溯源，未永久归档。

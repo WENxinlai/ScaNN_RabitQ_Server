@@ -1,0 +1,34 @@
+{
+  "scope": "User authorized baseline iteration sweeps on other idle GPUs while Ours continues",
+  "methods": {
+    "cuvs": {
+      "gpu": 4,
+      "uuid": "GPU-85d72c2e-2d34-6006-fc05-9c74c9bbd8c1",
+      "cpu_affinity": "24-35,72-83"
+    },
+    "tagore": {
+      "gpu": 5,
+      "uuid": "GPU-97d991d3-fa7a-5d66-231e-ed5082ecde03",
+      "cpu_affinity": "36-47,84-95"
+    }
+  },
+  "n": 1000000,
+  "metric": "raw_sift_squared_L2",
+  "k": 10,
+  "iterations": [
+    2,
+    4,
+    8,
+    12,
+    20
+  ],
+  "repeats": 3,
+  "ours_gpu": 0,
+  "ours_affinity": "unchanged 0-95",
+  "host_contention_note": "New baseline CPU sets are disjoint; host bandwidth and unrestricted Ours CPUs remain shared. Different physical GPUs; not same-card serial timing.",
+  "source_sha256": {
+    "/tmp/lwx_self_join_20261031/build/tagore_self_join.so": "8ede112932af60fcecb854ea1344e8af824ca9f07b103b803f1fa412945b0a2b",
+    "/tmp/lwx_self_join_20261031/adapter/Tagore_src.cu": "46865d293f9868387454f3b629454884c30e070761754d1a4b909e6eb6c9e990",
+    "/tmp/lwx_self_join_20261031/adapter/adapter.cu": "c36e1896469ab57e808136d7ebe7828b212907fc2e73c5be8a40ba280f21273c"
+  }
+}

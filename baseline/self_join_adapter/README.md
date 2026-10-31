@@ -78,3 +78,16 @@ nohup setsid /home/lwx/.conda/envs/TCR/bin/python -u -m baseline.self_join_adapt
 测量完成后自动调用 `draw/draw_self_join_l2.py` 审计、汇总并生成 `SELF_JOIN_TIME_RECALL.png`、
 `TIME_COMPONENTS.png`、`REPORT.md`、`ALL_RUNS.csv`、`SUMMARY.csv`、`AUDIT.json`。
 Ours误差条为三次最小/最大值，baseline仅各一个历史实测点，不生成其参数曲线或重复误差条。
+
+### 后续授权：两个baseline分卡正式扫描
+
+用户随后明确同意补充baseline迭代扫描，并要求使用其他空闲GPU。
+已后台启动GPU4/cuVS和GPU5/Tagore，各2/4/8/12/20轮×3次，Ours/GPU0保持运行。
+新目录 `V100/similarity_join_analysis/20261031_self_join_baselines_parallel/` 中
+`cuvs_gpu4/STATUS.json`、`tagore_gpu5/STATUS.json`分别记录进度，`LAUNCH.json`记录GPU/CPU及Tagore二进制指纹。
+两个队列复用同一`l2_suite.py --methods cuvs/tagore`入口，但使用独立`--out`和`--arrays`，不修改运行中的源码。
+
+另有CPU-only后台汇总程序 `draw/watch_self_join_comparison.py --watch`，等待三个队列完成，
+审计90份新结果并生成 `V100/similarity_join_analysis/20261031_self_join_comparison/` 下
+`SELF_JOIN_TIME_RECALL_FULL.png`、`SELF_JOIN_TIME_RECALL_HIGH_RECALL.png`、CSV和REPORT。
+这组新图使用三种方法的正式重复结果，旧单点参考图保留。不同物理卡并行、共享主机资源的限制在报告明确说明。
