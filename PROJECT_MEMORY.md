@@ -816,6 +816,8 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 
 - 用户要求先查看已完成三方法，新增独立预览`V100/semantic_dedup_incremental/20261111_sift_three_methods_preview_v1/QPS_RECALL.png`，绘图入口`draw/draw_dedup_three_method_preview.py`。51配置/357次含预热的逐条标记、参考标签、混淆矩阵和绘图统计核对通过；所有正式点精确率100%。三batch、重复召回横轴、QPS纵轴10的幂次，保留全部实测点及误差条；SemHash同召回点重叠。预览不含NeMo，完整四方法硬件/成本审计待后台完成；没有启动新测量或改动运行中代码。
 
+- 后续源码核对澄清：SemDeDup官方`compute_centroids`发现已有`kmeans_index.pickle`会加载并跳过训练，再给输入分配簇；本轮适配器显式每次新目录，fresh S∪Q聚类属于已选评测流程，不能由此声称算法无法复用中心。固定S中心/分区后接入新Q的增量版本尚未实现和测量。USearch2.26.6搜索宽度取max(expansion_search,返回候选数)，默认100候选限制低预算扫描；connectivity16为当前后端默认参数，底层默认容量2倍，不能等同实际平均度数。用户要求试低连接度，具体4/8/16×原三batch×原五预算建议见`baseline/dedup_extensions/SEMHASH_DEGREE_PROTOCOL.md`，待明确网格确认，未启动新性能测试。
+
 ## 18. Similarity join优势验证（2026-10-23）
 
 - 用户同意将最新版计划落盘并开始执行；定位为PyTorch＋自定义CUDA的GPU IVF-RaBitQ，解释性能来源、显存/完整任务成本及适用边界。计划`baseline/SIMILARITY_JOIN_ADVANTAGE_PLAN.md`完整列出P1/P2/可选任务，已有完整曲线复用，不重复扫描。
