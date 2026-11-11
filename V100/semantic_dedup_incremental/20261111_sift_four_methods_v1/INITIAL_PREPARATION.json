@@ -1,0 +1,71 @@
+{
+  "semhash": {
+    "build_s": 78.37963425600901,
+    "original_vectors_location": "CPU normalized FP32",
+    "original_vectors_bytes": 512000000,
+    "backend": "USearch",
+    "index_dtype": "ScalarKind.BF16",
+    "connectivity": 16,
+    "expansion_add": 128,
+    "first_candidates": 100,
+    "dense_candidates": 1000,
+    "index_save_s": 0.42945409298408777,
+    "index_bytes": 404567332,
+    "index_sha256": "b637a2f67eb7af12372871c916c08146222a946f720c90d09a868f7fe3975aac",
+    "host_data_load_s": 0.2202731940196827,
+    "cpu_self_peak_rss_bytes": 2348969984
+  },
+  "ours": {
+    "init_including_import_jit_upload_s": 110.37417333998019,
+    "build_s": 10.227607134031132,
+    "static_context_s": 0.000525508017744869,
+    "context_bytes": 4024004,
+    "original_vectors_location": "GPU FP32; host source separately retained",
+    "original_vectors_gpu_bytes": 512000000,
+    "original_vectors_host_bytes": 512000000,
+    "details": {
+      "compile_import_s": 110.03338785801316,
+      "partition_s": 9.695258526015095,
+      "quantize_s": 0.4838748009642586,
+      "layout_s": 0.04799012199509889,
+      "index_backend": "cuda_cached",
+      "index_options": {
+        "batch_size": 16384,
+        "cluster_tile": 2000,
+        "solve_batch": 128,
+        "refresh_interval": 20
+      },
+      "quantize_backend": "fused",
+      "build_params": {
+        "clusters": 2000,
+        "max_iters": 100,
+        "T": 0.1,
+        "seed": 100,
+        "bits_per_dim": 8,
+        "rounding": "floor",
+        "t_candidates": 128,
+        "quantize_chunk": 1000
+      },
+      "code_storage_bytes": 128000000,
+      "auxiliary_storage_bytes": 20544768
+    },
+    "host_data_load_s": 0.20404356601648033,
+    "cpu_self_peak_rss_bytes": 1903882240
+  },
+  "semdedup": {
+    "build_s": 0.0,
+    "original_vectors_location": "CPU normalized FP32; per-cluster GPU upload timed",
+    "original_vectors_bytes": 512000000,
+    "device": "GPU clustering and pairwise; CPU ranking",
+    "host_data_load_s": 0.19994924397906289,
+    "cpu_self_peak_rss_bytes": 981860352
+  },
+  "nemo": {
+    "ray_initialization_s": 8.66361871000845,
+    "history_serialization_s": 4.027652463992126,
+    "original_vectors_bytes": 512000000,
+    "original_vectors_location": "CPU and parquet",
+    "host_data_load_s": 0.2005309069645591,
+    "cpu_self_peak_rss_bytes": 1667403776
+  }
+}
