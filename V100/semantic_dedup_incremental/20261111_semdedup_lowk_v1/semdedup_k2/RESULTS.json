@@ -1,0 +1,167 @@
+{
+  "status": "complete",
+  "job": {
+    "name": "semdedup_k2",
+    "method": "semdedup",
+    "parameter": 2
+  },
+  "pid": 1919954,
+  "configs": [
+    {
+      "batch": 100,
+      "knob": 2,
+      "tau": 0.95,
+      "status": "insufficient_memory",
+      "trials": [],
+      "memory_preflight": {
+        "fits": false,
+        "max_history_cluster": 514182,
+        "max_touched_history_cluster": 514182,
+        "max_combined_cluster": 514248,
+        "touched_clusters": 2,
+        "two_dense_matrices_bytes": 2115608044032,
+        "auxiliary_estimate_bytes": 269465952,
+        "reserve_bytes": 2147483648,
+        "required_bytes": 2118024993632,
+        "free_bytes": 32124698624,
+        "dense_matrix_entries": 500503171408,
+        "rule": "two FP32 dense matrices + vectors/reduction + reserve <= free VRAM; conservative estimate",
+        "total_bytes": 34072559616,
+        "history_cluster_sizes": [
+          514182,
+          485818
+        ],
+        "query_cluster_counts": [
+          66,
+          34
+        ]
+      },
+      "reason": "dense native matrices exceed safe available VRAM"
+    },
+    {
+      "batch": 1000,
+      "knob": 2,
+      "tau": 0.95,
+      "status": "insufficient_memory",
+      "trials": [],
+      "memory_preflight": {
+        "fits": false,
+        "max_history_cluster": 514182,
+        "max_touched_history_cluster": 514182,
+        "max_combined_cluster": 514708,
+        "touched_clusters": 2,
+        "two_dense_matrices_bytes": 2119394602112,
+        "auxiliary_estimate_bytes": 269706992,
+        "reserve_bytes": 2147483648,
+        "required_bytes": 2121811792752,
+        "free_bytes": 32124698624,
+        "dense_matrix_entries": 501404234528,
+        "rule": "two FP32 dense matrices + vectors/reduction + reserve <= free VRAM; conservative estimate",
+        "total_bytes": 34072559616,
+        "history_cluster_sizes": [
+          514182,
+          485818
+        ],
+        "query_cluster_counts": [
+          526,
+          474
+        ]
+      },
+      "reason": "dense native matrices exceed safe available VRAM"
+    },
+    {
+      "batch": 10000,
+      "knob": 2,
+      "tau": 0.95,
+      "status": "insufficient_memory",
+      "trials": [],
+      "memory_preflight": {
+        "fits": false,
+        "max_history_cluster": 514182,
+        "max_touched_history_cluster": 514182,
+        "max_combined_cluster": 519292,
+        "touched_clusters": 2,
+        "two_dense_matrices_bytes": 2157313450112,
+        "auxiliary_estimate_bytes": 272109008,
+        "reserve_bytes": 2147483648,
+        "required_bytes": 2159733042768,
+        "free_bytes": 32124698624,
+        "dense_matrix_entries": 510458522528,
+        "rule": "two FP32 dense matrices + vectors/reduction + reserve <= free VRAM; conservative estimate",
+        "total_bytes": 34072559616,
+        "history_cluster_sizes": [
+          514182,
+          485818
+        ],
+        "query_cluster_counts": [
+          5110,
+          4890
+        ]
+      },
+      "reason": "dense native matrices exceed safe available VRAM"
+    }
+  ],
+  "lock_sha256": "72065ee321849de45a6f7daae9a6718c750170a2388f2eb1e6f5747e7934e052",
+  "adapter_sha256": {
+    "/home/lwx/baseline/dedup_extensions/diagnose_saved_curves.py": "b6f55f273f313f35536faa26623334162feda547df78e97ab3e519ad1e6c38c9",
+    "/home/lwx/baseline/dedup_extensions/prepare_run.py": "b78a321a9c28689c67436eb57e85d53c90232586b864666485d1eeec38dfc9a6",
+    "/home/lwx/baseline/dedup_extensions/semdedup_adapter.py": "52df02fd30162eb340343391ec9f200a74a4a71ba8b80985e3deaff1ee07d707",
+    "/home/lwx/baseline/dedup_extensions/retest_queue.py": "e337a8bbd59233111b7c2977816170f2bb717574a04da8439be93ee00d149f65",
+    "/home/lwx/baseline/dedup_extensions/worker.py": "0e64ebbfa6bacf59a22f037c8a0b8e4e7d74ebf281a58f5b8a0a8ae591a4b0a0",
+    "/home/lwx/baseline/dedup_extensions/prepare_sources.py": "8de6bdaef5bb14c23d300cab38bbdc8e612271ec6362239cbc99bcc6d7dc193a",
+    "/home/lwx/baseline/dedup_extensions/__init__.py": "d24fb71810b2e2119a11af8c0d14cfae91cebed701cfecc4cc14bcf1acbbdeda",
+    "/home/lwx/baseline/dedup_extensions/retest_worker.py": "63c6329754703d062207a75b847f4fac05a6015c9a1b889d0f79d7f6bc65dd9c",
+    "/home/lwx/baseline/dedup_extensions/lowk_guard.py": "7fd4afdad58190e32f49d9ea5ec030547d5eb8e24993942e5fe32036788af0b6",
+    "/home/lwx/baseline/dedup_extensions/report.py": "7f30f04264934ae40c79922478bd0fa311b0ad9d762b2da60726c6e546ed8227",
+    "/home/lwx/baseline/dedup_extensions/retest_adapters.py": "562b1443f4602150289c3b99228d39ad2dddfd4c989f44b9b488f1b2707403b0",
+    "/home/lwx/baseline/dedup_extensions/queue.py": "804a04dd8ee62bda61b73a4a463b3acfdc4822cee9af0aaeb90faadea1357eca",
+    "/home/lwx/baseline/dedup_extensions/semhash_adapter.py": "41591f993f18743640664c27ed22184d0d51c0e7999101b0d94bd1c847d9efe5",
+    "/home/lwx/baseline/dedup_extensions/lowk_worker.py": "88110373ec64e4b3a3c32d0e448147ddf155146b0ffec7c63853e87cd31a9729",
+    "/home/lwx/baseline/dedup_extensions/lowk_report.py": "fee78591045aea82cb64fcd0cdbcd864977b976e8c054d328571f57a2c801883",
+    "/home/lwx/baseline/dedup_extensions/retest_validate.py": "bba279e442cdbeaac0259a6e20fe6c70f053b17b3f7c8b12e533a86385e6608d",
+    "/home/lwx/baseline/dedup_extensions/validate.py": "dddca16dd452de64f672a30ec2e47a6965e128b5113d528d504953d6fdc337fb",
+    "/home/lwx/baseline/dedup_extensions/retest_report.py": "a67d426fd2e09f2bdf71263b97b6743fd5fbf9b21d7f80b897e1f8fab13bb6d7",
+    "/home/lwx/baseline/dedup_extensions/memory.py": "f3d9f806ea151c76b0ef7bc9e020721f243fca4e2e668b318631a7ab16271c48",
+    "/home/lwx/baseline/dedup_extensions/lowk_queue.py": "5c482a6f338a49a19a853c3db13885f10641ba57c54e0948218b15aa31698355"
+  },
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "preparation": {
+    "host_data_load_s": 0.18828525702701882,
+    "clustering_s": 0.45341643097344786,
+    "static_partition_s": 5.718882656947244,
+    "build_s": 6.172299087920692,
+    "clusters": 2,
+    "spherical": true,
+    "iterations": 100,
+    "seed": 1234,
+    "training_rows_upper_bound": 512,
+    "original_vectors_bytes": 512000000,
+    "partition_vectors_bytes": 512000000,
+    "partition_metadata_bytes": 512000000,
+    "original_vectors_location": "CPU FP32 original + partition copies; touched S/Q upload inside batch",
+    "centroid_location": "GPU Faiss index; CPU FP32 audit copy",
+    "centroid_bytes": 1024,
+    "fingerprint": {
+      "labels": "4a2dbe2c9147f42fb79aaafe8ebbbf0cd7e5e84a611c17d359c283483e1e94a3",
+      "centers": "c92dff10728a81ffab4494bfd9ffe1f5ba88c697101019bbc94af95c0a57604f",
+      "vectors": [
+        "bd5b72bab98ae394610bc424afc666fef11a8815992bd41c6130d995609c5870",
+        "5cd90a0034c630356f5bd01bd7edaed84fe12cf5a187d2a6df55887342429996"
+      ],
+      "rows": [
+        "c81c8bacb35f0ed61a19713e14d8d1034d6424dc4006c9481ee56404f2d69f58",
+        "e24e521101b878ec2219080bf15a1d042d08acea3fb781f5b6be138eec8102c8"
+      ]
+    }
+  },
+  "all_batches_static_cache_unchanged": true
+}
