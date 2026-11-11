@@ -1,0 +1,81 @@
+{
+  "user_confirmed": true,
+  "approval": "2026-11-11 user requested SemHash skip record exact matching on SIFT, retaining previously confirmed workload and degree/search sweep",
+  "dataset": "SIFT",
+  "history": 1000000,
+  "tau": 0.95,
+  "precision_gate": 0.999,
+  "batches": [
+    100,
+    1000,
+    10000
+  ],
+  "warmups": 2,
+  "repeats": 5,
+  "gpu": 0,
+  "gpu_uuid": "GPU-b784bec4-8a6c-c644-f478-271d959a084f",
+  "cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "semhash_candidates": "official default: first 100, capped queries expand to 1000",
+  "previous_run": "/home/lwx/V100/semantic_dedup_incremental/20261111_sift_four_methods_v1",
+  "ours_results_sha256": "a416a2f8abbf8cda858ff8a6af922f72a11cffbb869c94673a44dde433450edb",
+  "expansion_search": [
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "jobs": [
+    {
+      "name": "semhash_skip_m4",
+      "method": "semhash",
+      "parameter": 4
+    },
+    {
+      "name": "semhash_skip_m8",
+      "method": "semhash",
+      "parameter": 8
+    },
+    {
+      "name": "semhash_skip_m16",
+      "method": "semhash",
+      "parameter": 16
+    }
+  ],
+  "protocol_sha256": "213bb502ca2f6f183d7d1244d11643f2a1682a377c45c5e238b6e9c656016977",
+  "source_sha256": {
+    "/home/lwx/baseline/dedup_extensions/semhash_skip_exact.py": "374927b7081d590f60f385ece17da2ff1182df00c1071c32b1defd4b20420de3",
+    "/home/lwx/baseline/dedup_extensions/semhash_skip_report.py": "e10e065f44ef4e7b9ac63e25cf6880918d1a82e739e60af8e9989d009b8ac90b",
+    "/home/lwx/baseline/dedup_extensions/semhash_skip_validate.py": "3c77c95a4c074720982589c801a176b9f483afe5769b67c21961914adbc50e99",
+    "/home/lwx/baseline/dedup_extensions/semhash_skip_worker.py": "35c36d0d8eb4f1472dc802682428b4981647bb85a936e2511b5a2b943d001e27",
+    "/home/lwx/baseline/dedup_extensions/semhash_skip_queue.py": "4db35d9a7e07e4940a222a567625a72c8c15dea78611fa2c4df35acc580dcbb4",
+    "/home/lwx/baseline/dedup_extensions/semhash_adapter.py": "41591f993f18743640664c27ed22184d0d51c0e7999101b0d94bd1c847d9efe5",
+    "/home/lwx/baseline/dedup_extensions/retest_adapters.py": "562b1443f4602150289c3b99228d39ad2dddfd4c989f44b9b488f1b2707403b0",
+    "/home/lwx/baseline/dedup_extensions/memory.py": "f3d9f806ea151c76b0ef7bc9e020721f243fca4e2e668b318631a7ab16271c48",
+    "/home/lwx/baseline/dedup_extensions/run.sh": "139e3e88745288c1c00d311fad61ef92cb3b8434d6ba92f6948704c162a760de",
+    "/home/lwx/baseline/dedup_extensions/worker.py": "0e64ebbfa6bacf59a22f037c8a0b8e4e7d74ebf281a58f5b8a0a8ae591a4b0a0",
+    "/home/lwx/.venvs/semhash_sift_20261111/lib/python3.11/site-packages/semhash/__init__.py": "c2350f1d5cbdc8a50ad42469fed172c730dd1aca9c422f6c454a8a92dc5b2f7e",
+    "/home/lwx/.venvs/semhash_sift_20261111/lib/python3.11/site-packages/semhash/records.py": "dd6c6e7044829e05a6975d4a1c85d93814d8d680b1e6aa8f56df1abcbca2d438",
+    "/home/lwx/.venvs/semhash_sift_20261111/lib/python3.11/site-packages/semhash/datamodels.py": "4ae5625968ad89a8e17b3f27b01f6a3116d4a5f411cc0f6bab60a286276fb441",
+    "/home/lwx/.venvs/semhash_sift_20261111/lib/python3.11/site-packages/semhash/version.py": "eb2334b766b7fbe3bb288e22b3c106233893dcc6532cb70cc4caf45591cd65ac",
+    "/home/lwx/.venvs/semhash_sift_20261111/lib/python3.11/site-packages/semhash/semhash.py": "626dc5afa89eb2cd37b2ae4d12b50d19317d0d5b4152c12815ee16fed73bab34",
+    "/home/lwx/.venvs/semhash_sift_20261111/lib/python3.11/site-packages/semhash/utils.py": "08290ff55eeae96731b6ccafe9d811e25eee8d892ea4489ac3906b69dbfc6194",
+    "/home/lwx/.venvs/semhash_sift_20261111/lib/python3.11/site-packages/semhash/index.py": "f55f891b1fc8cfb7a89b0f011bbbee46668d881d6e41faf9a9d57c6c1b7df1e2"
+  },
+  "comparison_run": "/home/lwx/V100/semantic_dedup_incremental/20261111_semdedup_lowk_v1",
+  "history_sha256": {
+    "/home/lwx/V100/semantic_dedup_incremental/20261111_semdedup_lowk_v1/CONFIGURATIONS.csv": "f27a204334d6195da9d7fe3a1fe01ec02d48414546d650b8af5cd0496a2ca1ec",
+    "/home/lwx/V100/semantic_dedup_incremental/20261111_semdedup_lowk_v1/DATA.json": "6b0051e2cd4969ebb4f4212046e82d91802b6650801dcd30a1fdc22753281ab7",
+    "/home/lwx/V100/semantic_dedup_incremental/20261111_semdedup_lowk_v1/FINAL_AUDIT.json": "84ac37898a4fc2f8e25e1cc485d64d004b5aadf8dd8876e5aee39082cc51938b",
+    "/home/lwx/V100/semantic_dedup_incremental/20261111_semdedup_lowk_v1/QPS_RECALL.png": "1d0e0de99d2fe2cd2ba45ca7d2f4c92e15fbb25a227bfc0006bf676695735c45"
+  }
+}
