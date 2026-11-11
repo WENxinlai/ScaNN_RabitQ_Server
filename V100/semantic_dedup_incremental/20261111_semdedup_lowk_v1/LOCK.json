@@ -1,0 +1,108 @@
+{
+  "user_confirmed": true,
+  "approval": "2026-11-11 user approved only native low-K extension, no blocked implementation",
+  "dataset": "SIFT",
+  "history": 1000000,
+  "tau": 0.95,
+  "precision_gate": 0.999,
+  "batches": [
+    100,
+    1000,
+    10000
+  ],
+  "warmups": 2,
+  "repeats": 5,
+  "gpu": 0,
+  "gpu_uuid": "GPU-b784bec4-8a6c-c644-f478-271d959a084f",
+  "cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "previous_run": "/home/lwx/V100/semantic_dedup_incremental/20261111_sift_four_methods_v1",
+  "ours_results_sha256": "a416a2f8abbf8cda858ff8a6af922f72a11cffbb869c94673a44dde433450edb",
+  "jobs": [
+    {
+      "name": "semdedup_k250",
+      "method": "semdedup",
+      "parameter": 250
+    },
+    {
+      "name": "semdedup_k125",
+      "method": "semdedup",
+      "parameter": 125
+    },
+    {
+      "name": "semdedup_k64",
+      "method": "semdedup",
+      "parameter": 64
+    },
+    {
+      "name": "semdedup_k32",
+      "method": "semdedup",
+      "parameter": 32
+    },
+    {
+      "name": "semdedup_k16",
+      "method": "semdedup",
+      "parameter": 16
+    },
+    {
+      "name": "semdedup_k8",
+      "method": "semdedup",
+      "parameter": 8
+    },
+    {
+      "name": "semdedup_k4",
+      "method": "semdedup",
+      "parameter": 4
+    },
+    {
+      "name": "semdedup_k2",
+      "method": "semdedup",
+      "parameter": 2
+    },
+    {
+      "name": "semdedup_k1",
+      "method": "semdedup",
+      "parameter": 1
+    }
+  ],
+  "protocol_sha256": "aba460dc042b1401d5267895983ea1713437f53a5688fbd11aa85716e263da32",
+  "source_sha256": {
+    "/home/lwx/baseline/dedup_extensions/lowk_guard.py": "7fd4afdad58190e32f49d9ea5ec030547d5eb8e24993942e5fe32036788af0b6",
+    "/home/lwx/baseline/dedup_extensions/lowk_worker.py": "88110373ec64e4b3a3c32d0e448147ddf155146b0ffec7c63853e87cd31a9729",
+    "/home/lwx/baseline/dedup_extensions/lowk_queue.py": "5c482a6f338a49a19a853c3db13885f10641ba57c54e0948218b15aa31698355",
+    "/home/lwx/baseline/dedup_extensions/lowk_report.py": "fee78591045aea82cb64fcd0cdbcd864977b976e8c054d328571f57a2c801883",
+    "/home/lwx/baseline/dedup_extensions/retest_adapters.py": "562b1443f4602150289c3b99228d39ad2dddfd4c989f44b9b488f1b2707403b0",
+    "/home/lwx/baseline/dedup_extensions/semdedup_adapter.py": "52df02fd30162eb340343391ec9f200a74a4a71ba8b80985e3deaff1ee07d707",
+    "/home/lwx/baseline/dedup_extensions/run.sh": "139e3e88745288c1c00d311fad61ef92cb3b8434d6ba92f6948704c162a760de",
+    "/home/lwx/baseline/dedup_extensions/retest_report.py": "a67d426fd2e09f2bdf71263b97b6743fd5fbf9b21d7f80b897e1f8fab13bb6d7",
+    "/home/lwx/baseline/dedup_extensions/memory.py": "f3d9f806ea151c76b0ef7bc9e020721f243fca4e2e668b318631a7ab16271c48",
+    "/home/lwx/baseline/dedup_extensions/prepare_sources.py": "8de6bdaef5bb14c23d300cab38bbdc8e612271ec6362239cbc99bcc6d7dc193a",
+    "/home/lwx/.cache/semantic_dedup_incremental/20261111_baseline_integration/semdedup_patched/extract_dedup_data.py": "224a049c5fabab9ee1a74f88aa53b5c1c9f6d930c0873abb8bb16e9b0e411af3",
+    "/home/lwx/.cache/semantic_dedup_incremental/20261111_baseline_integration/semdedup_patched/compute_pretrained_embeddings.py": "737be7ccf82df8c41741b931a69d7f13f0830bc614c5f1c229f948acc045c3da",
+    "/home/lwx/.cache/semantic_dedup_incremental/20261111_baseline_integration/semdedup_patched/__init__.py": "34bd8069c54764e7b8d73a78905dbe6467140a2f73170875128f6ca4d8cdd0aa",
+    "/home/lwx/.cache/semantic_dedup_incremental/20261111_baseline_integration/semdedup_patched/advance_semdedup.py": "e697c5bd27ba90e5ee1a4255fafc8f4c63a84d833a26a6897d7cfbdc0d46a696",
+    "/home/lwx/.cache/semantic_dedup_incremental/20261111_baseline_integration/semdedup_patched/semdedup.py": "1553b71481b59c7a7d14b20694dcc867a78b562a62ddb3a0f35c9525352bd667",
+    "/home/lwx/.cache/semantic_dedup_incremental/20261111_baseline_integration/semdedup_patched/constants.py": "bf0ffa1454a6b9688470ab1af2c84b86130a660e0a3777d0fc41adaeed99e78f",
+    "/home/lwx/.cache/semantic_dedup_incremental/20261111_baseline_integration/semdedup_patched/clustering/__init__.py": "34bd8069c54764e7b8d73a78905dbe6467140a2f73170875128f6ca4d8cdd0aa",
+    "/home/lwx/.cache/semantic_dedup_incremental/20261111_baseline_integration/semdedup_patched/clustering/clustering.py": "204b0e554d5ca7cb6983758c57a158f0740ad0586ab6b99ca15e7506a60cda31",
+    "/home/lwx/.cache/semantic_dedup_incremental/20261111_baseline_integration/semdedup_patched/clustering/utils.py": "b9cd7f678cce1e67d3a5ec233508f5e08d34a52ef5bb134830a5859643f6af27",
+    "/home/lwx/.cache/semantic_dedup_incremental/20261111_baseline_integration/semdedup_patched/clustering/sort_clusters.py": "e743e76898910c3aafdf313dc364770bacc5f3cc5e7c9d2953b89e96fc20ce42"
+  },
+  "gpu_reserve_bytes": 2147483648,
+  "reuse_run": "/home/lwx/V100/semantic_dedup_incremental/20261111_sift_reuse_degree_v1",
+  "history_sha256": {
+    "/home/lwx/V100/semantic_dedup_incremental/20261111_sift_reuse_degree_v1/CONFIGURATIONS.csv": "2b2aeaddb61a2040c5fe5578fc396aa288eb79488383f675715adf08480255fe",
+    "/home/lwx/V100/semantic_dedup_incremental/20261111_sift_reuse_degree_v1/FINAL_AUDIT.json": "18647e660169c08a69aaf25cb9473921e3cd670224274595f727693cad3edbf1",
+    "/home/lwx/V100/semantic_dedup_incremental/20261111_sift_reuse_degree_v1/DATA.json": "6b0051e2cd4969ebb4f4212046e82d91802b6650801dcd30a1fdc22753281ab7",
+    "/home/lwx/V100/semantic_dedup_incremental/20261111_sift_reuse_degree_v1/QPS_RECALL.png": "9b04d95bdef9209d325c5d8380112a4694195f6eeca70bb4f1613d8da8114b45",
+    "/home/lwx/V100/semantic_dedup_incremental/20261111_sift_reuse_degree_v1/semdedup_VALIDATION.json": "e847cd0bde660e71d37fe0fe446db0dd6a6b5cc831b11047e244236860cb29e8"
+  }
+}
