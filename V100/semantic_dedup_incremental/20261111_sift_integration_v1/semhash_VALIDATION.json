@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "method": "semhash",
+  "fixture": {
+    "history": 256,
+    "queries": 48,
+    "positive": 16,
+    "Q_Q_only_negative": 32
+  },
+  "checks": [
+    {
+      "expansion_search": 64,
+      "decisions_match": true
+    },
+    {
+      "expansion_search": 128,
+      "decisions_match": true
+    },
+    {
+      "expansion_search": 256,
+      "decisions_match": true
+    },
+    {
+      "expansion_search": 512,
+      "decisions_match": true
+    },
+    {
+      "expansion_search": 1024,
+      "decisions_match": true
+    }
+  ],
+  "audit": {
+    "preparation": {
+      "build_s": 0.024106266035232693,
+      "original_vectors_location": "CPU normalized FP32",
+      "original_vectors_bytes": 131072,
+      "backend": "USearch",
+      "index_dtype": "ScalarKind.BF16",
+      "connectivity": 16,
+      "expansion_add": 128,
+      "first_candidates": 100,
+      "dense_candidates": 1000
+    },
+    "original_source_unmodified": true
+  },
+  "pid": 2
+}

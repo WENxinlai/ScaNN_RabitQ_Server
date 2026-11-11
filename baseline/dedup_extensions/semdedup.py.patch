@@ -1,0 +1,11 @@
+--- semdedup.py
++++ semdedup.py
+@@ -63 +63 @@
+-        cluster_reps.to(device)
++        cluster_reps = cluster_reps.to(device)
+@@ -76,0 +77,5 @@
++
++        # Cross-set adaptation: Q rows cannot supply a deletion witness.
++        history_count = getattr(self.args, "history_count", None)
++        if history_count is not None:
++            triu_sim_mat[history_count:, :] = -torch.inf

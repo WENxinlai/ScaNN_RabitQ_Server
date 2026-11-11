@@ -1,0 +1,68 @@
+{
+  "user_confirmed": true,
+  "approval": "2026-11-11 user accepted four-method SIFT grid after integration validation",
+  "dataset": "SIFT",
+  "history": 1000000,
+  "tau": 0.95,
+  "precision_gate": 0.999,
+  "batches": [
+    100,
+    1000,
+    10000
+  ],
+  "warmups": 2,
+  "repeats": 5,
+  "gpu": 0,
+  "gpu_uuid": "GPU-b784bec4-8a6c-c644-f478-271d959a084f",
+  "cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "sweeps": {
+    "ours": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "semhash": [
+      64,
+      128,
+      256,
+      512,
+      1024
+    ],
+    "semdedup": [
+      500,
+      1000,
+      2000,
+      4000,
+      8000
+    ],
+    "nemo": [
+      500,
+      1000,
+      2000,
+      4000,
+      8000
+    ]
+  },
+  "order": [
+    "semhash",
+    "ours",
+    "semdedup",
+    "nemo"
+  ],
+  "validation_dir": "/home/lwx/V100/semantic_dedup_incremental/20261111_sift_integration_v1",
+  "semhash_candidates": "official default: first 100, capped queries expand to 1000",
+  "protocol_sha256": "4c9d0edce19c3f19b2e97b7cfc6601371e3e2107422ab13a43007fcc3d397aaf"
+}

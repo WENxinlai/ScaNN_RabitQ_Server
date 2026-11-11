@@ -804,6 +804,16 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 同日展示调整：`--solid` 另存 `QPS_RECALL_T2I_SIFT_SOLID.png` 及配套周报/来源记录，五个外推点改为紫色实心点，移除单独的外推图例；面板说明和脚注仍明确外推未实测。72个点的数据完全不变，原空心点版本和三数据集版均保留，未重测。
 - 同日按用户最新排版要求：`--title-note` 另存 `QPS_RECALL_T2I_SIFT_TITLE.png` 及配套记录，外推点改为橙色实心点，外推未实测说明仅放整图标题，不放面板内、独立图例或脚注。外推方法仍保留在周报和来源记录，72个点的数据及全部旧图不变。
 
+### 17.13 SIFT 新增 SemHash / SemDeDup 并启动四方法新口径评测（2026-11-11）
+
+- 用户确认首轮仅SIFT，新增SemHash、SemDeDup，保留NeMo；后续再划分LAION/T2I同模态base，FineWeb/VidaForge暂不启动。此前跨模态实验仅证明阈值检索和分簇现象，不能概括为同模态语义去重效果。
+- 用户明确接受正式网格：S1M，原始query ID 0..9999按前100/1000/10000，tau=.95、Q内重复保留、不插入S、精确率门槛.999；正例36/240/2685。Ours top_c1/2/4/8/16/32/64；SemHash expansion_search64/128/256/512/1024；SemDeDup/NeMo K500/1000/2000/4000/8000。2预热+5正式，66配置462次，完整主存Q到主存标记，初始成本单列。同GPU0串行，CPU亲和性8逻辑核。
+- SemHash官方0.5.0源19f9c59，Vicinity0.4.6/USearch2.26.6，独立`.venvs/semhash_sift_20261111`。from_embeddings建索引，deduplicate跨集合查询；唯一S/Q记录ID和预计算向量encoder适配，官方候选复算使用FP32。默认内部BF16索引；首次100候选、达到上限时扩到1000。确认问题把100称上限不准确，源码核对后已向用户说明并保留官方默认100→1000。
+- SemDeDup源6b41945，隔离`.venvs/semdedup_sift_20261111`继承TCR只读包；局部Faiss GPU1.9.0.post1、NumPy1.26.4（解决旧Faiss ABI）、pandas/submitit等，不修改TCR/NeMo原包。原始GPU球面聚类100轮/seed1234、默认训练采样限制、CPU排序、GPU全簇矩阵；修复原版`.to(device)`未赋值，改source/id顺序并屏蔽Q来源行，输出阈值对齐≥。Slurm调度改成本机串行，全部实际设备/补丁披露。
+- NeMo1.3.0完整workflow保留，仅在忽略缓存副本的官方pairwise计算后、max前屏蔽Q来源行，传入history_count；S–S/全簇计算仍保留。未用自写cross-only GEMM替换，也未改安装目录。新图明确Q→S适配版本，不混入旧外推点。
+- 小规模SemHash五预算、SemDeDup/NeMo单簇+多簇完整流程、Q–Q仅重复负例、历史不插入Q、阈值等号/空历史簇检查通过，结果`20261111_sift_integration_v1/`。协议与入口`baseline/dedup_extensions/`；新正式目录`V100/semantic_dedup_incremental/20261111_sift_four_methods_v1/`。
+- 后台队列按SemHash→Ours→SemDeDup→NeMo串行，PROGRESS.md/json显示实际完成数；结束后自动逐条标记审计、绘图与成本/内存表，只有完整审计通过才记complete。CPU内存为进程树RSS采样（共享页可能重复），GPU为进程显存采样，两者都可能漏瞬时峰值。任务完成状态以运行目录为准，启动不等于完成。
+
 ## 18. Similarity join优势验证（2026-10-23）
 
 - 用户同意将最新版计划落盘并开始执行；定位为PyTorch＋自定义CUDA的GPU IVF-RaBitQ，解释性能来源、显存/完整任务成本及适用边界。计划`baseline/SIMILARITY_JOIN_ADVANTAGE_PLAN.md`完整列出P1/P2/可选任务，已有完整曲线复用，不重复扫描。

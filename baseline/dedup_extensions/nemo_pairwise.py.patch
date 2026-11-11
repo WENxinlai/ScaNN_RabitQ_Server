@@ -1,0 +1,14 @@
+--- nemo_pairwise.py
++++ nemo_pairwise.py
+@@ -39,0 +40 @@
++    history_count: int | None = None,
+@@ -61,0 +63,2 @@
++        if history_count is not None:
++            triu_sim_matrix[history_count:, :] = -torch.inf
+@@ -216 +219,5 @@
+-        max_similarity, max_indices = pairwise_cosine_similarity_batched(cluster_embeddings, self.pairwise_batch_size)
++        history_count = int((ranked_metadata_df["source"] == 0).sum())
++        assert bool((ranked_metadata_df["source"].iloc[:history_count] == 0).all())
++        assert bool((ranked_metadata_df["source"].iloc[history_count:] == 1).all())
++        max_similarity, max_indices = pairwise_cosine_similarity_batched(
++            cluster_embeddings, self.pairwise_batch_size, history_count=history_count)
