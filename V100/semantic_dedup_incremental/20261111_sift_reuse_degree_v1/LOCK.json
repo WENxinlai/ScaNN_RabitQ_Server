@@ -1,0 +1,87 @@
+{
+  "user_confirmed": true,
+  "approval": "2026-11-11 user retained query-decision recall and requested cached SemDeDup plus previously proposed SemHash degree retest",
+  "dataset": "SIFT",
+  "history": 1000000,
+  "tau": 0.95,
+  "precision_gate": 0.999,
+  "batches": [
+    100,
+    1000,
+    10000
+  ],
+  "warmups": 2,
+  "repeats": 5,
+  "gpu": 0,
+  "gpu_uuid": "GPU-b784bec4-8a6c-c644-f478-271d959a084f",
+  "cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "semhash_candidates": "official default: first 100, capped queries expand to 1000",
+  "previous_run": "/home/lwx/V100/semantic_dedup_incremental/20261111_sift_four_methods_v1",
+  "ours_results_sha256": "a416a2f8abbf8cda858ff8a6af922f72a11cffbb869c94673a44dde433450edb",
+  "expansion_search": [
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "jobs": [
+    {
+      "name": "semdedup_k500",
+      "method": "semdedup",
+      "parameter": 500
+    },
+    {
+      "name": "semdedup_k1000",
+      "method": "semdedup",
+      "parameter": 1000
+    },
+    {
+      "name": "semdedup_k2000",
+      "method": "semdedup",
+      "parameter": 2000
+    },
+    {
+      "name": "semdedup_k4000",
+      "method": "semdedup",
+      "parameter": 4000
+    },
+    {
+      "name": "semdedup_k8000",
+      "method": "semdedup",
+      "parameter": 8000
+    },
+    {
+      "name": "semhash_m4",
+      "method": "semhash",
+      "parameter": 4
+    },
+    {
+      "name": "semhash_m8",
+      "method": "semhash",
+      "parameter": 8
+    },
+    {
+      "name": "semhash_m16",
+      "method": "semhash",
+      "parameter": 16
+    }
+  ],
+  "protocol_sha256": "8c886a48d0a5965ce61ccbd22cab6b878825c51f8d4183c15bc4f4fce22f87cb",
+  "source_sha256": {
+    "/home/lwx/baseline/dedup_extensions/retest_queue.py": "e337a8bbd59233111b7c2977816170f2bb717574a04da8439be93ee00d149f65",
+    "/home/lwx/baseline/dedup_extensions/retest_worker.py": "63c6329754703d062207a75b847f4fac05a6015c9a1b889d0f79d7f6bc65dd9c",
+    "/home/lwx/baseline/dedup_extensions/retest_adapters.py": "562b1443f4602150289c3b99228d39ad2dddfd4c989f44b9b488f1b2707403b0",
+    "/home/lwx/baseline/dedup_extensions/retest_validate.py": "bba279e442cdbeaac0259a6e20fe6c70f053b17b3f7c8b12e533a86385e6608d",
+    "/home/lwx/baseline/dedup_extensions/retest_report.py": "a67d426fd2e09f2bdf71263b97b6743fd5fbf9b21d7f80b897e1f8fab13bb6d7"
+  }
+}

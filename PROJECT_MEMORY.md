@@ -991,3 +991,13 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 已完成用户确认的66配置、462次含预热测量，逐条标记审计通过；正式结果`V100/semantic_dedup_incremental/20261111_sift_four_methods_v1/REPORT.md`及QPS_RECALL.png。
 - S1M、原query ID前100/1000/10000、tau=.95、Q内重复保留；Ours/SemHash复用历史索引，SemDeDup/NeMo按披露补丁屏蔽Q–Q删除依据。质量未达标点保留，不外推。
 - 初始准备单次观察值、累计成本及CPU/GPU采样内存分开报告，内存限制见报告；只含本轮同口径实测，旧SIFT NeMo 10K外推点未使用。
+
+### 17.15 SemDeDup历史聚类复用、SemHash低连接度重测启动（2026-11-11）
+
+- 用户最终决定继续查询级删除决策召回，不实施范围查询/重复对输出；明确要求执行SemDeDup复用版与前述SemHash低连接度对照。原四方法66配置462次已完成并审计、提交4cbceba；保留原图。
+- 新协议`baseline/dedup_extensions/RETEST_PROTOCOL.md`，运行根`V100/semantic_dedup_incremental/20261111_sift_reuse_degree_v1/`。SIFT同S1M/原Q前100/1000/10000/tau.95/精确率99.9%/共同精确标签，主存Q到主存flags，2预热+5正式，GPU0与CPU0–7串行。
+- SemDeDup五档K500/1000/2000/4000/8000，只用S做原球面GPU聚类100轮/seed1234并缓存历史CPU FP32分区/元数据，GPU保存中心路由索引。每批仅Q分簇、只处理有Q簇，但涉及簇仍用原官方全(S_c+Q_c)²比较再屏蔽Q来源；没有换cross-only GEMM。初始S聚类、排序/文件与分区缓存成本单列；Q分簇、组织、H2D/簇内比较、判定/主存返回全部计时。保留原始S+分区副本，内存据实记录。
+- SemHash连接度4/8/16各fresh建S索引，读回验证配置；expansion_add128，原默认BF16和100→1000候选策略不变；每个batch扫64/128/256/512/1024。保留官方每批记录完全匹配查找表组织成本，不静默优化。
+- 合计8份构建、60新配置420次含预热；Ours复用上一轮21配置，报告标明历史实测。小规模SemHash3连接度×5预算全部通过；SemDeDup1/4簇各3独立批次，同簇FP64删除一致、Q-Q不影响、阈值等号/空历史及缓存不变性通过。百万正式每配置首轮CPU FP64穷尽同簇核验在计时外。
+- 后台nohup独立session已启动，supervisor PID1703757，先五份SemDeDup再三份SemHash；进度以新目录PROGRESS为准，启动不等于完成。结束自动审计全部标记、统计和GPU占用，生成新QPS_RECALL.png、构建/内存/累计成本和目标表，完成提交仅含本运行目录。
+- 本轮实测SemHash是MinishLab0.5.0/USearch，和arXiv2607.01601的SemHash-LLM不同。后者使用学习语义哈希、加权MinHash、多粒度/LLM判断；截至本日检查官方arXiv摘要/HTML及标题/作者代码检索，暂未找到官方开源仓库，不断言绝对未开源。核对记录`baseline/dedup_extensions/SEMHASH_LLM_REVIEW.md`，不将本轮SIFT结果归属于该论文。
