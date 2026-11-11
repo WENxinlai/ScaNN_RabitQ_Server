@@ -814,6 +814,8 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 小规模SemHash五预算、SemDeDup/NeMo单簇+多簇完整流程、Q–Q仅重复负例、历史不插入Q、阈值等号/空历史簇检查通过，结果`20261111_sift_integration_v1/`。协议与入口`baseline/dedup_extensions/`；新正式目录`V100/semantic_dedup_incremental/20261111_sift_four_methods_v1/`。
 - 后台队列按SemHash→Ours→SemDeDup→NeMo串行，PROGRESS.md/json显示实际完成数；结束后自动逐条标记审计、绘图与成本/内存表，只有完整审计通过才记complete。CPU内存为进程树RSS采样（共享页可能重复），GPU为进程显存采样，两者都可能漏瞬时峰值。任务完成状态以运行目录为准，启动不等于完成。
 
+- 用户要求先查看已完成三方法，新增独立预览`V100/semantic_dedup_incremental/20261111_sift_three_methods_preview_v1/QPS_RECALL.png`，绘图入口`draw/draw_dedup_three_method_preview.py`。51配置/357次含预热的逐条标记、参考标签、混淆矩阵和绘图统计核对通过；所有正式点精确率100%。三batch、重复召回横轴、QPS纵轴10的幂次，保留全部实测点及误差条；SemHash同召回点重叠。预览不含NeMo，完整四方法硬件/成本审计待后台完成；没有启动新测量或改动运行中代码。
+
 ## 18. Similarity join优势验证（2026-10-23）
 
 - 用户同意将最新版计划落盘并开始执行；定位为PyTorch＋自定义CUDA的GPU IVF-RaBitQ，解释性能来源、显存/完整任务成本及适用边界。计划`baseline/SIMILARITY_JOIN_ADVANTAGE_PLAN.md`完整列出P1/P2/可选任务，已有完整曲线复用，不重复扫描。
