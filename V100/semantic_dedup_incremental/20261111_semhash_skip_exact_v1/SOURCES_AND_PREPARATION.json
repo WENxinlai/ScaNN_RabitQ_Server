@@ -1,0 +1,128 @@
+[
+  {
+    "method": "semhash_skip_m4",
+    "index_parameter": 4,
+    "path": "/home/lwx/V100/semantic_dedup_incremental/20261111_semhash_skip_exact_v1/semhash_skip_m4/RESULTS.json",
+    "sha256": "c6adf42dbf14fba032ca759cbe370d16b17dcd26e4846eea84a5e107943aef08",
+    "preparation": {
+      "host_data_load_s": 2.1988754710182548,
+      "build_s": 52.83827484800713,
+      "connectivity": 4,
+      "expansion_add": 128,
+      "index_dtype": "ScalarKind.BF16",
+      "index_memory_bytes": 394282752,
+      "original_vectors_location": "CPU FP32",
+      "original_vectors_bytes": 512000000,
+      "first_candidates": 100,
+      "dense_candidates": 1000,
+      "variant": "SemHash (skip record exact matching)",
+      "method_source_path": "/home/lwx/.venvs/semhash_sift_20261111/lib/python3.11/site-packages/semhash/semhash.py",
+      "method_source_sha256": "626dc5afa89eb2cd37b2ae4d12b50d19317d0d5b4152c12815ee16fed73bab34",
+      "same_native_method_bytecode": true,
+      "adapter_static_s": 0.0006939379964023829,
+      "index_save_s": 0.5953845119802281,
+      "index_bytes": 310689732,
+      "index_sha256": "1952903e8ff90c07a0cb895ed4a6c59ea1c2e5b323cf4f2c806cc11e94b1fe85"
+    }
+  },
+  {
+    "method": "semhash_skip_m8",
+    "index_parameter": 8,
+    "path": "/home/lwx/V100/semantic_dedup_incremental/20261111_semhash_skip_exact_v1/semhash_skip_m8/RESULTS.json",
+    "sha256": "acd7a61af6272673fea8aa60e693e8b67fccdf3101288fa25fa717b9ed2822e5",
+    "preparation": {
+      "host_data_load_s": 0.2067506180028431,
+      "build_s": 59.282429564977065,
+      "connectivity": 8,
+      "expansion_add": 128,
+      "index_dtype": "ScalarKind.BF16",
+      "index_memory_bytes": 528500416,
+      "original_vectors_location": "CPU FP32",
+      "original_vectors_bytes": 512000000,
+      "first_candidates": 100,
+      "dense_candidates": 1000,
+      "variant": "SemHash (skip record exact matching)",
+      "method_source_path": "/home/lwx/.venvs/semhash_sift_20261111/lib/python3.11/site-packages/semhash/semhash.py",
+      "method_source_sha256": "626dc5afa89eb2cd37b2ae4d12b50d19317d0d5b4152c12815ee16fed73bab34",
+      "same_native_method_bytecode": true,
+      "adapter_static_s": 0.0005584629834629595,
+      "index_save_s": 0.5115612429799512,
+      "index_bytes": 341165896,
+      "index_sha256": "037a674c8ee5226e1babf0489a3b2a2fd69e491c1ff1d31a5bc8f7bb0d476e76"
+    }
+  },
+  {
+    "method": "semhash_skip_m16",
+    "index_parameter": 16,
+    "path": "/home/lwx/V100/semantic_dedup_incremental/20261111_semhash_skip_exact_v1/semhash_skip_m16/RESULTS.json",
+    "sha256": "1e7fdf1b4827d045d9ecd4f020dbd7cf79ca3b36d6de2cf04c6b383400567ddd",
+    "preparation": {
+      "host_data_load_s": 0.20080670301103964,
+      "build_s": 78.10927940899273,
+      "connectivity": 16,
+      "expansion_add": 128,
+      "index_dtype": "ScalarKind.BF16",
+      "index_memory_bytes": 528500416,
+      "original_vectors_location": "CPU FP32",
+      "original_vectors_bytes": 512000000,
+      "first_candidates": 100,
+      "dense_candidates": 1000,
+      "variant": "SemHash (skip record exact matching)",
+      "method_source_path": "/home/lwx/.venvs/semhash_sift_20261111/lib/python3.11/site-packages/semhash/semhash.py",
+      "method_source_sha256": "626dc5afa89eb2cd37b2ae4d12b50d19317d0d5b4152c12815ee16fed73bab34",
+      "same_native_method_bytecode": true,
+      "adapter_static_s": 0.00038275797851383686,
+      "index_save_s": 0.5790043110027909,
+      "index_bytes": 404567332,
+      "index_sha256": "65899d36257872be29ea9fe4e4cbf303ae6d72c0ad1ad3f4690dd62f7c7da013"
+    }
+  },
+  {
+    "method": "ours",
+    "index_parameter": 2000,
+    "path": "/home/lwx/V100/semantic_dedup_incremental/20261111_sift_four_methods_v1/ours/RESULTS.json",
+    "sha256": "a416a2f8abbf8cda858ff8a6af922f72a11cffbb869c94673a44dde433450edb",
+    "preparation": {
+      "init_including_import_jit_upload_s": 110.37417333998019,
+      "build_s": 10.227607134031132,
+      "static_context_s": 0.000525508017744869,
+      "context_bytes": 4024004,
+      "original_vectors_location": "GPU FP32; host source separately retained",
+      "original_vectors_gpu_bytes": 512000000,
+      "original_vectors_host_bytes": 512000000,
+      "details": {
+        "compile_import_s": 110.03338785801316,
+        "partition_s": 9.695258526015095,
+        "quantize_s": 0.4838748009642586,
+        "layout_s": 0.04799012199509889,
+        "index_backend": "cuda_cached",
+        "index_options": {
+          "batch_size": 16384,
+          "cluster_tile": 2000,
+          "solve_batch": 128,
+          "refresh_interval": 20
+        },
+        "quantize_backend": "fused",
+        "build_params": {
+          "clusters": 2000,
+          "max_iters": 100,
+          "T": 0.1,
+          "seed": 100,
+          "bits_per_dim": 8,
+          "rounding": "floor",
+          "t_candidates": 128,
+          "quantize_chunk": 1000
+        },
+        "code_storage_bytes": 128000000,
+        "auxiliary_storage_bytes": 20544768
+      },
+      "host_data_load_s": 0.20404356601648033,
+      "cpu_self_peak_rss_bytes": 1903882240
+    }
+  },
+  {
+    "historical_comparison": "/home/lwx/V100/semantic_dedup_incremental/20261111_semdedup_lowk_v1/CONFIGURATIONS.csv",
+    "sha256": "f27a204334d6195da9d7fe3a1fe01ec02d48414546d650b8af5cd0496a2ca1ec",
+    "note": "69 previously audited points: original SemHash45 and cached SemDeDup24; no new timing"
+  }
+]
