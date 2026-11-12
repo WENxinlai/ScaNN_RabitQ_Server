@@ -1,6 +1,6 @@
-# LAION 图片→图片固定历史查重：待确认方案（2026-11-12）
+# LAION 图片→图片固定历史查重：数据准备已确认、正式参数待锁定（2026-11-12）
 
-当前范围：先沿用当前三方法比较Ours、SemHash skip exact、SemDeDup cached S；NeMo历史实现与结果保留，是否纳入本轮正式网格另行明确。只完成只读数据/实现审查与划分预览，尚未生成校准标签、创建新数据缓存或启动GPU实验。用户确认本方案后先执行数据准备与阈值校准，提交校准表和建议tau；最终tau确认后才启动正式速度评测。
+当前范围：先沿用当前三方法比较Ours、SemHash skip exact、SemDeDup cached S；NeMo历史实现与结果保留，是否纳入本轮正式网格另行明确。用户于2026-11-12确认按以下划分开展数据准备与阈值校准。执行入口为`baseline/dedup_extensions/laion_image_calibrate.py`，结果写入`V100/semantic_dedup_incremental/20261112_laion_image_calibration_v1/`，向量及完整ID映射保存在同名忽略缓存目录。先提交校准表和建议tau；最终tau确认后才生成正式Q参考标签并启动正式速度评测。
 
 ## 1. 数据检查与划分
 

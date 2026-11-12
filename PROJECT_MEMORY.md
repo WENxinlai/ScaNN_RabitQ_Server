@@ -1056,3 +1056,11 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 新协议`baseline/dedup_extensions/LAION_IMAGE_PROTOCOL.md`：先确认划分并对校准C与完整S穷举，建议tau候选.50/.60/.70/.75/.80/.85/.90/.95/.98/.99；旧text→image .35不直接沿用。报告各阈值达标比例后由用户锁tau，再产生正式Q标签和速度网格。统一FP32归一化，TF32关闭，阈值附近FP64全库核验。
 - 建议首轮Ours/SemHash/SemDeDup：Ours2000簇/top_c1–64七档/target_k10/v7q32/histogram，100/1K带context、10K无context；SemHash M4/8/16×五预算；SemDeDup K8000/4000/2000/1000/500/250/125/64/32/16/8/4/2/1，实际512D簇大小显存预检后决定运行或跳过。三方法108配置上限，2预热+5正式，共756次上限；NeMo是否扩展本轮尚待明确，不删除历史实现。
 - 全部重新建900K索引，不复用旧1M缓存；旧SIFT worker写死dataset/tau处需参数化验证。沿用主存Q→主存flags/精确率99.9%/构建单列/CPU8核/同空闲V100串行；当前未锁新tau、未启动正式评测。
+
+### 17.20 LAION 图片→图片数据准备及独立校准完成（2026-11-12）
+
+- 用户确认按§17.19划分先做数据准备与阈值校准，新阈值确认后才正式速度测试。新增`baseline/dedup_extensions/laion_image_calibrate.py`，结果`V100/semantic_dedup_incremental/20261112_laion_image_calibration_v1/`。GPU0独立session后台运行约27秒完成，此时间为准备/校准总时长，不能作为方法QPS。
+- PCG64 seed100：S900000/C10000/Q10000/reserve80448，所有ID与前期预览哈希一致、互斥完整；S/C/Q已统一FP32归一化，缓存和ID映射仅存忽略目录`.cache/semantic_dedup_incremental/20261112_laion_image_calibration_v1/LAION_IMAGE/`。正式Q尚未生成标签，无索引构建或速度测量。
+- C对完整S FP32精确穷举，tau .50/.60/.70/.75/.80/.85/.90/.95/.98/.99对应正例数9994/9875/9044/8093/6760/4676/2227/442/117/82（分母10000）。最大相似度中位数.843515。建议主阈值.85（46.76%，正负较均衡且利于小batch正例数量）；.90（22.27%）亦符合预先10%–50%区间。两者均待用户确认，依据仅为校准分布，未窥探正式Q效果或速度。
+- TF32关闭，FP32 query块128/S块65536；阈值±1e-4附近37条及等距抽查32条共69条执行FP64完整S复核，最大差7.014e-7、判定/witness均不变；全部10000条CPU FP64 witness点积检查通过。分块/并列最小ID小规模测试、全部缓存哈希与CSV映射/统计独立复查通过。
+- `DATA.json`路径/哈希，`CALIBRATION_SCORES.csv`逐条分数及witness，`THRESHOLD_COUNTS.csv`/`SUMMARY.json`分布，`AUDIT.json`/`OUTPUT_VALIDATION.json`核验，`README.md`建议及限制。编码器具体来源仍未证实，阈值仅定义向量重复。后续需用户确认tau和性能网格，再生成Q标签及运行三方法。
