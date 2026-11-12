@@ -104,7 +104,7 @@ def main():
     fig.tight_layout(rect=[0,.105,1,.84]);fig.savefig(out/'QPS_RECALL.png',dpi=200);plt.close(fig)
     for name,records in [('POINT_SELECTION.csv',selection),('SEMDEDUP_INTERPOLATION.csv',samples)]:
         with (out/name).open('w') as f:
-            w=csv.DictWriter(f,fieldnames=list(records[0]));w.writeheader();w.writerows(records)
+            w=csv.DictWriter(f,fieldnames=list(records[0]),lineterminator="\n");w.writeheader();w.writerows(records)
     for path,sha in inputs.items():assert digest(Path(path))==sha
     audit=dict(status='passed',source_sha256=inputs,plotter_sha256=digest(Path(__file__)),no_new_benchmark=True,
         original_inputs_unchanged=True,measured_coordinates_unchanged=True,interpolation_monotone=True,
