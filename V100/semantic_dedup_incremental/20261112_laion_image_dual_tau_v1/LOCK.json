@@ -1,0 +1,273 @@
+{
+  "user_confirmed": true,
+  "authorization": "2026-11-12: user approved both tau=.90 and .85 and starting LAION evaluation",
+  "dataset": "LAION_IMAGE",
+  "taus": [
+    0.85,
+    0.9
+  ],
+  "batches": [
+    100,
+    1000,
+    10000
+  ],
+  "top_c": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "expansion_search": [
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "precision_gate": 0.999,
+  "warmups": 2,
+  "repeats": 5,
+  "cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "gpu": 0,
+  "gpu_uuid": "GPU-b784bec4-8a6c-c644-f478-271d959a084f",
+  "gpu_reserve_bytes": 2147483648,
+  "configs_upper_bound": 216,
+  "trials_upper_bound": 1512,
+  "jobs": [
+    {
+      "name": "ours",
+      "method": "ours",
+      "parameter": 2000
+    },
+    {
+      "name": "semhash_m4",
+      "method": "semhash",
+      "parameter": 4
+    },
+    {
+      "name": "semhash_m8",
+      "method": "semhash",
+      "parameter": 8
+    },
+    {
+      "name": "semhash_m16",
+      "method": "semhash",
+      "parameter": 16
+    },
+    {
+      "name": "semdedup_k8000",
+      "method": "semdedup",
+      "parameter": 8000
+    },
+    {
+      "name": "semdedup_k4000",
+      "method": "semdedup",
+      "parameter": 4000
+    },
+    {
+      "name": "semdedup_k2000",
+      "method": "semdedup",
+      "parameter": 2000
+    },
+    {
+      "name": "semdedup_k1000",
+      "method": "semdedup",
+      "parameter": 1000
+    },
+    {
+      "name": "semdedup_k500",
+      "method": "semdedup",
+      "parameter": 500
+    },
+    {
+      "name": "semdedup_k250",
+      "method": "semdedup",
+      "parameter": 250
+    },
+    {
+      "name": "semdedup_k125",
+      "method": "semdedup",
+      "parameter": 125
+    },
+    {
+      "name": "semdedup_k64",
+      "method": "semdedup",
+      "parameter": 64
+    },
+    {
+      "name": "semdedup_k32",
+      "method": "semdedup",
+      "parameter": 32
+    },
+    {
+      "name": "semdedup_k16",
+      "method": "semdedup",
+      "parameter": 16
+    },
+    {
+      "name": "semdedup_k8",
+      "method": "semdedup",
+      "parameter": 8
+    },
+    {
+      "name": "semdedup_k4",
+      "method": "semdedup",
+      "parameter": 4
+    },
+    {
+      "name": "semdedup_k2",
+      "method": "semdedup",
+      "parameter": 2
+    },
+    {
+      "name": "semdedup_k1",
+      "method": "semdedup",
+      "parameter": 1
+    }
+  ],
+  "source_sha256": {
+    "baseline/benchmark_similarity_join.py": "70828d82d2c6f49bd4b4d136faad1b628d2cceb2f6d020de18fd8c16f70c4359",
+    "baseline/incremental_dedup/CLUSTER_COVERAGE_PROTOCOL.md": "206e0823a826e175948ee5d7e1e0ab941f9d7abbca4219d038e631fb232f2882",
+    "baseline/incremental_dedup/CROSS_SET_PROTOCOL.md": "486956ae48ff223977f2bb8d99a3aef94d33a1a48e5ef778bbf6b2a699102255",
+    "baseline/incremental_dedup/PROTOCOL.md": "c83a52b0a58e87811f411a29cb4974c81dbf44b3887a505f2e15002c79cd7237",
+    "baseline/incremental_dedup/SPHERICAL_CONTROL_PROTOCOL.md": "b91f89aa628db582e39274314c1ad50c52187ec67045fb574e01095ab9898a3d",
+    "baseline/incremental_dedup/__init__.py": "8c5c8148d24a4dd4952a474225807dee5ae40ce17198b5ed62b2a78ddd9ccbdb",
+    "baseline/incremental_dedup/audit_calibration.py": "47da39c2085a7c4eb684f50073f1dd48b52924fc5ff7416aee3f8416e4b48d04",
+    "baseline/incremental_dedup/audit_native.py": "5b150f5c76717a47682523ae096d58582853c24bba7aebfff5e4d3db5ef33c87",
+    "baseline/incremental_dedup/calibrate.py": "2d5c0b268932b796ae3c61b35fb7c53eda0f78182bfa1b7f70d5057c62f5afed",
+    "baseline/incremental_dedup/cluster_coverage.py": "01a9c0cfb968a0fcfc4b1af9edf17604de314504a8e8cb0fdbaea24717bcc3e8",
+    "baseline/incremental_dedup/cluster_coverage_report.py": "38cbecde4d0550ea751e8b27e0e9d2901ff2c5e4b8651921a43e98674eda44ef",
+    "baseline/incremental_dedup/common.py": "13479ca14fe54c92b4871d61270ac0aca4c9951b8270b1993d9fb1fa5a0701fc",
+    "baseline/incremental_dedup/cross_set.py": "c3905cfb9d5b85126de95049e8a0e4be27331dc28db25772fd4cac51b891ac48",
+    "baseline/incremental_dedup/cross_set_report.py": "c52eeec566f61b94bcd3033b72f918fa5a3c622ccebdd9cedd8cfb936224762e",
+    "baseline/incremental_dedup/finish_formal.py": "f47e5e9870296d43089a5d09f1db2fa0341c7d43813c7d53e08b645d57390c46",
+    "baseline/incremental_dedup/measure.py": "1b829f9ac91440f76db4965d74922d306cc1755525224b74526bc14894e3fdc8",
+    "baseline/incremental_dedup/nemo_native.py": "6f11a1b9d52a3e030f87e36cf26be3f881b6426c6d9d224f816eab711eee0dad",
+    "baseline/incremental_dedup/ours.py": "56603eab6e274871079b9edcb3b9b7ac57a6d7e3c700196370f4e8c8ee8de0cf",
+    "baseline/incremental_dedup/parallel_ours.py": "9d11f3df064c4a58831c9f10d6d4a146163ff2e5e48a82f28c351fa49c0578de",
+    "baseline/incremental_dedup/plot_ours_overview.py": "24f437f786d605c83e747c69f1028f7f5c812331ab4a16a1bb0da18fdc11c39a",
+    "baseline/incremental_dedup/prepare_test.py": "cabaf398950a528f088e69a04a0328d76de248d92d9b1e3d0b3df990840240fc",
+    "baseline/incremental_dedup/progress.py": "5c7486359aa83736e2b5f15aaa0dd7a10ff97b2d44b6f84836872e9e2bc40fd4",
+    "baseline/incremental_dedup/queue_formal.py": "e3ad8b9cfba72bef734c625300ce8a0ba117dcd1d57fdd057b7fdfc327e3b15d",
+    "baseline/incremental_dedup/queue_native_calibration.py": "0509b1a2e1688587c04a23c27f43afc48470c153adc3d5f49778ae31f71a8f7c",
+    "baseline/incremental_dedup/recover_formal.py": "116d4de8be5cc9ef2aab90bfb892d3593e9f88d34271e8ea1482ab65b4b972b5",
+    "baseline/incremental_dedup/report_calibration.py": "de864b69aa1eeb94a62c8370ccaa7a3c74bb44ec36b8e0c5d00db8c07c1d6686",
+    "baseline/incremental_dedup/report_formal.py": "904b75ff4c40024ba11935a5d5f9d63d11886374ac3cd3f71aa08c9b8668c4d5",
+    "baseline/incremental_dedup/report_native.py": "7ad206887a386ba5850f08356fff14aa032837aa08d8150f98b85e4bf2b77a3d",
+    "baseline/incremental_dedup/run.sh": "701f070d9d6f55d121954454d835f15eb13a243b47799e117c0dce4aa9d49962",
+    "baseline/incremental_dedup/sift_full_query.py": "8843efcd0f7c291fa021e7e4028b99ec82956d64925f16fecc9d781c9096e1c1",
+    "baseline/incremental_dedup/spherical_control.py": "fd6d017a8604145f1181eb55df4a1162056fb8a4f186a5859da6dbcb333c1da8",
+    "baseline/incremental_dedup/spherical_control_audit.py": "3cad60114ba17a204205b7ea3d9466e4d0da0d0859371bf7982104aafc639f7a",
+    "baseline/incremental_dedup/start_formal_background.sh": "c3928d619b3a0cf3da15351825b689ed17ca7b63d3e235a21899606c58b59b7d",
+    "baseline/incremental_dedup/sync_finished.py": "4a3909aa36c8d70b8f98acc48076fa29f0a5b0bc9d1de401c81789143f154c54",
+    "baseline/incremental_dedup/test_rules.py": "62573258947462b1b656535cd8cd7edf54059c2d554d94c64d5ea20216bc33a1",
+    "baseline/incremental_dedup/tune_native.py": "395b45b5147f9a4fdc4e1ad893d179ae1f4eee0159a68af0b42c3cb52389b693",
+    "baseline/index_build_kernels/__init__.py": "e33f75ab1ada8e802a5ec81cc1dc965bb7b2d21129ee34190eabcd6a8a1512b0",
+    "baseline/index_build_kernels/cached.py": "cdb60c64a6fc129e2954d4fa7dba8b7762bb7a7efac95b9f7d4e1027dfa18985",
+    "baseline/index_build_kernels/centers.cpp": "f1d5262df7b3edd66a80d0afe6c9c4f43691ab0ad0785200d3f94077bd8e080f",
+    "baseline/index_build_kernels/incremental.py": "29ea506212c4427dd88874b2d16aa97fd6b075c3e05c5c426fc01f1d59d2ace8",
+    "baseline/index_build_kernels/ops.cu": "217eb03ab6a78aeee9913169ae9f6f561f4f539463cb909e0b380ccf11510a49",
+    "baseline/index_build_kernels/optimized.py": "b844e88a6c573341cf4e3fe2ef585e5c8ee9f8ef4b67782b479555aa996e1051",
+    "baseline/index_build_kernels/quantize.py": "5484dbf494027bd3deb6846c26cf70cfb9261ef289d81ee19f503e174b1fca43",
+    "baseline/query_kernels/README.md": "bb47e9da46cba66eb0e82105278685b8e4fc2f82f69e5c3dd35b47df1bbdfa2e",
+    "baseline/query_kernels/bindings.cpp": "3859298856c54ccd538bc135e2ac8a4b26bb8e69e421d8ab7f37a5324867fb2d",
+    "baseline/query_kernels/context.py": "8812a715de1c48f0b3131b556e7a03c4f6f748aab121497a9abd7f90462cd3ca",
+    "baseline/query_kernels/layout.py": "e6967880bbb7d88feac30192bf340b941903a4bfa1497ec0cc3bfea1db741a49",
+    "baseline/query_kernels/layout_bindings.cpp": "381aa286d5bc4e6270cd6698d39de797e2f6e89bf8ff6b947bd6cb6b75a90ac5",
+    "baseline/query_kernels/layout_v6.cu": "818a00ace103feb730168e34f129c7e4f699be0fd37819eafaee37ed17aea358",
+    "baseline/query_kernels/ops.cu": "2c6ec83b087dfd76d3322bf232571f747e5c1ffc36d3f80a9c206f6ed7938c55",
+    "baseline/query_kernels/optimized.py": "f5551030b58ec0e071a7a5bd7c00cddf6a6f329e72411d407bbb7eb4a6a61d36",
+    "baseline/query_kernels/prefetch.py": "3a2649d17189ac4729e42ccdba3c9e400e20cc61a77cbc6433c6699ba57e389f",
+    "baseline/query_kernels/prefetch128.py": "b5a2794bb94e918ee924e4a6250f495c9ce637605a2048879c27542ab553d9d3",
+    "baseline/query_kernels/prefetch128_bindings.cpp": "381aa286d5bc4e6270cd6698d39de797e2f6e89bf8ff6b947bd6cb6b75a90ac5",
+    "baseline/query_kernels/prefetch_bindings.cpp": "381aa286d5bc4e6270cd6698d39de797e2f6e89bf8ff6b947bd6cb6b75a90ac5",
+    "baseline/query_kernels/prefetch_v7.cu": "a497146f295ff954aed47d985703b55c7ae3a9d50c12f807cb41ab5c9dc752db",
+    "baseline/query_kernels/prefetch_v8.cu": "2b75214691f40a6b03cfb387e875bfc48dd1941248a18f550dadb2c03bb20ebb",
+    "baseline/query_kernels/reuse.py": "8144dcb2a5470d6f4beb2346deac0217aa14cd07bd842745ef62bc8935b744a6",
+    "baseline/query_kernels/reuse_bindings.cpp": "2557cd1e157b864d19e3c706161c8da0336f43b9d4e7211055934f8377e25006",
+    "baseline/query_kernels/reuse_v4.cu": "1a0b9849d8e4d89a865b24edbf8b7c775396f999658f65801f05bc5a03a54ac2",
+    "baseline/query_kernels/routing.cu": "1a9de6de3547a87403f145f83261a0f86a81ab23525a306978fb605a0d26a258",
+    "baseline/query_kernels/routing.py": "4bc496917281dd7d8f1863bb0fe777ead4493355ec12b4c51a991fb2c1c0238f",
+    "baseline/query_kernels/routing_bindings.cpp": "49fb6ff80a07b436149650bf98bfaf61dd4c46380091fbee17943074e3817b34",
+    "baseline/query_kernels/selection.py": "7c782017a9dd8e81f511dcdec65e4aaad5524e018d22aab840527ee4abda356f",
+    "baseline/query_kernels/selection_bindings.cpp": "2557cd1e157b864d19e3c706161c8da0336f43b9d4e7211055934f8377e25006",
+    "baseline/query_kernels/selection_v3.cu": "c1c6d311586893ce01a3aaf7864fac7f6cb09007293aeecf4531030a0d30b3e3",
+    "baseline/query_kernels/tiles.py": "95497e6ba61dfc7f16990c22b6b6de313928ebf85a174c4165734ed9760b040a",
+    "baseline/query_kernels/tiles_bindings.cpp": "a233837c5757e6c134429bb85652fca59796fe91a98f0175dd40d8fe8113c63e",
+    "baseline/query_kernels/tiles_v2.cu": "7fed9a539ee098d17096b5744848b39aa3a5df40afbb09ede00d0d73aea00a38",
+    "baseline/query_kernels/twowarp.py": "23380cc36ac2295ad8621d53f9e3085725bf101dda06fd359adcc3fe61766ff0",
+    "baseline/query_kernels/twowarp_bindings.cpp": "381aa286d5bc4e6270cd6698d39de797e2f6e89bf8ff6b947bd6cb6b75a90ac5",
+    "baseline/query_kernels/twowarp_v9.cu": "379e8871f502a27901e1d997ebbcc777bcefd214045003eba13b8643dcd28602",
+    "baseline/query_kernels/warp.py": "dc1301aca4a1de9a39330f71c2408f303e81c50083bf2ae7095a31f3ac3caba6",
+    "baseline/query_kernels/warp_bindings.cpp": "381aa286d5bc4e6270cd6698d39de797e2f6e89bf8ff6b947bd6cb6b75a90ac5",
+    "baseline/query_kernels/warp_v5.cu": "85892aabc809c54e2c1d554065dcee23333cf59ed8912c49e80ab4b2a0f5d6a8",
+    "gemini_quantize.py": "042860f43ae2f2380841dbfc6c3937a7747d6fa84a30cc22c869b3646a83c877",
+    "integration_copy.py": "4cd130af1e7a50d049b9cfc6d967e5d073858eed0e4e701d4c0112447f4f1500",
+    "scann_indexing.py": "d96f710f76d93687260e94ea92c99bc05f6f5b26de037149f04cff0dc21e20f7",
+    "baseline/dedup_extensions/nemo_pairwise.py.patch": "4f9dd184ed955ffe28ef2b5577096446c85877bb4ad13cd9bd8928a05e40eae7",
+    "baseline/dedup_extensions/semdedup.py.patch": "0fb38825da7b1997a9f51657147898a673b12d15f79b53ae0887834a3cfc4e68",
+    "baseline/dedup_extensions/diagnose_saved_curves.py": "b6f55f273f313f35536faa26623334162feda547df78e97ab3e519ad1e6c38c9",
+    "baseline/dedup_extensions/PAIR_RECALL_DISCUSSION.md": "d4fa47d6e616a796b28902a8bc14599e546554a9d67c427874cfcab001477650",
+    "baseline/dedup_extensions/prepare_run.py": "b78a321a9c28689c67436eb57e85d53c90232586b864666485d1eeec38dfc9a6",
+    "baseline/dedup_extensions/semdedup_adapter.py": "52df02fd30162eb340343391ec9f200a74a4a71ba8b80985e3deaff1ee07d707",
+    "baseline/dedup_extensions/SEMHASH_DEGREE_PROTOCOL.md": "276fd83ad6f4bd0a13e4cdb6407401e24372c8dcb9fb81633f4dd57f9022faf1",
+    "baseline/dedup_extensions/laion_image_report.py": "92394f0ce6abdb03a3f2b39060c617633ca6579bfa0c844ffbe2791dc81f2aec",
+    "baseline/dedup_extensions/SEMHASH_LLM_REVIEW.md": "9dac3847ce9edbf677219d25ddaf5e61c082d5cfbd98bac2d0e9fb85f401335f",
+    "baseline/dedup_extensions/run.sh": "139e3e88745288c1c00d311fad61ef92cb3b8434d6ba92f6948704c162a760de",
+    "baseline/dedup_extensions/laion_image_run.py": "0d5f24ebfb5b723e6668a45cc7d505f98cb4e514fc712dca4eb2a72dddbb839d",
+    "baseline/dedup_extensions/semhash_skip_exact.py": "374927b7081d590f60f385ece17da2ff1182df00c1071c32b1defd4b20420de3",
+    "baseline/dedup_extensions/retest_queue.py": "e337a8bbd59233111b7c2977816170f2bb717574a04da8439be93ee00d149f65",
+    "baseline/dedup_extensions/worker.py": "0e64ebbfa6bacf59a22f037c8a0b8e4e7d74ebf281a58f5b8a0a8ae591a4b0a0",
+    "baseline/dedup_extensions/prepare_sources.py": "8de6bdaef5bb14c23d300cab38bbdc8e612271ec6362239cbc99bcc6d7dc193a",
+    "baseline/dedup_extensions/__init__.py": "d24fb71810b2e2119a11af8c0d14cfae91cebed701cfecc4cc14bcf1acbbdeda",
+    "baseline/dedup_extensions/retest_worker.py": "63c6329754703d062207a75b847f4fac05a6015c9a1b889d0f79d7f6bc65dd9c",
+    "baseline/dedup_extensions/lowk_guard.py": "7fd4afdad58190e32f49d9ea5ec030547d5eb8e24993942e5fe32036788af0b6",
+    "baseline/dedup_extensions/report.py": "7f30f04264934ae40c79922478bd0fa311b0ad9d762b2da60726c6e546ed8227",
+    "baseline/dedup_extensions/laion_image_calibrate.py": "13a310953554d986980a9a22b4e6b7f60ded3a0727f369598f20216088aa35d6",
+    "baseline/dedup_extensions/retest_adapters.py": "562b1443f4602150289c3b99228d39ad2dddfd4c989f44b9b488f1b2707403b0",
+    "baseline/dedup_extensions/queue.py": "804a04dd8ee62bda61b73a4a463b3acfdc4822cee9af0aaeb90faadea1357eca",
+    "baseline/dedup_extensions/semhash_adapter.py": "41591f993f18743640664c27ed22184d0d51c0e7999101b0d94bd1c847d9efe5",
+    "baseline/dedup_extensions/lowk_worker.py": "88110373ec64e4b3a3c32d0e448147ddf155146b0ffec7c63853e87cd31a9729",
+    "baseline/dedup_extensions/semhash_skip_report.py": "e10e065f44ef4e7b9ac63e25cf6880918d1a82e739e60af8e9989d009b8ac90b",
+    "baseline/dedup_extensions/semhash_skip_validate.py": "3c77c95a4c074720982589c801a176b9f483afe5769b67c21961914adbc50e99",
+    "baseline/dedup_extensions/FORMAL_PROTOCOL.md": "4c9d0edce19c3f19b2e97b7cfc6601371e3e2107422ab13a43007fcc3d397aaf",
+    "baseline/dedup_extensions/lowk_report.py": "fee78591045aea82cb64fcd0cdbcd864977b976e8c054d328571f57a2c801883",
+    "baseline/dedup_extensions/semhash_skip_worker.py": "35c36d0d8eb4f1472dc802682428b4981647bb85a936e2511b5a2b943d001e27",
+    "baseline/dedup_extensions/retest_validate.py": "bba279e442cdbeaac0259a6e20fe6c70f053b17b3f7c8b12e533a86385e6608d",
+    "baseline/dedup_extensions/RETEST_PROTOCOL.md": "8c886a48d0a5965ce61ccbd22cab6b878825c51f8d4183c15bc4f4fce22f87cb",
+    "baseline/dedup_extensions/validate.py": "dddca16dd452de64f672a30ec2e47a6965e128b5113d528d504953d6fdc337fb",
+    "baseline/dedup_extensions/retest_report.py": "a67d426fd2e09f2bdf71263b97b6743fd5fbf9b21d7f80b897e1f8fab13bb6d7",
+    "baseline/dedup_extensions/memory.py": "f3d9f806ea151c76b0ef7bc9e020721f243fca4e2e668b318631a7ab16271c48",
+    "baseline/dedup_extensions/LAION_IMAGE_PROTOCOL.md": "90e244761ae06ba6ab8f28cf9511b2613e2ea72ba91e9fa4c62f1056aa8d27d7",
+    "baseline/dedup_extensions/lowk_queue.py": "5c482a6f338a49a19a853c3db13885f10641ba57c54e0948218b15aa31698355",
+    "baseline/dedup_extensions/semhash_skip_queue.py": "4db35d9a7e07e4940a222a567625a72c8c15dea78611fa2c4df35acc580dcbb4"
+  },
+  "timing": "host normalized FP32 Q to host complete flags; per-tau fresh queries; preparation separate",
+  "file_cache_policy": "warm OS file cache; preloaded fixed S and host Q; no cache dropping",
+  "calibration_manifest_sha256": "62061b15ea6a23c4aa614d7e53cb7685e5dd9133d386d982a933ed3e21865487",
+  "official_module_sha256": {
+    "/home/lwx/.cache/semantic_dedup_incremental/20261111_baseline_integration/semdedup_patched/extract_dedup_data.py": "224a049c5fabab9ee1a74f88aa53b5c1c9f6d930c0873abb8bb16e9b0e411af3",
+    "/home/lwx/.cache/semantic_dedup_incremental/20261111_baseline_integration/semdedup_patched/compute_pretrained_embeddings.py": "737be7ccf82df8c41741b931a69d7f13f0830bc614c5f1c229f948acc045c3da",
+    "/home/lwx/.cache/semantic_dedup_incremental/20261111_baseline_integration/semdedup_patched/__init__.py": "34bd8069c54764e7b8d73a78905dbe6467140a2f73170875128f6ca4d8cdd0aa",
+    "/home/lwx/.cache/semantic_dedup_incremental/20261111_baseline_integration/semdedup_patched/advance_semdedup.py": "e697c5bd27ba90e5ee1a4255fafc8f4c63a84d833a26a6897d7cfbdc0d46a696",
+    "/home/lwx/.cache/semantic_dedup_incremental/20261111_baseline_integration/semdedup_patched/semdedup.py": "1553b71481b59c7a7d14b20694dcc867a78b562a62ddb3a0f35c9525352bd667",
+    "/home/lwx/.cache/semantic_dedup_incremental/20261111_baseline_integration/semdedup_patched/constants.py": "bf0ffa1454a6b9688470ab1af2c84b86130a660e0a3777d0fc41adaeed99e78f",
+    "/home/lwx/.cache/semantic_dedup_incremental/20261111_baseline_integration/semdedup_patched/clustering/__init__.py": "34bd8069c54764e7b8d73a78905dbe6467140a2f73170875128f6ca4d8cdd0aa",
+    "/home/lwx/.cache/semantic_dedup_incremental/20261111_baseline_integration/semdedup_patched/clustering/clustering.py": "204b0e554d5ca7cb6983758c57a158f0740ad0586ab6b99ca15e7506a60cda31",
+    "/home/lwx/.cache/semantic_dedup_incremental/20261111_baseline_integration/semdedup_patched/clustering/utils.py": "b9cd7f678cce1e67d3a5ec233508f5e08d34a52ef5bb134830a5859643f6af27",
+    "/home/lwx/.cache/semantic_dedup_incremental/20261111_baseline_integration/semdedup_patched/clustering/sort_clusters.py": "e743e76898910c3aafdf313dc364770bacc5f3cc5e7c9d2953b89e96fc20ce42"
+  },
+  "validation_revision": "v2: record approximate-search false negatives; require same-graph native equality and zero synthetic false positives; no algorithm or workload changes"
+}
