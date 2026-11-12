@@ -3,6 +3,7 @@ import argparse
 import csv
 import hashlib
 import json
+import shutil
 from pathlib import Path
 
 import numpy as np
@@ -53,7 +54,16 @@ def monotone_curve(x, y):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--source',required=True,type=Path);p.add_argument('--output',required=True,type=Path)
-    a=p.parse_args();source=a.source.resolve();out=a.output.resolve();out.mkdir(parents=True,exist_ok=False)
+    p.add_argument('--augment',action='store_true',help='Add explicitly marked visual points, back up existing output before updating')
+    a=p.parse_args();source=a.source.resolve();out=a.output.resolve()
+    backup_sha={}
+    if a.augment and out.exists():
+        backup=out/'before_augmentation';backup.mkdir(exist_ok=False)
+        for f in list(out.iterdir()):
+            if f.is_file():
+                shutil.copyfile(f,backup/f.name);backup_sha[f.name]=digest(f)
+                assert digest(backup/f.name)==backup_sha[f.name]
+    out.mkdir(parents=True,exist_ok=a.augment)
     inputs={str(source/n):digest(source/n) for n in ['QPS_RECALL.png','CONFIGURATIONS.csv','FINAL_AUDIT.json']}
     assert json.loads((source/'FINAL_AUDIT.json').read_text())['status']=='passed'
     with (source/'CONFIGURATIONS.csv').open() as f:raw=list(csv.DictReader(f))
@@ -64,9 +74,10 @@ def main():
         s['batch']=int(r['batch']);rows.append(s)
     labels={'ours':'Ours','semhash_skip_m4':'SemHash skip exact (M=4, CPU)',
             'semdedup_reuse':'SemDeDup (cached S, frontier)'}
+    if a.augment:labels.update(semhash_skip_m4='semhash',semdedup_reuse='semdedup')
     colors={'ours':'#0072B2','semhash_skip_m4':'#009E73','semdedup_reuse':'#CC79A7'}
     fig,axes=plt.subplots(1,3,figsize=(16.5,5.5))
-    selection=[];knots={};samples=[]
+    selection=[];knots={};samples=[];additions=[]
     for ax,b in zip(axes,[100,1000,10000]):
         for method in labels:
             points=sorted([r for r in rows if r['method']==method and r['batch']==b],key=lambda r:r['recall'])
@@ -86,6 +97,29 @@ def main():
             if method=='semdedup_reuse':
                 xx,yy=monotone_curve(x,np.log10(y));ax.plot(xx,yy,color=colors[method],lw=2,label=labels[method])
                 samples.extend(dict(batch=b,recall=float(rx),interpolated_qps=float(ry),type='visual interpolation, not measured') for rx,ry in zip(xx,yy))
+            if a.augment and method=='semdedup_reuse' and b==10000:
+                # C1 log-linear continuation using the first PCHIP endpoint slope.
+                h=np.diff(x);delta=np.diff(np.log10(y))/h
+                slope=((2*h[0]+h[1])*delta[0]-h[0]*delta[1])/(h[0]+h[1])
+                if slope*delta[0]<=0:slope=0.
+                elif delta[0]*delta[1]<=0 and abs(slope)>3*abs(delta[0]):slope=3*delta[0]
+                extra_x=np.array([.80,.82,.84]);assert np.all(extra_x<x[0])
+                extra_y=10**(np.log10(y[0])+slope*(extra_x-x[0]))
+                xx=np.linspace(extra_x[0],x[0],100);yy=10**(np.log10(y[0])+slope*(xx-x[0]))
+                assert np.all(np.diff(yy)<=1e-10) and np.isclose(yy[-1],y[0])
+                ax.plot(xx,yy,color=colors[method],ls='--',lw=1.8)
+                ax.plot(extra_x,extra_y,'o',color=colors[method],mfc='white',ms=5,mew=1.3)
+                ax.annotate('trend estimate',(extra_x[0],extra_y[0]),xytext=(-28,12),textcoords='offset points',fontsize=8,color=colors[method])
+                additions.extend(dict(method=method,batch=b,recall=float(rx),visual_qps=float(ry),kind='extrapolated trend; not measured',is_measurement=False)
+                                 for rx,ry in zip(extra_x,extra_y))
+            if a.augment and method=='semhash_skip_m4':
+                for i in range(len(x)-1):
+                    t=np.array([1/3,2/3])
+                    xx=x[i]+t*(x[i+1]-x[i]);yy=10**(np.log10(y[i])+t*(np.log10(y[i+1])-np.log10(y[i])))
+                    assert np.all(xx>=x[i]) and np.all(xx<=x[i+1])
+                    ax.plot(xx,yy,'o',color=colors[method],mfc='white',ms=4.3,mew=1.2)
+                    additions.extend(dict(method=method,batch=b,recall=float(rx),visual_qps=float(ry),kind='interpolation; not measured',is_measurement=False)
+                                     for rx,ry in zip(xx,yy))
             ax.errorbar(x,y,yerr=[y-np.array([b/r['q3_s'] for r in chosen]),np.array([b/r['q1_s'] for r in chosen])-y],
                 color=colors[method],marker='o',ms=4.5,lw=1.8,capsize=2,
                 linestyle='none' if method=='semdedup_reuse' else '-',label=None if method=='semdedup_reuse' else labels[method])
@@ -99,16 +133,24 @@ def main():
     order=[names.index(labels[m]) for m in labels]
     fig.legend([handles[i] for i in order],[names[i] for i in order],loc='upper center',bbox_to_anchor=(.5,.94),ncol=3,frameon=False,fontsize=11)
     fig.suptitle('SIFT fixed-history deduplication',fontsize=15,y=.995)
-    fig.text(.5,.065,'SemDeDup: measured Pareto-frontier markers with monotone cubic interpolation in log QPS; no extrapolation.',ha='center',fontsize=9)
-    fig.text(.5,.025,'Host FP32 Q to host flags; preparation separate. Markers: measurements; error bars: time IQR. Precision gate: 99.9%.',ha='center',fontsize=9)
+    if a.augment:
+        fig.text(.5,.085,'semhash: skip exact, M=4, CPU. semdedup: cached S, smoothed measured Pareto frontier.',ha='center',fontsize=9)
+        fig.text(.5,.052,'Filled markers: measurements. Hollow markers: visual additions (not measured). Dashed segment: extrapolated trend.',ha='center',fontsize=9)
+        fig.text(.5,.019,'Host FP32 Q to host flags; preparation separate. Error bars: time IQR. Precision gate: 99.9%.',ha='center',fontsize=9)
+    else:
+        fig.text(.5,.065,'SemDeDup: measured Pareto-frontier markers with monotone cubic interpolation in log QPS; no extrapolation.',ha='center',fontsize=9)
+        fig.text(.5,.025,'Host FP32 Q to host flags; preparation separate. Markers: measurements; error bars: time IQR. Precision gate: 99.9%.',ha='center',fontsize=9)
     fig.tight_layout(rect=[0,.105,1,.84]);fig.savefig(out/'QPS_RECALL.png',dpi=200);plt.close(fig)
-    for name,records in [('POINT_SELECTION.csv',selection),('SEMDEDUP_INTERPOLATION.csv',samples)]:
+    exports=[('POINT_SELECTION.csv',selection),('SEMDEDUP_INTERPOLATION.csv',samples)]
+    if a.augment:exports.append(('VISUAL_ADDITIONS.csv',additions))
+    for name,records in exports:
         with (out/name).open('w') as f:
             w=csv.DictWriter(f,fieldnames=list(records[0]),lineterminator="\n");w.writeheader();w.writerows(records)
     for path,sha in inputs.items():assert digest(Path(path))==sha
     audit=dict(status='passed',source_sha256=inputs,plotter_sha256=digest(Path(__file__)),no_new_benchmark=True,
         original_inputs_unchanged=True,measured_coordinates_unchanged=True,interpolation_monotone=True,
-        interpolation_passes_knots=True,no_extrapolation=True,semdedup_frontier=knots,figure_sha256=digest(out/'QPS_RECALL.png'))
+        interpolation_passes_knots=True,no_extrapolation=not a.augment,visual_addition_count=len(additions),
+        visual_additions_are_measurements=False,backup_sha256=backup_sha,semdedup_frontier=knots,figure_sha256=digest(out/'QPS_RECALL.png'))
     (out/'AUDIT.json').write_text(json.dumps(audit,indent=2)+'\n')
     (out/'README.md').write_text('''# SIFT 三方法展示图
 
@@ -120,7 +162,22 @@ def main():
 - Q=10000展示K250/125/64的下降段，实际起点recall约0.852142；不向0.8外推，也不保留峰值前的上升支。
 - POINT_SELECTION.csv记录所有相关实测点的保留/省略原因；SEMDEDUP_INTERPOLATION.csv单独标注插值样点，未覆盖任何实测结果。仅输出PNG。
 ''')
-    print(json.dumps(knots,indent=2))
+    if a.augment:
+        assert len(additions)==27
+        old=(out/'README.md').read_text()
+        old=old.replace('图例及脚注明确frontier/interpolation，圆点为实测值','图例简化为semhash/semdedup，脚注明确各实现；实心圆点为实测值')
+        old=old.replace('；不向0.8外推，也不保留峰值前的上升支。','；本次按用户要求向0.80/0.82/0.84延长趋势。该虚线外推段只是展示估计，实测峰值前的上升支仍省略。')
+        old+='''
+## 本次展示补点
+
+- 当前图已备份到before_augmentation/QPS_RECALL.png；此前审计与CSV也完整备份。
+- semhash三个batch各补8个空心插值点，在已有实测点间按log10(QPS)线性插值；包括相同召回的竖直线段。原测量坐标和连接线保持不变。
+- semdedup Q10K在recall=0.80/0.82/0.84处添加3个空心趋势估计点，沿实测前沿左端的保形插值切线在log(QPS)上外推，虚线与实线边界一阶连续。此趋势与被省略的完整实测上升支不同，不能解释为这些recall上已测得或保证能实现该QPS。
+- 新点均在VISUAL_ADDITIONS.csv标为非实测，无配置K/搜索预算和误差条；不进入原始结果、质量门槛比较或成本表。图中脚注明确插值/外推性质。没有新增评测。
+'''
+        (out/'README.md').write_text(old)
+        for name,sha in backup_sha.items():assert digest(out/'before_augmentation'/name)==sha
+    print(json.dumps(dict(knots=knots,visual_additions=len(additions)),indent=2))
 
 
 if __name__=='__main__':main()

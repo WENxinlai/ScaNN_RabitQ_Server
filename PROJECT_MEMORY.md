@@ -1040,3 +1040,7 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 新图`V100/semantic_dedup_incremental/20261112_sift_presentation_v1/QPS_RECALL.png`，来源为20261111_semhash_skip_exact_v1。Ours和SemHash所选系列实测点全部保留；SemDeDup按中位QPS/召回筛选Pareto前沿，保留实测点及IQR，在log10(QPS)上保形单调三次插值。图例/脚注明确前沿与插值；不可将中间曲线位置当成新配置实测值。
 - SemDeDup前沿Q100为K8000/4000/1000/125，Q1K为K8000/4000/2000/1000/250/125/64，Q10K为K250/125/64。Q10K实际起点recall .852142，未向.8外推。筛选不代表统计显著性结论，省略点及原因单独保存POINT_SELECTION.csv，插值点单独保存SEMDEDUP_INTERPOLATION.csv。
 - 绘图脚本`draw/draw_sift_dedup_presentation.py`：检查单调/插值过实测结点/无区间过冲/不外推/精确率门槛，原PNG和CSV/审计文件SHA保持不变；新PNG已目视检查。历史完整图继续保留。
+
+- 17.18展示追加：用户要求在当前图给Q10K semdedup前段及各batch semhash补点并简化图例。原展示图及审计/CSV已逐文件备份至`before_augmentation/`，当前同路径PNG更新；图例为Ours/semhash/semdedup。
+- 新增27个明确标注的非实测展示点：SemHash每batch各8个区间内log-QPS插值点；SemDeDup Q10K在recall .80/.82/.84处按实测前沿左端切线做log-QPS趋势外推。空心点区分新增点，外推段虚线及trend estimate标记，脚注明确非实测；不加入原始性能/质量/成本统计。
+- 外推段不同于完整实测曲线的早期上升支，不能据此声称该召回处达到相应QPS。原实测坐标、误差条和来源文件SHA不变；VISUAL_ADDITIONS.csv单独存储类型及is_measurement=False。PNG目视检查，插值范围、外推单调/端点连续及备份SHA检查通过；无新增实验。
