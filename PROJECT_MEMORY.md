@@ -1075,3 +1075,11 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 
 - 启动验证记录：正式Q前100/1K/10K在tau.85下正例45/497/4761，tau.90下20/228/2314；17条阈值附近+32条抽查做FP64全S复核，判定不变。Ours42个512维配置对照、SemHash30个同图适配对照、SemDeDup8个同簇FP64/缓存对照均通过；报告模块合成夹具验证17配置/119次含N/A与显存跳过/双图/成本表通过，不属于正式性能数据。
 - 首次SemHash小规模验收错误地要求ANN召回100%，M4图在50个正例中检出48个、0误删，skip与原版逐项相同；改为记录漏检、检查同图等价及合成负例无误删，算法与网格未改。失败记录与旧锁/入口保留attempts/validation_v1，恢复队列PID3137079，已进入Ours正式900K索引构建。最终运行状态以LAUNCH/PROGRESS为准。
+
+### 17.22 SIFT 最新三方法加NeMo汇总（2026-11-12）
+
+- 用户要求把此前SIFT NeMo与当前Ours/SemHash/SemDeDup汇总；只读历史结果后绘图，无新性能评测，不影响LAION后台队列。新目录`V100/semantic_dedup_incremental/20261112_sift_four_latest_v1/`，入口`draw/draw_sift_four_latest.py`。
+- 来源：NeMo/Ours取20261111_sift_four_methods_v1，SemHash取20261111_semhash_skip_exact_v1的skip exact/M4/CPU（沿用用户选定展示设置），SemDeDup取cached S/K8000–64历史24配置。共75配置：21+15+24+15；逐条重读525次flags，核对同一完整精确参考及TP/FP/FN/TN，重算时间/IQR和召回范围，全部精确率1.0。DATA逐字相同、tau.95/三个batch/CPU核/GPU UUID/重复次数等锁定参数一致。
+- QPS_RECALL.png为四方法展示图：沿用SemDeDup实测Pareto前沿的log-QPS保形插值，Q10K从真实recall .852142起，无补点/外推；NeMo加入全部实测点。QPS_RECALL_ALL_POINTS.png保留全部75实测点，便于审计非单调性。两图PNG、纵轴10的幂、横轴查询级重复召回，目视检查通过；旧图/源文件SHA不变。
+- NeMo保留每批S+Q重新聚类/排序/簇内比较并屏蔽Q-Q删除影响的实测流程，耗时含重新聚类；其初始化单列Ray+历史序列化+主存加载。cached S SemDeDup与skip exact SemHash的适配和设备差异在脚注明示，跨轮汇总未做同轮配对显著性检验。
+- Q10K最快点：Ours top_c1 2770139.91QPS/recall.7605；SemHash M4/ef64 13955.87/.93818；SemDeDup K250 16552.57/.85214；NeMo K500 146.78/.83091。质量不同，不能据此当作同召回加速比；TARGETS.csv按所有正式重复达90/95/99%目标且精确率达门槛选择最快点，Q10K SemDeDup/NeMo均未达90%。CONFIGURATIONS/FLAGS_AUDIT/CUMULATIVE_COST/SOURCES_AND_PREPARATION保留原始汇总、逐条审计与成本来源。
