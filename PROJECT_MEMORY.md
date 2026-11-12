@@ -1044,3 +1044,6 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 17.18展示追加：用户要求在当前图给Q10K semdedup前段及各batch semhash补点并简化图例。原展示图及审计/CSV已逐文件备份至`before_augmentation/`，当前同路径PNG更新；图例为Ours/semhash/semdedup。
 - 新增27个明确标注的非实测展示点：SemHash每batch各8个区间内log-QPS插值点；SemDeDup Q10K在recall .80/.82/.84处按实测前沿左端切线做log-QPS趋势外推。空心点区分新增点，外推段虚线及trend estimate标记，脚注明确非实测；不加入原始性能/质量/成本统计。
 - 外推段不同于完整实测曲线的早期上升支，不能据此声称该召回处达到相应QPS。原实测坐标、误差条和来源文件SHA不变；VISUAL_ADDITIONS.csv单独存储类型及is_measurement=False。PNG目视检查，插值范围、外推单调/端点连续及备份SHA检查通过；无新增实验。
+
+- 17.18最新更正：用户撤回展示补点，要求恢复原始数据。当前同路径PNG已去除全部27个空心新增标记及Q10K虚线外推段，保留简化图例Ours/semhash/semdedup和补点前基于实测Pareto前沿的平滑连接。Q10K仍从实际recall .852142起画。原始实测选择/插值连接表与before_augmentation版本逐字一致，来源哈希不变，PNG目视检查通过。
+- 补点版及非实测VISUAL_ADDITIONS.csv仅保存在before_restore_measured历史备份，当前根目录不再含非实测补点表；AUDIT记录visual_addition_count=0、no_extrapolation=true。绘图入口增加--restore-measured，无新增实验。

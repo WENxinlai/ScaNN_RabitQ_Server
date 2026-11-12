@@ -55,15 +55,17 @@ def monotone_curve(x, y):
 def main():
     p=argparse.ArgumentParser();p.add_argument('--source',required=True,type=Path);p.add_argument('--output',required=True,type=Path)
     p.add_argument('--augment',action='store_true',help='Add explicitly marked visual points, back up existing output before updating')
-    a=p.parse_args();source=a.source.resolve();out=a.output.resolve()
+    p.add_argument('--restore-measured',action='store_true',help='Restore measured markers only and retain short legend labels')
+    a=p.parse_args();assert not (a.augment and a.restore_measured)
+    source=a.source.resolve();out=a.output.resolve()
     backup_sha={}
-    if a.augment and out.exists():
-        backup=out/'before_augmentation';backup.mkdir(exist_ok=False)
+    if (a.augment or a.restore_measured) and out.exists():
+        backup=out/('before_augmentation' if a.augment else 'before_restore_measured');backup.mkdir(exist_ok=False)
         for f in list(out.iterdir()):
             if f.is_file():
                 shutil.copyfile(f,backup/f.name);backup_sha[f.name]=digest(f)
                 assert digest(backup/f.name)==backup_sha[f.name]
-    out.mkdir(parents=True,exist_ok=a.augment)
+    out.mkdir(parents=True,exist_ok=a.augment or a.restore_measured)
     inputs={str(source/n):digest(source/n) for n in ['QPS_RECALL.png','CONFIGURATIONS.csv','FINAL_AUDIT.json']}
     assert json.loads((source/'FINAL_AUDIT.json').read_text())['status']=='passed'
     with (source/'CONFIGURATIONS.csv').open() as f:raw=list(csv.DictReader(f))
@@ -74,7 +76,7 @@ def main():
         s['batch']=int(r['batch']);rows.append(s)
     labels={'ours':'Ours','semhash_skip_m4':'SemHash skip exact (M=4, CPU)',
             'semdedup_reuse':'SemDeDup (cached S, frontier)'}
-    if a.augment:labels.update(semhash_skip_m4='semhash',semdedup_reuse='semdedup')
+    if a.augment or a.restore_measured:labels.update(semhash_skip_m4='semhash',semdedup_reuse='semdedup')
     colors={'ours':'#0072B2','semhash_skip_m4':'#009E73','semdedup_reuse':'#CC79A7'}
     fig,axes=plt.subplots(1,3,figsize=(16.5,5.5))
     selection=[];knots={};samples=[];additions=[]
@@ -137,6 +139,9 @@ def main():
         fig.text(.5,.085,'semhash: skip exact, M=4, CPU. semdedup: cached S, smoothed measured Pareto frontier.',ha='center',fontsize=9)
         fig.text(.5,.052,'Filled markers: measurements. Hollow markers: visual additions (not measured). Dashed segment: extrapolated trend.',ha='center',fontsize=9)
         fig.text(.5,.019,'Host FP32 Q to host flags; preparation separate. Error bars: time IQR. Precision gate: 99.9%.',ha='center',fontsize=9)
+    elif a.restore_measured:
+        fig.text(.5,.065,'semhash: skip exact, M=4, CPU. semdedup: smoothed measured Pareto frontier; no extrapolation.',ha='center',fontsize=9)
+        fig.text(.5,.025,'Markers: measurements; error bars: time IQR. Host FP32 Q to host flags; preparation separate. Precision gate: 99.9%.',ha='center',fontsize=9)
     else:
         fig.text(.5,.065,'SemDeDup: measured Pareto-frontier markers with monotone cubic interpolation in log QPS; no extrapolation.',ha='center',fontsize=9)
         fig.text(.5,.025,'Host FP32 Q to host flags; preparation separate. Markers: measurements; error bars: time IQR. Precision gate: 99.9%.',ha='center',fontsize=9)
@@ -177,6 +182,17 @@ def main():
 '''
         (out/'README.md').write_text(old)
         for name,sha in backup_sha.items():assert digest(out/'before_augmentation'/name)==sha
+    if a.restore_measured:
+        assert not additions
+        extra_file=out/'VISUAL_ADDITIONS.csv'
+        if extra_file.exists():
+            assert digest(extra_file)==digest(out/'before_restore_measured'/extra_file.name)
+            extra_file.unlink()
+        for name,sha in backup_sha.items():assert digest(out/'before_restore_measured'/name)==sha
+        readme=(out/'README.md').read_text()
+        readme=readme.replace('图例及脚注明确frontier/interpolation','图例为Ours/semhash/semdedup，脚注明确实现与前沿平滑')
+        readme+='\n## 恢复原始实测点\n\n已撤回27个展示补点及Q10K外推段，当前所有标记均来自原始测量。保留此前SemDeDup实测前沿的平滑连接及简化图例。Q10K从实际recall .852142起画。补点版图与非实测CSV仅保存在before_restore_measured历史备份中，未用于当前图。\n'
+        (out/'README.md').write_text(readme)
     print(json.dumps(dict(knots=knots,visual_additions=len(additions)),indent=2))
 
 
