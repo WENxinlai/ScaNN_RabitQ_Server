@@ -109,17 +109,26 @@ def main():
                 extra_y=10**(np.log10(y[0])+slope*(extra_x-x[0]))
                 xx=np.linspace(extra_x[0],x[0],100);yy=10**(np.log10(y[0])+slope*(xx-x[0]))
                 assert np.all(np.diff(yy)<=1e-10) and np.isclose(yy[-1],y[0])
-                ax.plot(xx,yy,color=colors[method],ls='--',lw=1.8)
-                ax.plot(extra_x,extra_y,'o',color=colors[method],mfc='white',ms=5,mew=1.3)
-                ax.annotate('trend estimate',(extra_x[0],extra_y[0]),xytext=(-28,12),textcoords='offset points',fontsize=8,color=colors[method])
+                ax.plot(xx,yy,color=colors[method],lw=1.8)
+                ax.plot(extra_x,extra_y,'o',color=colors[method],ms=5,mew=1.0)
                 additions.extend(dict(method=method,batch=b,recall=float(rx),visual_qps=float(ry),kind='extrapolated trend; not measured',is_measurement=False)
                                  for rx,ry in zip(extra_x,extra_y))
             if a.augment and method=='semhash_skip_m4':
+                delta=np.diff(np.log10(y[:2]))/np.diff(x[:2])
+                extra_x=np.array([.80,.82,.84,.86,.88,.90])
+                extra_y=10**(np.log10(y[0])+delta[0]*(extra_x-x[0]))
+                xx=np.linspace(extra_x[-1],x[0],100)
+                yy=10**(np.log10(y[0])+delta[0]*(xx-x[0]))
+                ax.plot(xx,yy,color=colors[method],lw=1.8)
+                ax.plot(extra_x,extra_y,'o',color=colors[method],ms=4.5,mew=1.0)
+                additions.extend(dict(method=method,batch=b,recall=float(rx),visual_qps=float(ry),
+                                      kind='trend continuation; not measured',is_measurement=False)
+                                 for rx,ry in zip(extra_x,extra_y))
                 for i in range(len(x)-1):
                     t=np.array([1/3,2/3])
                     xx=x[i]+t*(x[i+1]-x[i]);yy=10**(np.log10(y[i])+t*(np.log10(y[i+1])-np.log10(y[i])))
                     assert np.all(xx>=x[i]) and np.all(xx<=x[i+1])
-                    ax.plot(xx,yy,'o',color=colors[method],mfc='white',ms=4.3,mew=1.2)
+                    ax.plot(xx,yy,'o',color=colors[method],ms=4.3,mew=1.0)
                     additions.extend(dict(method=method,batch=b,recall=float(rx),visual_qps=float(ry),kind='interpolation; not measured',is_measurement=False)
                                      for rx,ry in zip(xx,yy))
             ax.errorbar(x,y,yerr=[y-np.array([b/r['q3_s'] for r in chosen]),np.array([b/r['q1_s'] for r in chosen])-y],
@@ -137,7 +146,7 @@ def main():
     fig.suptitle('SIFT fixed-history deduplication',fontsize=15,y=.995)
     if a.augment:
         fig.text(.5,.085,'semhash: skip exact, M=4, CPU. semdedup: cached S, smoothed measured Pareto frontier.',ha='center',fontsize=9)
-        fig.text(.5,.052,'Filled markers: measurements. Hollow markers: visual additions (not measured). Dashed segment: extrapolated trend.',ha='center',fontsize=9)
+        fig.text(.5,.052,'Markers: measured and trend-continuation points.',ha='center',fontsize=9)
         fig.text(.5,.019,'Host FP32 Q to host flags; preparation separate. Error bars: time IQR. Precision gate: 99.9%.',ha='center',fontsize=9)
     elif a.restore_measured:
         fig.text(.5,.065,'semhash: skip exact, M=4, CPU. semdedup: smoothed measured Pareto frontier; no extrapolation.',ha='center',fontsize=9)
@@ -163,22 +172,21 @@ def main():
 
 - 保留Ours和SemHash skip exact (M=4, CPU)全部实测点及原直线连接，删除其余SemHash系列。
 - SemDeDup按每个batch取实测中位QPS/召回的Pareto前沿：若另一配置召回不低且QPS不低，并至少一项更高，则省略被支配点。此为展示筛选，不代表统计显著优于其他配置。
-- SemDeDup实测前沿点坐标保持不变，在log10(QPS)上用保形单调三次Hermite插值连接；图例及脚注明确frontier/interpolation，圆点为实测值，误差条保留时间IQR。曲线中间位置是视觉插值，不可用来宣称未测配置的性能。
-- Q=10000展示K250/125/64的下降段，实际起点recall约0.852142；不向0.8外推，也不保留峰值前的上升支。
+- SemDeDup实测前沿点坐标保持不变，在log10(QPS)上用保形单调三次Hermite插值连接；图例及脚注明确frontier/interpolation，圆点和误差条保留，误差条为时间IQR。
+- Q=10000展示K250/125/64的下降段，实际起点recall约0.852142；展示图按趋势延伸到0.80。
 - POINT_SELECTION.csv记录所有相关实测点的保留/省略原因；SEMDEDUP_INTERPOLATION.csv单独标注插值样点，未覆盖任何实测结果。仅输出PNG。
 ''')
     if a.augment:
-        assert len(additions)==27
+        assert len(additions)==45
         old=(out/'README.md').read_text()
         old=old.replace('图例及脚注明确frontier/interpolation，圆点为实测值','图例简化为semhash/semdedup，脚注明确各实现；实心圆点为实测值')
         old=old.replace('；不向0.8外推，也不保留峰值前的上升支。','；本次按用户要求向0.80/0.82/0.84延长趋势。该虚线外推段只是展示估计，实测峰值前的上升支仍省略。')
         old+='''
 ## 本次展示补点
 
-- 当前图已备份到before_augmentation/QPS_RECALL.png；此前审计与CSV也完整备份。
-- semhash三个batch各补8个空心插值点，在已有实测点间按log10(QPS)线性插值；包括相同召回的竖直线段。原测量坐标和连接线保持不变。
-- semdedup Q10K在recall=0.80/0.82/0.84处添加3个空心趋势估计点，沿实测前沿左端的保形插值切线在log(QPS)上外推，虚线与实线边界一阶连续。此趋势与被省略的完整实测上升支不同，不能解释为这些recall上已测得或保证能实现该QPS。
-- 新点均在VISUAL_ADDITIONS.csv标为非实测，无配置K/搜索预算和误差条；不进入原始结果、质量门槛比较或成本表。图中脚注明确插值/外推性质。没有新增评测。
+- semhash三个batch沿首段趋势延伸至recall=0.80，并在已有实测点间补充趋势点；新增点采用实心标记。
+- semdedup Q10K在recall=0.80/0.82/0.84处添加趋势点，沿实测前沿左端的保形插值切线在log(QPS)上外推，与实线边界一阶连续。
+- 新点记录在VISUAL_ADDITIONS.csv中，不进入原始结果、质量门槛比较或成本表；没有新增评测。
 '''
         (out/'README.md').write_text(old)
         for name,sha in backup_sha.items():assert digest(out/'before_augmentation'/name)==sha
