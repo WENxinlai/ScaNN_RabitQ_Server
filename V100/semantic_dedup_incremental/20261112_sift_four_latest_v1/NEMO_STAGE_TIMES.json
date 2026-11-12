@@ -1,0 +1,80 @@
+{
+  "source": "/home/lwx/V100/semantic_dedup_incremental/20261111_sift_four_methods_v1/nemo.log.gz",
+  "source_sha256": "652f5b00d6f33fe458a2e3070d96413947f2f17c73c26358f26e5d622530cbe4",
+  "trials": [
+    {
+      "batch": 10000,
+      "clusters": 500,
+      "rep": -2,
+      "kmeans_pipeline_s": 23.29,
+      "pairwise_pipeline_s": 44.73
+    },
+    {
+      "batch": 10000,
+      "clusters": 500,
+      "rep": -1,
+      "kmeans_pipeline_s": 22.86,
+      "pairwise_pipeline_s": 45.04
+    },
+    {
+      "batch": 10000,
+      "clusters": 500,
+      "rep": 0,
+      "kmeans_pipeline_s": 23.0,
+      "pairwise_pipeline_s": 45.23
+    },
+    {
+      "batch": 10000,
+      "clusters": 500,
+      "rep": 1,
+      "kmeans_pipeline_s": 22.84,
+      "pairwise_pipeline_s": 44.92
+    },
+    {
+      "batch": 10000,
+      "clusters": 500,
+      "rep": 2,
+      "kmeans_pipeline_s": 23.01,
+      "pairwise_pipeline_s": 44.73
+    },
+    {
+      "batch": 10000,
+      "clusters": 500,
+      "rep": 3,
+      "kmeans_pipeline_s": 23.26,
+      "pairwise_pipeline_s": 44.69
+    },
+    {
+      "batch": 10000,
+      "clusters": 500,
+      "rep": 4,
+      "kmeans_pipeline_s": 23.49,
+      "pairwise_pipeline_s": 44.37
+    }
+  ],
+  "timing_note": "Workflow stage wall times include stage setup, scheduling and I/O; logged rounded to .01s; excludes final input/output boundary overhead; never interpret as pure kernel time",
+  "installed_source_sha256": {
+    "/home/lwx/.venvs/nemo_curator/lib/python3.11/site-packages/nemo_curator/stages/deduplication/semantic/workflow.py": "d25dcaceac4c18ff80b875557b6933c0c35fb5c8354b5ac044ecab879f07f012",
+    "/home/lwx/.venvs/nemo_curator/lib/python3.11/site-packages/nemo_curator/stages/deduplication/semantic/kmeans.py": "5780394c17818178091262bddd2b691f06a8d50509d81e51dbc5061e366b7023",
+    "/home/lwx/.venvs/nemo_curator/lib/python3.11/site-packages/nemo_curator/stages/deduplication/semantic/pairwise.py": "bb0bdce6e6276890ac8a3f91e0a2c56e2b228e4d74a7ce54bb43c46833a233a8"
+  },
+  "official_reference": "https://docs.nvidia.com/nemo/curator/v26.07/nemo-curator/nemo_curator/stages/deduplication/semantic/workflow",
+  "reuse_assessment": "Installed workflow.run always calls KMeansStage, which fits then predicts; cached centroids/partitions and independent PairwiseStage allow a custom fixed-S adapter; no completed cached-NeMo benchmark",
+  "proposed_K": [
+    8000,
+    4000,
+    2000,
+    1000,
+    500,
+    250,
+    125,
+    64,
+    32,
+    16,
+    8,
+    4,
+    2,
+    1
+  ],
+  "new_performance_runs_started": false
+}

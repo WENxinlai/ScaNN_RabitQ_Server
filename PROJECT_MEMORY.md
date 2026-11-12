@@ -1083,3 +1083,11 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - QPS_RECALL.png为四方法展示图：沿用SemDeDup实测Pareto前沿的log-QPS保形插值，Q10K从真实recall .852142起，无补点/外推；NeMo加入全部实测点。QPS_RECALL_ALL_POINTS.png保留全部75实测点，便于审计非单调性。两图PNG、纵轴10的幂、横轴查询级重复召回，目视检查通过；旧图/源文件SHA不变。
 - NeMo保留每批S+Q重新聚类/排序/簇内比较并屏蔽Q-Q删除影响的实测流程，耗时含重新聚类；其初始化单列Ray+历史序列化+主存加载。cached S SemDeDup与skip exact SemHash的适配和设备差异在脚注明示，跨轮汇总未做同轮配对显著性检验。
 - Q10K最快点：Ours top_c1 2770139.91QPS/recall.7605；SemHash M4/ef64 13955.87/.93818；SemDeDup K250 16552.57/.85214；NeMo K500 146.78/.83091。质量不同，不能据此当作同召回加速比；TARGETS.csv按所有正式重复达90/95/99%目标且精确率达门槛选择最快点，Q10K SemDeDup/NeMo均未达90%。CONFIGURATIONS/FLAGS_AUDIT/CUMULATIVE_COST/SOURCES_AND_PREPARATION保留原始汇总、逐条审计与成本来源。
+
+### 17.23 NeMo与SemDeDup开销、聚类复用核查（2026-11-12）
+
+- 用户指出两者思路相似，询问NeMo聚类复用及希望后续对齐递减K配置。核对安装源码及NVIDIA官方workflow文档：均为聚类后簇内比较，但当前主图SemDeDup已是cached S适配，NeMo是每批S+Q完整workflow，当前差距不能解读为纯簇内算法快慢。
+- 同SIFT/Q10K/K500：NeMo完整批中位68.129440s、recall.830912；旧fresh SemDeDup8.199393s/.816387；cached SemDeDup .650078s/.818994。NeMo日志5次正式的kmeans阶段23.00/22.84/23.01/23.26/23.49s（中位23.01），pairwise流水线45.23/44.92/44.73/44.69/44.37s（中位44.73）。两阶段计时含调度/I/O等，不能把44.73s称纯矩阵乘法或断言所有差值来自聚类。原日志7次含预热摘录、SHA和安装源码SHA存`20261112_sift_four_latest_v1/NEMO_STAGE_TIMES.json`。
+- 本地SemanticDeduplicationWorkflow.run无条件_run_kmeans_stage再_run_pairwise_stage；KMeans内部_fit后predict并可保存kmeans_centroids.npy。cache_path用于中间文件，clear_output=False只控制清目录，init传中心仍继续fit；这些不能直接实现固定S增量复用。官方PairwiseStage可独立消费按簇分区数据，技术上可新增“缓存S中心/分区→只路由Q→官方簇内核/既有Q屏蔽→Q标记”的适配；尚未实现或测得速度收益。不能将NeMo描述成算法上绝对无法复用。
+- 后续建议缓存版NeMo和cached SemDeDup都扫K8000/4000/2000/1000/500/250/125/64/32/16/8/4/2/1，各K独立建S分区并跨批/阈值复用，保留原NeMo全流程对照；需实现正确性检查及确认具体新性能网格后启动。不同K独立聚类非嵌套，减少K通常增加候选覆盖但不保证逐点单调，QPS也不保证先升后降或相同拐点。
+- 显存预检不能照搬：原SemDeDup完整矩阵O(n²)，NeMo原生分块比较的矩阵空间O(n*pairwise_batch_size)，比较算量仍O(n²)。极小K需独立显存/运行时可行性核查，不沿用SIFT SemDeDup的K32以下一律跳过结论。当前LAION三方法后台队列维持已确认网格，未插入未验证NeMo任务。
