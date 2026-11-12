@@ -1091,3 +1091,13 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 本地SemanticDeduplicationWorkflow.run无条件_run_kmeans_stage再_run_pairwise_stage；KMeans内部_fit后predict并可保存kmeans_centroids.npy。cache_path用于中间文件，clear_output=False只控制清目录，init传中心仍继续fit；这些不能直接实现固定S增量复用。官方PairwiseStage可独立消费按簇分区数据，技术上可新增“缓存S中心/分区→只路由Q→官方簇内核/既有Q屏蔽→Q标记”的适配；尚未实现或测得速度收益。不能将NeMo描述成算法上绝对无法复用。
 - 后续建议缓存版NeMo和cached SemDeDup都扫K8000/4000/2000/1000/500/250/125/64/32/16/8/4/2/1，各K独立建S分区并跨批/阈值复用，保留原NeMo全流程对照；需实现正确性检查及确认具体新性能网格后启动。不同K独立聚类非嵌套，减少K通常增加候选覆盖但不保证逐点单调，QPS也不保证先升后降或相同拐点。
 - 显存预检不能照搬：原SemDeDup完整矩阵O(n²)，NeMo原生分块比较的矩阵空间O(n*pairwise_batch_size)，比较算量仍O(n²)。极小K需独立显存/运行时可行性核查，不沿用SIFT SemDeDup的K32以下一律跳过结论。当前LAION三方法后台队列维持已确认网格，未插入未验证NeMo任务。
+
+### 17.24 SIFT NeMo固定历史聚类复用适配及重测启动（2026-11-12）
+
+- 用户明确批准NeMo同类固定S复用适配并在SIFT重测，沿用§17.23递减K=8000/4000/2000/1000/500/250/125/64/32/16/8/4/2/1、S1M/Q100/1K/10K/tau.95、2预热+5正式、精确率99.9%、主存Q到主存flags、初始构建单列。新目录`20261112_sift_nemo_cached_v1/`，42配置294调用上限，GPU0串行等待LAION队列结束后执行。
+- 新文件nemo_cached_adapter/validate/run/report.py，既有安装包/overlay核/其他baseline均不改。一次调用官方KMeansStage(RayActorPoolExecutor)对完整S训练，保留原cuML L2聚类300轮上限/seed100；保存中心和标签。恢复cuML KMeans中心的官方CumlArray及n_features_in_，后续只predict；逐条检查全部历史恢复标签与官方分簇一致。
+- 静态CPU原FP32历史分区按官方source/id排序，Q按升序局部ID接在历史后；每批只处理Q访问簇，直接调用官方pairwise_cosine_similarity_batched(B1024)及既有history_count屏蔽，仍计算完整原生块中S-S/Q-Q，不改成cross-only GEMM。Q-Q不触发删除。缓存适配还省去每批Ray工作流、历史parquet往返/历史重排，不能把全部提速归因于聚类一项。
+- K1/K4×三种Q排列共6项同簇FP64检查通过，最大分数差8.21e-8；重复S/重复Q、空历史、阈值等号、排序、缓存不变通过。首次恢复cupy.ndarray中心报缺ptr，按官方fit路径转换CumlArray后通过，初始错误日志保留。验证在空闲GPU1/CPU8–15，不计性能。报告合成夹具41配置287调用及1显存跳过、零分母、双图检查通过，非正式结果。
+- 原始S与各K中心/标签/哈希保存在忽略缓存，静态分区可重建；每K仅清理本次冗余parquet中间目录控制磁盘增量，不碰历史缓存。按原分块矩阵O(nB)加向量/输出/2GiB预留做显存预检，能容纳的极小K继续实测。
+- 后台独立session队列PID3301958，已在LAION结束后进入GPU0/K8000官方聚类；实际完成情况见PROGRESS/RESULTS，不能将启动当作测量完成。最终自动审计各次flags、同簇FP64及内存，输出与旧NeMo/另外三方法的曲线和质量目标/成本表并同步本运行目录。
+- 上一任务LAION双阈值已完成：186配置、1302次含预热、30配置显存预检跳过，FINAL_AUDIT passed、无同卡外部GPU进程记录；详细结果和曲线见`20261112_laion_image_dual_tau_v1/`，本次未改该评测。
