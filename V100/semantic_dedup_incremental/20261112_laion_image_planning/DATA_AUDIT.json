@@ -1,0 +1,99 @@
+{
+  "status": "read_only_audit_complete_split_proposed_not_executed",
+  "date": "2026-11-12",
+  "source": {
+    "path": "/home/lwx/LAION/img_emb_0.npy",
+    "shape": [
+      1000448,
+      512
+    ],
+    "dtype": "float16",
+    "bytes": 1024458880,
+    "sha256": "4647943969df433c8fb6150da2701dca615e7bdd622dc86f6d974a0f7e3bfe9c",
+    "nonfinite_rows": 0,
+    "zero_norm_rows": 0,
+    "fp32_norm_min": 0.9994122385978699,
+    "fp32_norm_max": 1.0005786418914795,
+    "encoder_provenance": "unverified; no local encoder/generation/download manifest found; same file does not prove model version"
+  },
+  "proposed_split": {
+    "generator": "numpy.random.Generator(numpy.random.PCG64(100)).permutation(1000448)",
+    "numpy_version": "2.2.6",
+    "id_dtype": "<i8",
+    "slices": {
+      "S": [
+        0,
+        900000
+      ],
+      "calibration": [
+        900000,
+        910000
+      ],
+      "test_Q": [
+        910000,
+        920000
+      ],
+      "reserve": [
+        920000,
+        1000448
+      ]
+    },
+    "all_ids_unique_disjoint_and_complete": true,
+    "parts": {
+      "S": {
+        "count": 900000,
+        "ids_sha256": "286c1abd64ae55a7e2f6e7078469eb5ae5f77dd7394da38b87837f8371b1def2",
+        "first_five_original_row_ids": [
+          416611,
+          440952,
+          914115,
+          434547,
+          829131
+        ]
+      },
+      "calibration": {
+        "count": 10000,
+        "ids_sha256": "879d3d75054bcf63ae3096bd47822dfc10c85d2af84577ee2d8658c2070c4851",
+        "first_five_original_row_ids": [
+          130607,
+          503869,
+          209948,
+          646090,
+          809527
+        ]
+      },
+      "test_Q": {
+        "count": 10000,
+        "ids_sha256": "40d676808bf057d55fc02a4574b1ea287c161b614f53e7b9ed1bc0fa5637bae7",
+        "first_five_original_row_ids": [
+          224377,
+          687160,
+          752562,
+          766079,
+          144687
+        ]
+      },
+      "reserve": {
+        "count": 80448,
+        "ids_sha256": "5491e4f2d5c89972341dced4e8c988f75e94813c57208dac61d29dbf9cb50763",
+        "first_five_original_row_ids": [
+          92599,
+          970825,
+          109676,
+          554747,
+          36753
+        ]
+      }
+    },
+    "batches": [
+      100,
+      1000,
+      10000
+    ],
+    "batch_policy": "nested prefixes of fixed randomized test_Q order; never sample by labels"
+  },
+  "no_gpu_jobs": true,
+  "no_reference_labels_generated": true,
+  "no_embedding_or_index_cache_written": true,
+  "threshold": null
+}

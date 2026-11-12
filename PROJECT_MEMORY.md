@@ -1047,3 +1047,12 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 
 - 17.18最新更正：用户撤回展示补点，要求恢复原始数据。当前同路径PNG已去除全部27个空心新增标记及Q10K虚线外推段，保留简化图例Ours/semhash/semdedup和补点前基于实测Pareto前沿的平滑连接。Q10K仍从实际recall .852142起画。原始实测选择/插值连接表与before_augmentation版本逐字一致，来源哈希不变，PNG目视检查通过。
 - 补点版及非实测VISUAL_ADDITIONS.csv仅保存在before_restore_measured历史备份，当前根目录不再含非实测补点表；AUDIT记录visual_addition_count=0、no_extrapolation=true。绘图入口增加--restore-measured，无新增实验。
+
+### 17.19 LAION 图片→图片评测准备（2026-11-12，方案待确认）
+
+- 用户要求转向LAION同模态，继续SemHash skip exact并扫描图度数、SemDeDup复用聚类且从大到小扫描K。当前仅只读检查及协议准备，没有新GPU校准/正式测量。
+- 全量只读核验`LAION/img_emb_0.npy`为1000448×512 FP16，文件SHA256 `4647943969df433c8fb6150da2701dca615e7bdd622dc86f6d974a0f7e3bfe9c`，非有限/零范数行均0，FP32范数.99941224–1.00057864。本地缺编码器/生成元数据，具体模型来源仍未证实，不能仅凭同文件/维度宣称已确认同编码器。
+- 建议PCG64 seed100一次随机排列，S900000、校准10000、正式Q10000、备用80448；原始行ID互斥，Q前100/1000/10000嵌套，内容重复和Q内重复保留，Q不插入S。只预览ID与哈希，未创建新向量缓存。审计`20261112_laion_image_planning/DATA_AUDIT.json`。
+- 新协议`baseline/dedup_extensions/LAION_IMAGE_PROTOCOL.md`：先确认划分并对校准C与完整S穷举，建议tau候选.50/.60/.70/.75/.80/.85/.90/.95/.98/.99；旧text→image .35不直接沿用。报告各阈值达标比例后由用户锁tau，再产生正式Q标签和速度网格。统一FP32归一化，TF32关闭，阈值附近FP64全库核验。
+- 建议首轮Ours/SemHash/SemDeDup：Ours2000簇/top_c1–64七档/target_k10/v7q32/histogram，100/1K带context、10K无context；SemHash M4/8/16×五预算；SemDeDup K8000/4000/2000/1000/500/250/125/64/32/16/8/4/2/1，实际512D簇大小显存预检后决定运行或跳过。三方法108配置上限，2预热+5正式，共756次上限；NeMo是否扩展本轮尚待明确，不删除历史实现。
+- 全部重新建900K索引，不复用旧1M缓存；旧SIFT worker写死dataset/tau处需参数化验证。沿用主存Q→主存flags/精确率99.9%/构建单列/CPU8核/同空闲V100串行；当前未锁新tau、未启动正式评测。
