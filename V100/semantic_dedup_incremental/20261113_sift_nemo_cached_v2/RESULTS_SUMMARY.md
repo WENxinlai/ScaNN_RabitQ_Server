@@ -1,6 +1,6 @@
-# SIFT NeMo固定历史复用结果（部分）
+# SIFT NeMo固定历史复用结果（完整）
 
-完成3配置/21次含预热调用；显存预检跳过0配置。逐条删除标记和共同参考核验通过。
+完成42配置/294次含预热调用；显存预检跳过0配置。逐条删除标记和共同参考核验通过。
 
 QPS_RECALL图汇总Ours、SemHash skip exact/M4、cached SemDeDup与新cached NeMo四方法；历史完整NeMo保留在原目录。部分结果图只显示已经完成并通过审计的NeMo配置。
 
