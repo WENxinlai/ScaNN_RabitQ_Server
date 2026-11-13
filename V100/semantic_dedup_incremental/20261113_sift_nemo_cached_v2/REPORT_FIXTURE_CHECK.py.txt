@@ -1,0 +1,39 @@
+import os, json, tempfile, copy, gzip, csv, shutil
+from pathlib import Path
+import numpy as np
+from baseline.incremental_dedup.common import write_json, sha_file, metrics
+from baseline.dedup_extensions import nemo_reuse_report as report
+from baseline.dedup_extensions.nemo_reuse_suite import save_flags
+root=Path('/home/lwx');old=root/'V100/semantic_dedup_incremental/20261112_sift_nemo_cached_v1/nemo_k8000'
+checks=[]
+for dataset,name in [('SIFT','20261113_sift_nemo_cached_v2'),('LAION','20261113_laion_nemo_cached_v1')]:
+ real=root/'V100/semantic_dedup_incremental'/name; lock=json.loads((real/'LOCK.json').read_text());data=json.loads((real/'DATA.json').read_text())
+ temp=Path(tempfile.mkdtemp(prefix='nemo_report_fixture_'));shutil.copy2(real/'DATA.json',temp/'DATA.json');dest=temp/'nemo_k8000';dest.mkdir()
+ state=json.loads((old/'RESULTS.json').read_text()); original=copy.deepcopy(state['configs']); state['configs']=[]
+ truths=np.load(data['reference_path'])['truth']; truths=truths[:,None] if truths.ndim==1 else truths
+ qids=np.load(data['query_ids_path']) if 'query_ids_path' in data else np.arange(len(truths)); sids=np.load(data['base_ids_path']) if 'base_ids_path' in data else np.arange(1000000)
+ for ti,tau in enumerate(lock['taus']):
+  for orig in original:
+   c=copy.deepcopy(orig); b=c['batch']; c['tau']=tau
+   if dataset=='LAION' and ti==1 and b==10000:
+    c.update(status='insufficient_memory',trials=[]);state['configs'].append(c);continue
+   for t in c['trials']:
+    with gzip.open(old/t['flags_file'],'rt') as f: records=list(csv.DictReader(f))
+    flags=np.array([int(r['delete']) for r in records],dtype=bool) if dataset=='SIFT' else np.zeros(b,dtype=bool)
+    diag=dict(scores=np.array([float(r['score']) for r in records]),witness=np.full(b,-1,dtype='i8'),labels=np.zeros(b,dtype='i4'))
+    name=f't{tau}_b{b}_r{t["rep"]}.csv.gz'; save_flags(dest/name,flags,truths[:b,ti],diag,qids[:b],sids)
+    t.update(**metrics(flags,truths[:b,ti]),flags_file=name,flags_sha256=sha_file(dest/name))
+   t=c['trials'][-1];c.update(recall=t['recall'],recall_min=t['recall'],recall_max=t['recall'],precision_min=t['precision'],precision_gate_pass=t['precision'] is not None and t['precision']>=.999)
+   state['configs'].append(c)
+ write_json(dest/'RESULTS.json',state)
+ for f in ['RSS.jsonl','GPU.jsonl']:shutil.copy2(old/f,dest/f)
+ lock['clusters']=[8000];lock['configurations_upper_bound']=3*len(lock['taus'])
+ report.RUN=temp;report.check=lambda:lock
+ report.main(partial=True);report.main()
+ audit=json.loads((temp/'FINAL_AUDIT.json').read_text());assert audit['status']=='passed'
+ with (temp/'CONFIGURATIONS.csv').open() as f:rows=list(csv.DictReader(f))
+ assert {r['method'] for r in rows}=={'ours','semhash_skip_m4','semdedup_reuse','nemo_cached'}
+ checks.append(dict(dataset=dataset,new_configs=audit['new_configs'],trials=audit['new_trials'],skips=audit['memory_skipped'],fixture=str(temp)))
+print(json.dumps(checks))
+for name in ['20261113_sift_nemo_cached_v2','20261113_laion_nemo_cached_v1']:
+ write_json(root/'V100/semantic_dedup_incremental'/name/'REPORT_VALIDATION.json',dict(status='passed',synthetic_fixture=True,performance_measurements=False,checks=checks))

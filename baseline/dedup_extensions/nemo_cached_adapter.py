@@ -114,8 +114,11 @@ class CachedNeMoRunner:
 
     def route(self, query):
         import cupy as cp
-        q=cp.asarray(query,dtype=cp.float32)
-        q=q/cp.linalg.norm(q,axis=1,keepdims=True)
+        import torch
+        # Match KMeansReadFitWriteStage.normalize_embeddings_col_in_df exactly.
+        # CuPy norm can differ by an ULP and change boundary assignments.
+        tensor=torch.Tensor(cp.asarray(query,dtype=cp.float32))
+        q=cp.asarray(tensor / torch.norm(tensor,dim=1,keepdim=True))
         return cp.asnumpy(self.router.predict(q,convert_dtype=False)).astype('i4',copy=False)
 
     def query(self, query, tau):

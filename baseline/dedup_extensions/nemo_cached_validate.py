@@ -7,14 +7,14 @@ import numpy as np
 from baseline.incremental_dedup.common import ROOT, normalize, write_json
 
 
-def main(output):
+def main(output, dimension=128):
     import cupy as cp
     import torch
     from baseline.dedup_extensions.nemo_cached_adapter import CachedNeMoRunner
     os.sched_setaffinity(0,set(range(8,16)))
     rng=np.random.default_rng(100)
-    base=normalize(rng.normal(size=(256,128)));base=np.concatenate([base,base[:1]])
-    novel=normalize(rng.normal(size=(16,128)));q=np.concatenate([base[:16],novel,novel])
+    base=normalize(rng.normal(size=(256,dimension)));base=np.concatenate([base,base[:1]])
+    novel=normalize(rng.normal(size=(16,dimension)));q=np.concatenate([base[:16],novel,novel])
     cache=ROOT/'.cache/semantic_dedup_incremental'/output.parent.name
     cache.mkdir(parents=True,exist_ok=True);checks=[]
     for k in [1,4]:
@@ -38,7 +38,7 @@ def main(output):
         metadata=cudf.DataFrame({'source':[1,0,1,0],'id':[258,3,257,1]})
         ranked=RankingStrategy.metadata_based(['source','id'],ascending=[True,True]).rank_cluster(metadata)
         assert ranked['id'].to_numpy().tolist()==[1,3,257,258]
-    write_json(output,dict(status='passed',checks=checks,official_kmeans_stage_used=True,
+    write_json(output,dict(status='passed',dimension=dimension,checks=checks,official_kmeans_stage_used=True,
         original_pairwise_blocks_used=True,all_history_assignment_restore_verified=True,
         inclusive_threshold=True,Q_Q_only_duplicates_kept=True,duplicate_S_retained=True,
         empty_history=True,source_id_ranking_verified=True,performance_measurements=False,
@@ -47,4 +47,5 @@ def main(output):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True)
-    main(p.parse_args().output.resolve())
+    p.add_argument('--dimension',type=int,default=128)
+    args=p.parse_args();main(args.output.resolve(),args.dimension)
