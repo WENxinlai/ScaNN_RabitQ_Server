@@ -1117,3 +1117,11 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - LAION四方法最终汇总位于`20261113_laion_nemo_cached_v1/QPS_RECALL_tau85.png`与`QPS_RECALL_tau90.png`；本次只读核验并展示已有最终图，没有新性能测量或重绘。CSV共210配置：Ours42、SemHash skip exact/M4 30、cached SemDeDup54、cached NeMo84；正式精确率全部1.0。原LAION三方法实验的SemDeDup K16/8/4/2/1显存跳过仍有效，不将NeMo的0跳过泛化到其他方法。
 - LAION Q10K NeMo两tau最快实测均K500，tau.85约9943QPS/recall.931317，tau.90约9941QPS/.936041。K1均recall1.0，约118.6/118.5QPS。95%召回门槛下：tau.85 Ours top_c4 996047QPS/.973955、SemHash M4/ef64 4735/.950851、SemDeDup K32 2097/.954001、NeMo K64 4323/.950011；tau.90分别992926/.977960、8571/.958946、2050/.954624、4267/.953760。均为达门槛最快实测，实际召回不同，无等召回或跨轮配对显著性主张。
 - 用户根据SIFT曲线询问是否同一方法：NVIDIA v26.07官方semantic-dedup文档明确基于SemDeDup；两者同属聚类→簇内余弦比较→阈值判定的算法家族。本轮双方固定S缓存、每q单簇、Q来源屏蔽后主要查询流程相近。仍区分SemDeDup的Faiss球面KMeans/完整n²矩阵与NeMo cuML普通L2 KMeans（输入归一化）/原生分块矩阵；后者空间O(nB)、计算量仍O(n²)。曲线接近支持当前条件下行为相近，不能证明实现完全等价或任意数据/配置都同速。官方说明：https://docs.nvidia.com/nemo/curator/v26.07/curate-text/process-data/deduplication/semdedup 。
+
+### 17.27 三张汇总图合并SemHash多个M配置（2026-11-14）
+
+- 用户要求SemHash把已测各M设置组合为一条曲线并询问增加采样的方法。本轮仅重绘，入口`draw/draw_semhash_multi_m.py`，新输出`20261114_semhash_multi_m_v1/`；历史SIFT及LAION双阈值原图/数据保持不变，无新性能评测。
+- 采用各自skip exact实验的M4/8/16×ef64/128/256/512/1024，每个dataset/tau/batch共15实测配置，九组135配置；从各RESULTS重算675次正式测量统计并对照CSV/原M4坐标，复用此前逐条flags通过的审计。其他三方法沿用最终cached NeMo汇总的全部实测点和连线顺序，共402配置来源全部核对、历史文件SHA不变。
+- 每张主图仅为SemHash选精确率≥99.9%的观测Pareto前沿：召回/QPS均不低且至少一项更高即支配，坐标完全相同按M/ef固定选择；全部标记来自实测，无补点/外推，直线仅辅助读图。不同M分别建索引，前沿不是同一索引上的免费参数切换或组合在线执行吞吐；单次准备成本保留CSV，未把中位差异当统计显著性。
+- SIFT Q100/1K/10K前沿点数3/3/7；LAION tau.85为2/7/9；tau.90为2/3/6。LAION tau.90/Q100的15配置只有两种recall，因此加参数不必然增加横坐标。三个SEMHASH_ALL_M诊断PNG分M展示全部15点；主图/诊断图、原始配置、选择原因、点数和统计审计归档，主图已目视核对。
+- 可在现有搜索预算间补192/384/768等真实采样；保持tau和参考定义不变。新性能网格尚未授权或启动。单纯合并已测M提升的是可选配置覆盖，不能保证小batch曲线变密。
