@@ -1110,3 +1110,10 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 新SIFT`20261113_sift_nemo_cached_v2`从K8000重新测量，保持本轮归一化来源一致，不混用旧K8000性能。LAION新`20261113_laion_nemo_cached_v1`复用既定900K/正式10K划分和标签。后台nohup独立session PID3982872/3982873，SIFT先行，LAION等待SIFT终止后同GPU串行；当前是启动阶段，最终以PROGRESS/FINAL_AUDIT为准。
 - 每完成一个K，重新审计每轮flags并更新四方法PNG/CSV/质量目标/成本表；图中Ours、SemHash skip exact/M4、cached SemDeDup为既有实测，新NeMo为复用版。明确标示PARTIAL与已完成配置数；保留每阶段PNG快照，无补点、无外推、全部原始点。LAION只保留M4展示，既有M8/M16数据/原图保留。原NeMo全流程结果仍在历史目录，不混称复用性能。
 - 启动后首档K8000已经完成：3配置/21次含预热，全部历史恢复标签一致、每轮flags与同簇FP64审计通过、无同卡外部GPU进程。Q100/1K/10K中位QPS约2425/2756/4754，召回.75/.75/.753818，精确率均1.0。四方法部分结果图已生成并目视检查，正在继续K4000；此记录不能当作全网格完成。新SIFT从头fresh聚类，分区可与旧运行不同，跨轮质量差不单独归因于归一化修复。
+
+### 17.26 SIFT/LAION NeMo复用版全部完成及四方法交付（2026-11-14核验）
+
+- 后台已于2026-11-13北京时间11:43:59完成SIFT42/42配置、294次含预热调用；14:24:35完成LAION84/84配置、588次含预热调用。两轮NeMo均0显存跳过，FINAL_AUDIT passed、全部flags重算及同簇FP64检查通过、GPU监测无外部进程。自动提交d1dc9d6/3321bec均已推送，本节纠正§17.25的启动阶段状态。
+- LAION四方法最终汇总位于`20261113_laion_nemo_cached_v1/QPS_RECALL_tau85.png`与`QPS_RECALL_tau90.png`；本次只读核验并展示已有最终图，没有新性能测量或重绘。CSV共210配置：Ours42、SemHash skip exact/M4 30、cached SemDeDup54、cached NeMo84；正式精确率全部1.0。原LAION三方法实验的SemDeDup K16/8/4/2/1显存跳过仍有效，不将NeMo的0跳过泛化到其他方法。
+- LAION Q10K NeMo两tau最快实测均K500，tau.85约9943QPS/recall.931317，tau.90约9941QPS/.936041。K1均recall1.0，约118.6/118.5QPS。95%召回门槛下：tau.85 Ours top_c4 996047QPS/.973955、SemHash M4/ef64 4735/.950851、SemDeDup K32 2097/.954001、NeMo K64 4323/.950011；tau.90分别992926/.977960、8571/.958946、2050/.954624、4267/.953760。均为达门槛最快实测，实际召回不同，无等召回或跨轮配对显著性主张。
+- 用户根据SIFT曲线询问是否同一方法：NVIDIA v26.07官方semantic-dedup文档明确基于SemDeDup；两者同属聚类→簇内余弦比较→阈值判定的算法家族。本轮双方固定S缓存、每q单簇、Q来源屏蔽后主要查询流程相近。仍区分SemDeDup的Faiss球面KMeans/完整n²矩阵与NeMo cuML普通L2 KMeans（输入归一化）/原生分块矩阵；后者空间O(nB)、计算量仍O(n²)。曲线接近支持当前条件下行为相近，不能证明实现完全等价或任意数据/配置都同速。官方说明：https://docs.nvidia.com/nemo/curator/v26.07/curate-text/process-data/deduplication/semdedup 。
