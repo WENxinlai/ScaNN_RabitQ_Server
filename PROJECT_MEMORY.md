@@ -1132,3 +1132,9 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - `draw/draw_semhash_multi_m.py --selection per-recall`生成新目录`20261114_semhash_per_recall_v2/`，旧前沿图保留。三张主图SemHash分别有：SIFT Q100/1K/10K为4/8/10点；LAION tau.85为4/9/14点；tau.90为2/6/11点。tau.90/Q100原数据仅有两种recall，未补造更多位置。
 - 用户截图LAION tau.85/Q100四点保留：recall .911111/.955556/.977778/1.0，对应QPS2358.50/1737.63/1460.77/1789.08，实际配置M4/ef128、M4/ef256、M16/ef64、M8/ef128。按recall升序连线，实测QPS可局部上升；没有强制平滑或单调调整。
 - 全部402配置CSV与上一版逐字一致；九组逐一验证每种recall恰选一个最高QPS、所有recall位置均保留、历史来源哈希不变。新图无额外性能评测/插值标记/外推；其他三方法坐标及顺序保持原图，完整选择审计和点数表归档。
+
+### 17.29 移除SemDeDup的SIFT/LAION M4展示图（2026-11-14）
+
+- 用户明确指定以贴出的原M4四方法图为基础，移除SemDeDup，保留Ours、SemHash skip exact/M4/CPU、NeMo cached S；本次不采用§17.27–17.28的多M合并展示。历史多M结果和所有原图仍保留，未删除数据。
+- 新入口`draw/draw_dedup_three_m4.py`，输出`20261114_three_methods_m4_v1/SIFT_tau95_QPS_RECALL.png`与`LAION_tau85_QPS_RECALL.png`。保持原配色、三个batch面板、对数QPS纵轴、实测连线顺序及时间IQR/召回范围；移除SemDeDup曲线、图例和脚注引用。
+- 每图78个保留配置（Ours21/SemHash15/NeMo42），共156个原始CSV行逐字段一致，图中QPS与批大小/中位时间一致，历史源CSV/PNG/审计哈希不变。AUDIT和两份过滤CSV已保存；两图目视检查通过。仅重绘，无新评测/补点/外推。
