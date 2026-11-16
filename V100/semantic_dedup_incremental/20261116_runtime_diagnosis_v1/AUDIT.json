@@ -1,0 +1,87 @@
+{
+  "status": "passed",
+  "kind": "read_only_source_and_saved_workload_diagnosis",
+  "new_benchmarks": 0,
+  "profiling_performed": false,
+  "dataset": "LAION",
+  "tau": 0.85,
+  "batch": 10000,
+  "nemo_workload": [
+    {
+      "K": 500,
+      "visited_clusters": 498,
+      "SS": 1927805029,
+      "QS_one_direction": 21341532,
+      "QQ": 245478,
+      "total_dense_entries": 1970733571,
+      "SS_fraction": 0.9782169732978075,
+      "median_s": 1.0056864459766075,
+      "recall": 0.931316950220542,
+      "qps": 9943.457068558924
+    },
+    {
+      "K": 64,
+      "visited_clusters": 64,
+      "SS": 14355403270,
+      "QS_one_direction": 159374928,
+      "QQ": 1778338,
+      "total_dense_entries": 14675931464,
+      "SS_fraction": 0.9781596013318641,
+      "median_s": 2.313367341994308,
+      "recall": 0.9500105019953792,
+      "qps": 4322.703021898458
+    },
+    {
+      "K": 1,
+      "visited_clusters": 1,
+      "SS": 810000000000,
+      "QS_one_direction": 9000000000,
+      "QQ": 100000000,
+      "total_dense_entries": 828100000000,
+      "SS_fraction": 0.9781427363844947,
+      "median_s": 84.34530370798893,
+      "recall": 1.0,
+      "qps": 118.56024651497971
+    }
+  ],
+  "other_measured_configurations": [
+    {
+      "method": "ours",
+      "batch": 10000,
+      "tau": 0.85,
+      "knob": 4,
+      "median_s": 0.010039683897048235,
+      "qps": 996047.296164384,
+      "recall": 0.9739550514597773,
+      "precision_min": 1.0
+    },
+    {
+      "method": "semhash_m4",
+      "batch": 10000,
+      "tau": 0.85,
+      "knob": 64,
+      "median_s": 2.1119633639464155,
+      "qps": 4734.930619873063,
+      "recall": 0.9508506616257089,
+      "precision_min": 1.0
+    }
+  ],
+  "source_sha256": {
+    "/home/lwx/V100/semantic_dedup_incremental/20261113_laion_nemo_cached_v1/nemo_k500/RESULTS.json": "96d7563e89300bb1c0fb3e5daa8d6242f26a4ece5f69e7875a04b7c5acd8c05b",
+    "/home/lwx/V100/semantic_dedup_incremental/20261113_laion_nemo_cached_v1/nemo_k64/RESULTS.json": "8f3bb91dfafa1991451040f810f55c1ea6aee40cd32b000dc3882b6571f025a4",
+    "/home/lwx/V100/semantic_dedup_incremental/20261113_laion_nemo_cached_v1/nemo_k1/RESULTS.json": "87164df871a66b908df713229cc5afea8dcea10e25bf05de5e5655ee3c675340",
+    "/home/lwx/V100/semantic_dedup_incremental/20261112_laion_image_dual_tau_v1/ours/RESULTS.json": "7c0db313c7642e2fef2eb4b3b45e3400ffe9cb591e141bf91a228138c30c02e3",
+    "/home/lwx/V100/semantic_dedup_incremental/20261112_laion_image_dual_tau_v1/semhash_m4/RESULTS.json": "73ce30dd287e08961ed1aa9f1b784a6c38e2fb97b8cc8c6a3c35f35fc9c48a08",
+    "/home/lwx/baseline/incremental_dedup/ours.py": "56603eab6e274871079b9edcb3b9b7ac57a6d7e3c700196370f4e8c8ee8de0cf",
+    "/home/lwx/integration_copy.py": "4cd130af1e7a50d049b9cfc6d967e5d073858eed0e4e701d4c0112447f4f1500",
+    "/home/lwx/baseline/dedup_extensions/nemo_cached_adapter.py": "df6206c61c56e13d6498a6e1afb8efe6fc76ebc790d7084e510a7ae3e14ff66e",
+    "/home/lwx/baseline/dedup_extensions/semhash_adapter.py": "41591f993f18743640664c27ed22184d0d51c0e7999101b0d94bd1c847d9efe5",
+    "/home/lwx/baseline/dedup_extensions/semhash_skip_exact.py": "374927b7081d590f60f385ece17da2ff1182df00c1071c32b1defd4b20420de3",
+    "/home/lwx/.venvs/semhash_sift_20261111/lib/python3.11/site-packages/semhash/semhash.py": "626dc5afa89eb2cd37b2ae4d12b50d19317d0d5b4152c12815ee16fed73bab34",
+    "/home/lwx/.venvs/semhash_sift_20261111/lib/python3.11/site-packages/semhash/index.py": "f55f891b1fc8cfb7a89b0f011bbbee46668d881d6e41faf9a9d57c6c1b7df1e2",
+    "/home/lwx/.venvs/semhash_sift_20261111/lib/python3.11/site-packages/vicinity/backends/usearch.py": "3adacd4316f6195a5f08c8a8ffb6491fc139d0cc1858058c0db28d06a00ebbb0",
+    "/home/lwx/.cache/semantic_dedup_incremental/20261111_baseline_integration/nemo_overlay/nemo_curator/stages/deduplication/semantic/pairwise.py": "fe014aa314cff9026435c42c52a2ac00b0dd182b664e4527ab8b3459ea15571a"
+  },
+  "interpretation": "Dense dot-product entry counts before triangular/Q-source masking. Work fractions are not elapsed-time fractions. Existing end-to-end measurements include wrapper operations; pure ANN backend contributions remain unmeasured.",
+  "profiling_proposal": "At existing quality-qualified settings, split NeMo routing/assembly/transfers/mm/masking-reduction/output; split SemHash record preparation/first USearch100/conditional1000/filtering/FP32 rescoring/result conversion; split Ours upload/coarse/quantized scan/reduce/FP32 verify/download. Diagnostic timing separate from official QPS."
+}

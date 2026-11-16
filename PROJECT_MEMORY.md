@@ -1138,3 +1138,13 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 用户明确指定以贴出的原M4四方法图为基础，移除SemDeDup，保留Ours、SemHash skip exact/M4/CPU、NeMo cached S；本次不采用§17.27–17.28的多M合并展示。历史多M结果和所有原图仍保留，未删除数据。
 - 新入口`draw/draw_dedup_three_m4.py`，输出`20261114_three_methods_m4_v1/SIFT_tau95_QPS_RECALL.png`与`LAION_tau85_QPS_RECALL.png`。保持原配色、三个batch面板、对数QPS纵轴、实测连线顺序及时间IQR/召回范围；移除SemDeDup曲线、图例和脚注引用。
 - 每图78个保留配置（Ours21/SemHash15/NeMo42），共156个原始CSV行逐字段一致，图中QPS与批大小/中位时间一致，历史源CSV/PNG/审计哈希不变。AUDIT和两份过滤CSV已保存；两图目视检查通过。仅重绘，无新评测/补点/外推。
+
+### 17.30 三方法速度差异源码与计算量诊断（2026-11-16）
+
+- 用户要求解释Ours为何快于当前cached NeMo和skip-exact/M4 SemHash，并评估profiling必要性。本轮只读实际调用代码、已测RESULTS及官方USearch说明，无新增GPU/CPU性能评测。证据`20261116_runtime_diagnosis_v1/AUDIT.json`记录源SHA、计算公式、原时延与后续分阶段建议；关键Ours/NeMo/适配源码与正式锁一致。
+- 当前NeMo每q只分到一个固定簇，循环np.unique(labels)只处理有Q簇；初始聚类已排除批耗时。原生分块torch.mm对整个S_c+Q_c计算完整方阵，再triu/屏蔽Q来源，S-S与Q-Q计算仍执行。分块减显存但未将算量改成Q-S。历史CPU分区每次涉及仍组织并上传，每簇maxima/indices转CPU；Python逐簇调用、拷贝和归约开销存在，耗时份额待测。
+- LAION Q10K/tau.85 K500实际访问498簇，完整点积数1,970,733,571，S-S占97.8217%；K64访问64簇，完整14,675,931,464，S-S14,355,403,270占97.8160%，必要单向同簇Q-S为159,374,928。K1完整828,100,000,000，S-S占97.8143%。均为基于实际簇计数的计算项统计，不代表墙钟耗时比例或移除该项后的实际加速。
+- Ours GPU常驻索引/原FP32向量，top_c路由后批量扫描重排量化编码、汇总top10，原FP32仅复算最终候选；前面仍扫描大量编码，不能把top10说成总共只比较10个向量。与NeMo的差异是搜索候选+少量精确核验对比完整原向量簇内比较，并包含存放位置/逐簇传输差异。
+- SemHash实际调用链SemHash→Vicinity→USearch，官方README明确USearch采用HNSW；本轮CPU8逻辑核/M4/expansion_search64–1024、图内BF16且原FP32保留。exact记录匹配已跳过，不再用旧百万字典重建解释当前差距。每批先100候选ANN并按近似距离过滤，触及100个阈值结果的行再查1000；之后Python逐q获取原FP32候选、重新normalize/复算、构造记录与flags。实际触发1000的比例、图搜索/复算/对象开销占比尚未统计，不断言HNSW本身慢或包装层占主导。来源：https://github.com/unum-cloud/usearch/blob/main/README.md 。
+- 同LAION Q10K/tau.85、至少95%召回的已有最快配置：Ours top_c4 10.0397ms/.973955，NeMo K64 2313.3673ms/.950011，SemHash M4/ef64 2111.9634ms/.950851；精确率均1。不同硬件（Ours/NeMo GPU vs SemHash CPU）、质量与候选预算均需披露，端到端差不能全归给ANN算法。
+- 建议profiling以原配置分阶段计时并统计访问簇/点积数、H2D字节、100→1000重查率/实际复算候选数、CPU/GPU时间及同步；Ours已有profile=True四段CUDA event入口可复用。需单独诊断运行并核验输出不变/插桩扰动，原QPS保持未插桩测量。若要量化纯ANN优势，再分离统一最终候选预算的后端对照并重新检查删除召回；具体新profiling/性能网格未启动。
