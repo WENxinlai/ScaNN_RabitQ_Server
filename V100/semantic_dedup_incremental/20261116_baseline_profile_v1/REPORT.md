@@ -28,6 +28,29 @@ CPU exclusive_wall列按嵌套区间扣除子项；inclusive列含子项，不�
 
 计数：`{"search_k100_calls": 1, "search_k100_queries": 10000, "search_k1000_calls": 1, "search_k1000_queries": 1189, "fp32_candidate_total": 647292, "queries_with_candidates": 4527, "max_candidates": 1000}`
 
+## nemo
+
+控制中位 2337.894 ms；插桩中位 2374.375 ms；比值 1.016。
+
+|阶段|调用数|exclusive墙钟ms|inclusive墙钟ms|GPU stream ms|
+|---|---:|---:|---:|---:|
+|Q_mask|921|25.020|25.020|4.444159923121333|
+|cpu_assembly|192|517.243|517.243|0.0|
+|cpu_witness_and_flags|129|1.664|1.664|0.0|
+|indices_D2H_wait|64|2.611|2.611|0.0|
+|matmul|921|32.512|32.512|1084.8819204419851|
+|max_reduction|921|28.809|28.809|145.23084783088416|
+|native_pairwise|64|194.825|727.715|0.0|
+|output_allocation|128|3.532|3.532|5.474208001047373|
+|request_remainder|1|6.334|2374.512|0.0|
+|routing|1|7.023|7.023|7.071072101593018|
+|scores_D2H_wait|64|1112.204|1112.204|0.0|
+|triangular_copy|921|16.493|16.493|175.43782393727452|
+|vectors_H2D|64|393.039|393.039|395.1671984195709|
+|write_reduction|1842|33.690|33.690|8.1407999121584|
+
+计数：`{}`
+
 ## Ours历史诊断
 
 `V100/similarity_join_analysis/20261023_stage_v1/REPORT.md`及STAGE_TIMES.csv已有阶段拆分/CUPTI。scan wrapper含输出分配初始化、tile准备、融合评分与局部top10；CUPTI扫描项只包含kernel_query_tiles，kernel内部仍融合多个操作。该历史诊断为SIFT/T2I ANN查询，排除H2D/D2H及当前去重FP32复算，不能直接当作LAION本轮去重阶段占比。

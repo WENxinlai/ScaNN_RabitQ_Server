@@ -1,0 +1,58 @@
+{
+  "status": "failed",
+  "method": "nemo",
+  "dataset": "LAION",
+  "batch": 10000,
+  "tau": 0.85,
+  "setting": {
+    "K": 64,
+    "B": 1024
+  },
+  "trials": [
+    {
+      "rep": 0,
+      "profiled": false,
+      "seconds": 2.372551965061575,
+      "details": null,
+      "tp": 4523,
+      "fp": 0,
+      "fn": 238,
+      "tn": 5239,
+      "positive_fraction": 0.4761,
+      "recall": 0.9500105019953792,
+      "precision": 1.0,
+      "file": "control_0.npz",
+      "sha256": "05eac235b475123134362b72e9e47912e702730a5b969aa2dbacfb8fcee84b0f"
+    }
+  ],
+  "pid": 3378896,
+  "gpu": "GPU-b784bec4-8a6c-c644-f478-271d959a084f",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "loadavg": [
+    8.91015625,
+    8.91064453125,
+    9.26953125
+  ],
+  "note": "Diagnostic only; CPU machine activity is shared. Existing formal QPS is unchanged.",
+  "restore_s": 18.919522973010316,
+  "cache": {
+    "partition_path": "/home/lwx/.cache/semantic_dedup_incremental/20261113_laion_nemo_cached_v1/nemo_k64/partition_metadata.npz",
+    "partition_sha256": "9bf3c9f492f8d7715c3c6ad3085836e15b2fd1dbaaef0e7c548809404896085b",
+    "all_history_routes_verified": true
+  },
+  "historical_median_s": 2.313367341994308,
+  "same_partition_fp64": {
+    "all_same_partition_decisions_match_fp64": true,
+    "max_score_error": 1.363753229233211e-06
+  },
+  "traceback": "Traceback (most recent call last):\n  File \"/home/lwx/baseline/dedup_extensions/profile_runtime.py\", line 228, in main\n    with patch(r,p) as hits:\n  File \"/usr/lib/python3.11/contextlib.py\", line 137, in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\n  File \"/home/lwx/baseline/dedup_extensions/profile_runtime.py\", line 188, in patch_nemo\n    q,qhits=instrument(old_query.__func__,p,qm);k,khits=instrument(old_kernel,p,km)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lwx/baseline/dedup_extensions/profile_runtime.py\", line 78, in instrument\n    assert set(hits)==set(mapping),(function.__name__,set(mapping)-set(hits))\n           ^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('query', {'(ids, vectors) = self.partitions', '(maxima, indices) = self.kernel'})\n"
+}

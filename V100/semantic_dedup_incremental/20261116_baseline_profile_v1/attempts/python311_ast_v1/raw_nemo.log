@@ -1,0 +1,19 @@
+nemo 0 False 2.372551965061575
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/lwx/baseline/dedup_extensions/profile_runtime.py", line 263, in <module>
+    args=parser.parse_args();main(args.method,args.run.resolve())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lwx/baseline/dedup_extensions/profile_runtime.py", line 228, in main
+    with patch(r,p) as hits:
+  File "/usr/lib/python3.11/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/home/lwx/baseline/dedup_extensions/profile_runtime.py", line 188, in patch_nemo
+    q,qhits=instrument(old_query.__func__,p,qm);k,khits=instrument(old_kernel,p,km)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lwx/baseline/dedup_extensions/profile_runtime.py", line 78, in instrument
+    assert set(hits)==set(mapping),(function.__name__,set(mapping)-set(hits))
+           ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('query', {'(ids, vectors) = self.partitions', '(maxima, indices) = self.kernel'})
