@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "trials_verified": 10,
+  "flags_scores_witness_equal": true,
+  "all_confusion_counts_checked": true,
+  "exclusive_wall_accounting_verified": true,
+  "same_gpu_external_process_observed": false,
+  "same_partition_fp64": {
+    "all_same_partition_decisions_match_fp64": true,
+    "max_score_error": 1.363753229233211e-06
+  },
+  "control_median_s": 2.3378939509857446,
+  "instrumented_median_s": 2.3743752889567986,
+  "instrumented_over_control": 1.0156043596227589,
+  "cpu_assembly_wall_fraction_median": 0.2178310830925641,
+  "trace_gpu_event_category_ms": {
+    "gpu_memcpy": 381.5076090000017,
+    "kernel": 1399.4023689999967,
+    "gpu_memset": 1.1779099999999854
+  },
+  "selected_operator_device_ms": {
+    "aten::mm": 1082.2399949999983,
+    "aten::triu": 173.35008000000127,
+    "aten::max": 142.53272799999476,
+    "dedup/vectors_H2D": 376.0363969999992
+  },
+  "note": "GPU category durations are from distinct raw trace event categories; never sum operator, kernel and annotation representations. CPU repeated-run medians and one CUPTI trace are separate observations. Identically named CPU/GPU records are grouped; zero-device CPU annotations do not overwrite the GPU record."
+}

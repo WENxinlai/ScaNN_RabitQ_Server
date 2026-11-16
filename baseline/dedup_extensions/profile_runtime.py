@@ -68,6 +68,9 @@ def instrument(function,profiler,mapping,extra=None):
         def wrap(self,node):
             self.generic_visit(node)
             code=ast.unparse(node)
+            # Python 3.10 and 3.11 unparse tuple assignment targets differently.
+            if isinstance(node, ast.Assign) and len(node.targets)==1 and isinstance(node.targets[0], ast.Tuple):
+                code=', '.join(ast.unparse(x) for x in node.targets[0].elts)+' = '+ast.unparse(node.value)
             for prefix,(name,gpu) in mapping.items():
                 if code.startswith(prefix):
                     hits[prefix]+=1
@@ -175,8 +178,8 @@ def patch_semhash(r,p):
 def patch_nemo(r,p):
     old_query=r.query;old_kernel=r.kernel
     qm={'labels = self.route':('routing',True), 'qi = np.flatnonzero':('cpu_assembly',False),
-        '(ids, vectors) = self.partitions':('cpu_assembly',False), 'combined = np.concatenate':('cpu_assembly',False),
-        '(maxima, indices) = self.kernel':('native_pairwise',False),
+        'ids, vectors = self.partitions':('cpu_assembly',False), 'combined = np.concatenate':('cpu_assembly',False),
+        'maxima, indices = self.kernel':('native_pairwise',False),
         'scores[qi] = cp.asnumpy':('scores_D2H_wait',False), 'wi = cp.asnumpy':('indices_D2H_wait',False),
         'valid = ':('cpu_witness_and_flags',False),'witness[qi[valid]] = ':('cpu_witness_and_flags',False),
         'flags = np.asarray':('cpu_witness_and_flags',False)}

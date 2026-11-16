@@ -1157,3 +1157,10 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - SemHash每批先查10K行的100候选，1189行（11.89%）再查1000；FP32复算候选合计647292，4527行有候选，单行上限1000。按每轮插桩总墙钟计算后取中位：USearch调用约45.63%，逐q候选读取/normalize/FP32点积约44.09%。单项墙钟中位：首轮搜索769.085ms，扩展搜索394.697ms，FP32复算1076.436ms；各项中位不可要求严格相加等于总中位。证据支持图搜索及复算均有较大开销，不能只归因于HNSW算法或记录对象包装；当前exact记录匹配已跳过。
 - NeMo插桩覆盖路由、CPU组装、H2D、matmul、triu、Q屏蔽、max归约、输出写回和D2H等待，另取CUPTI算子trace；所有目标语句的AST命中/编译检查通过，实际GPU执行及输出核验仍待运行。GPU event记录stream区间而非纯kernel忙碌时间；D2H墙钟包含之前异步GPU计算的等待，禁止与GPU时间重复相加。
 - nohup独立session队列PID3344040，SemHash完成后等待原GPU0无compute进程；检查时8张GPU均忙，未打断其他任务。最新状态见PROGRESS.json，NeMo尚无实测阶段结论。队列运行完成后自动汇总报告并仅提交本运行目录；本节记录的是排队状态，后续以RESULTS/PROGRESS为准。
+
+### 17.32 NeMo profiling恢复完成与速度原因证据（2026-11-16）
+
+- 用户追问进度时发现队列曾在首个控制测量后停止：Python3.10与NeMo的3.11对tuple assignment的ast.unparse括号输出不同，插桩匹配断言失败。将目标赋值按AST结构统一表示，在两个实际解释器下检查命中/编译；保留失败结果、旧脚本/锁及日志于`20261116_baseline_profile_v1/attempts/python311_ast_v1/`，未改算法/正式数据。恢复队列PID3931407，使用空闲GPU0，仅重跑NeMo；SemHash原结果不动。
+- NeMo全部完成：2预热、5控制+5插桩、1次CUPTI trace；各轮flags与历史一致、scores/witness与控制逐元素一致，完整历史恢复标签及同簇FP64通过（最大分数差1.364e-6），GPU监测无同卡外部进程。控制中位2.337894s、插桩2.374375s（+1.56%）；逐文件SHA、输出、TP/FP及exclusive墙钟加和复核存NEMO_VALIDATION.json。队列结果提交a35be77已推送。
+- K64访问64簇，共921次原生矩阵乘法。CPU组装exclusive墙钟中位517.243ms；单次CUPTI设备耗时：向量H2D376.036ms、aten::mm1082.240ms、triu173.350ms、max142.533ms。GPU event流区间另存STAGES，不与CPU/算子重复相加；scores_D2H_wait约1.112s包含前面异步GPU计算等待，不能归为纯结果拷贝。原始trace的kernel类别合计约1399.402ms，独立于含重复层级的operator/annotation表。
+- 结合§17.30实际点积条目，S-S占97.816%（计算条目比例），当前NeMo每批完整簇内比较包含大量与仅删除Q无关的历史比较；Ours面向Q检索S，通过量化扫描筛出最终10候选再FP32核验。Ours GPU常驻S/索引，当前NeMo CPU历史分区每批组装上传；本配置向量上传约1.864GB。证据支持比较工作量、候选精度分工、数据驻留三方面优势，不能再用每批聚类或CPU/GPU区别解释当前cached NeMo差距。单配置profiling不推广所有K/batch，去掉S-S后的实际加速仍未测。组会摘要与统计口径见NEMO_FINDINGS.md。
