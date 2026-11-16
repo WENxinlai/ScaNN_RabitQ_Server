@@ -1148,3 +1148,12 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - SemHash实际调用链SemHash→Vicinity→USearch，官方README明确USearch采用HNSW；本轮CPU8逻辑核/M4/expansion_search64–1024、图内BF16且原FP32保留。exact记录匹配已跳过，不再用旧百万字典重建解释当前差距。每批先100候选ANN并按近似距离过滤，触及100个阈值结果的行再查1000；之后Python逐q获取原FP32候选、重新normalize/复算、构造记录与flags。实际触发1000的比例、图搜索/复算/对象开销占比尚未统计，不断言HNSW本身慢或包装层占主导。来源：https://github.com/unum-cloud/usearch/blob/main/README.md 。
 - 同LAION Q10K/tau.85、至少95%召回的已有最快配置：Ours top_c4 10.0397ms/.973955，NeMo K64 2313.3673ms/.950011，SemHash M4/ef64 2111.9634ms/.950851；精确率均1。不同硬件（Ours/NeMo GPU vs SemHash CPU）、质量与候选预算均需披露，端到端差不能全归给ANN算法。
 - 建议profiling以原配置分阶段计时并统计访问簇/点积数、H2D字节、100→1000重查率/实际复算候选数、CPU/GPU时间及同步；Ours已有profile=True四段CUDA event入口可复用。需单独诊断运行并核验输出不变/插桩扰动，原QPS保持未插桩测量。若要量化纯ANN优势，再分离统一最终候选预算的后端对照并重新检查删除召回；具体新profiling/性能网格未启动。
+
+### 17.31 复核Ours历史profiling、SemHash实测阶段诊断及NeMo排队（2026-11-16）
+
+- 用户指出Ours已有profiling且扫描粒度粗，明确要求先profiling其他方法。定位`V100/similarity_join_analysis/20261023_stage_v1/`的REPORT/STAGE_TIMES及CUPTI trace：scan_wrapper含输出分配初始化、tile准备、融合候选评分和局部top10；主kernel内部仍融合多个操作。histogram路由的Q10K，按七段event区间合计计算，T2I扫描约87.04%、SIFT约74.90%。这些是历史ANN SIFT/T2I查询诊断，排除主存输入输出和当前去重FP32复算，不能直接当作LAION去重阶段占比。本轮不重复跑Ours。
+- 新诊断目录`20261116_baseline_profile_v1`，代码`baseline/dedup_extensions/profile_runtime.py`和`profile_runtime_queue.py`。沿用§17.30代表配置：LAION S900K/Q10K/tau.85，SemHash skip exact/M4/ef64，NeMo cached S/K64/B1024；恢复原保存索引并核对哈希，CPU0–7，同GPU0空闲后执行。2预热、5未插桩控制与5插桩交错，保持完整主存Q到flags计时；不替换原正式QPS、不扫描新参数。实例级包装/原语句AST插桩，安装源码和生产适配器均未改。
+- SemHash已完成10次控制/插桩调用。每轮flags与原正式结果完全一致，分数/witness与本轮控制逐元素相同；逐文件SHA/输出再审计及嵌套exclusive墙钟加和检查通过，安装原方法SHA仍与正式运行一致。控制中位2.329405s，插桩中位2.544807s（约+9.25%）。服务器其他任务并发，CPU/内存争用仍存在，不能把本轮与历史耗时差全部归因于插桩。
+- SemHash每批先查10K行的100候选，1189行（11.89%）再查1000；FP32复算候选合计647292，4527行有候选，单行上限1000。按每轮插桩总墙钟计算后取中位：USearch调用约45.63%，逐q候选读取/normalize/FP32点积约44.09%。单项墙钟中位：首轮搜索769.085ms，扩展搜索394.697ms，FP32复算1076.436ms；各项中位不可要求严格相加等于总中位。证据支持图搜索及复算均有较大开销，不能只归因于HNSW算法或记录对象包装；当前exact记录匹配已跳过。
+- NeMo插桩覆盖路由、CPU组装、H2D、matmul、triu、Q屏蔽、max归约、输出写回和D2H等待，另取CUPTI算子trace；所有目标语句的AST命中/编译检查通过，实际GPU执行及输出核验仍待运行。GPU event记录stream区间而非纯kernel忙碌时间；D2H墙钟包含之前异步GPU计算的等待，禁止与GPU时间重复相加。
+- nohup独立session队列PID3344040，SemHash完成后等待原GPU0无compute进程；检查时8张GPU均忙，未打断其他任务。最新状态见PROGRESS.json，NeMo尚无实测阶段结论。队列运行完成后自动汇总报告并仅提交本运行目录；本节记录的是排队状态，后续以RESULTS/PROGRESS为准。

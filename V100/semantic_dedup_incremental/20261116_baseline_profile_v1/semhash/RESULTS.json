@@ -1,0 +1,586 @@
+{
+  "status": "complete",
+  "method": "semhash",
+  "dataset": "LAION",
+  "batch": 10000,
+  "tau": 0.85,
+  "setting": {
+    "M": 4,
+    "expansion_search": 64
+  },
+  "trials": [
+    {
+      "rep": 0,
+      "profiled": false,
+      "seconds": 2.5795295810094103,
+      "details": null,
+      "tp": 4527,
+      "fp": 0,
+      "fn": 234,
+      "tn": 5239,
+      "positive_fraction": 0.4761,
+      "recall": 0.9508506616257089,
+      "precision": 1.0,
+      "file": "control_0.npz",
+      "sha256": "e3648a5d7d25040f408224976b54ce7ac4d5eef8e4db75f2aaf9f8ca25c4b65a"
+    },
+    {
+      "rep": 0,
+      "profiled": true,
+      "seconds": 2.5981848309747875,
+      "details": {
+        "stages": {
+          "record_validation": {
+            "calls": 1,
+            "inclusive_wall_s": 0.0014032780891284347,
+            "exclusive_wall_s": 0.0014032780891284347
+          },
+          "query_vector_fetch": {
+            "calls": 1,
+            "inclusive_wall_s": 0.028610003064386547,
+            "exclusive_wall_s": 0.028610003064386547
+          },
+          "usearch_k100": {
+            "calls": 1,
+            "inclusive_wall_s": 0.7690850000362843,
+            "exclusive_wall_s": 0.7690850000362843
+          },
+          "backend_result_arrays": {
+            "calls": 2,
+            "inclusive_wall_s": 1.1944013150641695,
+            "exclusive_wall_s": 0.008259839029051363
+          },
+          "threshold_filter": {
+            "calls": 2,
+            "inclusive_wall_s": 1.2472281940281391,
+            "exclusive_wall_s": 0.05282687896396965
+          },
+          "usearch_k1000": {
+            "calls": 1,
+            "inclusive_wall_s": 0.4170564759988338,
+            "exclusive_wall_s": 0.4170564759988338
+          },
+          "candidate_pipeline": {
+            "calls": 1,
+            "inclusive_wall_s": 1.2659119899617508,
+            "exclusive_wall_s": 0.01868379593361169
+          },
+          "fp32_gather_normalize_dot": {
+            "calls": 10000,
+            "inclusive_wall_s": 1.1456353642279282,
+            "exclusive_wall_s": 1.1456353642279282
+          },
+          "duplicate_record_creation": {
+            "calls": 4527,
+            "inclusive_wall_s": 0.027164802770130336,
+            "exclusive_wall_s": 0.027164802770130336
+          },
+          "result_container": {
+            "calls": 1,
+            "inclusive_wall_s": 1.7468002624809742e-05,
+            "exclusive_wall_s": 1.7468002624809742e-05
+          },
+          "result_to_strings": {
+            "calls": 1,
+            "inclusive_wall_s": 0.01789833197835833,
+            "exclusive_wall_s": 0.01789833197835833
+          },
+          "semhash_api": {
+            "calls": 1,
+            "inclusive_wall_s": 2.5922585709486157,
+            "exclusive_wall_s": 0.10561733285430819
+          },
+          "request_remainder": {
+            "calls": 1,
+            "inclusive_wall_s": 2.598642964963801,
+            "exclusive_wall_s": 0.006384394015185535
+          }
+        },
+        "counters": {
+          "search_k100_calls": 1,
+          "search_k100_queries": 10000,
+          "search_k1000_calls": 1,
+          "search_k1000_queries": 1189,
+          "fp32_candidate_total": 647292,
+          "queries_with_candidates": 4527,
+          "max_candidates": 1000
+        }
+      },
+      "tp": 4527,
+      "fp": 0,
+      "fn": 234,
+      "tn": 5239,
+      "positive_fraction": 0.4761,
+      "recall": 0.9508506616257089,
+      "precision": 1.0,
+      "file": "profile_0.npz",
+      "sha256": "e3648a5d7d25040f408224976b54ce7ac4d5eef8e4db75f2aaf9f8ca25c4b65a"
+    },
+    {
+      "rep": 1,
+      "profiled": true,
+      "seconds": 2.5950819640420377,
+      "details": {
+        "stages": {
+          "record_validation": {
+            "calls": 1,
+            "inclusive_wall_s": 0.001339694019407034,
+            "exclusive_wall_s": 0.001339694019407034
+          },
+          "query_vector_fetch": {
+            "calls": 1,
+            "inclusive_wall_s": 0.02925786003470421,
+            "exclusive_wall_s": 0.02925786003470421
+          },
+          "usearch_k100": {
+            "calls": 1,
+            "inclusive_wall_s": 0.8073720029788092,
+            "exclusive_wall_s": 0.8073720029788092
+          },
+          "backend_result_arrays": {
+            "calls": 2,
+            "inclusive_wall_s": 1.1908994159894064,
+            "exclusive_wall_s": 0.006674748961813748
+          },
+          "threshold_filter": {
+            "calls": 2,
+            "inclusive_wall_s": 1.264166681910865,
+            "exclusive_wall_s": 0.0732672659214586
+          },
+          "usearch_k1000": {
+            "calls": 1,
+            "inclusive_wall_s": 0.3768526640487835,
+            "exclusive_wall_s": 0.3768526640487835
+          },
+          "candidate_pipeline": {
+            "calls": 1,
+            "inclusive_wall_s": 1.2950056840199977,
+            "exclusive_wall_s": 0.030839002109132707
+          },
+          "fp32_gather_normalize_dot": {
+            "calls": 10000,
+            "inclusive_wall_s": 1.1288358891615644,
+            "exclusive_wall_s": 1.1288358891615644
+          },
+          "duplicate_record_creation": {
+            "calls": 4527,
+            "inclusive_wall_s": 0.015874710748903453,
+            "exclusive_wall_s": 0.015874710748903453
+          },
+          "result_container": {
+            "calls": 1,
+            "inclusive_wall_s": 8.212984539568424e-06,
+            "exclusive_wall_s": 8.212984539568424e-06
+          },
+          "result_to_strings": {
+            "calls": 1,
+            "inclusive_wall_s": 0.01467889396008104,
+            "exclusive_wall_s": 0.01467889396008104
+          },
+          "semhash_api": {
+            "calls": 1,
+            "inclusive_wall_s": 2.5894744999241084,
+            "exclusive_wall_s": 0.10447355499491096
+          },
+          "request_remainder": {
+            "calls": 1,
+            "inclusive_wall_s": 2.595548670971766,
+            "exclusive_wall_s": 0.006074171047657728
+          }
+        },
+        "counters": {
+          "search_k100_calls": 1,
+          "search_k100_queries": 10000,
+          "search_k1000_calls": 1,
+          "search_k1000_queries": 1189,
+          "fp32_candidate_total": 647292,
+          "queries_with_candidates": 4527,
+          "max_candidates": 1000
+        }
+      },
+      "tp": 4527,
+      "fp": 0,
+      "fn": 234,
+      "tn": 5239,
+      "positive_fraction": 0.4761,
+      "recall": 0.9508506616257089,
+      "precision": 1.0,
+      "file": "profile_1.npz",
+      "sha256": "e3648a5d7d25040f408224976b54ce7ac4d5eef8e4db75f2aaf9f8ca25c4b65a"
+    },
+    {
+      "rep": 1,
+      "profiled": false,
+      "seconds": 2.3212847970426083,
+      "details": null,
+      "tp": 4527,
+      "fp": 0,
+      "fn": 234,
+      "tn": 5239,
+      "positive_fraction": 0.4761,
+      "recall": 0.9508506616257089,
+      "precision": 1.0,
+      "file": "control_1.npz",
+      "sha256": "e3648a5d7d25040f408224976b54ce7ac4d5eef8e4db75f2aaf9f8ca25c4b65a"
+    },
+    {
+      "rep": 2,
+      "profiled": false,
+      "seconds": 2.4030919779324904,
+      "details": null,
+      "tp": 4527,
+      "fp": 0,
+      "fn": 234,
+      "tn": 5239,
+      "positive_fraction": 0.4761,
+      "recall": 0.9508506616257089,
+      "precision": 1.0,
+      "file": "control_2.npz",
+      "sha256": "e3648a5d7d25040f408224976b54ce7ac4d5eef8e4db75f2aaf9f8ca25c4b65a"
+    },
+    {
+      "rep": 2,
+      "profiled": true,
+      "seconds": 2.423312727943994,
+      "details": {
+        "stages": {
+          "record_validation": {
+            "calls": 1,
+            "inclusive_wall_s": 0.001411105040460825,
+            "exclusive_wall_s": 0.001411105040460825
+          },
+          "query_vector_fetch": {
+            "calls": 1,
+            "inclusive_wall_s": 0.028556989040225744,
+            "exclusive_wall_s": 0.028556989040225744
+          },
+          "usearch_k100": {
+            "calls": 1,
+            "inclusive_wall_s": 0.6956466089468449,
+            "exclusive_wall_s": 0.6956466089468449
+          },
+          "backend_result_arrays": {
+            "calls": 2,
+            "inclusive_wall_s": 1.0947543759830296,
+            "exclusive_wall_s": 0.004360416089184582
+          },
+          "threshold_filter": {
+            "calls": 2,
+            "inclusive_wall_s": 1.144949599984102,
+            "exclusive_wall_s": 0.05019522400107235
+          },
+          "usearch_k1000": {
+            "calls": 1,
+            "inclusive_wall_s": 0.3947473509470001,
+            "exclusive_wall_s": 0.3947473509470001
+          },
+          "candidate_pipeline": {
+            "calls": 1,
+            "inclusive_wall_s": 1.1644734389847144,
+            "exclusive_wall_s": 0.019523839000612497
+          },
+          "fp32_gather_normalize_dot": {
+            "calls": 10000,
+            "inclusive_wall_s": 1.0764360226457939,
+            "exclusive_wall_s": 1.0764360226457939
+          },
+          "duplicate_record_creation": {
+            "calls": 4527,
+            "inclusive_wall_s": 0.018819547374732792,
+            "exclusive_wall_s": 0.018819547374732792
+          },
+          "result_container": {
+            "calls": 1,
+            "inclusive_wall_s": 1.0516960173845291e-05,
+            "exclusive_wall_s": 1.0516960173845291e-05
+          },
+          "result_to_strings": {
+            "calls": 1,
+            "inclusive_wall_s": 0.01691203995142132,
+            "exclusive_wall_s": 0.01691203995142132
+          },
+          "semhash_api": {
+            "calls": 1,
+            "inclusive_wall_s": 2.4174839769257233,
+            "exclusive_wall_s": 0.11086431692820042
+          },
+          "request_remainder": {
+            "calls": 1,
+            "inclusive_wall_s": 2.4238101970404387,
+            "exclusive_wall_s": 0.006326220114715397
+          }
+        },
+        "counters": {
+          "search_k100_calls": 1,
+          "search_k100_queries": 10000,
+          "search_k1000_calls": 1,
+          "search_k1000_queries": 1189,
+          "fp32_candidate_total": 647292,
+          "queries_with_candidates": 4527,
+          "max_candidates": 1000
+        }
+      },
+      "tp": 4527,
+      "fp": 0,
+      "fn": 234,
+      "tn": 5239,
+      "positive_fraction": 0.4761,
+      "recall": 0.9508506616257089,
+      "precision": 1.0,
+      "file": "profile_2.npz",
+      "sha256": "e3648a5d7d25040f408224976b54ce7ac4d5eef8e4db75f2aaf9f8ca25c4b65a"
+    },
+    {
+      "rep": 3,
+      "profiled": true,
+      "seconds": 2.350524259964004,
+      "details": {
+        "stages": {
+          "record_validation": {
+            "calls": 1,
+            "inclusive_wall_s": 0.0013644520658999681,
+            "exclusive_wall_s": 0.0013644520658999681
+          },
+          "query_vector_fetch": {
+            "calls": 1,
+            "inclusive_wall_s": 0.027885260991752148,
+            "exclusive_wall_s": 0.027885260991752148
+          },
+          "usearch_k100": {
+            "calls": 1,
+            "inclusive_wall_s": 0.6644660969031975,
+            "exclusive_wall_s": 0.6644660969031975
+          },
+          "backend_result_arrays": {
+            "calls": 2,
+            "inclusive_wall_s": 1.0556678380817175,
+            "exclusive_wall_s": 0.005103006260469556
+          },
+          "threshold_filter": {
+            "calls": 2,
+            "inclusive_wall_s": 1.1006613289937377,
+            "exclusive_wall_s": 0.044993490912020206
+          },
+          "usearch_k1000": {
+            "calls": 1,
+            "inclusive_wall_s": 0.38609873491805047,
+            "exclusive_wall_s": 0.38609873491805047
+          },
+          "candidate_pipeline": {
+            "calls": 1,
+            "inclusive_wall_s": 1.1196041039656848,
+            "exclusive_wall_s": 0.018942774971947074
+          },
+          "fp32_gather_normalize_dot": {
+            "calls": 10000,
+            "inclusive_wall_s": 1.057252739672549,
+            "exclusive_wall_s": 1.057252739672549
+          },
+          "duplicate_record_creation": {
+            "calls": 4527,
+            "inclusive_wall_s": 0.018822413287125528,
+            "exclusive_wall_s": 0.018822413287125528
+          },
+          "result_container": {
+            "calls": 1,
+            "inclusive_wall_s": 5.612964741885662e-06,
+            "exclusive_wall_s": 5.612964741885662e-06
+          },
+          "result_to_strings": {
+            "calls": 1,
+            "inclusive_wall_s": 0.015303164953365922,
+            "exclusive_wall_s": 0.015303164953365922
+          },
+          "semhash_api": {
+            "calls": 1,
+            "inclusive_wall_s": 2.3447044210042804,
+            "exclusive_wall_s": 0.10446667310316116
+          },
+          "request_remainder": {
+            "calls": 1,
+            "inclusive_wall_s": 2.350973087013699,
+            "exclusive_wall_s": 0.006268666009418666
+          }
+        },
+        "counters": {
+          "search_k100_calls": 1,
+          "search_k100_queries": 10000,
+          "search_k1000_calls": 1,
+          "search_k1000_queries": 1189,
+          "fp32_candidate_total": 647292,
+          "queries_with_candidates": 4527,
+          "max_candidates": 1000
+        }
+      },
+      "tp": 4527,
+      "fp": 0,
+      "fn": 234,
+      "tn": 5239,
+      "positive_fraction": 0.4761,
+      "recall": 0.9508506616257089,
+      "precision": 1.0,
+      "file": "profile_3.npz",
+      "sha256": "e3648a5d7d25040f408224976b54ce7ac4d5eef8e4db75f2aaf9f8ca25c4b65a"
+    },
+    {
+      "rep": 3,
+      "profiled": false,
+      "seconds": 2.329405379947275,
+      "details": null,
+      "tp": 4527,
+      "fp": 0,
+      "fn": 234,
+      "tn": 5239,
+      "positive_fraction": 0.4761,
+      "recall": 0.9508506616257089,
+      "precision": 1.0,
+      "file": "control_3.npz",
+      "sha256": "e3648a5d7d25040f408224976b54ce7ac4d5eef8e4db75f2aaf9f8ca25c4b65a"
+    },
+    {
+      "rep": 4,
+      "profiled": false,
+      "seconds": 2.304240389028564,
+      "details": null,
+      "tp": 4527,
+      "fp": 0,
+      "fn": 234,
+      "tn": 5239,
+      "positive_fraction": 0.4761,
+      "recall": 0.9508506616257089,
+      "precision": 1.0,
+      "file": "control_4.npz",
+      "sha256": "e3648a5d7d25040f408224976b54ce7ac4d5eef8e4db75f2aaf9f8ca25c4b65a"
+    },
+    {
+      "rep": 4,
+      "profiled": true,
+      "seconds": 2.544807486003265,
+      "details": {
+        "stages": {
+          "record_validation": {
+            "calls": 1,
+            "inclusive_wall_s": 0.0014117109822109342,
+            "exclusive_wall_s": 0.0014117109822109342
+          },
+          "query_vector_fetch": {
+            "calls": 1,
+            "inclusive_wall_s": 0.028914715046994388,
+            "exclusive_wall_s": 0.028914715046994388
+          },
+          "usearch_k100": {
+            "calls": 1,
+            "inclusive_wall_s": 0.8472725839819759,
+            "exclusive_wall_s": 0.8472725839819759
+          },
+          "backend_result_arrays": {
+            "calls": 2,
+            "inclusive_wall_s": 1.2459982379805297,
+            "exclusive_wall_s": 0.004028217983432114
+          },
+          "threshold_filter": {
+            "calls": 2,
+            "inclusive_wall_s": 1.2909600761486217,
+            "exclusive_wall_s": 0.04496183816809207
+          },
+          "usearch_k1000": {
+            "calls": 1,
+            "inclusive_wall_s": 0.39469743601512164,
+            "exclusive_wall_s": 0.39469743601512164
+          },
+          "candidate_pipeline": {
+            "calls": 1,
+            "inclusive_wall_s": 1.3107823659665883,
+            "exclusive_wall_s": 0.01982228981796652
+          },
+          "fp32_gather_normalize_dot": {
+            "calls": 10000,
+            "inclusive_wall_s": 1.062900333898142,
+            "exclusive_wall_s": 1.062900333898142
+          },
+          "duplicate_record_creation": {
+            "calls": 4527,
+            "inclusive_wall_s": 0.01602948142681271,
+            "exclusive_wall_s": 0.01602948142681271
+          },
+          "result_container": {
+            "calls": 1,
+            "inclusive_wall_s": 7.273978553712368e-06,
+            "exclusive_wall_s": 7.273978553712368e-06
+          },
+          "result_to_strings": {
+            "calls": 1,
+            "inclusive_wall_s": 0.01497253100387752,
+            "exclusive_wall_s": 0.01497253100387752
+          },
+          "semhash_api": {
+            "calls": 1,
+            "inclusive_wall_s": 2.539225348038599,
+            "exclusive_wall_s": 0.10420693573541939
+          },
+          "request_remainder": {
+            "calls": 1,
+            "inclusive_wall_s": 2.545251050963998,
+            "exclusive_wall_s": 0.006025702925398946
+          }
+        },
+        "counters": {
+          "search_k100_calls": 1,
+          "search_k100_queries": 10000,
+          "search_k1000_calls": 1,
+          "search_k1000_queries": 1189,
+          "fp32_candidate_total": 647292,
+          "queries_with_candidates": 4527,
+          "max_candidates": 1000
+        }
+      },
+      "tp": 4527,
+      "fp": 0,
+      "fn": 234,
+      "tn": 5239,
+      "positive_fraction": 0.4761,
+      "recall": 0.9508506616257089,
+      "precision": 1.0,
+      "file": "profile_4.npz",
+      "sha256": "e3648a5d7d25040f408224976b54ce7ac4d5eef8e4db75f2aaf9f8ca25c4b65a"
+    }
+  ],
+  "pid": 3344114,
+  "gpu": "",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "loadavg": [
+    8.86572265625,
+    9.2578125,
+    9.43359375
+  ],
+  "note": "Diagnostic only; CPU machine activity is shared. Existing formal QPS is unchanged.",
+  "restore_s": 7.294706339947879,
+  "cache": {
+    "index_path": "/home/lwx/.cache/semantic_dedup_incremental/20261112_laion_image_dual_tau_v1/semhash_m4/index.usearch",
+    "index_sha256": "2fbe8e10171a03ccb91a164397f372183120451d42a38c5befe652429756023a",
+    "dtype": "ScalarKind.BF16",
+    "connectivity": 4
+  },
+  "historical_median_s": 2.1119633639464155,
+  "instrumentation_hits": {
+    "dict_records = self._validate": 1,
+    "duplicate_records.append": 2,
+    "embeddings = featurize": 1,
+    "scores = normalize": 1,
+    "result = DeduplicationResult": 1,
+    "return map_deduplication": 1
+  },
+  "control_median_s": 2.329405379947275,
+  "instrumented_median_s": 2.544807486003265,
+  "instrumented_over_control": 1.092470854540941,
+  "all_outputs_equal_saved_index_control_and_historical_flags": true
+}
