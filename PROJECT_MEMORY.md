@@ -1164,3 +1164,10 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - NeMo全部完成：2预热、5控制+5插桩、1次CUPTI trace；各轮flags与历史一致、scores/witness与控制逐元素一致，完整历史恢复标签及同簇FP64通过（最大分数差1.364e-6），GPU监测无同卡外部进程。控制中位2.337894s、插桩2.374375s（+1.56%）；逐文件SHA、输出、TP/FP及exclusive墙钟加和复核存NEMO_VALIDATION.json。队列结果提交a35be77已推送。
 - K64访问64簇，共921次原生矩阵乘法。CPU组装exclusive墙钟中位517.243ms；单次CUPTI设备耗时：向量H2D376.036ms、aten::mm1082.240ms、triu173.350ms、max142.533ms。GPU event流区间另存STAGES，不与CPU/算子重复相加；scores_D2H_wait约1.112s包含前面异步GPU计算等待，不能归为纯结果拷贝。原始trace的kernel类别合计约1399.402ms，独立于含重复层级的operator/annotation表。
 - 结合§17.30实际点积条目，S-S占97.816%（计算条目比例），当前NeMo每批完整簇内比较包含大量与仅删除Q无关的历史比较；Ours面向Q检索S，通过量化扫描筛出最终10候选再FP32核验。Ours GPU常驻S/索引，当前NeMo CPU历史分区每批组装上传；本配置向量上传约1.864GB。证据支持比较工作量、候选精度分工、数据驻留三方面优势，不能再用每批聚类或CPU/GPU区别解释当前cached NeMo差距。单配置profiling不推广所有K/batch，去掉S-S后的实际加速仍未测。组会摘要与统计口径见NEMO_FINDINGS.md。
+
+### 17.33 扩展索引构建时间比较：环境审计与待确认方案（2026-11-18）
+
+- 用户要求新增 NeMo、SemHash、ScaNN CPU、cuVS IVF-Flat/IVF-PQ/IVF-RaBitQ 三数据集构建耗时比较，并后台运行。本次已核对环境、旧参数和计时边界，具体方案见 `V100/index_build_comparison/20261118_setup/PROTOCOL.md`，环境元数据与 RaBitQ 二进制 SHA/动态库见同目录 `ENVIRONMENT_AUDIT.json`。已提交具体范围确认，当前尚未启动性能评测或后台队列。
+- ScaNN 1.4.2 与 cuVS 26.2.0 位于 `cuvs_env`；RaBitQ C++ benchmark 的动态库解析至 `cuvs_bench_env`，该环境 Python 元数据不能代表二进制源码版本。NeMo 1.3.0/cuML25.10 位于 `.venvs/nemo_curator`，继续复用已验证启动器/overlay；SemHash0.5.0/USearch2.26.6 位于 `.venvs/semhash_sift_20261111`。
+- 提议各1M、每方法3次 fresh build、单GPU串行/CPU8逻辑核；NeMo单列去重聚类与分区准备，不能等同独立ANN索引。原生构建调用与主存输入至准备就绪时间分列，必要内部传输/读写保留；不扫描查询预算、不作等Recall结论。旧Flat300轮、PQ20轮等配置差异必须披露。拟测SemHash官方M16和NeMoK2000，不能直接与此前M4/K64去重查询曲线配对。
+- 沙箱未暴露GPU设备，沙箱内 `nvidia-smi` 失败不代表服务器故障；沙箱外只读检查发现第4/5卡空闲。正式运行需再次检查空闲卡。此次只生成方案与审计文件，保留所有已有未提交实现和实验文件。
