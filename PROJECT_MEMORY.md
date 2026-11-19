@@ -1173,3 +1173,10 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 新入口 `baseline/index_build_comparison/`，链接现有RaBitQ静态库的设备输入驱动编译成功。十项小规模检查全部通过（六方法SIFT形状，另四项PQ/RaBitQ在200/512维的检查）；完整1M输入哈希与历史ANNS数据一致。Flat Python缺少size属性，已改为计时外读取序列化头核验行数，原失败日志保留。NeMo官方流水线内部actor创建/清理计入native调用，外部Ray集群启动单列，显式client.stop/审计/清理不计构建。
 - 正式目录 `V100/index_build_comparison/20261118_formal_v1/`：LOCK/DATA/INTEGRATION/RABITQ_BUILD保存固定配置与指纹；jobs/logs保存逐次结果；SUMMARY.csv和REPORT.md随完成任务更新。独立session后台队列PID546897，GPU4（UUID尾缀9c74c9bbd8c1）、CPU0–7，54项串行；启动时正在SIFT IVF-Flat第1次，尚无完整正式结论。最新状态以PROGRESS.json为准，异常项停止并保留，不填零或覆盖。
 - 沙箱未暴露GPU设备，沙箱内 `nvidia-smi` 失败不代表服务器故障；沙箱外检查选定空闲GPU4。队列每任务开始前检查占用、监测外部GPU进程；保留所有已有未提交实现和实验文件，不提交数据集/缓存/第三方源码。
+
+### 17.34 六方法索引构建成本测量完成（2026-11-19核验）
+
+- 队列于北京时间2026-11-18 23:48完成54/54正式构建，18组每组三次。新增 `baseline/index_build_comparison/finalize.py` 只读核验：固定源码指纹、数据清单、各方法1M行规模、有效输出、参数、退出码和同卡外部进程监测全部通过，并重新计算均值/样本标准差/中位数核对SUMMARY。无新性能运行，原始三次全部保留。审计见 `V100/index_build_comparison/20261118_formal_v1/FINAL_AUDIT.json`；合并历史Ours/CAGRA/GGNN/Jasper的总表见同目录 `COMPARISON.md`。
+- SIFT/T2I/LAION原生构建调用均值（秒）：cuVS IVF-Flat 14.446/16.095/20.746；IVF-PQ 1.934/5.626/6.511；IVF-RaBitQ 0.536/0.741/1.102；ScaNN CPU 32.642/50.365/162.443；SemHash CPU 79.074/103.738/174.178。固定本轮配置下RaBitQ/PQ均快于Ours历史构建；Ours在SIFT/T2I快于Flat，LAION慢于Flat；不作等Recall算法优劣结论。
+- NeMo单列：官方聚类工作流38.182/48.923/88.458秒；主存embedding到分区/路由器准备完成49.288/63.660/107.526秒。后者含序列化、内部读写、官方actor管理和静态布局，不含pairwise去重及外部Ray集群启动。其他方法含初始传输/记录准备的host_to_ready_s也保存在REPORT/SUMMARY中，不能与原生API时间混列。
+- ScaNN LAION标准差28.992秒，SemHash T2I/LAION标准差13.298/16.422秒，保留波动；GPU轮询未见同卡外部进程不能推出CPU无其他负载。配置采用Flat300轮全量、PQ20轮半量、RaBitQ20轮每簇最多256训练样本；本轮未测试等召回质量。

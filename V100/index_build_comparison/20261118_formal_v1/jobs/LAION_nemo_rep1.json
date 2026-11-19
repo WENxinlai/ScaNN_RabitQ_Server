@@ -1,0 +1,62 @@
+{
+  "status": "complete",
+  "method": "nemo",
+  "dataset": "LAION",
+  "smoke": false,
+  "repeat": 1,
+  "pid": 628229,
+  "started_unix": 1795016589.549297,
+  "python": "/home/lwx/.venvs/nemo_curator/bin/python",
+  "cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "cuda_visible_devices": "GPU-85d72c2e-2d34-6006-fc05-9c74c9bbd8c1",
+  "versions": {
+    "cupy-cuda12x": "13.6.0",
+    "cuml-cu12": "25.10.0",
+    "nemo-curator": "1.3.0"
+  },
+  "data": {
+    "base_path": "/home/lwx/.cache/index_build_comparison/20261118_formal_v1/LAION/base.fbin",
+    "base_sha256": "f74a5baa72fc3da1c10f766105ebc5ce071f08993ea5374cd20eebd726140bc2",
+    "file_sha256": "f1c6f52a722e5637ac89d902d3fd1fa68c2eb4c4f559873b7cf5ab6c43c5c0a7",
+    "query_path": "/home/lwx/.cache/index_build_comparison/20261118_formal_v1/LAION/query.npy",
+    "query_sha256": "d493e390253a34aa64a811fe85868d0d74ba158f7b5d299845a80bc80738b391",
+    "shape": [
+      1000000,
+      512
+    ],
+    "source_manifest": "/home/lwx/.cache/anns_confirmed/LAION/run_20260914_final/manifest.json"
+  },
+  "native_build_s": 82.49399950099178,
+  "host_to_ready_s": 101.52781811100431,
+  "runtime_start_s": 9.220786185003817,
+  "cold_host_to_ready_s": 110.74860429600812,
+  "history_serialization_s": 9.404246363090351,
+  "static_layout_router_s": 9.629301673034206,
+  "input_allocation_h2d_s": null,
+  "input_location": "CPU/internal Parquet workflow",
+  "scope": "deduplication clustering and partition preparation, no pairwise",
+  "native_scope": "official pipeline.run, including actor creation/cleanup and internal ray.shutdown",
+  "params": {
+    "n_clusters": 2000,
+    "max_iter": 300,
+    "tol": 0.0001,
+    "random_state": 100,
+    "init": "k-means||",
+    "n_init": 1,
+    "fit_data_fraction": null
+  },
+  "validity_passed": true,
+  "index_rows": 1000000,
+  "partition_count": 2000,
+  "transfer_note": "Internal CPU/GPU transfer included in workflow; not separately estimated",
+  "finished_unix": 1795016719.9742944
+}

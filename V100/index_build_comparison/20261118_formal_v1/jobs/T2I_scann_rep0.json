@@ -1,0 +1,59 @@
+{
+  "status": "complete",
+  "method": "scann",
+  "dataset": "T2I",
+  "smoke": false,
+  "repeat": 0,
+  "pid": 571202,
+  "started_unix": 1795014373.765229,
+  "python": "/home/lwx/.conda/envs/cuvs_env/bin/python",
+  "cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "cuda_visible_devices": "",
+  "versions": {
+    "scann": "1.4.2",
+    "cupy-cuda12x": "14.0.1",
+    "cuvs-cu12": "26.2.0"
+  },
+  "data": {
+    "base_path": "/home/lwx/.cache/index_build_comparison/20261118_formal_v1/T2I/base.fbin",
+    "base_sha256": "c6b1b8c71c98f6ea883c68f0bf5a22e924185d903d3c7a5d38269088d5284091",
+    "file_sha256": "e4c38d25d258d807afae057722ba7e1031fbf10d72c39e5a8e0bcaaecc61bd1e",
+    "query_path": "/home/lwx/.cache/index_build_comparison/20261118_formal_v1/T2I/query.npy",
+    "query_sha256": "89e0d15a4191fd57c321d568ade219715d95d7d812f4f354a06bbc526941aafb",
+    "shape": [
+      1000000,
+      200
+    ],
+    "source_manifest": "/home/lwx/.cache/anns_confirmed/T2I_cosine_gt.npz"
+  },
+  "native_build_s": 50.515025947010145,
+  "host_to_ready_s": 50.515025947010145,
+  "input_allocation_h2d_s": 0,
+  "input_location": "CPU",
+  "index_rows": 1000000,
+  "params": {
+    "num_leaves": 2000,
+    "training_sample_size": 1000000,
+    "tree_iterations": 12,
+    "ah_iterations": 10,
+    "dimensions_per_block": 2,
+    "anisotropic_quantization_threshold": 0.2,
+    "reorder": 500,
+    "ah_training_sample_size": 100000,
+    "training_threads": 8
+  },
+  "scann_config": "\n      num_neighbors: 10\n      distance_measure {distance_measure: \"DotProductDistance\"}\n    \n      partitioning {\n        num_children: 2000\n        min_cluster_size: 50\n        max_clustering_iterations: 12\n        single_machine_center_initialization: RANDOM_INITIALIZATION\n        partitioning_distance {\n          distance_measure: \"SquaredL2Distance\"\n        }\n        query_spilling {\n          spilling_type: FIXED_NUMBER_OF_CENTERS\n          max_spill_centers: 16\n        }\n        expected_sample_size: 1000000\n        query_tokenization_distance_override {distance_measure: \"DotProductDistance\"}\n        partitioning_type: GENERIC\n        query_tokenization_type: FLOAT\n        \n        \n        \n        \n        \n      }\n    \n      hash {\n        asymmetric_hash {\n          lookup_type: INT8_LUT16\n          use_residual_quantization: True\n          use_global_topn: True\n          quantization_distance {\n            distance_measure: \"SquaredL2Distance\"\n          }\n          num_clusters_per_block: 16\n          projection {\n            \n        input_dim: 200\n        projection_type: CHUNK\n        num_blocks: 100\n        num_dims_per_block: 2\n      \n          }\n          fixed_point_lut_conversion_options {\n            float_to_int_conversion_method: ROUND\n          }\n          noise_shaping_threshold: 0.2\n          expected_sample_size: 100000\n          max_clustering_iterations: 10\n        }\n      } \n      exact_reordering {\n        approx_num_neighbors: 500\n        fixed_point {\n          enabled: False\n          noise_shaping_threshold: nan\n        }\n      }\n    ",
+  "validity_passed": true,
+  "validity_queries": 16,
+  "neighbors_sha256": "836352e0b034e6272fea5597bcaa43ff416dc75edcba9ea9f23325959b8346d1",
+  "finished_unix": 1795014426.8978183
+}
