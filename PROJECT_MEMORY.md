@@ -920,6 +920,13 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 三次fresh build中位秒数，Ours/Hitcher：T2I 10.97/42.82、LAION 24.56/53.67、SIFT 9.88/45.11。Ours计入full-base H2D、聚类、量化、布局和静态上下文准备；Hitcher计入训练、分区、簇布局与索引写出，源base文件读取在计时外。
 - 正确性：Ours全部正式IDs合法、无重复，重复结果哈希稳定，三次重建指纹与接纳P0相同。Hitcher除LAION nprobe=1外所有点IDs合法无重复，返回L2分数与原始向量独立核对最大误差T2I `2.75e-7`、LAION `6.49e-7`、SIFT `8.26e-8`。LAION nprobe=1 每次b1K有4个invalid/3个重复、b10K有21个invalid/15个重复，原始值保留但不进图和门槛表。T2I首轮完整结果保留，但最终图采用 runner 更新后的全范围重跑以保持来源哈希统一。SIFT首轮因GPU竞争而保留为失败，随后同卡完整重跑；采用重跑26点，无竞争。LAION最初nprobe=1导致runner中止的失败尝试亦保留。
 - 相同nlist只控制簇数；Ours各向异性聚类与Hitcher FP32 IVF-Flat训练生成的簇中心/分区不同。`top_c`与`nprobe`也不是对应工作量。新报告没有把差异归因于纯kernel，也没有搜索协议范围外的最佳参数。
+
+### 19.4 Hitcher候选复用、warp分工及旧截图更正（2026-11-22）
+
+- 用户询问Hitcher按候选划分warp时，查询存放、候选跨查询复用和距离计算。只读核对Zenodo工作树`faiss/gpu/impl/IVFFlatScan.cu::IVFFlatScanHCC`，距离scan结构体与归档原件逐字一致；没有新性能评测或kernel修改。
+- GPUWorker::searchBottomCC先gather本批不同查询到GPU全局内存query_vecs，并传递query_local_ids/query_offsets。每个HCC block处理一个list任务及其查询组，256线程/8warp；各warp分到不同连续候选段，依次遍历段内候选。FP32 CodecFloat每次读1维，lane按lane+32t分担维度；每读候选某维到线程局部值，内层展开循环用于组内全部查询的同维距离累加。每线程保留dist[NumQ]，最后逐query做warpReduceAllSum，lane0将距离写入全局allDistances，再独立top-k。查询按queryIds从全局数组取值；FP32 codec的shared字节数为0，没有显式shared查询/候选tile。线程私有值的具体寄存器/溢出情况未采编译或硬件证据。
+- 当前归一化FP32 L2路径执行sum((q_d-x_d)^2)，与cosine排序等价；候选读取在组内共享，距离累加器各query独立。不能说一个warp只负责一条query，也不能把一个候选的单个距离复用于不同query。
+- 对比当前Ours：query和16候选编码tile放shared，warp处理16query×16候选的WMMA评分片段；共享候选tile跨计算warp复用，并融合局部top10。截图中“同簇只能由一个block处理、640query由同block做10轮”属于旧版描述；接纳的v6/v7/v8/v9已有expand_query_tiles及tile_tasks/tile_bases，同簇不同query tile可交给多个block。T2I/LAION采用q32，SIFT大batch采用q64，不能统一说每block64query。性能优势仍需对应配置/工作负载证据，源码分工不直接给出加速比例。
 - 用户要求图风格参考六面板例图，更新绘图脚本：每个子图都显示 recall@10 刻度与标签，横轴裁到0.85–1.00，纵轴保留QPS对数刻度，用户随后要求主刻度显示为10的幂次；数据与266个原始点不变。
 
 
