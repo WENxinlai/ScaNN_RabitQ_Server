@@ -1,0 +1,1 @@
+GPU输出审计发现符号方向不匹配。新构建的short code为row-major，导出适配器误按load_transposed布局读取。仅修正计时外解码索引，不修改cuVS算法或正式参数。原样本和日志保留，正式测量尚未开始。

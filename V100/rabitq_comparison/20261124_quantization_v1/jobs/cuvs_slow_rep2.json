@@ -1,0 +1,90 @@
+{
+  "status": "complete",
+  "method": "cuvs_slow",
+  "total_s": 0.242316943,
+  "init_s": 0.001276095,
+  "encode_layout_s": 0.241040414,
+  "build_start_epoch": 1795508505.0415673,
+  "build_end_epoch": 1795508505.283887,
+  "device_used_before": 1350172672,
+  "device_used_after": 1643773952,
+  "async_pool_used_high": 2624639,
+  "async_pool_reserved_high": 33554432,
+  "all_factors_finite": true,
+  "id_mapping_valid": true,
+  "n": 1000000,
+  "d": 200,
+  "D": 256,
+  "k": 2000,
+  "sample_count": 10000,
+  "formal": true,
+  "gpu": {
+    "index": 1,
+    "uuid": "GPU-952b1de7-77f8-dae7-f999-e528d88879b8",
+    "utilization": 0,
+    "memory_used": 287178752,
+    "memory_free": 34072559616,
+    "processes": []
+  },
+  "command": [
+    "/home/lwx/.cache/rabitq_comparison/20261124_quantization_v1/cuvs_worker",
+    "/home/lwx/.cache/index_build_comparison/20261118_formal_v1/T2I/base.fbin",
+    "/home/lwx/.cache/rabitq_comparison/20261124_quantization_v1/centers.f32",
+    "/home/lwx/.cache/rabitq_comparison/20261124_quantization_v1/labels.u32",
+    "/home/lwx/.cache/rabitq_comparison/20261124_quantization_v1/sample_ids.u32",
+    "/home/lwx/.cache/rabitq_comparison/20261124_quantization_v1/cuvs_slow_rep2",
+    "0"
+  ],
+  "audit": {
+    "status": "passed",
+    "sample_count": 10000,
+    "zero_residual_count": 0,
+    "rotation_max_error": 1.9569695389187736e-07,
+    "orthogonality_max_error": 3.2373405089991536e-07,
+    "direction_alignment": {
+      "mean": 0.9999774053462932,
+      "min": 0.9999418467218253,
+      "max": 0.999988388963396,
+      "p50": 0.9999784087473726,
+      "p95": 0.9999843838472197,
+      "p99": 0.9999859558112436
+    },
+    "factor_relative_error": {
+      "mean": 6.345537974586129e-08,
+      "min": 4.246460768666001e-12,
+      "max": 3.013132396812767e-07,
+      "p50": 5.3629064110087566e-08,
+      "p95": 1.548521009085447e-07,
+      "p99": 2.0592194092519945e-07
+    },
+    "ip_signed_error": {
+      "mean": 5.33143958976761e-06,
+      "min": -0.0017850456953842075,
+      "max": 0.001450143019277289,
+      "p50": 1.1941652465194408e-05,
+      "p95": 0.0005952100315316229,
+      "p99": 0.0008845642084586716
+    },
+    "ip_abs_error": {
+      "mean": 0.00028635060800629813,
+      "min": 2.190066314411432e-08,
+      "max": 0.0017850456953842075,
+      "p50": 0.0002376907917681359,
+      "p95": 0.0007281722306866398,
+      "p99": 0.0009972908485690948
+    },
+    "ip_rmse": 0.0003645083280864555,
+    "note": "FP64 audit of stored factors and full codes; no FP16 query kernel/LUT/selection simulated; random pairs are not ANN Recall"
+  },
+  "artifacts": {
+    "/home/lwx/.cache/rabitq_comparison/20261124_quantization_v1/cuvs_slow_rep2.factors.f32": "b02675e93cfc221af7c78cc4823b5961f02565d5122471ca25191fd986146f2f",
+    "/home/lwx/.cache/rabitq_comparison/20261124_quantization_v1/cuvs_slow_rep2.rotated.f32": "ece2f177cb21c9ca81b0532923b082a32f64278c7b95ec64f9b4448136e7484d",
+    "/home/lwx/.cache/rabitq_comparison/20261124_quantization_v1/cuvs_slow_rep2.json": "b392172e175ef7bab8aad6f6a87656737a9b2b649f320f7e10743a5ab0a8bd2a",
+    "/home/lwx/.cache/rabitq_comparison/20261124_quantization_v1/cuvs_slow_rep2.codes.u8": "d1c78d8f1a161f4affb84b40632d48f3bb1965fa33b2e33661e7ba6387f64d0f",
+    "/home/lwx/.cache/rabitq_comparison/20261124_quantization_v1/cuvs_slow_rep2.rotation.f32": "2a6ad6f2a837779e4851097073242a22e0b3faedea2fcc5fef8dbc9c3518e770",
+    "/home/lwx/.cache/rabitq_comparison/20261124_quantization_v1/cuvs_slow_rep2.audit.json": "06591c39183cdd3479d22d8616a866e35cf6f0ccb795b8b0280c6b0824a54580"
+  },
+  "nvml_build_samples": 12,
+  "nvml_build_peak_bytes": 1673527296,
+  "memory_note": "20ms requested NVML sampling, process context/pool included, peak lower bound; audit allocations excluded"
+}

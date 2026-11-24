@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/lwx/baseline/rabitq_comparison/torch_worker.py", line 68, in <module>
+    if __name__=='__main__': main()
+  File "/home/lwx/baseline/rabitq_comparison/torch_worker.py", line 30, in main
+    load_extension().quantization_scores(torch.ones(2,D,device='cuda'),torch.ones(2,128,device='cuda'),127.)
+  File "/home/lwx/baseline/index_build_kernels/optimized.py", line 18, in load_extension
+    _extension = load(
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1380, in load
+    return _jit_compile(
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1798, in _jit_compile
+    _write_ninja_file_and_build_library(
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1888, in _write_ninja_file_and_build_library
+    verify_ninja_availability()
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1945, in verify_ninja_availability
+    raise RuntimeError("Ninja is required to load C++ extensions")
+RuntimeError: Ninja is required to load C++ extensions
+RaBitQ Initialized: 200->256 dim, 8-bit, rounding=floor

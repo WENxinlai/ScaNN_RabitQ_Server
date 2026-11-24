@@ -1187,3 +1187,20 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - SIFT/T2I/LAION原生构建调用均值（秒）：cuVS IVF-Flat 14.446/16.095/20.746；IVF-PQ 1.934/5.626/6.511；IVF-RaBitQ 0.536/0.741/1.102；ScaNN CPU 32.642/50.365/162.443；SemHash CPU 79.074/103.738/174.178。固定本轮配置下RaBitQ/PQ均快于Ours历史构建；Ours在SIFT/T2I快于Flat，LAION慢于Flat；不作等Recall算法优劣结论。
 - NeMo单列：官方聚类工作流38.182/48.923/88.458秒；主存embedding到分区/路由器准备完成49.288/63.660/107.526秒。后者含序列化、内部读写、官方actor管理和静态布局，不含pairwise去重及外部Ray集群启动。其他方法含初始传输/记录准备的host_to_ready_s也保存在REPORT/SUMMARY中，不能与原生API时间混列。
 - ScaNN LAION标准差28.992秒，SemHash T2I/LAION标准差13.298/16.422秒，保留波动；GPU轮询未见同卡外部进程不能推出CPU无其他负载。配置采用Flat300轮全量、PQ20轮半量、RaBitQ20轮每簇最多256训练样本；本轮未测试等召回质量。
+
+### 17.35 TCR/cuVS量化贡献对照：首轮接入通过、正式后台队列启动（2026-11-24）
+
+- 用户明确批准T2I 1M固定同一2000簇/每维8-bit，对比原PyTorch、融合CUDA、cuVS fast=false逐向量搜索、fast=true公共t；每方法3次fresh量化，单张空闲V100独立进程串行。方案与后续因果/查询实验见`baseline/rabitq_comparison/PLAN.md`，入口说明见同目录README。此轮不运行ANN查询，不报告Recall或QPS。
+- 输入复用已归一化T2I 1M×200 base，补齐256维；中心和分配来自`kmeans_cache.pt`，记录提取张量SHA，未宣称它是历史P0。10K数据库样本seed100固定，与独立query前10K配对。主计时从数据/中心/分配已在GPU到旋转、编码、校正参数和原生查询布局就绪，包含同步及动态分配；排除聚类、IO、初始传输、导入/JIT和输出审计。TCR额外context/histogram缓存未纳入量化接口；后续完整系统测试需另计其成本。
+- 环境：TCR Python/PyTorch及已有融合扩展；cuVS适配器使用cuvs_bench_env编译/运行库，直接链接本地`libivf_rabitq.a`调用`IVFGPU::construct_on_gpu`。本轮不改第三方算法，也不改其他在途核心代码。各自原生旋转/候选策略保留；cuVS公共t内部有时间种子，实际输出与旋转指纹逐次留存。跨方法总耗时差不能单独归因于tensor化。
+- CPU FP64代数审计正例与故意破坏校正参数的反例通过；四方法2049×200/K17 GPU接入检查全部通过。TCR原版/融合版抽样量化码、旋转及raw/stored校正参数逐位一致。cuVS解包验证发现fresh构建short-code为row-major，`load_transposed`是另一布局；仅修正计时外导出适配器，失败日志保留`attempts/short_code_export_layout/`。另一次TCR启动PATH缺少ninja已修复并归档。
+- 正式目录`V100/rabitq_comparison/20261124_quantization_v1/`，后台队列PID2743416，GPU1（UUID尾缀e528d88879b8），CPU亲和性限定8逻辑核。启动时正确性门槛已通过，12项正式测量进入队列；最终完成数以PROGRESS及jobs为准，尚无完整三次统计结论。进程独立session，连接断开不影响运行；同卡出现其他compute进程即停止当前测量并保留记录。
+- 输出包括总/分阶段时间、NVML20ms采样进程峰值、框架自身计数、方向匹配与内积误差。NVML峰值是含上下文/池预留的采样下界；cuVS异步池high-water是进程生命周期计数，可能含预热，不能混为统一构建峰值。误差审计为随机样本对上的完整码FP64重建，使用实际存储校正参数，未运行FP16查询kernel/LUT筛选；不能替代近邻Recall。全部12次后自动生成SUMMARY/REPORT/PNG，原始样本留在忽略的.cache目录。
+
+### 17.36 T2I量化首轮12次测量完成及结论（2026-11-24）
+
+- 同GPU1全部12次已完成，四方法各3次；FINAL_AUDIT核验锁定源码/库/二进制与输入输出SHA、1M规模、全量因子有限与ID映射、样本质量、同卡干扰、阶段加和及统计值通过。CPU正反例测试和最终PNG目视检查通过。结果目录同§17.35，详细解释见FINDINGS.md，分项见STAGES.csv/MEMORY.csv。此轮无新查询测试。
+- 量化到原生输出布局耗时均值±标准差（秒）：PyTorch 2.955438±0.030498；融合CUDA 0.570327±0.014837；cuVS逐向量0.246854±0.008259；cuVS公共t 0.189523±0.053410。融合相对PyTorch快5.18×；cuVS逐向量相对融合快2.31×。因此目前不支持自研量化比cuVS更快的贡献表述。公共t第三次0.250789秒波动保留，未定位原因。
+- 方向匹配均值：TCR两版0.99997727、cuVS逐向量0.99997741、公共t0.99980910。随机样本对内积RMSE：TCR两版0.00029778、cuVS逐向量0.00036451、公共t0.00107765。TCR三次抽样编码及校正系数与reference逐位一致；不同方法原生旋转/搜索/参数精度不同，当前误差数字不能推出最终ANN Recall更高。
+- NVML正式区间三次最大采样进程占用：TCR两版8264MiB、cuVS两版1596MiB；TCR两版allocated峰值同为6894.41MiB、reserved7180MiB。融合缩小评分中间张量没有降低整个量化流程的峰值；全量残差预处理仍产生多份N×D数组，具体峰值分配未profiling。NVML为采样下界且含池/上下文，公共t第三次仅2个有效样本，不能当精确分配峰值。
+- 后续优先验证cuVS编码→Ours查询的可替换性，转换布局/校正参数并计准备成本，再做实际QPS–Recall；纯GPU映射比较需固定同旋转/同候选t。以上后续具体性能网格尚未确认和运行。
