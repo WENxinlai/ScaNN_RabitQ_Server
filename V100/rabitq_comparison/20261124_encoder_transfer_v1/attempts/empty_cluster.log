@@ -1,0 +1,53 @@
+Compiling CUDA kernel (Adaptive Dual-Engine)...
+Compilation successful.
+RaBitQ Initialized: 128->128 dim, 8-bit, rounding=floor
+RaBitQ Initialized: 128->128 dim, 8-bit, rounding=floor
+Traceback (most recent call last):
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/lwx/baseline/rabitq_encoder_transfer/validate.py", line 89, in <module>
+    if __name__=='__main__':main()
+  File "/home/lwx/baseline/rabitq_encoder_transfer/validate.py", line 64, in main
+    z,aux=build(b,x,c,fast)
+  File "/home/lwx/baseline/rabitq_encoder_transfer/adapter.py", line 36, in build
+    codes,factors,p,_=native(x,centers,b.assignments,fast)
+  File "/home/lwx/baseline/rabitq_encoder_transfer/adapter.py", line 31, in native
+    if rc:raise RuntimeError(lib.bridge_error().decode())
+RuntimeError: CUDA error encountered at: file=/home/lwx/cuvs_rabitq/cpp/src/neighbors/ivf_rabitq/gpu_index/quantizer_gpu.cu line=560: call='cudaPeekAtLastError()', Reason=cudaErrorInvalidConfiguration:invalid configuration argument
+Obtained 33 stack frames
+#1 in /home/lwx/.cache/rabitq_comparison/encoder_transfer/bridge.so: raft::cuda_error::cuda_error(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) +0x91 [0x7f3193c88ec1]
+#2 in /home/lwx/.cache/rabitq_comparison/encoder_transfer/bridge.so(+0x48db9) [0x7f3193c48db9]
+#3 in /home/lwx/.cache/rabitq_comparison/encoder_transfer/bridge.so: cuvs::neighbors::ivf_rabitq::detail::DataQuantizerGPU::quantize_batch_opt(float const*, float const*, unsigned int const*, unsigned long, cuvs::neighbors::ivf_rabitq::detail::RotatorGPU const&, unsigned int*, float*, unsigned char*, float*, float*) +0x78 [0x7f3193cdc518]
+#4 in /home/lwx/.cache/rabitq_comparison/encoder_transfer/bridge.so: cuvs::neighbors::ivf_rabitq::detail::IVFGPU::quantize_cluster(cuvs::neighbors::ivf_rabitq::detail::IVFGPU::GPUClusterMeta&, float const*, float const*, float*) const +0x78 [0x7f3193c711e8]
+#5 in /home/lwx/.cache/rabitq_comparison/encoder_transfer/bridge.so: cuvs::neighbors::ivf_rabitq::detail::IVFGPU::construct_on_gpu(float const*, float const*, unsigned int const*, bool) +0x757 [0x7f3193c7c5a7]
+#6 in /home/lwx/.cache/rabitq_comparison/encoder_transfer/bridge.so: encode +0x2aa [0x7f3193c5c55a]
+#7 in /home/lwx/.conda/envs/TCR/lib/python3.10/lib-dynload/../../libffi.so.8(+0xa052) [0x7f335f79b052]
+#8 in /home/lwx/.conda/envs/TCR/lib/python3.10/lib-dynload/../../libffi.so.8(+0x8925) [0x7f335f799925]
+#9 in /home/lwx/.conda/envs/TCR/lib/python3.10/lib-dynload/../../libffi.so.8: ffi_call +0xde [0x7f335f79a06e]
+#10 in /home/lwx/.conda/envs/TCR/lib/python3.10/lib-dynload/_ctypes.cpython-310-x86_64-linux-gnu.so(+0x8c7b) [0x7f335f7aac7b]
+#11 in /home/lwx/.conda/envs/TCR/lib/python3.10/lib-dynload/_ctypes.cpython-310-x86_64-linux-gnu.so(+0x122f3) [0x7f335f7b42f3]
+#12 in /home/lwx/.conda/envs/TCR/bin/python: _PyObject_MakeTpCall +0x273 [0x55c8188b5a63]
+#13 in /home/lwx/.conda/envs/TCR/bin/python: _PyEval_EvalFrameDefault +0x519b [0x55c8188b1aeb]
+#14 in /home/lwx/.conda/envs/TCR/bin/python: _PyFunction_Vectorcall +0x6c [0x55c8188bce7c]
+#15 in /home/lwx/.conda/envs/TCR/bin/python: _PyEval_EvalFrameDefault +0x313 [0x55c8188acc63]
+#16 in /home/lwx/.conda/envs/TCR/bin/python: _PyFunction_Vectorcall +0x6c [0x55c8188bce7c]
+#17 in /home/lwx/.conda/envs/TCR/bin/python: _PyEval_EvalFrameDefault +0x313 [0x55c8188acc63]
+#18 in /home/lwx/.conda/envs/TCR/bin/python: _PyFunction_Vectorcall +0x6c [0x55c8188bce7c]
+#19 in /home/lwx/.conda/envs/TCR/bin/python: _PyEval_EvalFrameDefault +0x313 [0x55c8188acc63]
+#20 in /home/lwx/.conda/envs/TCR/bin/python(+0x1d268c) [0x55c81895368c]
+#21 in /home/lwx/.conda/envs/TCR/bin/python: PyEval_EvalCode +0x85 [0x55c8189535d5]
+#22 in /home/lwx/.conda/envs/TCR/bin/python(+0x1d9879) [0x55c81895a879]
+#23 in /home/lwx/.conda/envs/TCR/bin/python(+0x13c043) [0x55c8188bd043]
+#24 in /home/lwx/.conda/envs/TCR/bin/python: _PyEval_EvalFrameDefault +0x313 [0x55c8188acc63]
+#25 in /home/lwx/.conda/envs/TCR/bin/python: _PyFunction_Vectorcall +0x6c [0x55c8188bce7c]
+#26 in /home/lwx/.conda/envs/TCR/bin/python: _PyEval_EvalFrameDefault +0x313 [0x55c8188acc63]
+#27 in /home/lwx/.conda/envs/TCR/bin/python: _PyFunction_Vectorcall +0x6c [0x55c8188bce7c]
+#28 in /home/lwx/.conda/envs/TCR/bin/python(+0x1f6663) [0x55c818977663]
+#29 in /home/lwx/.conda/envs/TCR/bin/python: Py_RunMain +0xbf [0x55c818976f2f]
+#30 in /home/lwx/.conda/envs/TCR/bin/python: Py_BytesMain +0x37 [0x55c818945ec7]
+#31 in /lib/x86_64-linux-gnu/libc.so.6(+0x2724a) [0x7f33608c324a]
+#32 in /lib/x86_64-linux-gnu/libc.so.6: __libc_start_main +0x85 [0x7f33608c3305]
+#33 in /home/lwx/.conda/envs/TCR/bin/python: _start +0x2e [0x55c818945dde]
+

@@ -1,0 +1,35 @@
+Traceback (most recent call last):
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/lwx/baseline/rabitq_encoder_transfer/summarize.py", line 11, in <module>
+    from .worker import METHODS
+  File "/home/lwx/baseline/rabitq_encoder_transfer/worker.py", line 12, in <module>
+    from baseline.query_quantization_ablation.pipeline import build as tcr_build,query,original,backend,operands,metadata,scan,STAGES
+  File "/home/lwx/baseline/query_quantization_ablation/pipeline.py", line 6, in <module>
+    import integration_copy as integration
+  File "/home/lwx/integration_copy.py", line 322, in <module>
+    module = torch.utils.cpp_extension.load_inline(
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1723, in load_inline
+    return _jit_compile(
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1798, in _jit_compile
+    _write_ninja_file_and_build_library(
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1888, in _write_ninja_file_and_build_library
+    verify_ninja_availability()
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1945, in verify_ninja_availability
+    raise RuntimeError("Ninja is required to load C++ extensions")
+RuntimeError: Ninja is required to load C++ extensions
+Compiling CUDA kernel (Adaptive Dual-Engine)...
+Traceback (most recent call last):
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/lwx/baseline/rabitq_encoder_transfer/suite.py", line 75, in <module>
+    if __name__=='__main__':main()
+  File "/home/lwx/baseline/rabitq_encoder_transfer/suite.py", line 69, in main
+    subprocess.run([str(ROOT/'.conda/envs/TCR/bin/python'),'-m','baseline.rabitq_encoder_transfer.summarize'],cwd=ROOT,check=True)
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/lwx/.conda/envs/TCR/bin/python', '-m', 'baseline.rabitq_encoder_transfer.summarize']' returned non-zero exit status 1.

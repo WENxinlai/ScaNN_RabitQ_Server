@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "datasets": {
+    "SIFT": {
+      "points": 200,
+      "monitor_samples": 365,
+      "worker_pids": [
+        3629370
+      ],
+      "historical_outputs_identical": {
+        "tcr": 50,
+        "fp16": 50
+      },
+      "data_sha256": "bed2127462215691fccd346a1c05528f4e973201d99842e3fae86d55f08b2fc0"
+    },
+    "T2I": {
+      "points": 200,
+      "monitor_samples": 735,
+      "worker_pids": [
+        3631280
+      ],
+      "historical_outputs_identical": {
+        "tcr": 50,
+        "fp16": 50
+      },
+      "data_sha256": "a28e0b214a3b09025149602cea818cfc0a708b46da499827f90e782b1b69dae0"
+    }
+  },
+  "code_changes_after_measurement": {
+    "/home/lwx/baseline/rabitq_encoder_transfer/summarize.py": [
+      "8142280ef1a414d6225f43e70cc2c5079a463007a4eb7767893e062a8bccbb19",
+      "0bd343164afbd57c6c6dbf678d0d8fe771b5b4bd4e2a45764cf52a3ff5e3aacc"
+    ]
+  },
+  "reporting_fix": "Removed import of CUDA worker from CPU-only summarizer; frozen original source saved. No timing code, data, or measured outputs changed.",
+  "archive_sha256": "d0b756c89842cb0e27cf0438423c029ebd369d1de1fe6f6acd8848b896489d47",
+  "binary_sha256": "1580d24d8b11395c006e958868f418fa94e0c1c7f58b6c98d1010c9dda34743f"
+}
