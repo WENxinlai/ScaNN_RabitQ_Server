@@ -1204,3 +1204,11 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 方向匹配均值：TCR两版0.99997727、cuVS逐向量0.99997741、公共t0.99980910。随机样本对内积RMSE：TCR两版0.00029778、cuVS逐向量0.00036451、公共t0.00107765。TCR三次抽样编码及校正系数与reference逐位一致；不同方法原生旋转/搜索/参数精度不同，当前误差数字不能推出最终ANN Recall更高。
 - NVML正式区间三次最大采样进程占用：TCR两版8264MiB、cuVS两版1596MiB；TCR两版allocated峰值同为6894.41MiB、reserved7180MiB。融合缩小评分中间张量没有降低整个量化流程的峰值；全量残差预处理仍产生多份N×D数组，具体峰值分配未profiling。NVML为采样下界且含池/上下文，公共t第三次仅2个有效样本，不能当精确分配峰值。
 - 后续优先验证cuVS编码→Ours查询的可替换性，转换布局/校正参数并计准备成本，再做实际QPS–Recall；纯GPU映射比较需固定同旋转/同候选t。以上后续具体性能网格尚未确认和运行。
+
+### 17.37 四色展示与SIFT量化扩展完成（2026-11-24）
+
+- 用户要求四方法不同颜色、解释random-pair IP RMSE，并批准SIFT同口径扩展。新增`draw/draw_quantization_comparison.py`：灰/蓝/橙/绿分别对应TCR PyTorch/融合CUDA/cuVS逐向量/公共t；生成各目录`QUANTIZATION_COMPARISON_COLORED.png`及颜色/源SHA审计。T2I原统计及原PNG与731c780逐字节一致，保留历史图。RMSE含义记录`baseline/rabitq_comparison/METRICS.md`：固定10K随机base样本配对独立query，内积估计相对FP64参考的均方根误差，越小越好；不是Recall或相对误差百分比。
+- SIFT固定1M×128、2000簇`kmeans_cache_sift.pt`、8-bit，沿用四方法原生策略与三次fresh量化，具体范围见SIFT_PROTOCOL.md。运行器通过`RABITQ_DATASET=SIFT`选择独立结果/缓存目录；未修改量化算法。复用T2I cuVS二进制并核对源码/库/二进制SHA。小规模四方法接入通过；初始GPU0接入遭外部compute进程，自动中止自己的worker并归档，正式12次均在GPU1串行完成。
+- 结果`V100/rabitq_comparison/20261124_quantization_sift_v1/`：PyTorch耗时均值±标准差1.575703±0.015692s；融合CUDA0.497814±0.004507s；cuVS逐向量0.188345±0.015047s；公共t0.170602±0.045921s。融合较PyTorch快3.17×，cuVS逐向量较融合快2.64×。公共t有波动，原值全部保留。
+- 方向匹配：TCR两版0.99998099、cuVS逐向量0.99998140、公共t0.99971187；随机对IP RMSE分别0.00023526/0.00023526/0.00022574/0.00093278。SIFT上cuVS逐向量误差略小，T2I上TCR略小，不能推导跨数据集的编码器质量优劣。三次TCR抽样codes/raw和stored因子/旋转逐位一致；未做ANN查询。
+- NVML进程采样峰值三次最大值4320/4318/1194/1194MiB；TCR两版allocated峰值均3076.69MiB，未观察到整个量化流程活跃张量峰值降低。采样包含池/上下文且属于下界，不混同索引常驻存储。FINAL_AUDIT核对全部源/数据/输出SHA、12次输出、统计和无同卡干扰通过，两张四色PNG目视检查通过。

@@ -24,6 +24,10 @@
 
 原始样本编码、旋转矩阵、辅助系数和编译产物位于忽略目录`.cache/rabitq_comparison/20261124_quantization_v1/`，不上传Git。中途失败保留在`attempts/`，应先解决原因，再恢复队列。已完成测量不会被默默覆盖。
 
+SIFT扩展：设置`RABITQ_DATASET=SIFT`后使用同一入口，结果和缓存改为`20261124_quantization_sift_v1/`。具体已确认口径见[SIFT_PROTOCOL.md](SIFT_PROTOCOL.md)。默认仍为T2I；已经完成的T2I实验请直接读取历史产物，旧源码版本保存在提交`731c780`，不在旧目录启动新版队列。
+
+配色重绘：`python draw/draw_quantization_comparison.py --run <结果目录> --dataset T2I`，SIFT使用`--dataset SIFT`。只读取SUMMARY.json，生成`QUANTIZATION_COMPARISON_COLORED.png`及输入哈希审计，保留旧图。灰/蓝/橙/绿分别表示PyTorch/融合CUDA/cuVS逐向量/cuVS公共t；指标解释见[METRICS.md](METRICS.md)。
+
 ## 数据解读
 
 方向匹配衡量残差方向量化是否接近；内积误差采用同一10K随机数据库样本与独立query配对、FP64参考。它不代表近邻Recall，也没有运行FP16查询kernel或cuVS的LUT筛选。TCR使用实际存储的FP16校正参数，cuVS使用原生FP32参数；旋转和搜索策略也不同。跨实现结果首先反映原生输出的整体效果，纯并行映射收益需后续控制变量实验。

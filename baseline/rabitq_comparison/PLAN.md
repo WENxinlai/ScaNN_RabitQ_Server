@@ -2,6 +2,8 @@
 
 2026-11-24。目标：回答是否保留自研量化、直接复用 cuVS 编码、以及完整 8-bit 查询是否值得作为贡献。允许实验得出 cuVS 更快的结论。
 
+T2I首轮已完成。用户随后批准相同口径扩展SIFT 1M×128，具体参数见[SIFT_PROTOCOL.md](SIFT_PROTOCOL.md)；图中的RMSE等指标解释见[METRICS.md](METRICS.md)。
+
 ## A. 首轮：量化构建（用户已确认）
 
 - T2I 1M×200，FP32 归一化输入，补齐256维；固定 `/home/lwx/kmeans_cache.pt` 中2000簇的中心和分配。记录实际张量指纹，不能把此缓存等同于未核验的历史P0。

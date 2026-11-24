@@ -2,10 +2,15 @@
 from pathlib import Path
 import hashlib
 import json
+import os
 
 ROOT = Path('/home/lwx')
-RUN = ROOT/'V100/rabitq_comparison/20261124_quantization_v1'
-CACHE = ROOT/'.cache/rabitq_comparison/20261124_quantization_v1'
+DATASET = os.environ.get('RABITQ_DATASET', 'T2I')
+if DATASET not in ('T2I', 'SIFT'):
+    raise ValueError('RABITQ_DATASET must be T2I or SIFT')
+RUN_NAME = '20261124_quantization_v1' if DATASET == 'T2I' else '20261124_quantization_sift_v1'
+RUN = ROOT/'V100/rabitq_comparison'/RUN_NAME
+CACHE = ROOT/'.cache/rabitq_comparison'/RUN_NAME
 METHODS = ('torch', 'fused', 'cuvs_slow', 'cuvs_fast')
 
 

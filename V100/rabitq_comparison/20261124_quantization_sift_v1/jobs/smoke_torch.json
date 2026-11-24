@@ -1,0 +1,100 @@
+{
+  "status": "complete",
+  "method": "torch",
+  "total_s": 0.06456091604195535,
+  "init_s": 0.001127040944993496,
+  "encode_s": 0.012589688878506422,
+  "layout_s": 0.05084183206781745,
+  "build_start_epoch": 1795509683.9062095,
+  "build_end_epoch": 1795509683.9707725,
+  "n": 2049,
+  "d": 128,
+  "D": 128,
+  "k": 17,
+  "sample_count": 129,
+  "torch_allocated_before": 1076224,
+  "torch_allocated_after": 10267648,
+  "torch_allocated_peak": 278919168,
+  "torch_reserved_peak": 297795584,
+  "all_factors_finite": true,
+  "id_mapping_valid": true,
+  "formal": false,
+  "gpu": {
+    "index": 1,
+    "uuid": "GPU-952b1de7-77f8-dae7-f999-e528d88879b8",
+    "utilization": 0,
+    "memory_used": 287178752,
+    "memory_free": 34072559616,
+    "processes": []
+  },
+  "command": [
+    "/home/lwx/.conda/envs/TCR/bin/python",
+    "-m",
+    "baseline.rabitq_comparison.torch_worker",
+    "--method",
+    "torch",
+    "--output",
+    "/home/lwx/.cache/rabitq_comparison/20261124_quantization_sift_v1/smoke_torch",
+    "--base",
+    "/home/lwx/.cache/rabitq_comparison/20261124_quantization_sift_v1/smoke_input/base.fbin",
+    "--centers",
+    "/home/lwx/.cache/rabitq_comparison/20261124_quantization_sift_v1/smoke_input/centers.f32",
+    "--labels",
+    "/home/lwx/.cache/rabitq_comparison/20261124_quantization_sift_v1/smoke_input/labels.u32",
+    "--samples",
+    "/home/lwx/.cache/rabitq_comparison/20261124_quantization_sift_v1/smoke_input/sample_ids.u32"
+  ],
+  "audit": {
+    "status": "passed",
+    "sample_count": 129,
+    "zero_residual_count": 0,
+    "rotation_max_error": 4.083446319969042e-08,
+    "orthogonality_max_error": 3.5777411100390566e-07,
+    "direction_alignment": {
+      "mean": 0.9999813634397037,
+      "min": 0.999965201718583,
+      "max": 0.9999892876099686,
+      "p50": 0.9999819363493625,
+      "p95": 0.9999878355744634,
+      "p99": 0.9999888477178714
+    },
+    "factor_relative_error": {
+      "mean": 0.00017436122235867124,
+      "min": 3.442671125940593e-06,
+      "max": 0.0004612826615315814,
+      "p50": 0.00014038966504782252,
+      "p95": 0.000404068492879762,
+      "p99": 0.0004540196936450234
+    },
+    "ip_signed_error": {
+      "mean": 1.030559891732362e-05,
+      "min": -0.001503741532197414,
+      "max": 0.001537832310717923,
+      "p50": 2.5212130091031848e-05,
+      "p95": 0.000916698611825538,
+      "p99": 0.001211145986886842
+    },
+    "ip_abs_error": {
+      "mean": 0.00047431954221606036,
+      "min": 2.824216217327258e-06,
+      "max": 0.001537832310717923,
+      "p50": 0.000380915191469787,
+      "p95": 0.0011960540205876806,
+      "p99": 0.0015003578534539738
+    },
+    "ip_rmse": 0.0005969552090827111,
+    "note": "FP64 audit of stored factors and full codes; no FP16 query kernel/LUT/selection simulated; random pairs are not ANN Recall"
+  },
+  "artifacts": {
+    "/home/lwx/.cache/rabitq_comparison/20261124_quantization_sift_v1/smoke_torch.rotated.f32": "2108d8e7585a258d158599a88e5d3fd5ba9ae02759775593731306253b6ddaf9",
+    "/home/lwx/.cache/rabitq_comparison/20261124_quantization_sift_v1/smoke_torch.audit.json": "b2de6926dddc33e6b4fbf27eb88204bd199b8899dbb4fe333edacd8962583cc4",
+    "/home/lwx/.cache/rabitq_comparison/20261124_quantization_sift_v1/smoke_torch.rotation.f32": "71eb5e6da9ec86db63a5bd1c095fae7211d441fdb6ed7f4a7b6e842cf774e494",
+    "/home/lwx/.cache/rabitq_comparison/20261124_quantization_sift_v1/smoke_torch.json": "e8d548decc371b682f62817ec5741b33c78cb60a0781ea8a7c0bd2bacc85089a",
+    "/home/lwx/.cache/rabitq_comparison/20261124_quantization_sift_v1/smoke_torch.raw_factors.f32": "f5cd726bf3fa24a4abf172aea51f849217811d7c1d7651b6d4f9a9b61f8e3067",
+    "/home/lwx/.cache/rabitq_comparison/20261124_quantization_sift_v1/smoke_torch.codes.u8": "9a480a6eb8c58bdc5cf839aaff11202ab259f46c1165d2211fb4dbbce31d67fc",
+    "/home/lwx/.cache/rabitq_comparison/20261124_quantization_sift_v1/smoke_torch.factors.f32": "96aa9e99ab2ba1a598d0b1547a97b9733261b377879bbae72a885d1ce1e22678"
+  },
+  "nvml_build_samples": 3,
+  "nvml_build_peak_bytes": 1430257664,
+  "memory_note": "20ms requested NVML sampling, process context/pool included, peak lower bound; audit allocations excluded"
+}

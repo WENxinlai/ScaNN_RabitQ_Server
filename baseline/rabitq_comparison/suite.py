@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 import time
 import numpy as np
-from .common import ROOT,RUN,CACHE,METHODS,dump,digest
+from .common import ROOT,RUN,CACHE,DATASET,METHODS,dump,digest
 from .gpu import NVML
 from .audit import audit
 
@@ -18,7 +18,7 @@ def inputs(smoke=False):
         return dict(base=Path(data['base']),centers=CACHE/'centers.f32',labels=CACHE/'labels.u32',
                     samples=CACHE/'sample_ids.u32',queries=CACHE/'query_pairs.npy')
     folder=CACHE/'smoke_input'; folder.mkdir(exist_ok=True)
-    rng=np.random.default_rng(100); n,d,k=2049,200,17
+    rng=np.random.default_rng(100); n,d,k=2049,json.loads((RUN/'DATA.json').read_text())['d'],17
     x=rng.normal(size=(n,d)).astype('f4'); x/=np.linalg.norm(x,axis=1,keepdims=True)
     centers=rng.normal(size=(k,d)).astype('f4')*.02
     labels=(np.arange(n)%k).astype('<u4')
@@ -48,8 +48,8 @@ def freeze():
     if path.exists():
         locked=json.loads(path.read_text()); assert fingerprints==locked['source_sha256'],'Source changed; preserve run and review before resuming'
     else:
-        dump(path,dict(authorization='2026-11-24 user explicitly approved T2I quantization comparison, then requested start',
-            protocol=str(ROOT/'baseline/rabitq_comparison/PLAN.md'),source_sha256=fingerprints,
+        dump(path,dict(authorization=f'2026-11-24 user explicitly approved {DATASET} quantization comparison',dataset=DATASET,
+            protocol=str(ROOT/'baseline/rabitq_comparison'/('PLAN.md' if DATASET=='T2I' else 'SIFT_PROTOCOL.md')),source_sha256=fingerprints,
             environment=dict(torch_python=str(ROOT/'.conda/envs/TCR/bin/python'),
                              cuvs_libraries=str(ROOT/'.conda/envs/cuvs_bench_env/lib')),
             methods=METHODS,repeats=3,data_sha256=digest(RUN/'DATA.json')))
@@ -125,7 +125,7 @@ def summarize():
     dump(RUN/'SUMMARY.json',rows)
     with (RUN/'SUMMARY.csv').open('w') as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
-    lines=['# T2I 1M：量化构建对照','', '固定2000簇；每维8-bit；三个fresh构建。输入已在GPU，聚类/IO/H2D/JIT/质量审计不计入。', '',
+    lines=[f'# {DATASET} 1M：量化构建对照','', '固定2000簇；每维8-bit；三个fresh构建。输入已在GPU，聚类/IO/H2D/JIT/质量审计不计入。', '',
            '| 实现 | 均值 ± 标准差(s) | 中位(s) | 方向匹配均值 | 内积RMSE均值 |',
            '|---|---:|---:|---:|---:|']
     for r in rows:
@@ -144,10 +144,11 @@ def summarize():
         vals=[r[key] for r in rows]
         if any(v is None for v in vals): ax.text(.5,.5,'Insufficient samples',ha='center',transform=ax.transAxes)
         else:
-            bars=ax.bar(labels,vals,yerr=[r['std_s'] for r in rows] if key=='mean_s' else None,capsize=3)
+            bars=ax.bar(labels,vals,color=['#7f7f7f','#0072B2','#E69F00','#009E73'],
+                        yerr=[r['std_s'] for r in rows] if key=='mean_s' else None,capsize=3)
             ax.bar_label(bars,fmt='%.4g',padding=3);ax.margins(y=.2)
         ax.set_title(title);ax.tick_params(axis='x',rotation=25);ax.grid(axis='y',alpha=.2)
-    fig.suptitle('T2I 1M, fixed partition, 8-bit; 3 fresh builds')
+    fig.suptitle(f'{DATASET} 1M, fixed partition, 8-bit; 3 fresh builds')
     fig.tight_layout();fig.savefig(RUN/'QUANTIZATION_COMPARISON.png',dpi=180);plt.close(fig)
 
 
@@ -172,7 +173,7 @@ def main():
     for method in METHODS:
         freeze();run_job(nv,gpu,method,'smoke_'+method,smoke,False)
     assert_tcr_equal('smoke_torch','smoke_fused')
-    dump(RUN/'CORRECTNESS.json',dict(status='passed',methods=METHODS,n=2049,d=200,sample_count=129,
+    dump(RUN/'CORRECTNESS.json',dict(status='passed',methods=METHODS,n=2049,d=json.loads((RUN/'DATA.json').read_text())['d'],sample_count=129,
         tcr_reference_fused_sample_equal=True,source_sha256=frozen))
     for rep in range(3):
         order=METHODS if rep%2==0 else tuple(reversed(METHODS))
