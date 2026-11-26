@@ -165,6 +165,10 @@ def kmeans(data, num_clusters, max_iters=100, T=0.2, tol=1e-5, *,
         from .incremental import IncrementalBuilder
         builder = IncrementalBuilder(data, compute_eta(data, T), batch_size, cluster_tile,
                                      update_mode, solve_batch, refresh_interval=refresh_interval)
+    elif update_mode == "winner":
+        from .winner import WinnerBuilder
+        builder = WinnerBuilder(data, compute_eta(data, T), batch_size, cluster_tile,
+                                update_mode, solve_batch, refresh_interval=refresh_interval)
     else:
         builder = Builder(data, compute_eta(data, T), batch_size, cluster_tile, update_mode, solve_batch)
     if diagnostics is not None:

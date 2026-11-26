@@ -1,0 +1,31 @@
+{
+  "revision_before_task": "83a8aa6c5168932849b47fb30f24cd6d4ea4837b",
+  "files_sha256": {
+    "scann_indexing.py": "9d2ec6cbb734506d1d2c81e4a7bd8404677301718371018f51ccaedef331dcec",
+    "integration_copy.py": "4cd130af1e7a50d049b9cfc6d967e5d073858eed0e4e701d4c0112447f4f1500",
+    "gemini_quantize.py": "042860f43ae2f2380841dbfc6c3937a7747d6fa84a30cc22c869b3646a83c877",
+    "baseline/benchmark_similarity_join.py": "70828d82d2c6f49bd4b4d136faad1b628d2cceb2f6d020de18fd8c16f70c4359",
+    "baseline/benchmark_index_build.py": "14f8f95a4923ad9f5f7d6af3763d75165e0c19a612a118e6ec833753ace7a719",
+    "baseline/benchmark_winner_assignment.py": "db9cd1b6b6736281238accdd2b2a00e466ffeee8a1a475717c21174cc7b60406",
+    "baseline/test_winner_assignment.py": "e8610ab171c5328043ae5c69a2df86fe945dba160bf0c5c5c403803c5403b11a",
+    "baseline/index_build_kernels/winner.py": "5130ab3522570e1ab0eb49b0e71e76ae610bb07456ec236b9e88a099ba7efcd0",
+    "baseline/index_build_kernels/incremental.py": "29ea506212c4427dd88874b2d16aa97fd6b075c3e05c5c426fc01f1d59d2ace8",
+    "baseline/index_build_kernels/cached.py": "cdb60c64a6fc129e2954d4fa7dba8b7762bb7a7efac95b9f7d4e1027dfa18985",
+    "baseline/index_build_kernels/ops.cu": "217eb03ab6a78aeee9913169ae9f6f561f4f539463cb909e0b380ccf11510a49",
+    "baseline/index_build_kernels/optimized.py": "8b4c24bdbb3ef63ffe5557ed292d3e7e2604d8236c32bd2499bedba4c72fdc26",
+    "baseline/index_build_kernels/quantize.py": "5484dbf494027bd3deb6846c26cf70cfb9261ef289d81ee19f503e174b1fca43",
+    "baseline/diagnose_winner_memory.py": "989d7dccb4a7a95dead45e5b3b16bfdad9eda2a78002f0ba51f145a472278bff"
+  },
+  "dataset": "LAION normalized image base 1M x 512 with held-out text queries, exact cosine GT",
+  "timing": "each method independent process, one V100, 3 complete fresh builds, synchronized wall time plus static context, excluding I/O, initial H2D, JIT, GT, diagnostic pass",
+  "memory": "peak torch.cuda.max_memory_allocated includes GPU base and build workspace; allocator high watermark; reserved reported separately",
+  "query": "first 1000 and 10000 of independent queries, current v7 q32 prefetch + histogram; static context for batch 1000; top_c 77/176/512 and 79/180/512; 2 warmups and 3 groups x 3 repeats; includes cast, rotation, routing, scan, final GPU top10",
+  "diagnostic": "separate fresh partition run, synchronized assignment timings; same-center exhaustive FP32 losses/IDs on all rows at iterations 1/20/40/60/80/100 if reached; no diagnostic run used for build mean",
+  "backend_options": {
+    "batch_size": 16384,
+    "cluster_tile": 2000,
+    "solve_batch": 128,
+    "refresh_interval": 20
+  },
+  "memory_diagnostic": "Independent phase profiling on the same V100 instruments the before/after boundaries of each assignment, center update, quantize_batch and subsequent layout; peaks include all live tensors."
+}
