@@ -374,6 +374,14 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 架构论述修正：CPU簇间线程池并行可以合理映射为GPU多block/warp簇间并行；主机逐簇提交库算子仅是早期GPU实现选择，不是官方CPU组织方式的必然后果。update_batched保留簇间并行，用大小分桶、批量统计与批量求解组织簇间/簇内工作；不能在缺少同公式对照时宣称优于专门优化的一簇一block实现。库内部block调度未核实，不指定其映射。
 - 样本分配源码补充：官方gmm_utils.cc的UnbalancedFloat32PartitionAssignment调用DenseDistanceManyToManyTop1；many_to_many_floating_point.h通过ManyToManyTop1Callback（many_to_many_common.h）对距离块求最小值并更新每条样本的当前最佳中心，已具有分块online top-1行为。我们的assign先torch.mm生成内积块，再loss_argmin以一block一样本、线程分担中心、块内归约融合各向异性损失与argmin。应区分线程并行与算子融合；后者减少损失中间结果读写，仍保留内积块，且不适用于保存完整损失的cuda_cached路径。官方普通距离分配和我们的各向异性目标不同，不能声称官方必须写出完整N×K距离矩阵。早期PyTorch的54,503次launch不能证明CPU并行机制不适合GPU。
 
+### 13.7 分区算法选择的论文动机与相关工作（2026-11-27）
+
+- 本轮调研、未启动性能实验。定位为“借鉴ScaNN/AVQ的score-aware目标进行各向异性IVF粗分区并适配GPU”，不能称完整官方ScaNN复现。选择依据分开描述：算法上关注高内积打分误差；系统上单分配IVF便于连续存储、多query共享，分配和更新可表达为矩阵计算/批量求解。普通/球面KMeans同样适合GPU，AVQ额外二阶统计与求解增加训练成本；现有GPU加速结果不能单独证明各向异性目标提高候选覆盖率。
+- [ScaNN ICML2020](https://proceedings.mlr.press/v119/guo20h/guo20h.pdf) §3给出E_q[w(q·x)(q·(x-c))²]及球面对称查询假设下的方向权重；§3.2考虑w(t)=I(t≥T)。该理论支持高分误差代理目标，不直接保证粗分区路由召回、阈值去重完整性或人工语义正确率。compute_eta使用高维近似，训练T与去重tau应分别校准；不能把T=.1称为按tau=.95训练。单位向量有L2²=2−2IP，因此不能声称L2不适合cosine；普通KMeans中心通常非单位向量，球面KMeans每轮归一化中心，是必要对照。
+- SOAR正式全称Spilling with Orthogonality-Amplified Residuals，NeurIPS2023，Google博客2024-04-10公开介绍，arXiv2404.00774。新增分配惩罚残差与主分配残差的平行分量，降低两次路由失败的相关性；与AVQ相对于原向量x的平行误差不同。它是互补的多分配设计，不能仅因实现复杂认定性能差；论文只重复压缩表示而非完整原向量，不能笼统说整体显存翻倍。我们每簇残差编码若引入SOAR，需实测新增编码/ID/去重与减少探测的净收益。
+- 相关工作按层级区分，球面KMeans不是ScaNN后继：普通/球面KMeans（Faiss FAQ与Auvolat等2015），balanced/hierarchical KMeans（cuVS）；score-aware量化后续AAQ（AAAI2022，Anisotropic Additive Quantization，主要是编码层）；多分配SOAR；路由学习LTR（SIGIR2024，arXiv2404.11731）；Optimistic Query Routing（NeurIPS2025，预印本2405.12207，以簇内分数一二阶统计估计高分潜力）；图分区+模块路由（PVLDB2025，Unleashing Graph Partitioning）；CwA（arXiv2607.13728，2026预印本，联合平衡分区和神经路由，页面标注under review，勿称已录用）；更广MIPS中的Norm-Ranging LSH（NeurIPS2018）主要解决范数差异，单位向量场景该特定问题弱化。
+- 建议待确认的验证：普通KMeans、球面KMeans、现有各向异性分区，固定数据/训练规模/K/初始样本/下游评分，分别使用匹配各方法的路由并补共同路由控制；比较相同实际扫描向量量下阈值pair候选覆盖、重复存在性Recall、等质量总耗时及构建成本。用FP32候选精确评分隔离分区，再接相同量化；query与base模态/分布区分，SIFT只作系统补充。SOAR后续比较需同时计重复扫描/去重和索引字节；不能仅固定nprobe声称公平。未证明覆盖收益前，论文使用“任务相关的代理目标/设计动机”措辞。
+
 ## 14. GANNS baseline 落地（2026-09-24）
 
 - 用户要求先选容易落地的baseline，暂缓PathWeaver等高适配成本方案。选择GANNS-NSW，官方源码固定`855e2cad3390acfd9c8308cb020ed5dbe69aec35`，下载至忽略目录`.cache/ganns/source/`，不上传第三方源码/数据/图。
