@@ -371,6 +371,8 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 我们update_batched按簇大小的2次幂桶分组并限制工作区，组内补齐且将无效行权重设0，用bmm与批量cholesky_ex/cholesky_solve处理多个簇。对应的架构动机是：将CPU线程池的单簇统计/求解任务重组为GPU上的跨簇批处理，减少逐簇算子调度并增加并行工作。属于系统执行组织优化；批量线性代数和分桶本身的新颖性需独立文献审查。
 - ApplyAvq还执行中心公共rescale；本项目有1e-8正则及求解fallback、完整分配/更新迭代。因此该源码对应支持中心更新机制比较，不表示两个完整算法或数值路径相同。未核实历史ScaNN baseline启用了该可选路径，不能把历史CPU时间直接归因于它。
 - 论文的批量中心更新主线应优先引用上述AVQ路径。13.5的2.648×仅是普通一阶统计的分组机制消融，作为补充证据；尚不能用它量化批量AVQ矩阵计算/求解的收益。本轮只核对源码并更新说明，未启动新性能网格。
+- 架构论述修正：CPU簇间线程池并行可以合理映射为GPU多block/warp簇间并行；主机逐簇提交库算子仅是早期GPU实现选择，不是官方CPU组织方式的必然后果。update_batched保留簇间并行，用大小分桶、批量统计与批量求解组织簇间/簇内工作；不能在缺少同公式对照时宣称优于专门优化的一簇一block实现。库内部block调度未核实，不指定其映射。
+- 样本分配源码补充：官方gmm_utils.cc的UnbalancedFloat32PartitionAssignment调用DenseDistanceManyToManyTop1；many_to_many_floating_point.h通过ManyToManyTop1Callback（many_to_many_common.h）对距离块求最小值并更新每条样本的当前最佳中心，已具有分块online top-1行为。我们的assign先torch.mm生成内积块，再loss_argmin以一block一样本、线程分担中心、块内归约融合各向异性损失与argmin。应区分线程并行与算子融合；后者减少损失中间结果读写，仍保留内积块，且不适用于保存完整损失的cuda_cached路径。官方普通距离分配和我们的各向异性目标不同，不能声称官方必须写出完整N×K距离矩阵。早期PyTorch的54,503次launch不能证明CPU并行机制不适合GPU。
 
 ## 14. GANNS baseline 落地（2026-09-24）
 
