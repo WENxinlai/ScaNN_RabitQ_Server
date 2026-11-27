@@ -364,6 +364,14 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 12个小规模组合及15次百万输出与CPU FP64参考计数、和、均值完全一致。数据使用既有LAION归一化数组及20261022缓存原行序assignments，两者来源归一化数据SHA核对一致。原始数据/缓存未上传。
 - 本轮支持“GPU需要重新选择分组范围、归约粒度和输出所有权”的架构动机；不代表官方CPU/GPU完整对比或生产各向异性中心更新的同等加速，不主张全局分组/分段归约本身的新颖性。[报告和PNG](V100/index_build_optimization/20261127_centroid_aggregation/REPORT.md)。
 
+### 13.6 AVQ 中心更新的直接 CPU 源码对应（2026-11-27）
+
+- 用户指出官方 `KMeansTreeNode::ApplyAvq` 比普通均值汇总更直接对应我们的批量中心更新。已复核当前官方 `scann/trees/kmeans_tree/kmeans_tree_node.h` 263–332行：接收既有datapoints_by_token，按子簇分派ParallelForWithStatus任务，叶簇成员收集为连续数组，再逐簇调用ComputeAVQPartition。不同簇可在线程池中并行；不能称为整个CPU流程串行。
+- `scann/partitioning/anisotropic.cc` 的AvqAccumulator::AddVectors（26–62行）按范数权重构造二阶统计、加权向量和及总权重；GetCenter（65–76行）构造A=sI+(eta−1)G，以Eigen LDLT求解Ac=eta*v。这与本项目optimized.py中的_system/update_batched在统计量与线性系统结构上直接对应。官方利用selfadjoint rankUpdate只维护矩阵下三角；本项目bmm形成完整矩阵，不能预先宣称算术量更少。
+- 我们update_batched按簇大小的2次幂桶分组并限制工作区，组内补齐且将无效行权重设0，用bmm与批量cholesky_ex/cholesky_solve处理多个簇。对应的架构动机是：将CPU线程池的单簇统计/求解任务重组为GPU上的跨簇批处理，减少逐簇算子调度并增加并行工作。属于系统执行组织优化；批量线性代数和分桶本身的新颖性需独立文献审查。
+- ApplyAvq还执行中心公共rescale；本项目有1e-8正则及求解fallback、完整分配/更新迭代。因此该源码对应支持中心更新机制比较，不表示两个完整算法或数值路径相同。未核实历史ScaNN baseline启用了该可选路径，不能把历史CPU时间直接归因于它。
+- 论文的批量中心更新主线应优先引用上述AVQ路径。13.5的2.648×仅是普通一阶统计的分组机制消融，作为补充证据；尚不能用它量化批量AVQ矩阵计算/求解的收益。本轮只核对源码并更新说明，未启动新性能网格。
+
 ## 14. GANNS baseline 落地（2026-09-24）
 
 - 用户要求先选容易落地的baseline，暂缓PathWeaver等高适配成本方案。选择GANNS-NSW，官方源码固定`855e2cad3390acfd9c8308cb020ed5dbe69aec35`，下载至忽略目录`.cache/ganns/source/`，不上传第三方源码/数据/图。
