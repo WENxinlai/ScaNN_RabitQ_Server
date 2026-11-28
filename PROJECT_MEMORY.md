@@ -1,6 +1,6 @@
 # GPU ANNS 项目记忆
 
-更新日期：2026-10-23。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
+更新日期：2026-11-28。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
 
 **Similarity join优势验证（2026-10-23）：** 已完成T2I/SIFT阶段分析、T2I融合top10、16/32-query共享消融，以及T2I Ours/CAGRA首轮显存比较（第18节）。计划 `baseline/SIMILARITY_JOIN_ADVANTAGE_PLAN.md`。T2I两侧Recall≥.95，Ours释放无用原向量后常驻活跃分配272.44MiB、CAGRA885.01MiB；查询峰值更低，但构建峰值更高（9267.18/1770.02MiB），不能宣称全面省显存。PyTorch预留池仍约9924MiB，尚未优化生产释放策略。未改生产kernel；本轮只重测T2I两个固定CAGRA点，未重扫曲线。cuVS IVF-RaBitQ同口径显存接入仍待完成。
 
@@ -1282,3 +1282,11 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 本次为文档归档，没有启动新评测。截图构建数值与保存报告一致；新LAION去重为S900K图片历史库，与ANNS的1M text→image区别标注。旧投影/展示增补点与正式实测结果区分，主图优先链接11月14日审计后的M4三方法图。
 - 保留边界：量化节省存储，但SIFT/T2I FP16查询消融更快；cuVS逐向量量化准备快于TCR融合版。三数据集Ours常驻索引更小而构建峰值高于FP32 CAGRA。SIFT完整self-join本轮直接构图baseline更快，不能由ANNS QPS推导完整任务优势。
 - 可追溯性缺口：09-21/22部分结果及cached/fused实现仍为本地未跟踪内容，其他核心文件存在既有未提交修改；本次不隐式纳入提交。复现以运行记录、源码SHA和归档快照为准，不能将某个提交等同于全部当前工作树。`.gitignore`仅放行上述两份论文记录，不放行原始数据、其他论文资料或空白paper_plan.md。
+
+### 18.1 文献阅读与写作技能安装（2026-11-28）
+
+- 按用户指定，安装 `Imbad0202/academic-research-skills` 的五项技能及 `Adkid-Zephyr/anti-defensive-writing-Skill` 的中英文技能，位置为 `.codex/skills/`；固定来源提交、兼容范围与检查见 `paper_analysis/skills_installation.md`。学术套件共享资源已补齐，未注册 Claude hooks 或启用跨模型外部服务。
+- `paper_analysis/related_papers/README.md` 为阅读入口，`notes/` 下新增11篇论文与2项软件资料的中文笔记，含动机、方法、实验、原文定位与阅读范围。`SOURCES.json` 保存原资料指纹、本地版本和技能入口指纹；七项技能入口与固定上游Git blob一致。
+- 事实边界：SoftDedup为n-gram commonness重采样；SemDeDup/D4/FairDeDup的训练效果与ANN recall、去重检测指标分开。原版RaBitQ实验含原向量精排，扩展版多bit主实验不读取原向量精排。Hitcher论文主要是超显存在线P99口径。以上为文献报告，不替代本项目实验，不由相关机制相似性推出新颖性。
+- 版本边界：RaBitQ/ExRaBitQ本地v1首页有出版模板残留；Faiss本地为2017预印本；Jasper本地v5首页出版页码/DOI仍占位。各篇引用本地PDF页序，正式年份另以官方来源核对。
+- 本轮未修改实验结果或核心代码，未启动新性能评测；`paper_plan.md`保留为空。`.gitignore`在前一归档基础上精确放行新笔记、来源元数据和技能安装记录，原PDF/软件快照/技能目录仍不上传；其他未提交工作保持原状。
