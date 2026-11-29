@@ -1,6 +1,165 @@
 \section{Method: GPU Construction of Anisotropic Partitions}
 \label{sec:method}
-\input{sections/method_overview}
-\input{sections/method_objective}
-\input{sections/method_gpu_execution}
-\input{sections/method_iteration_reuse}
+
+\subsection{Overview and Design Rationale}
+\label{sec:method-overview}
+
+We construct an inverted file (IVF) index over normalized embeddings to
+organize candidate retrieval for semantic deduplication. Clustering also
+underlies SemDeDup, which restricts similarity comparisons to samples in
+the same cluster~\cite{abbas2023semdedup}. We retain this partition-based
+organization and adopt the anisotropic vector quantization (AVQ)
+objective introduced in ScaNN~\cite{guo2020avq} to learn cluster centers.
+ScaNN weights inner-product approximation errors according to the true
+inner product, emphasizing high-score pairs. This emphasis motivates our
+choice of a partitioning surrogate: deduplication decisions depend on
+high-similarity candidates, so center representations should preserve
+their relevance to a query.
+
+We execute partition construction on a graphics processing unit (GPU).
+Our partition builder, \gpuscann{}, alternates between assigning samples
+to centers and updating centers.
+It returns the centers and cluster membership lists for subsequent
+candidate search. The execution design addresses two distinct sources
+of overhead. Loss evaluation immediately feeds a minimum reduction,
+making separately materialized losses unnecessary for assignment;
+center updates require many small linear systems with irregular numbers
+of contributing samples. We therefore fuse loss evaluation with center
+selection and batch similarly sized clusters for their updates.
+Optional iteration reuse further reduces computation when memberships
+and centers stabilize.
+
+
+\subsection{Anisotropic Partitioning}
+\label{sec:method-objective}
+
+Let $\mathcal{X}=\{x_i\}_{i=1}^{N}$ contain $N$ nonzero embeddings in
+$\mathbb{R}^{d}$, with $d>1$, normalized so that $\|x_i\|_2=1$.
+We learn $K$ centers $\{c_j\}_{j=1}^{K}$, where $1\leq K\leq N$.
+For a sample $x$ and center $c$, define the residual $r=x-c$ and its
+components parallel and perpendicular to $x$ as
+$r_{\parallel}=(x^\top r)x$ and $r_{\perp}=r-r_{\parallel}$.
+Scaling the perpendicular weight to one gives the assignment loss
+\begin{equation}
+  \ell(x,c)=\eta\|r_{\parallel}\|_2^2+\|r_{\perp}\|_2^2,
+  \qquad \eta>1.
+  \label{eq:anisotropic-loss}
+\end{equation}
+The larger parallel weight penalizes representation error along the
+sample direction more strongly, following the AVQ surrogate for
+high-inner-product accuracy~\cite{guo2020avq}. We use its high-dimensional
+weight-ratio approximation,
+$\eta=(d-1)T^2/(1-T^2)$, with $1/\sqrt{d}<T<1$.
+Here $T$ controls the partitioning loss; it is separate from the
+similarity threshold used to declare duplicates.
+The equations use unit-norm notation; computation retains the measured
+norms of the floating-point inputs.
+
+\paragraph{Initialization and assignment.}
+We initialize centers by sampling $K$ distinct input vectors uniformly
+without replacement, using a specified random seed. Given the current
+centers, sample $i$ receives the label
+\begin{equation}
+  a_i=\operatorname*{arg\,min}_{1\leq j\leq K}\ell(x_i,c_j).
+  \label{eq:assignment}
+\end{equation}
+All centers participate in this choice; ties select the smallest center
+identifier. The resulting cluster is
+$\mathcal{X}_j=\{x_i:a_i=j\}$.
+
+\paragraph{Center update.}
+With assignments fixed, consider minimizing each cluster's unregularized
+sum of member losses. Define the cluster size $n_j=|\mathcal{X}_j|$, second moment
+$G_j=\sum_{x\in\mathcal{X}_j}xx^\top$, and vector sum
+$v_j=\sum_{x\in\mathcal{X}_j}x$.
+Differentiating the quadratic loss yields the linear system
+\begin{equation}
+  \underbrace{\bigl[n_j I_d+(\eta-1)G_j\bigr]}_{A_j}c_j
+  =\underbrace{\eta v_j}_{b_j},
+  \label{eq:center-system}
+\end{equation}
+where $I_d$ is the $d$-dimensional identity matrix, $A_j$ is the system
+matrix, and $b_j$ is its right-hand side. These sufficient statistics
+summarize every member's contribution and enable both batched and
+incremental updates. In computation, we add a diagonal regularizer
+$\lambda I_d$ to $A_j$, with $\lambda=10^{-8}$, and solve by Cholesky
+factorization instead of forming an inverse. A failed factorization
+falls back to a general linear solve. Empty clusters retain their
+previous centers; updated centers are not renormalized.
+
+\paragraph{Iteration and output.}
+Let $C^{(t)}$ stack the centers at iteration $t$. Assignment and update
+repeat until the center displacement satisfies
+\[
+  \|C^{(t+1)}-C^{(t)}\|_F<\varepsilon,
+\]
+or $t_{\max}$ iterations have run. Here $\|\cdot\|_F$ is the Frobenius
+norm, $\varepsilon$ is the stopping tolerance, and $t_{\max}$ is the
+iteration limit. We use defaults of $\varepsilon=10^{-5}$ and
+$t_{\max}=100$. The returned index pairs the updated centers with the
+most recent assignment lists, without an additional assignment pass.
+
+
+\subsection{GPU Execution: Fusion and Batching}
+\label{sec:method-gpu}
+
+\paragraph{Fused loss evaluation and selection.}
+We tile both samples and centers and compute their inner products by
+matrix multiplication. For a unit sample $x_i$, let $s_{ij}=x_i^\top c_j$.
+Equation~\eqref{eq:anisotropic-loss} can then be evaluated as
+\begin{equation}
+  \ell(x_i,c_j)=1+\|c_j\|_2^2-2s_{ij}
+                 +(\eta-1)(1-s_{ij})^2.
+  \label{eq:expanded-loss}
+\end{equation}
+This expression uses inner products and cached norms, avoiding explicit
+residual vectors for every sample--center pair. A CUDA kernel assigns
+one thread block to each sample; its 256 threads distribute the centers
+in the current tile among themselves. Each thread evaluates losses and
+maintains its best loss--identifier pair. A block reduction finds the
+tile winner and compares it with the sample's winner from preceding
+tiles. Only the running minimum and identifier persist across tiles.
+Thus, matrix multiplication still produces an inner-product tile, but
+loss evaluation and selection require no separate loss matrix to be
+written and reread.
+
+\paragraph{Batched center updates.}
+To avoid a sequence of small per-cluster operations, we group nonempty
+clusters by the smallest power of two at least as large as their sizes. Each group is
+processed in batches with a bounded workspace. Members are gathered
+into padded tensors, with zero weights for padded entries, so padding
+does not contribute to the statistics. Batched matrix multiplication
+forms the $G_j$ matrices, while reductions compute $v_j$ and $n_j$.
+We then factorize and solve multiple systems from
+Equation~\eqref{eq:center-system} together using PyTorch's batched
+Cholesky routines. Grouping similar sizes limits unused padded work,
+and batching exposes parallelism across clusters while reducing
+per-cluster dispatch overhead. A cluster exceeding the batch workspace
+budget is processed separately without dropping members.
+
+
+\subsection{Reuse Across Iterations}
+\label{sec:method-reuse}
+
+\paragraph{Incremental statistics.}
+As assignments stabilize, recomputing every cluster statistic repeats
+work on unchanged members. We retain $(G_j,v_j,n_j)$ across iterations.
+When a sample $x$ changes clusters, we subtract its contribution
+$(xx^\top,x,1)$ from the old cluster and add it to the new cluster.
+Only affected nonempty clusters require new center solves.
+We rebuild statistics from all members initially, every 20 iterations,
+or when more than $N/8$ samples move. Full rebuilds limit the number of
+successive floating-point updates and avoid costly incremental
+processing when movement is widespread.
+
+\paragraph{Optional loss caching.}
+For an unchanged center, all sample-to-center losses remain reusable
+because the inputs and loss weights are fixed. When memory permits,
+we retain a full single-precision $N\times K$ loss matrix, requiring
+$4NK$ bytes. Each iteration recomputes only the columns whose centers
+changed numerically, then reduces each complete row to select its
+minimum over all $K$ centers. This mode replaces the streaming loss
+reduction in Section~\ref{sec:method-gpu}; it trades additional memory
+and a full row reduction for fewer inner products and loss evaluations.
+Our cached mode uses the same incremental statistics, while the
+streaming mode remains available when the full cache is too large.

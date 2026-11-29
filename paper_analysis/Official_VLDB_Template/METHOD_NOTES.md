@@ -6,10 +6,7 @@
 
 | 文件 | 内容 |
 |---|---|
-| [sections/method_overview.tex](sections/method_overview.tex) | 聚类路线、AVQ动机、模块输入输出与执行设计概览 |
-| [sections/method_objective.tex](sections/method_objective.tex) | 变量、损失、初始化、分配、中心求解、停止及输出 |
-| [sections/method_gpu_execution.tex](sections/method_gpu_execution.tex) | 损失与argmin融合、按簇大小分桶的批量更新 |
-| [sections/method_iteration_reuse.tex](sections/method_iteration_reuse.tex) | 增量统计、可选完整损失缓存 |
+| [gpu_scann_method.tex](gpu_scann_method.tex) | 完整Method：概览、各向异性分区、GPU执行与迭代复用；保留文件内小节标题 |
 | [references.bib](references.bib) | 本节引用的两篇文献 |
 | [template_example.tex](template_example.tex) | 修改前main.tex的完整副本，保留原模板示例 |
 

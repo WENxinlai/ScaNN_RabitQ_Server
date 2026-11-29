@@ -24,4 +24,4 @@
 
 - Paper edits and commits belong to `/home/lwx/.worktrees/paper-writing` on `paper-writing`; `/home/lwx` stays on `main` for implementation and experiments. Do not switch the original directory to the paper branch.
 - Preserve the original directory's uncommitted implementation and result files. The paper worktree contains committed code snapshots, not all current implementation changes; check the evidence paths and source fingerprints in `paper_analysis/Official_VLDB_Template/METHOD_NOTES.md` before describing implementation behavior.
-- Compile the manuscript from `paper_analysis/Official_VLDB_Template/main.tex`; edit the Method subsections in `sections/`. Keep generated build files, downloaded papers, datasets and index caches out of Git.
+- Compile the manuscript from `paper_analysis/Official_VLDB_Template/main.tex`; edit the complete Method in `paper_analysis/Official_VLDB_Template/gpu_scann_method.tex`. Keep generated build files, downloaded papers, datasets and index caches out of Git.

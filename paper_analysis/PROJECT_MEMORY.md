@@ -1297,3 +1297,6 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 以上为创建论文分支时的实验记忆快照，未据本次写作重算或更新实验结论。当前论文工作区已独立为`/home/lwx/.worktrees/paper-writing`（`paper-writing`）；原`/home/lwx`使用`main`并保留未提交实现与结果。工作区分离、恢复资料与日常操作见[README.md](README.md)。
 
 ScaNN-GPU简版Method位于[Official_VLDB_Template/main.tex](Official_VLDB_Template/main.tex)，四个子节分别存储，已通过2页LaTeX编译与公式核对。[METHOD_NOTES.md](Official_VLDB_Template/METHOD_NOTES.md)记录写作取舍、参数、浮点语义及原目录实现指纹。此分支源码快照不代表原目录所有未提交实现；详细写作状态见本分支根目录记忆18.3。本轮未改实验记录、未启动新评测。
+
+
+写作结构更新（2026-11-29）：按用户要求，Method正文现全部集中于`Official_VLDB_Template/gpu_scann_method.tex`，保留文件内小节标题，四个独立子节文件已移除。

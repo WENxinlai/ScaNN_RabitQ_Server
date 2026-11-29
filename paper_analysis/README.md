@@ -14,7 +14,7 @@
 | 文件/目录 | 用途 |
 |---|---|
 | [Official_VLDB_Template/main.tex](Official_VLDB_Template/main.tex) | 可编译的英文Method预览入口 |
-| [Official_VLDB_Template/gpu_scann_method.tex](Official_VLDB_Template/gpu_scann_method.tex) | Method章节入口，载入四个独立子节 |
+| [Official_VLDB_Template/gpu_scann_method.tex](Official_VLDB_Template/gpu_scann_method.tex) | Method完整正文，所有小节集中在本文件 |
 | [Official_VLDB_Template/METHOD_NOTES.md](Official_VLDB_Template/METHOD_NOTES.md) | 编辑取舍、参数、实现来源与复现说明 |
 | [Official_VLDB_Template/template_example.tex](Official_VLDB_Template/template_example.tex) | 原始main.tex完整备份 |
 | [experiment_results.md](experiment_results.md) | 实测数据、图表来源、完成状态和待补实验 |
@@ -43,14 +43,14 @@ cd /home/lwx/.worktrees/paper-writing
 git branch --show-current
 git status --short
 git diff -- paper_analysis
-git add -- paper_analysis/Official_VLDB_Template/sections/method_overview.tex
+git add -- paper_analysis/Official_VLDB_Template/gpu_scann_method.tex
 git diff --cached --check
 git diff --cached --stat
 git commit -m "docs: refine Method rationale and verify LaTeX build"
 git push origin paper-writing
 ```
 
-上述示例仅暂存实际编辑的子节；有其他本任务文件时逐项加入。论文PDF原件、数据、索引缓存、编译产物不上传；下载的文献和资料仍可在本地阅读。新增子节`.tex`已纳入允许规则。
+上述示例仅暂存实际编辑的Method文件；有其他本任务文件时逐项加入。论文PDF原件、数据、索引缓存、编译产物不上传；下载的文献和资料仍可在本地阅读。Method不再拆分到`sections/`目录。
 
 ## 工作区分离核验
 
