@@ -1,0 +1,27 @@
+\subsection{Overview and Design Rationale}
+\label{sec:method-overview}
+
+We construct an inverted file (IVF) index over normalized embeddings to
+organize candidate retrieval for semantic deduplication. Clustering also
+underlies SemDeDup, which restricts similarity comparisons to samples in
+the same cluster~\cite{abbas2023semdedup}. We retain this partition-based
+organization and adopt the anisotropic vector quantization (AVQ)
+objective introduced in ScaNN~\cite{guo2020avq} to learn cluster centers.
+ScaNN weights inner-product approximation errors according to the true
+inner product, emphasizing high-score pairs. This emphasis motivates our
+choice of a partitioning surrogate: deduplication decisions depend on
+high-similarity candidates, so center representations should preserve
+their relevance to a query.
+
+We execute partition construction on a graphics processing unit (GPU).
+Our partition builder, \gpuscann{}, alternates between assigning samples
+to centers and updating centers.
+It returns the centers and cluster membership lists for subsequent
+candidate search. The execution design addresses two distinct sources
+of overhead. Loss evaluation immediately feeds a minimum reduction,
+making separately materialized losses unnecessary for assignment;
+center updates require many small linear systems with irregular numbers
+of contributing samples. We therefore fuse loss evaluation with center
+selection and batch similarly sized clusters for their updates.
+Optional iteration reuse further reduces computation when memberships
+and centers stabilize.

@@ -1,0 +1,25 @@
+\subsection{Reuse Across Iterations}
+\label{sec:method-reuse}
+
+\paragraph{Incremental statistics.}
+As assignments stabilize, recomputing every cluster statistic repeats
+work on unchanged members. We retain $(G_j,v_j,n_j)$ across iterations.
+When a sample $x$ changes clusters, we subtract its contribution
+$(xx^\top,x,1)$ from the old cluster and add it to the new cluster.
+Only affected nonempty clusters require new center solves.
+We rebuild statistics from all members initially, every 20 iterations,
+or when more than $N/8$ samples move. Full rebuilds limit the number of
+successive floating-point updates and avoid costly incremental
+processing when movement is widespread.
+
+\paragraph{Optional loss caching.}
+For an unchanged center, all sample-to-center losses remain reusable
+because the inputs and loss weights are fixed. When memory permits,
+we retain a full single-precision $N\times K$ loss matrix, requiring
+$4NK$ bytes. Each iteration recomputes only the columns whose centers
+changed numerically, then reduces each complete row to select its
+minimum over all $K$ centers. This mode replaces the streaming loss
+reduction in Section~\ref{sec:method-gpu}; it trades additional memory
+and a full row reduction for fewer inner products and loss evaluations.
+Our cached mode uses the same incremental statistics, while the
+streaming mode remains available when the full cache is too large.

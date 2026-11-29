@@ -1290,3 +1290,10 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 事实边界：SoftDedup为n-gram commonness重采样；SemDeDup/D4/FairDeDup的训练效果与ANN recall、去重检测指标分开。原版RaBitQ实验含原向量精排，扩展版多bit主实验不读取原向量精排。Hitcher论文主要是超显存在线P99口径。以上为文献报告，不替代本项目实验，不由相关机制相似性推出新颖性。
 - 版本边界：RaBitQ/ExRaBitQ本地v1首页有出版模板残留；Faiss本地为2017预印本；Jasper本地v5首页出版页码/DOI仍占位。各篇引用本地PDF页序，正式年份另以官方来源核对。
 - 本轮未修改实验结果或核心代码，未启动新性能评测；`paper_plan.md`保留为空。`.gitignore`在前一归档基础上精确放行新笔记、来源元数据和技能安装记录，原PDF/软件快照/技能目录仍不上传；其他未提交工作保持原状。
+
+
+## 论文写作附记（2026-11-29）
+
+以上为创建论文分支时的实验记忆快照，未据本次写作重算或更新实验结论。当前论文工作区已独立为`/home/lwx/.worktrees/paper-writing`（`paper-writing`）；原`/home/lwx`使用`main`并保留未提交实现与结果。工作区分离、恢复资料与日常操作见[README.md](README.md)。
+
+ScaNN-GPU简版Method位于[Official_VLDB_Template/main.tex](Official_VLDB_Template/main.tex)，四个子节分别存储，已通过2页LaTeX编译与公式核对。[METHOD_NOTES.md](Official_VLDB_Template/METHOD_NOTES.md)记录写作取舍、参数、浮点语义及原目录实现指纹。此分支源码快照不代表原目录所有未提交实现；详细写作状态见本分支根目录记忆18.3。本轮未改实验记录、未启动新评测。

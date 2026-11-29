@@ -19,3 +19,9 @@
 - If authentication or network access blocks a push, keep the local commit and report the commit hash plus the unsynchronized state accurately.
 - Never force push, rewrite published history, or discard uncommitted changes without explicit authorization.
 - Keep `PROJECT_MEMORY.md` current when implementation behavior, experimental conclusions, or important user decisions change. Distinguish observed results from untested hypotheses.
+
+## Paper worktree (2026-11-29)
+
+- Paper edits and commits belong to `/home/lwx/.worktrees/paper-writing` on `paper-writing`; `/home/lwx` stays on `main` for implementation and experiments. Do not switch the original directory to the paper branch.
+- Preserve the original directory's uncommitted implementation and result files. The paper worktree contains committed code snapshots, not all current implementation changes; check the evidence paths and source fingerprints in `paper_analysis/Official_VLDB_Template/METHOD_NOTES.md` before describing implementation behavior.
+- Compile the manuscript from `paper_analysis/Official_VLDB_Template/main.tex`; edit the Method subsections in `sections/`. Keep generated build files, downloaded papers, datasets and index caches out of Git.
