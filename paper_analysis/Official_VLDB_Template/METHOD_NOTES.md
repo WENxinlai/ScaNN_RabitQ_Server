@@ -82,3 +82,20 @@ cdb60c64a6fc129e2954d4fa7dba8b7762bb7a7efac95b9f7d4e1027dfa18985
 - CPU float64代数检查覆盖损失展开、含对角正则项的中心梯度、单点迁移统计加减，最大误差依次为1.42e-14、6.96e-15、2.22e-16；这是公式核对，不是GPU实现测试或性能测量。
 - 缩写脚本仅检查导出的正文，人工核对IVF、AVQ、GPU的首次定义；CUDA/ScaNN作为平台/系统名放行，IVF的`inverted file`展开由人工确认。未把局部检查宣称为整稿审计。
 - 检查产物在被忽略的`build/`目录；文献信息由本地原文和上列官方来源核对。
+
+
+## 2026-11-30：基于用户新版修订格式及4.1.1
+
+本轮以用户当时未提交的新版`gpu_scann_method.tex`为基础，保留其新增目标、算法及成本分析结构；旧版约950词/2页说明属于前一轮记录。新版修订前副本位于本机`/tmp/gpu_scann_method_user_20261130.tex`。
+
+- 参考本地`15_GPU_IVF_Rabitq_VLDB.pdf`第4页（§3.2）的段首粗体关键词格式，将Method内的paragraph命令替换为普通段首`noindent`与`textbf`。该论文仅作格式参考，不作为本方法贡献来源。
+- 4.1.1改用query stage、ScaNN、Google官方CPU实现，并以CPU/GPU架构差异引出融合与批量化；移除TODO及仅含占位提示的图，不补造未确认的实验参数。
+- IVF引用采用[The Faiss Library v1 §5.1](https://arxiv.org/html/2401.08281v1#S5.SS1)，ScaNN目标统一使用已有`guo2020avq`键；另增Google官方源码引用。`sample.bib`未改，活动文献库仍为`references.bib`。
+- Google源码核查：`scann/scann/utils/gmm_utils.cc`的`IterateDataset`与`UnbalancedPartitionAssignment`展示批次任务和`DenseDistanceManyToManyTop1`调用；`scann/scann/distance_measures/many_to_many/many_to_many_impl.inc`展示分块与SIMD。原实现也可能在距离计算内部进一步并行，因此正文不把线程任务描述成唯一并行层次。
+- 官方源码地址：https://github.com/google-research/google-research/tree/master/scann 。2026-11-30读取master；本地阅读指纹如下（不声称固定上游提交）：
+
+  - `gmm_utils.cc`：`54295ba5f5eebcd46af46d3875479d6453813e43c006b277455e06e2137047f9`
+  - `many_to_many_impl.inc`：`b54da0a57e475bac1d7e2ae440559fc28b2b4cdedf72c2355e02c6e295aee50c`
+  - `many_to_many.h`：`d876a85e7d0e42822019bd1540b4d42482f0c594918de317f497be646b182dc2`
+
+验证：补齐算法环境依赖后latexmk/BibTeX编译3页，最终日志无未定义引用或溢出警告；核对4.1.1段首粗体预览。主入口作为局部预览设置Method为第4节，子节编号为4.1.1；未增写前3节。此次未审计或重写用户新版的其他数学结论与实现主张。

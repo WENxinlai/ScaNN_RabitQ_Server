@@ -1312,3 +1312,9 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 ### 18.4 Method合并为单一源文件（2026-11-29）
 
 - 按用户最新要求，全部Method正文合并到`paper_analysis/Official_VLDB_Template/gpu_scann_method.tex`，保留文件内小节标题，删除四个`sections/*.tex`及相应忽略规则。正文、公式和引用保持原内容，`main.tex`仍载入该单文件。日常说明同步更新。
+
+
+### 18.5 用户新版Method的格式与概览修订（2026-11-30）
+
+- 基于用户更新后的Method继续修改；段首关键词采用普通粗体段落，4.1.1调整查询阶段/ScaNN/Google CPU描述及架构差异动机；删除TODO和占位图。补齐Faiss与Google官方源码引用，统一ScaNN引用键。
+- 新版含算法环境，main补依赖并按第4节预览；latexmk编译3页，无未定义引用或溢出警告。源码与格式参考定位见METHOD_NOTES。本轮未改实验或审计其余新增技术结论。
