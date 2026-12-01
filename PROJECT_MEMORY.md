@@ -1341,3 +1341,12 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 纯kernel归因见`KERNEL_ATTRIBUTION.json`、`CENTER_UPDATE_KERNELS.png`及`INTERPRETATION.md`。用Chrome trace cat=kernel和launch correlation归入CPU作用域，每个kernel只计一次；正式计时与插桩分开。初次诊断漏标Cholesky、计数混入GPU annotation，保存在attempts/instrumentation_v1；最终已修正重采。CUDA event时间可能含提交间隙，不能用CPU作用域减kernel时间直接推导生产Python成本。
 - 新隔离候选`baseline/center_update_profile/fused.py/fused.cu`：融合G/v/s统计写回，融合按active ID构造A/rhs，以及解后eta缩放/中心scatter；保留bmm/FP32表达式顺序/Cholesky/solve/正则/回退。9组小规模正确性检查通过，含固定标签23步、轨迹4步、空簇、非默认stream和回退；原版统计量/中心逐位一致，见FUSED_CORRECTNESS.json。生产默认路径未改；候选百万耗时消融已提请确认，尚未运行，不报告加速结论。
 - 本轮依赖既有未提交cached/optimized等代码，SOURCE_LOCK记录实际版本；这些既有工作保持原状，不隐式纳入本任务提交。大型trace与数据留在.cache。
+
+### 2026-12-01 T2I中心更新CUDA融合：百万消融完成
+
+- 用户确认继续按profiling结果落地两项融合及组合。协议`baseline/center_update_profile/ABLATION_PROTOCOL.md`，入口`ablation.py`；GPU5、T2I归一化FP32 1M×200/K2000，同初始中心/T=.1/100轮上限/tol1e-5、cached分配、refresh20或迁移>N/8、solve_batch64。独立进程串行4配置各3次fresh分区，中间反序；完整分区边界同上轮，无量化/查询。结果`V100/index_build_optimization/20261201_center_update_fusion/`。
+- 原版/仅统计写回/仅方程准备及中心写回/组合的三次均值为11.963798/11.686554/11.218279/11.123532秒，样本标准差.340884/.278274/.029895/.128342秒；相对本轮原版耗时下降2.32%/6.23%/7.02%，组合约1.076×、节省.840秒。组合与单独方程融合差仅.095秒，不据三次观察保证所有场景组合更快。未重测普通/球面KMeans，不跨时段拼接加速比。
+- 12次正式分区和4条独立诊断最终中心/标签/倒排顺序/簇计数/逐轮中心位移hash全部一致，最终中心/标签也与上轮profiling一致；均100轮/零回退。输入、源码与同卡无外来进程检查通过FINAL_AUDIT.json。活跃峰值均8.967GiB，内存池预留峰值均9.260GiB；没有观察到全流程峰值下降。
+- 独立第50轮中心更新kernel时间原版20.339ms→组合15.543ms，启动数2004→1615；第21轮53.100→47.600ms，第100轮7.445→5.847ms。kernel时间只累加CUPTI真实kernel，不混入annotation/主机等待；它们不作为正式总分区时间分解。
+- CUDA实现仍为`baseline/center_update_profile/fused.cu`/`fused.py`，融合统计写回、按active簇构造A/rhs、解后eta缩放与scatter，库bmm/Cholesky/solve及回退保持不变。隔离入口显式启用，未切换生产默认。仅T2I百万已验证，SIFT/LAION和新的查询回归未开展；一致分区输出支持下游输入保持相同，不宣称查询QPS提高。
+- 报告/解释见REPORT.md、INTERPRETATION.md，图为PARTITION_TIME.png和UPDATE_DIAGNOSTICS.png，三次原始数据及GPU监测均保留。大型trace和实际工作树源码快照存.cache/center_update_profile/20261201_fusion；既有未提交核心文件未隐式纳入本任务提交。下一优先级考虑求解批次/工作区，其后完整刷新gather加权融合，扩展网格待另确认。

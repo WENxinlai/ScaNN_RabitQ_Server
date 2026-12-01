@@ -26,12 +26,22 @@ TORCH_CUDA_ARCH_LIST=7.0 MAX_JOBS=2 CUDA_VISIBLE_DEVICES=5 \
 完整迭代、空簇、非默认CUDA stream及求解回退。测试输出是固定文件路径，
 重新运行前应归档旧结果。正式profiling目录已完成，勿直接重启队列覆盖来源记录。
 
-## 候选性能消融：待确认
+## 候选性能消融：已确认执行
 
 沿用T2I 1M、相同初始中心/算法参数/计时边界，比较原版、仅统计写回融合、
 仅方程准备及中心写回融合、两者组合；每项3次fresh分区。
 百万输出核对及独立代表更新诊断后再判断是否接纳，暂不加查询、量化或新参数。
-性能网格由用户另行确认；当前仅完成候选实现和小规模正确性检查。
+用户已确认按上述范围继续。入口为`ablation.py`，完整协议见
+`ABLATION_PROTOCOL.md`；四配置独立进程串行，先12次正式分区，再4条独立诊断轨迹。
+结果在`V100/index_build_optimization/20261201_center_update_fusion/`，
+完成情况以PROGRESS.json为准，汇总入口为`draw/draw_center_update_fusion.py`。
+
+```bash
+# 已有队列运行时不要重复执行；该队列使用固定结果目录。
+/home/lwx/.conda/envs/TCR/bin/python -m baseline.center_update_profile.ablation queue --gpu 5
+# 全部完成后生成报告及PNG（只读取保存数据，不重新测量）。
+/home/lwx/.conda/envs/TCR/bin/python draw/draw_center_update_fusion.py
+```
 
 ## 版本和数据
 
