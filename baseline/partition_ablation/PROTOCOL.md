@@ -1,6 +1,6 @@
 # 分区目标消融与原生实现对照
 
-2026-12-01：用户已确认首轮 T2I 百万规模 GPU 分区实验。CPU 原生速度对照和其他数据集尚待确定具体网格。
+2026-12-01：用户已确认的首轮 T2I 百万规模 GPU 分区实验已完成：12次fresh分区、300个查询点。结果见同名产物目录REPORT.md。CPU 原生速度对照和其他数据集尚待确定具体网格。
 
 ## 1. 要回答的问题
 
@@ -38,6 +38,7 @@ cuVS balanced/hierarchical在本轮作为单列工程基线：本地C API conver
 因此相同K与输入可控，初始化及停止规则保留原生语义。hierarchical_n_iters=100不等价于100轮全量Lloyd。
 
 已安装Faiss CPU 1.9.0，支持spherical和init_centroids；小规模一步更新已与FP64均值核对。正式CPU/GPU库速度网格另确认。
+同一Faiss环境也具备GPU接口；GPU分配的普通/球面一步更新检查已通过，见SMOKE_FAISS_GPU.json。
 Faiss GPU KMeans通常以GPU索引加速分配，中心更新仍由Clustering CPU代码组织；必须标注实际CPU/GPU分工。
 官方ScaNN的ApplyAvq接受现有分配后更新中心，不能自动等同于本项目完整交替AVQ迭代。历史ScaNN_CPU总索引时间包含AH等，不作为AVQ分区时间。
 后续CPU比较需先导出纯分区、确认AVQ开关/目标/训练样本及终止规则；能导出后接共同查询引擎。若无法同初始条件，则单列原生参考。

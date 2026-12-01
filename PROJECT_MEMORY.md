@@ -389,6 +389,8 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 接入`controlled.py/native.py`、`build_worker.py/query_worker.py`，后台`queue.py`、汇总`summarize.py`；结果`V100/partition_ablation/20261201_t2i_v1/`，分区数组`.cache/partition_ablation/20261201_t2i_v1/`不上传。小规模TORCH/CUVS/FAISS/QUERY检查已通过；正式完成状态查PROGRESS及每个JSON，不能将smoke当成百万结果。
 - Faiss CPU 1.9.0位于`.venvs/semdedup_sift_20261111`，ordinary/spherical显式初始中心一步检查通过。TCR运行受控GPU与查询，cuvs_env26.2运行balanced。GPU0后台串行正式队列已启动。正式CPU工程比较、其他数据集、多seed、阈值去重覆盖尚未开展。
 - 方法选择依据应分开：分区目标用共同查询引擎的覆盖—扫描量及QPS–Recall验证；原生CPU/GPU工程速度用另组实验。不能用官方ScaNN完整AH索引时间与单独KMeans训练时间对比，也不能把受控PyTorch均值更新时间当作最快Faiss/cuVS时间。官方ApplyAvq可选中心更新与本项目交替AVQ训练不等同。
+- 同日正式首轮已完成：12次fresh分区、300个查询点、AUDIT通过。普通/球面/各向异性/cuVS balanced分区均值分别8.218/8.332/11.665/5.662秒。batch10000、Recall≥.98最快达标点QPS分别375848/451272/510549/389636，实际Recall分别.98256/.98251/.98141/.98043，扫描量68218/54794/47910/65929。各向异性对普通减少约29.8%扫描、提高约35.8%QPS，是同门槛不同实测Recall比较；.95门槛球面大batch略快，不能概括全场景最优。结论见该目录INTERPRETATION.md，曲线QPS_RECALL.png/COVERAGE_SCAN.png。GPU队列已完成。
+- 同环境Faiss GPU接口也已通过一步显式初始中心检查。普通/球面重复间有FP32累加引起的分配差异，正式查询只用第0次；尚未完成多seed稳健性或原生CPU速度比较。聚类开销更大、较高召回减少扫描是本轮观察，语义阈值去重收益待验证。
 
 ## 14. GANNS baseline 落地（2026-09-24）
 
