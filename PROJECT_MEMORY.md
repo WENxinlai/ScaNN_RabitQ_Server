@@ -1311,3 +1311,10 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 
 - CPU balanced调查与图示对齐：见`baseline/partition_ablation/cpu/BALANCED_RESEARCH.md`。优先候选Balanced k-Means Revisited官方完整CPU实现；k-means-constrained有现成接口但构造N×K费用流图，1M/K2000资源代价需先验证。Faiss的层次rebalance与固定中心penalty assignment含义不同，不能直接当成严格等容量训练。新候选尚未安装/正式运行。
 - 新`COVERAGE_SCAN_ALIGNED.png`复用150个CPU点，横轴覆盖率、纵轴平均扫描量，与GPU展示方向一致；旧图和锁定源码保留。CPU仍FP32路由、GPU首轮FP16路由，尚未完成跨平台共同FP32评估。建议复用保存分区统一评估，再视需求接共同GPU FP16查询路径做QPS；当前CPU质量评估器的运行时间不能用作原生ANN QPS。本次无新性能实验。
+
+### 2026-12-01 CPU balanced与SIFT扩展已接入、正式队列启动
+
+- 用户明确确认T2I/SIFT各1M、K2000、8CPU逻辑核串行，每份新分区训练一次；ScaNN普通/球面/AVQ、Balanced k-Means Revisited、普通ScaNN中心＋Faiss惩罚分配共五路径。T2I前三项复用；SIFT新训练。统一FP32内积选簇、独立query前1000/10000、cosineGT、k10及25档历史top_c，记录coverage/Recall/平均和p95扫描量，不测QPS。T2I已有四种GPU分区repeat0也复用中心/标签做共同FP32质量评估。
+- 新入口及完整参数：`baseline/partition_ablation/cpu_expanded/PROTOCOL.md`。Revisited固定官方8b64326b，原生iter100/maxdiff1/seed100、无交换后处理，保留原生单线程FP64算法；可能输出101轮，实际轮数与是否均衡都记录。Faiss辅助源固定ee640eef，运行于既有Faiss1.9.0环境，alpha.03/20轮/maxk100，固定普通ScaNN中心，仅作分配后处理。
+- Revisited桥接512×128/K8与官方CLI重编号后标签一致、中心均值误差约2.98e-9；Faiss独立L2惩罚参考一致。官方CLI labels会重编号而centroids保持原序，桥接统一导出原生编号，避免错配。ScaNN2048×128/K8三配置2/8簇检查通过；512样本spherical测试中一条query的2簇原生路由与导出中心FP32排序不同，诊断保存，原因未确定；正式共同评估器显式统一FP32路由，不声称所有点与官方原生查询相同。
+- 结果目录`V100/partition_ablation/20261201_cpu_expanded_v1/`，缓存`.cache/partition_ablation/20261201_cpu_expanded_v1/`。源码/二进制锁定及小检查已保存。后台独立session PID2498863，24个build/quality任务，优先ScaNN/Faiss及GPU分区重评，再做较慢Revisited。状态以PROGRESS.json为准；启动不代表百万结果完成，尚无新质量结论。准备时间含必要格式转换/输出，排除IO/导入/质量审计；RSS为进程范围采样/生命周期峰值，不冒充精确构建分配峰值。
