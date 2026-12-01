@@ -1332,3 +1332,12 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - LAION新范围为普通/球面/AVQ/Faiss四方法、8个build/quality任务、200质量点。数据/参数/计时/质量口径保持原批准范围。解除前置依赖，使用采样时空闲的CPU8,9,10,11,13,15,16,19（不同物理核），独立进程串行。入口仍cpu_laion.queue，PROTOCOL和SOURCE_LOCK已修订。
 - 首次重启时队列RSS采样缺少re导入导致父进程退出；已保存attempts/queue_rss_import_fix，停止遗留未完成worker，恢复导入并核验RSS正则及全部源码指纹后fresh重启，没有把该次不完整构建计入正式结果。
 - 新后台PID2879333，已进入LAION_ordinary_build；完成情况以PROGRESS.json与jobs为准。仍无完整LAION结论，未改查询预算，未运行QPS。
+
+### 2026-12-01 T2I中心更新profiling完成，CUDA融合候选通过小检查
+
+- 用户确认T2I归一化FP32 1M×200/K2000、原实际seed100初始中心、T=.1、100轮上限/tol1e-5，cached分配＋增量中心统计（refresh20或迁移>N/8）、V100单卡。正式分区包含预计算/工作区/所有迭代/最终重新分配/倒排整理与同步，排除IO/归一化/H2D/JIT；无RaBitQ、查询。入口`baseline/center_update_profile/PROTOCOL.md`；结果`V100/index_build_optimization/20261201_center_update_profile/`。
+- GPU5串行完成3次正式分区：12.249892/11.718398/11.673814秒，均值11.880701、样本标准差.320505、中位数11.718398秒。均100轮，最终中心/标签hash一致。活跃峰值8.967GiB包括输入及完整N×K损失缓存，不能当作中心更新专属内存；本轮未重测普通/球面KMeans。
+- 独立100轮诊断：7次完整刷新，93次增量/不变，零求解回退；最终中心/标签与正式运行逐位一致。128/200/512维小检查亦通过。第21轮完整刷新kernel共51.682ms，其中gather/加权/一阶统计13.357、二阶bmm12.796、求解17.231ms；第50轮迁移2697样本/求解1327簇，kernel共20.313ms，其中bmm仅.373、统计写回2.783、方程构造3.264、Cholesky/solve及中心写回11.354ms。诊断支持先融合写回/方程准备，再评估求解批次；增量轮优先重写bmm收益空间较小。
+- 纯kernel归因见`KERNEL_ATTRIBUTION.json`、`CENTER_UPDATE_KERNELS.png`及`INTERPRETATION.md`。用Chrome trace cat=kernel和launch correlation归入CPU作用域，每个kernel只计一次；正式计时与插桩分开。初次诊断漏标Cholesky、计数混入GPU annotation，保存在attempts/instrumentation_v1；最终已修正重采。CUDA event时间可能含提交间隙，不能用CPU作用域减kernel时间直接推导生产Python成本。
+- 新隔离候选`baseline/center_update_profile/fused.py/fused.cu`：融合G/v/s统计写回，融合按active ID构造A/rhs，以及解后eta缩放/中心scatter；保留bmm/FP32表达式顺序/Cholesky/solve/正则/回退。9组小规模正确性检查通过，含固定标签23步、轨迹4步、空簇、非默认stream和回退；原版统计量/中心逐位一致，见FUSED_CORRECTNESS.json。生产默认路径未改；候选百万耗时消融已提请确认，尚未运行，不报告加速结论。
+- 本轮依赖既有未提交cached/optimized等代码，SOURCE_LOCK记录实际版本；这些既有工作保持原状，不隐式纳入本任务提交。大型trace与数据留在.cache。
