@@ -5,30 +5,15 @@ import os
 import re
 import subprocess
 import time
-from .common import ROOT,RUN,PREVIOUS,SCANN_PY,FAISS_PY,dump,digest,affinity
+from .common import ROOT,RUN,SCANN_PY,FAISS_PY,dump,digest,affinity
 
 def main():
     RUN.mkdir(parents=True,exist_ok=True);affinity()
     lock=(RUN/'queue.lock').open('w');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     fixed=json.loads((RUN/'SOURCE_LOCK.json').read_text())
     for path,sha in fixed['files'].items():assert digest(path)==sha,path
-    # Hold the predecessor lock after completion to prevent CPU overlap.
-    previous_lock=(PREVIOUS/'queue.lock').open('a')
-    while True:
-        dump(RUN/'PROGRESS.json',dict(status='waiting_for_previous_queue',
-             pid=os.getpid(),previous=str(PREVIOUS),total_jobs=10,
-             checked_at_unix=time.time()))
-        try:
-            fcntl.flock(previous_lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-            break
-        except BlockingIOError:
-            time.sleep(30)
-    prior=json.loads((PREVIOUS/'PROGRESS.json').read_text())
-    if prior.get('status') != 'complete':
-        dump(RUN/'PROGRESS.json',dict(status='blocked_previous_incomplete',
-             previous_status=prior,pid=os.getpid(),total_jobs=10))
-        return
-    jobs=[('LAION',m,a) for m in ('ordinary','spherical','avq','faiss_penalty','revisited')
+    # User cancelled Revisited and authorized independent execution on idle cores.
+    jobs=[('LAION',m,a) for m in ('ordinary','spherical','avq','faiss_penalty')
           for a in ('build','quality')]
     done=[]
     for ds,method,action in jobs:
@@ -57,10 +42,6 @@ def main():
              memory_scope='Entire worker including data loading and audit; 500ms sampled lower bound'))
         if proc.returncode:
             dump(RUN/'PROGRESS.json',dict(status='failed',job=job,completed=done,returncode=proc.returncode));return
-        if method=='revisited' and action=='build':
-            rounds=re.findall(r'iterations=(\d+)',logfile.read_text())
-            p=RUN/ds/'revisited_build.json';b=json.loads(p.read_text())
-            b['native_reported_iterations']=int(rounds[-1]) if rounds else None;dump(p,b)
         done.append(job)
         result=subprocess.run([str(SCANN_PY),'-m','baseline.partition_ablation.cpu_laion.summary'],cwd=ROOT,
                               env=dict(env,LD_LIBRARY_PATH=str(ROOT/'.conda/envs/cuvs_env/lib')))

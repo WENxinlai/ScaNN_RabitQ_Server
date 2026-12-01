@@ -1325,3 +1325,10 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 隔离入口`baseline/partition_ablation/cpu_laion/`，具体边界见PROTOCOL.md，原cpu_expanded锁定源码未改。512维ScaNN三配置导出/官方查询一致，Revisited与官方CLI及均值参考一致，Faiss与独立惩罚循环一致；完整base/query/GT指纹、归一化与ID检查通过。
 - 输入base复用构建比较的LAION/base.fbin；query使用`.cache/anns_confirmed/LAION/run_20260914_final/query.npy`及同目录gt.npz（10000条）。构建比较目录query.npy仅16条检查样本，初次指纹检查拒绝该路径，正式改用完整GT配套数据；这是ANNS图片base/文本query，不混用900K图片语义去重划分。
 - 结果`V100/partition_ablation/20261201_cpu_laion_v1/`，缓存独立同名.cache目录。后台PID2549299已启动且核验存活，当前waiting_for_previous_queue，等待T2I/SIFT扩展PID2498863完成后自动执行10个build/quality任务、输出250质量点和两张PNG。持有前置队列锁防止CPU0–7重叠；前置异常则停止并记录，不自动跳过失败。本条表示已排队，尚无LAION百万正式质量结果。
+
+### 2026-12-01 取消Revisited，LAION四方法独立启动
+
+- 用户明确要求Revisited耗时过长不再测，改让LAION ScaNN三配置和Faiss分配使用另一组空闲CPU核先运行。已核对进程身份后停止T2I Revisited worker及其队列、旧LAION等待队列；T2I/SIFT已完成20个任务和600质量点保留。未完成Revisited不计作完成耗时，SIFT/LAION Revisited不再启动。原状态与启动记录归档至各结果目录attempts/before_revisited_cancellation，CANCELLATION.json记录原因。
+- LAION新范围为普通/球面/AVQ/Faiss四方法、8个build/quality任务、200质量点。数据/参数/计时/质量口径保持原批准范围。解除前置依赖，使用采样时空闲的CPU8,9,10,11,13,15,16,19（不同物理核），独立进程串行。入口仍cpu_laion.queue，PROTOCOL和SOURCE_LOCK已修订。
+- 首次重启时队列RSS采样缺少re导入导致父进程退出；已保存attempts/queue_rss_import_fix，停止遗留未完成worker，恢复导入并核验RSS正则及全部源码指纹后fresh重启，没有把该次不完整构建计入正式结果。
+- 新后台PID2879333，已进入LAION_ordinary_build；完成情况以PROGRESS.json与jobs为准。仍无完整LAION结论，未改查询预算，未运行QPS。

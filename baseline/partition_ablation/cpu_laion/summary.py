@@ -11,8 +11,8 @@ LABELS={'ordinary':'KMeans (ScaNN CPU)','spherical':'Spherical (ScaNN CPU)',
 def main():
     allrows=[];lines=['# CPU分区质量扩展','',
         '统一FP32内积选簇；候选覆盖率与扫描量衡量分区质量。本轮不测QPS。',
-        'LAION五种分区各准备一次；Faiss固定普通ScaNN中心，仅做分配后处理。',
-        'Revisited使用原生iter=100/maxdiff=1，关闭交换后处理；均衡是否达标以实际簇大小为准。','',
+        'LAION四种分区各准备一次；Faiss固定普通ScaNN中心，仅做分配后处理。',
+        'Revisited因运行耗时过长已由用户取消，不纳入本轮结果。','',
         '|数据集|方法|状态|准备秒（单次）|最小/最大簇|','|---|---|---|---:|---|']
     completed={}
     for ds in ('LAION',):
@@ -52,13 +52,13 @@ def main():
             lines.append(f"|{r['dataset']}|{LABELS[r['method']]}|{r['top_c']}|{r['candidate_coverage']:.6f}|{r['recall']:.6f}|{r['scanned_mean']:.1f}|{r['scanned_p95']:.1f}|")
     dump(RUN/'ALL_POINTS.json',allrows)
     (RUN/'REPORT.md').write_text('\n'.join(lines)+'\n')
-    if len(allrows)==250:
-        assert len({(r['dataset'],r['method'],r['batch'],r['top_c']) for r in allrows})==250
+    if len(allrows)==200:
+        assert len({(r['dataset'],r['method'],r['batch'],r['top_c']) for r in allrows})==200
         assert all(0<=r['recall']<=r['candidate_coverage']+1e-6<=1.000001
                    and 0<r['scanned_mean']<=1000000 and 0<r['scanned_p95']<=1000000 for r in allrows)
         locked=json.loads((RUN/'SOURCE_LOCK.json').read_text())
         for path,expected in locked['files'].items():assert digest(path)==expected,path
-        dump(RUN/'FINAL_AUDIT.json',dict(status='passed',quality_points=250,
+        dump(RUN/'FINAL_AUDIT.json',dict(status='passed',quality_points=200,
               unique_budgets=True,metric_ranges=True,source_hashes=True,
               full_outputs='Ignored cache; neighbors saved for every budget',
               qps_measured=False,training_repeats=1))

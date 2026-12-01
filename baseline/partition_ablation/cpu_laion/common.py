@@ -1,10 +1,10 @@
 import json
 import numpy as np
 from baseline.partition_ablation.cpu_expanded.common import (
-    ROOT, METHODS, BUDGETS, SCANN_PY, FAISS_PY, dump, digest, sha, affinity)
+    ROOT, BUDGETS, SCANN_PY, FAISS_PY, dump, digest, sha, affinity)
 RUN = ROOT/'V100/partition_ablation/20261201_cpu_laion_v1'
 CACHE = ROOT/'.cache/partition_ablation/20261201_cpu_laion_v1'
-PREVIOUS = ROOT/'V100/partition_ablation/20261201_cpu_expanded_v1'
+METHODS = ['ordinary', 'spherical', 'avq', 'faiss_penalty']
 
 def partfile(ds, method):
     assert ds == 'LAION' and method in METHODS

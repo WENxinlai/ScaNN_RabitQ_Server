@@ -25,3 +25,12 @@
 结果：`V100/partition_ablation/20261201_cpu_laion_v1/`；缓存：`.cache/partition_ablation/20261201_cpu_laion_v1/`。10个build/quality任务，完成后共250质量点，保存完整邻居输出与分区到忽略的cache。自动生成REPORT、ALL_POINTS、COVERAGE_SCAN/COVERAGE_CLUSTERS两张PNG及FINAL_AUDIT。覆盖率图横轴coverage、纵轴mean scanned vectors。部分结果标注pending；历史结果保留。
 
 该目录worker/summary/queue以原cpu_expanded实现作隔离快照，避免改动当前正式任务的源码SHA；量化、GPU查询及其它baseline不在此轮范围。
+
+## 用户修订：取消Revisited，立即运行其余四项
+
+用户明确要求“Revisited这么久就算了不测了，让LAION的ScaNN三配置和Faiss分配使用另一组空闲CPU核先运行”。本修订覆盖上文的五方法范围和前置等待：
+
+- 取消三个数据集的Revisited正式测试；已启动的T2I构建中止，不计作已完成构建时间，不输出质量结论。其余已完成数据保留。
+- LAION只保留普通/球面/AVQ/Faiss后处理，8个build/quality任务，共200质量点。
+- 取消前置队列依赖，使用检查时空闲的CPU逻辑核8,9,10,11,13,15,16,19，各属不同物理核且其超线程兄弟核当时负载较低；四方法仍独立进程串行。
+- 输入、GT、参数、计时和25档预算保持已确认口径。旧等待队列启动记录和源码锁保存在attempts/before_revisited_cancellation；新执行重新锁定源码。
