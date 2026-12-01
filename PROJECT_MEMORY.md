@@ -1306,3 +1306,5 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 用户已确认T2I1M/K2000、官方ScaNN1.4.2、普通/球面/greedy-balanced/AVQ、seed100/100轮上限/8逻辑核，每配置一次；CPU质量评测统一FP32内积选簇、25档历史预算、独立query前1000/10000与cosineGT，统计覆盖率/Recall/扫描量，不测QPS。AVQ参数为η=2.010101，不把T=.1直接传给avq。
 - `baseline/partition_ablation/cpu/PROTOCOL.md`；run/queue/summary.py已实现。普通/球面/AVQ在2048×32小检查上导出分区精确搜索与官方输出一致。greedy-balanced在安装版触发Unsupported partition_assignment_type并退出，保存日志，暂停该配置、不替换算法。
 - 百万队列已后台提交PID2440473，普通→球面→AVQ独立进程串行，结果`V100/partition_ablation/20261201_cpu_t2i_v1/`，状态以PROGRESS.json为准；本条不代表已完成。完整索引与邻居存忽略的`.cache/partition_ablation/20261201_cpu_t2i_v1/`。记录官方FP32索引准备时间，含分配/搜索器准备，不称纯聚类时间。CPU与GPU路径及FP32/FP16路由精度分列说明。
+
+- 同日CPU正式队列完成：普通/球面/AVQ各50个质量点，共150点；完整性与源码hash检查通过（AUDIT.json）。准备时间单次273.520/273.235/273.231秒。10K query、top_c48时Recall分别.94897/.95398/.95940；top_c96时.97613/.98024/.98260。官方AVQ在这些同簇数点覆盖较高；balanced仍缺测。COVERAGE_CLUSTERS.png/COVERAGE_SCAN.png与REPORT.md已生成。普通/AVQ未对齐标签差异率不可解释为几何分区变化率，尚未建立二者相同实际初始化，单次原生实现对照不等于严格同初始化目标消融。

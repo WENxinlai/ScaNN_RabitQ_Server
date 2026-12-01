@@ -1,0 +1,10 @@
+{
+  "method": "ordinary",
+  "preparation_s": 273.51985551277176,
+  "centers_sha256": "f6f2db25970639e519702ee5ed4f5168e12350e712af00d42b09e7ebac72e5e8",
+  "labels_sha256": "cb536dd0cd061efba9d77f8df47630df956adc76f1a263b90528a3ee51263b4c",
+  "eta": null,
+  "config": "num_neighbors: 10\ndistance_measure {\n  distance_measure: \"DotProductDistance\"\n}\nbrute_force {\n  fixed_point {\n    enabled: false\n  }\n}\npartitioning {\n  num_children: 2000\n  max_clustering_iterations: 100\n  min_cluster_size: 50.0\n  partitioning_distance {\n    distance_measure: \"SquaredL2Distance\"\n  }\n  query_spilling {\n    spilling_type: FIXED_NUMBER_OF_CENTERS\n    max_spill_centers: 8\n  }\n  partitioning_type: GENERIC\n  query_tokenization_distance_override {\n    distance_measure: \"DotProductDistance\"\n  }\n  clustering_seed: 100\n  query_tokenization_type: FLOAT\n  expected_sample_size: 1000000\n  single_machine_center_initialization: RANDOM_INITIALIZATION\n}\n",
+  "cluster_min": 129,
+  "cluster_max": 1716
+}

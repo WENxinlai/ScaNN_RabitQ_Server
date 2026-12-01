@@ -1,0 +1,10 @@
+{
+  "method": "spherical",
+  "preparation_s": 273.2352380990051,
+  "centers_sha256": "47bb53680b6b06c337c890f6602013e5a36f127aa3d55aeaa21a9b0ede900e1f",
+  "labels_sha256": "557b717a71d5788222f4c374f06621d8f1d9f05cc6e872a9db414f61c10b4b43",
+  "eta": null,
+  "config": "num_neighbors: 10\ndistance_measure {\n  distance_measure: \"DotProductDistance\"\n}\nbrute_force {\n  fixed_point {\n    enabled: false\n  }\n}\npartitioning {\n  num_children: 2000\n  max_clustering_iterations: 100\n  min_cluster_size: 50.0\n  partitioning_distance {\n    distance_measure: \"SquaredL2Distance\"\n  }\n  query_spilling {\n    spilling_type: FIXED_NUMBER_OF_CENTERS\n    max_spill_centers: 8\n  }\n  partitioning_type: SPHERICAL\n  query_tokenization_distance_override {\n    distance_measure: \"DotProductDistance\"\n  }\n  clustering_seed: 100\n  query_tokenization_type: FLOAT\n  expected_sample_size: 1000000\n  single_machine_center_initialization: RANDOM_INITIALIZATION\n}\n",
+  "cluster_min": 130,
+  "cluster_max": 1886
+}
