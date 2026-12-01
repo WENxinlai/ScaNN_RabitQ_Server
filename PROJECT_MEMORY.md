@@ -1358,3 +1358,11 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 独立第50轮融合64→256：kernel15.905→10.834ms，启动1615→910；1327簇由21组求解降至6组。第21轮47.500→40.275ms，第100轮5.873→4.547ms。全部合并代表轮kernel略低而正式总时间较高，具体回退份额尚未拆明，不能仅凭代表轮决定采用。
 - 新`solve_workspace.py/.cu`将统计批次与求解批次解耦，支持out缓冲区及各批独立info；库内部空间仍库管理。初次D128直接合并64+1为65产生7.15e-7差异，失败日志保留attempts/direct_batch；最终只合并完整64簇批次，原<64尾批单独处理，“全部”最多两次求解（2000→1984+16）。18组小检查通过；21正式＋7诊断的中心/标签/倒排/计数/逐轮位移全部逐位一致，100轮零回退。输入/源码/同卡监测审计通过。
 - REPORT.md与INTERPRETATION.md详述结果、证据和边界；PARTITION_TIME.png/UPDATE_DIAGNOSTICS.png仅PNG。实际工作树源码快照和大型trace在.cache/center_update_profile/20261201_solve_workspace。既有核心未提交工作仍保留。本轮仅隔离入口启用，生产默认未切换；SIFT/LAION未验证此求解配置，无新QPS结论。下一候选为完整刷新gather/加权/一阶统计融合，或跨维度回归，性能网格另确认。
+
+### 2026-12-01 T2I完整分区再profiling与同卡KMeans对照
+
+- 用户明确确认普通/球面/当前融合＋求解256各3次fresh完整分区、独立100轮event/host诊断及1/2/5/21/50/100轮CUPTI。T2I1M×200/K2000、相同实际初始中心/100轮/tol1e-5及现有各向异性T=.1/cached/增量刷新不变，无量化/查询。结果`V100/index_build_optimization/20261201_partition_reprofile/`，入口`baseline/partition_profile/`。
+- GPU5串行完成15项：普通8.473124±.058029秒、球面8.509739±.024027秒、当前各向异性10.489246±.033354秒，均100轮。当前版需再节省2.016秒/19.22%才能低于本轮普通。活跃峰值.863/.862/8.967GiB；当前版所有正式/诊断hash与b256_0一致，普通/球面原子累加跨次标签差异约1.5–2.1%原样记录。受控实现不代表最佳库实现。
+- 新瓶颈优先级：第50轮分配mm44.557ms、损失写入29.067ms、全缓存argmin9.717ms，约占该轮实际kernel88.5%；第100轮分配约91.0%。第50轮Cholesky＋solve仅6.237ms。故下一步优先缓存更新＋argmin融合，其次统计gather/加权准备，再考虑专用求解器。完整N×K缓存7.451GiB不随变化中心减少；本轮无硬件带宽计数器，不能直接断定损失写入被DRAM带宽限制。
+- 独立事件诊断的当前分配/更新跨度8.409/5.909秒，受密集插桩和提交间隙影响，总跨度高于正式10.489秒；不能用其作为正式时间可加拆分。CUPTI只计真实kernel并按最内层scope归因，零missing correlation，正式计时完全分开。REPORT/INTERPRETATION/FINAL_AUDIT、两PNG及原始JSON齐全，trace/源码快照在.cache。
+- 技术文献调查见`baseline/partition_profile/RESEARCH_PLAN.md`：GPU Yinyang的距离剪枝需针对各向异性另推界；批量Cholesky内部阻塞/融合可借鉴，但D200和V100需兼容审计，cuSolverDx0.4起移除SM70。未改变算法或生产默认。
