@@ -1,6 +1,6 @@
 # GPU ANNS 项目记忆
 
-更新日期：2026-11-28。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
+更新日期：2026-12-01。工作目录：`/home/lwx/`。本文用于后续科研讨论、代码修改和实验分析的上下文恢复。
 
 **Similarity join优势验证（2026-10-23）：** 已完成T2I/SIFT阶段分析、T2I融合top10、16/32-query共享消融，以及T2I Ours/CAGRA首轮显存比较（第18节）。计划 `baseline/SIMILARITY_JOIN_ADVANTAGE_PLAN.md`。T2I两侧Recall≥.95，Ours释放无用原向量后常驻活跃分配272.44MiB、CAGRA885.01MiB；查询峰值更低，但构建峰值更高（9267.18/1770.02MiB），不能宣称全面省显存。PyTorch预留池仍约9924MiB，尚未优化生产释放策略。未改生产kernel；本轮只重测T2I两个固定CAGRA点，未重扫曲线。cuVS IVF-RaBitQ同口径显存接入仍待完成。
 
@@ -381,6 +381,14 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - SOAR正式全称Spilling with Orthogonality-Amplified Residuals，NeurIPS2023，Google博客2024-04-10公开介绍，arXiv2404.00774。新增分配惩罚残差与主分配残差的平行分量，降低两次路由失败的相关性；与AVQ相对于原向量x的平行误差不同。它是互补的多分配设计，不能仅因实现复杂认定性能差；论文只重复压缩表示而非完整原向量，不能笼统说整体显存翻倍。我们每簇残差编码若引入SOAR，需实测新增编码/ID/去重与减少探测的净收益。
 - 相关工作按层级区分，球面KMeans不是ScaNN后继：普通/球面KMeans（Faiss FAQ与Auvolat等2015），balanced/hierarchical KMeans（cuVS）；score-aware量化后续AAQ（AAAI2022，Anisotropic Additive Quantization，主要是编码层）；多分配SOAR；路由学习LTR（SIGIR2024，arXiv2404.11731）；Optimistic Query Routing（NeurIPS2025，预印本2405.12207，以簇内分数一二阶统计估计高分潜力）；图分区+模块路由（PVLDB2025，Unleashing Graph Partitioning）；CwA（arXiv2607.13728，2026预印本，联合平衡分区和神经路由，页面标注under review，勿称已录用）；更广MIPS中的Norm-Ranging LSH（NeurIPS2018）主要解决范数差异，单位向量场景该特定问题弱化。
 - 建议待确认的验证：普通KMeans、球面KMeans、现有各向异性分区，固定数据/训练规模/K/初始样本/下游评分，分别使用匹配各方法的路由并补共同路由控制；比较相同实际扫描向量量下阈值pair候选覆盖、重复存在性Recall、等质量总耗时及构建成本。用FP32候选精确评分隔离分区，再接相同量化；query与base模态/分布区分，SIFT只作系统补充。SOAR后续比较需同时计重复扫描/去重和索引字节；不能仅固定nprobe声称公平。未证明覆盖收益前，论文使用“任务相关的代理目标/设计动机”措辞。
+
+### 13.8 分区目标消融（2026-12-01）
+
+- 用户确认先做T2I 1M，K2000，普通/球面/各向异性受控GPU实现共享实际初始中心（numpy default_rng100抽样，保存hash），100轮上限/tol1e-5/空簇保留，并统一终止后重新分配。cuVS原生balanced/hierarchical单列，100层内迭代参数、原生初始化；不能称四者同初始化或同收敛规则。
+- 计划`baseline/partition_ablation/PROTOCOL.md`。每种3次fresh分区，只统计聚类/最终分配/倒排准备，不执行RaBitQ；随后同一FP16查询内核、独立query前1000/10000、cosine GT/k10、25档历史top_c、2预热+3×3。主图共同IP选簇，ordinary/balanced补L2选簇，记录候选覆盖和实际扫描量。query用每方法第0次索引；固定seed重复不构成跨seed质量证据。
+- 接入`controlled.py/native.py`、`build_worker.py/query_worker.py`，后台`queue.py`、汇总`summarize.py`；结果`V100/partition_ablation/20261201_t2i_v1/`，分区数组`.cache/partition_ablation/20261201_t2i_v1/`不上传。小规模TORCH/CUVS/FAISS/QUERY检查已通过；正式完成状态查PROGRESS及每个JSON，不能将smoke当成百万结果。
+- Faiss CPU 1.9.0位于`.venvs/semdedup_sift_20261111`，ordinary/spherical显式初始中心一步检查通过。TCR运行受控GPU与查询，cuvs_env26.2运行balanced。GPU0后台串行正式队列已启动。正式CPU工程比较、其他数据集、多seed、阈值去重覆盖尚未开展。
+- 方法选择依据应分开：分区目标用共同查询引擎的覆盖—扫描量及QPS–Recall验证；原生CPU/GPU工程速度用另组实验。不能用官方ScaNN完整AH索引时间与单独KMeans训练时间对比，也不能把受控PyTorch均值更新时间当作最快Faiss/cuVS时间。官方ApplyAvq可选中心更新与本项目交替AVQ训练不等同。
 
 ## 14. GANNS baseline 落地（2026-09-24）
 
