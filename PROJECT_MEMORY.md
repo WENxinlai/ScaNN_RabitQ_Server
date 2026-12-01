@@ -1308,3 +1308,6 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 百万队列已后台提交PID2440473，普通→球面→AVQ独立进程串行，结果`V100/partition_ablation/20261201_cpu_t2i_v1/`，状态以PROGRESS.json为准；本条不代表已完成。完整索引与邻居存忽略的`.cache/partition_ablation/20261201_cpu_t2i_v1/`。记录官方FP32索引准备时间，含分配/搜索器准备，不称纯聚类时间。CPU与GPU路径及FP32/FP16路由精度分列说明。
 
 - 同日CPU正式队列完成：普通/球面/AVQ各50个质量点，共150点；完整性与源码hash检查通过（AUDIT.json）。准备时间单次273.520/273.235/273.231秒。10K query、top_c48时Recall分别.94897/.95398/.95940；top_c96时.97613/.98024/.98260。官方AVQ在这些同簇数点覆盖较高；balanced仍缺测。COVERAGE_CLUSTERS.png/COVERAGE_SCAN.png与REPORT.md已生成。普通/AVQ未对齐标签差异率不可解释为几何分区变化率，尚未建立二者相同实际初始化，单次原生实现对照不等于严格同初始化目标消融。
+
+- CPU balanced调查与图示对齐：见`baseline/partition_ablation/cpu/BALANCED_RESEARCH.md`。优先候选Balanced k-Means Revisited官方完整CPU实现；k-means-constrained有现成接口但构造N×K费用流图，1M/K2000资源代价需先验证。Faiss的层次rebalance与固定中心penalty assignment含义不同，不能直接当成严格等容量训练。新候选尚未安装/正式运行。
+- 新`COVERAGE_SCAN_ALIGNED.png`复用150个CPU点，横轴覆盖率、纵轴平均扫描量，与GPU展示方向一致；旧图和锁定源码保留。CPU仍FP32路由、GPU首轮FP16路由，尚未完成跨平台共同FP32评估。建议复用保存分区统一评估，再视需求接共同GPU FP16查询路径做QPS；当前CPU质量评估器的运行时间不能用作原生ANN QPS。本次无新性能实验。
