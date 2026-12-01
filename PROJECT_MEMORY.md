@@ -1350,3 +1350,11 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 独立第50轮中心更新kernel时间原版20.339ms→组合15.543ms，启动数2004→1615；第21轮53.100→47.600ms，第100轮7.445→5.847ms。kernel时间只累加CUPTI真实kernel，不混入annotation/主机等待；它们不作为正式总分区时间分解。
 - CUDA实现仍为`baseline/center_update_profile/fused.cu`/`fused.py`，融合统计写回、按active簇构造A/rhs、解后eta缩放与scatter，库bmm/Cholesky/solve及回退保持不变。隔离入口显式启用，未切换生产默认。仅T2I百万已验证，SIFT/LAION和新的查询回归未开展；一致分区输出支持下游输入保持相同，不宣称查询QPS提高。
 - 报告/解释见REPORT.md、INTERPRETATION.md，图为PARTITION_TIME.png和UPDATE_DIAGNOSTICS.png，三次原始数据及GPU监测均保留。大型trace和实际工作树源码快照存.cache/center_update_profile/20261201_fusion；既有未提交核心文件未隐式纳入本任务提交。下一优先级考虑求解批次/工作区，其后完整刷新gather加权融合，扩展网格待另确认。
+
+### 2026-12-01 T2I中心求解批次与工作区消融完成
+
+- 用户明确确认统计分组64不变，前轮两融合基础上求解64/256/全部活跃，各关闭/开启工作区复用，另原版共7配置各3次；T2I1M×200/K2000、同初始中心/T=.1/100轮/tol1e-5、cached/增量刷新规则及完整分区边界不变，无量化或查询。协议`baseline/center_update_profile/SOLVE_PROTOCOL.md`；结果`V100/index_build_optimization/20261201_center_solve_workspace/`。
+- 原版/融合64/融合256/融合全部/复用64/复用256/复用全部，三次均值秒11.727868/11.166615/10.483819/11.103633/11.218388/10.728011/11.188325。胜出为256且不显式复用：相对本轮融合64再降6.11%（节省.683秒），相对原版降10.61%（1.119×），活跃/预留峰值仍8.967/9.260GiB。全部与全部复用活跃峰值9.448/9.569GiB；显式复用本轮无平均收益，不接纳。
+- 独立第50轮融合64→256：kernel15.905→10.834ms，启动1615→910；1327簇由21组求解降至6组。第21轮47.500→40.275ms，第100轮5.873→4.547ms。全部合并代表轮kernel略低而正式总时间较高，具体回退份额尚未拆明，不能仅凭代表轮决定采用。
+- 新`solve_workspace.py/.cu`将统计批次与求解批次解耦，支持out缓冲区及各批独立info；库内部空间仍库管理。初次D128直接合并64+1为65产生7.15e-7差异，失败日志保留attempts/direct_batch；最终只合并完整64簇批次，原<64尾批单独处理，“全部”最多两次求解（2000→1984+16）。18组小检查通过；21正式＋7诊断的中心/标签/倒排/计数/逐轮位移全部逐位一致，100轮零回退。输入/源码/同卡监测审计通过。
+- REPORT.md与INTERPRETATION.md详述结果、证据和边界；PARTITION_TIME.png/UPDATE_DIAGNOSTICS.png仅PNG。实际工作树源码快照和大型trace在.cache/center_update_profile/20261201_solve_workspace。既有核心未提交工作仍保留。本轮仅隔离入口启用，生产默认未切换；SIFT/LAION未验证此求解配置，无新QPS结论。下一候选为完整刷新gather/加权/一阶统计融合，或跨维度回归，性能网格另确认。

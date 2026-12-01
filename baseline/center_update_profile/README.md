@@ -43,7 +43,22 @@ TORCH_CUDA_ARCH_LIST=7.0 MAX_JOBS=2 CUDA_VISIBLE_DEVICES=5 \
 /home/lwx/.conda/envs/TCR/bin/python draw/draw_center_update_fusion.py
 ```
 
-## 版本和数据
+## 求解批次与工作区实验
+
+新增 `solve_workspace.py` 将统计分组大小与线性系统求解批次分开设置。
+统计仍按64簇分组；求解可以合并为256簇或全部完整批次，保留原不足64簇的尾批。
+`solve_workspace.cu` 将方程直接写入调用方提供的A/rhs缓冲区；复用开关还为
+Cholesky输出、解和状态提供持久工作区。库内部仍可能分配临时空间。
+
+- `SOLVE_PROTOCOL.md`：用户确认的7配置、各3次分区与独立诊断范围。
+- `test_solve_workspace.py`：18组小检查，覆盖三种维度、尾批、回退、非默认stream。
+- `solve_ablation.py`：百万正式测量及第21/50/100轮独立诊断；输出与原版逐位核对。
+- `draw/draw_center_solve_workspace.py`：只读取已保存结果，生成审计、报告和PNG。
+
+结果目录为 `V100/index_build_optimization/20261201_center_solve_workspace/`。
+这些实现通过隔离入口显式启用；根目录生产默认未切换。
+
+## 版本和数据说明
 
 本轮使用工作树现有CachedBuilder和IncrementalBuilder；部分依赖属于此前尚未提交的
 工作，实际hash见结果SOURCE_LOCK.json。大型trace保存在

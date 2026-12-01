@@ -1,0 +1,12 @@
+{'d': 128, 'batch': 64, 'reuse': False, 'exact': True, 'trajectory_steps': 4, 'active_counts': [513, 257, 65, 1, 0, 513], 'fallbacks': 4, 'nondefault_stream': True}
+{'d': 128, 'batch': 64, 'reuse': True, 'exact': True, 'trajectory_steps': 4, 'active_counts': [513, 257, 65, 1, 0, 513], 'fallbacks': 4, 'nondefault_stream': True}
+Traceback (most recent call last):
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/lwx/baseline/center_update_profile/test_solve_workspace.py", line 75, in <module>
+    if __name__=='__main__':main()
+  File "/home/lwx/baseline/center_update_profile/test_solve_workspace.py", line 37, in main
+    assert torch.equal(ca,cb),(d,batch,reuse,n,'solve',float((ca-cb).abs().max()))
+AssertionError: (128, 256, False, 65, 'solve', 7.152557373046875e-07)
