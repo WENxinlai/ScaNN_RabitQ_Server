@@ -1318,3 +1318,10 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 新入口及完整参数：`baseline/partition_ablation/cpu_expanded/PROTOCOL.md`。Revisited固定官方8b64326b，原生iter100/maxdiff1/seed100、无交换后处理，保留原生单线程FP64算法；可能输出101轮，实际轮数与是否均衡都记录。Faiss辅助源固定ee640eef，运行于既有Faiss1.9.0环境，alpha.03/20轮/maxk100，固定普通ScaNN中心，仅作分配后处理。
 - Revisited桥接512×128/K8与官方CLI重编号后标签一致、中心均值误差约2.98e-9；Faiss独立L2惩罚参考一致。官方CLI labels会重编号而centroids保持原序，桥接统一导出原生编号，避免错配。ScaNN2048×128/K8三配置2/8簇检查通过；512样本spherical测试中一条query的2簇原生路由与导出中心FP32排序不同，诊断保存，原因未确定；正式共同评估器显式统一FP32路由，不声称所有点与官方原生查询相同。
 - 结果目录`V100/partition_ablation/20261201_cpu_expanded_v1/`，缓存`.cache/partition_ablation/20261201_cpu_expanded_v1/`。源码/二进制锁定及小检查已保存。后台独立session PID2498863，24个build/quality任务，优先ScaNN/Faiss及GPU分区重评，再做较慢Revisited。状态以PROGRESS.json为准；启动不代表百万结果完成，尚无新质量结论。准备时间含必要格式转换/输出，排除IO/导入/质量审计；RSS为进程范围采样/生命周期峰值，不冒充精确构建分配峰值。
+
+### 2026-12-01 LAION CPU分区质量扩展：检查通过，后台等待前置队列
+
+- 用户确认沿用CPU五方法范围并回复“OK,继续落地”：LAION归一化FP32 1M×512，K2000，全量base训练；ScaNN普通/球面/AVQ（η=5.161616…）、Revisited iter100/maxdiff1/无交换、固定普通中心的Faiss alpha.03/20轮/maxk100。每种准备一次，8CPU逻辑核串行；query1000/10000、25档top_c、共同FP32 IP路由/cosineGT/k10，测覆盖率/候选内Recall/扫描量/簇大小/准备时间与进程RSS，不测QPS。
+- 隔离入口`baseline/partition_ablation/cpu_laion/`，具体边界见PROTOCOL.md，原cpu_expanded锁定源码未改。512维ScaNN三配置导出/官方查询一致，Revisited与官方CLI及均值参考一致，Faiss与独立惩罚循环一致；完整base/query/GT指纹、归一化与ID检查通过。
+- 输入base复用构建比较的LAION/base.fbin；query使用`.cache/anns_confirmed/LAION/run_20260914_final/query.npy`及同目录gt.npz（10000条）。构建比较目录query.npy仅16条检查样本，初次指纹检查拒绝该路径，正式改用完整GT配套数据；这是ANNS图片base/文本query，不混用900K图片语义去重划分。
+- 结果`V100/partition_ablation/20261201_cpu_laion_v1/`，缓存独立同名.cache目录。后台PID2549299已启动且核验存活，当前waiting_for_previous_queue，等待T2I/SIFT扩展PID2498863完成后自动执行10个build/quality任务、输出250质量点和两张PNG。持有前置队列锁防止CPU0–7重叠；前置异常则停止并记录，不自动跳过失败。本条表示已排队，尚无LAION百万正式质量结果。
