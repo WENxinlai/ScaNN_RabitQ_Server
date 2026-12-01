@@ -1366,3 +1366,11 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 新瓶颈优先级：第50轮分配mm44.557ms、损失写入29.067ms、全缓存argmin9.717ms，约占该轮实际kernel88.5%；第100轮分配约91.0%。第50轮Cholesky＋solve仅6.237ms。故下一步优先缓存更新＋argmin融合，其次统计gather/加权准备，再考虑专用求解器。完整N×K缓存7.451GiB不随变化中心减少；本轮无硬件带宽计数器，不能直接断定损失写入被DRAM带宽限制。
 - 独立事件诊断的当前分配/更新跨度8.409/5.909秒，受密集插桩和提交间隙影响，总跨度高于正式10.489秒；不能用其作为正式时间可加拆分。CUPTI只计真实kernel并按最内层scope归因，零missing correlation，正式计时完全分开。REPORT/INTERPRETATION/FINAL_AUDIT、两PNG及原始JSON齐全，trace/源码快照在.cache。
 - 技术文献调查见`baseline/partition_profile/RESEARCH_PLAN.md`：GPU Yinyang的距离剪枝需针对各向异性另推界；批量Cholesky内部阻塞/融合可借鉴，但D200和V100需兼容审计，cuSolverDx0.4起移除SM70。未改变算法或生产默认。
+
+### 2026-12-01 融合损失缓存更新与argmin：完成，未接纳
+
+- 用户确认T2I1M×200/K2000、当前融合更新＋求解256与新缓存分配融合两配置各3次，固定算法/初始中心/GEMM形状/完整缓存和计时边界；单卡GPU5串行，另1M逐轮正确性与1/21/50/100轮CUPTI。新隔离入口`baseline/cached_assignment_fusion/`，结果`V100/index_build_optimization/20261201_cached_assignment_fusion/`。
+- 新kernel每block一条样本，变化中心计算并缓存新损失、不变中心读旧损失，直接归约最小值，保留完整N×K缓存。3维度小检查（含稀疏/不变、NaN/Inf/并列/负零/非默认stream）通过；百万100轮标签/损失/中心/统计相同，正式和trace最终全部SHA与b256_0一致。
+- 当前版三次10.536176/10.682975/10.617334秒，均值10.612162±.073536；融合版10.890634/10.952023/11.131953秒，10.991537±.125418，慢3.57%，不接纳。活跃峰值8.967/8.968GiB，完整缓存未减少，生产默认未改。
+- 目标kernel（旧store_losses＋min vs新update_min）第1轮35.055→29.375ms，第21轮38.674→37.217ms，第50轮38.695→42.988ms，第100轮29.687→44.367ms。全部分配阶段第100轮46.148→60.656ms。早期稠密变化有益，后期混合新计算/旧缓存路径回退；逆映射/条件分支/访存和同步为候选机制，无硬件计数器因果分解。旧min仅4个主要reduce kernel，分配launch仅507→501，不能声称减少大量启动。
+- 下一候选是按变化状态区分执行路径、统计gather/加权准备融合；更深的GEMM/求解变化需数值验收和新网格确认。尚未达到低于普通KMeans目标。REPORT/INTERPRETATION/ASSIGNMENT_FUSION.png、原始JSON/GPU监测/FINAL_AUDIT齐全；大trace与源码快照存.cache。
