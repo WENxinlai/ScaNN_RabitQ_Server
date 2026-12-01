@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "records": [
+    {
+      "method": "ordinary",
+      "preparation_s": 0.025129932910203934,
+      "centers_sha256": "4c1f65fab7834a1a2acdb83ee3f4e1f2fdb13c88ace7c2d395100c15f6f54fad",
+      "labels_sha256": "b40eec85c524ea51fb3b1321b1e057b4e29c151f3483b226ceb2ea5dc4751c61",
+      "eta": null,
+      "config": "num_neighbors: 10\ndistance_measure {\n  distance_measure: \"DotProductDistance\"\n}\nbrute_force {\n  fixed_point {\n    enabled: false\n  }\n}\npartitioning {\n  num_children: 8\n  max_clustering_iterations: 4\n  min_cluster_size: 50.0\n  partitioning_distance {\n    distance_measure: \"SquaredL2Distance\"\n  }\n  query_spilling {\n    spilling_type: FIXED_NUMBER_OF_CENTERS\n    max_spill_centers: 8\n  }\n  partitioning_type: GENERIC\n  query_tokenization_distance_override {\n    distance_measure: \"DotProductDistance\"\n  }\n  clustering_seed: 100\n  query_tokenization_type: FLOAT\n  expected_sample_size: 2048\n  single_machine_center_initialization: RANDOM_INITIALIZATION\n}\n",
+      "cluster_min": 232,
+      "cluster_max": 289,
+      "official_vs_exported_recall": 1.0
+    },
+    {
+      "method": "spherical",
+      "preparation_s": 0.017391366884112358,
+      "centers_sha256": "3c1a142534a7f16f25bfffc505d409d2418dfe2996ba44d312d8a9e2504b0960",
+      "labels_sha256": "39fcd1844396a52b0e7db2a188dccdd5d6497a14c68b39d837b3e92457c44c5d",
+      "eta": null,
+      "config": "num_neighbors: 10\ndistance_measure {\n  distance_measure: \"DotProductDistance\"\n}\nbrute_force {\n  fixed_point {\n    enabled: false\n  }\n}\npartitioning {\n  num_children: 8\n  max_clustering_iterations: 4\n  min_cluster_size: 50.0\n  partitioning_distance {\n    distance_measure: \"SquaredL2Distance\"\n  }\n  query_spilling {\n    spilling_type: FIXED_NUMBER_OF_CENTERS\n    max_spill_centers: 8\n  }\n  partitioning_type: SPHERICAL\n  query_tokenization_distance_override {\n    distance_measure: \"DotProductDistance\"\n  }\n  clustering_seed: 100\n  query_tokenization_type: FLOAT\n  expected_sample_size: 2048\n  single_machine_center_initialization: RANDOM_INITIALIZATION\n}\n",
+      "cluster_min": 227,
+      "cluster_max": 293,
+      "official_vs_exported_recall": 1.0
+    },
+    {
+      "method": "avq",
+      "preparation_s": 0.016513287089765072,
+      "centers_sha256": "e93d04efb745b456968927433f1545bb28539bda5e1e7f8de12069126e2cfdc5",
+      "labels_sha256": "32f996eb6f7b0bf5f4368a4548eb073847efe5b8830c2d8edd589aaa998be95c",
+      "eta": 0.3131313131313132,
+      "config": "num_neighbors: 10\ndistance_measure {\n  distance_measure: \"DotProductDistance\"\n}\nbrute_force {\n  fixed_point {\n    enabled: false\n  }\n}\npartitioning {\n  num_children: 8\n  max_clustering_iterations: 4\n  min_cluster_size: 50.0\n  partitioning_distance {\n    distance_measure: \"SquaredL2Distance\"\n  }\n  query_spilling {\n    spilling_type: FIXED_NUMBER_OF_CENTERS\n    max_spill_centers: 8\n  }\n  partitioning_type: GENERIC\n  query_tokenization_distance_override {\n    distance_measure: \"DotProductDistance\"\n  }\n  clustering_seed: 100\n  query_tokenization_type: FLOAT\n  expected_sample_size: 2048\n  single_machine_center_initialization: RANDOM_INITIALIZATION\n  avq: 0.3131313\n}\n",
+      "cluster_min": 228,
+      "cluster_max": 296,
+      "official_vs_exported_recall": 1.0
+    }
+  ],
+  "ordinary_avq_equal_labels": false
+}

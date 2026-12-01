@@ -1300,3 +1300,9 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 事实边界：SoftDedup为n-gram commonness重采样；SemDeDup/D4/FairDeDup的训练效果与ANN recall、去重检测指标分开。原版RaBitQ实验含原向量精排，扩展版多bit主实验不读取原向量精排。Hitcher论文主要是超显存在线P99口径。以上为文献报告，不替代本项目实验，不由相关机制相似性推出新颖性。
 - 版本边界：RaBitQ/ExRaBitQ本地v1首页有出版模板残留；Faiss本地为2017预印本；Jasper本地v5首页出版页码/DOI仍占位。各篇引用本地PDF页序，正式年份另以官方来源核对。
 - 本轮未修改实验结果或核心代码，未启动新性能评测；`paper_plan.md`保留为空。`.gitignore`在前一归档基础上精确放行新笔记、来源元数据和技能安装记录，原PDF/软件快照/技能目录仍不上传；其他未提交工作保持原状。
+
+### 2026-12-01 CPU分区质量补充实验
+
+- 用户已确认T2I1M/K2000、官方ScaNN1.4.2、普通/球面/greedy-balanced/AVQ、seed100/100轮上限/8逻辑核，每配置一次；CPU质量评测统一FP32内积选簇、25档历史预算、独立query前1000/10000与cosineGT，统计覆盖率/Recall/扫描量，不测QPS。AVQ参数为η=2.010101，不把T=.1直接传给avq。
+- `baseline/partition_ablation/cpu/PROTOCOL.md`；run/queue/summary.py已实现。普通/球面/AVQ在2048×32小检查上导出分区精确搜索与官方输出一致。greedy-balanced在安装版触发Unsupported partition_assignment_type并退出，保存日志，暂停该配置、不替换算法。
+- 百万队列已后台提交PID2440473，普通→球面→AVQ独立进程串行，结果`V100/partition_ablation/20261201_cpu_t2i_v1/`，状态以PROGRESS.json为准；本条不代表已完成。完整索引与邻居存忽略的`.cache/partition_ablation/20261201_cpu_t2i_v1/`。记录官方FP32索引准备时间，含分配/搜索器准备，不称纯聚类时间。CPU与GPU路径及FP32/FP16路由精度分列说明。
