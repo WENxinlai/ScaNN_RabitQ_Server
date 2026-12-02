@@ -1383,3 +1383,11 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 目标kernel原store+min/二维store+min/warp在第1轮35.440/34.858/25.486ms，第50轮38.694/38.827/38.768ms，第100轮29.694/29.702/32.577ms。warp前期有效、后期仍回退；二维目标kernel改进很小，不能把全部formal收益归因于取消整数除法。第50轮二维GEMM43.928ms、loss29.168ms、min9.659ms，分配仍主要瓶颈，无DRAM硬件计数器因果结论。
 - 活跃峰值四各向异性均约8.967GiB（包含7.451GiB完整损失缓存），普通约.863GiB，未减少缓存。无新QPS结论。Flash-KMeans（2026/H200）和本地cuVS fused_distance_nn epilogue提示下一步优先GEMM+各向异性损失尾部融合，需SM70/FP32数值审计；随后稀疏变化最优值维护。详见README/INTERPRETATION，后续新网格另确认。
 - REPORT、INTERPRETATION、SUMMARY、KERNEL_COMPONENTS、FINAL_AUDIT、ASSIGNMENT_LAYOUT.png及原始JSON/GPU监测已归档；大trace/中心标签/源码快照在.cache/center_update_profile/20261202_assignment_layout_v2，不上传。既有未提交核心修改保留。
+
+### 2026-12-02 FP32内积＋损失写入融合：固定输入消融完成，数值门槛未通过
+
+- 用户确认T2I归一化1M×200/K2000、同seed100参考轨迹1/21/50/100轮固定输入，比较cuBLAS＋二维损失写入、自定义FP32内积＋二维写入、同内积融合损失写入；4096样本块，自定义64×64/depth8/256线程，完整argmin。GPU5后台串行，每路径快照预热2次＋正反序各5次，含动态分配/变化中心准备/同步，排除输入恢复/IO/H2D/JIT；无RaBitQ或查询。实现`baseline/assignment_gemm_fusion/`，结果`V100/index_build_optimization/20261202_assignment_gemm_fusion/`。
+- 120次正式算子计时完成。三路径中位数ms在1/21/50/100轮分别为cuBLAS98.512/102.831/85.321/46.430，独立自定义127.540/132.896/105.239/52.186，融合107.951/106.947/79.565/42.589。融合相对同自定义独立版均有效（1.18/1.24/1.32/1.23×）；相对cuBLAS前两轮慢9.58%/4.00%，后两轮快6.75%/8.27%。自定义内积前期计算开销抵消融合收益，尚不能推导完整分区加速。
+- 前三快照全部逐位一致。第100轮自定义分开/融合相同，标签与cuBLAS全部相同，但完整损失有92075元素差异、max1.3411e-6，最小损失有114元素差异。独立不计时定位显示，前244个4096行块内积全部一致，差异集中在最后576行×432变化中心；该尾块cuBLAS切到volta_sgemm_64x32_sliced1x4_tn，内积208360元素不同。尾块FP64 RMSE cuBLAS1.4724e-8/custom4.0402e-8，不能宣称FP32就逐位一致。
+- 按已确认门槛，条件式完整分区入口在启动前停止：正式完整分区试次0，无新QPS。运行中曾误报四快照全部逐位一致，随后已更正并保存最终审计。原参考100轮轨迹SHA与b256_0一致。后续优先候选为尾块保留cuBLAS、按变化中心数选择cuBLAS/融合，未实施或启动新性能网格，不改变验收标准。
+- 融合减少内积中间矩阵，本次新增活跃峰值第1轮66.48→29.92MiB；完整损失缓存仍7.451GiB。诊断额外持有两份8GB缓存，须与生产内存区分。独立CUPTI与正式计时分开，无硬件带宽因果结论。REPORT/INTERPRETATION/SUMMARY/ASSIGNMENT_GEMM_FUSION.png、NUMERIC_LOCALIZATION、120试次与FINAL_AUDIT齐全；大型trace/源码快照留.cache。生产默认及其他未提交工作保持不变。
