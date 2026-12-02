@@ -1318,3 +1318,11 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 
 - 基于用户更新后的Method继续修改；段首关键词采用普通粗体段落，4.1.1调整查询阶段/ScaNN/Google CPU描述及架构差异动机；删除TODO和占位图。补齐Faiss与Google官方源码引用，统一ScaNN引用键。
 - 新版含算法环境，main补依赖并按第4节预览；latexmk编译3页，无未定义引用或溢出警告。源码与格式参考定位见METHOD_NOTES。本轮未改实验或审计其余新增技术结论。
+
+
+### 18.6 E-means v1精读与官方源码归档（2026-12-02）
+
+- 用户因各向异性中心求解复杂度及构建耗时重新考虑分区路线，要求精读E-means。按用户提供`/home/lwx/paper_analysis/related_papers/papers/16_Emeans.pdf`（v1，44页）完成详细笔记；同内容副本及笔记在论文worktree的related_papers内，原件不变。
+- 笔记`notes/16_Emeans.md`涵盖动机、EMA和/计数、余弦调度、复活、两类最终修正、拟合参数、GPU/IVF实现、复杂度和实验表；主结果为v1的1.4–2.6 epochs和9.5–45.5×，未混入v2摘要。结论属于原论文，未在本项目复现。
+- 官方Faiss源码通过codeload归档下载，固定PAX提交e1b4bdc2509b9c24e5f1bdd2ce8914eeb9422794，位置related_papers/software/faiss_e_means；当前代码已含v1以外的cost-based revival等行为，差异单列。PDF/第三方源码/归档不上传，SOURCES.json保存指纹。
+- E-means普通L2均值更新没有AVQ二阶系统，不能当作原目标的等价替换；V100不能直接引用H100快路径的时间结论。已只读核对原实验目录12月1日求解工作区报告，区别于用户截图旧时间。本轮未启动性能评测或修改实现、Method正文。

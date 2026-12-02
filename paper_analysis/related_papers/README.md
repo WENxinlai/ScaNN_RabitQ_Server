@@ -1,6 +1,6 @@
 # 参考文献阅读笔记
 
-整理日期：2026-11-28。本目录现有 **11 篇论文 PDF、1 份 SemHash README 和 1 个 NeMo Curator 文档链接**，对应下列 13 份笔记。沿用原截图编号，原列表没有 [7]；原下载说明写“10 篇”，本次盘点另包含 Hitcher，未改动原始资料。
+首批整理日期：2026-11-28。当时盘点为 **11 篇论文 PDF、1 份 SemHash README 和 1 个 NeMo Curator 文档链接**，对应下列 13 份笔记。沿用原截图编号，原列表没有 [7]；原下载说明写“10 篇”，本次盘点另包含 Hitcher，未改动原始资料。
 
 每篇采用“核心一句话 → Motivation → Idea / contribution → Experiment → 总结与适用范围”的结构。笔记以本地 PDF 为主要依据，关键结论附章节、图表或 PDF 页码；官方出版页用于核对书目信息。PDF 页码从文件第一页起计，与期刊/会议印刷页码可能不同。
 
@@ -43,3 +43,12 @@
 - 阅读范围见各篇末尾。笔记覆盖动机、方法和实验，并按需核对附录；没有逐步重证所有数学证明，没有复跑论文实验。NeMo 依据本次访问页面，SemHash 依据已有本地 README 快照。
 - 本批笔记由 AI 辅助阅读与整理，关键数字和条件已回查原文。本次未启动新的性能评测；项目自身数据继续记录在 [experiment_results.md](../experiment_results.md)，迭代记录在 [version_evolution.md](../version_evolution.md)。
 - 技能安装详情见 [skills_installation.md](../skills_installation.md)。`paper_plan.md` 保留为空，本轮先完成用户指定的技能安装与文献笔记。
+
+
+## 5. 后续增补：快速聚类（2026-12-02）
+
+| 编号 | 笔记 | 核心阅读问题 |
+|---|---|---|
+| [16] | [E-means详细精读](notes/16_Emeans.md) | 如何用EMA、步长调度、簇复活及经验参数公式减少k-means遍历次数？ |
+
+以用户提供的[44页v1论文](papers/16_Emeans.pdf)为依据，方法部分详细拆解，实验数字按v1记录；与官网v2和当前代码分开。官方源码已下载至`software/faiss_e_means/`，MIT许可、固定快照和下载归档指纹见SOURCES.json；未安装或运行实验。该笔记另讨论与本项目各向异性分区的区别，以及V100与论文H100实现的适配边界。
