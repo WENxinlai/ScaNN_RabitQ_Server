@@ -1374,3 +1374,12 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 当前版三次10.536176/10.682975/10.617334秒，均值10.612162±.073536；融合版10.890634/10.952023/11.131953秒，10.991537±.125418，慢3.57%，不接纳。活跃峰值8.967/8.968GiB，完整缓存未减少，生产默认未改。
 - 目标kernel（旧store_losses＋min vs新update_min）第1轮35.055→29.375ms，第21轮38.674→37.217ms，第50轮38.695→42.988ms，第100轮29.687→44.367ms。全部分配阶段第100轮46.148→60.656ms。早期稠密变化有益，后期混合新计算/旧缓存路径回退；逆映射/条件分支/访存和同步为候选机制，无硬件计数器因果分解。旧min仅4个主要reduce kernel，分配launch仅507→501，不能声称减少大量启动。
 - 下一候选是按变化状态区分执行路径、统计gather/加权准备融合；更深的GEMM/求解变化需数值验收和新网格确认。尚未达到低于普通KMeans目标。REPORT/INTERPRETATION/ASSIGNMENT_FUSION.png、原始JSON/GPU监测/FINAL_AUDIT齐全；大trace与源码快照存.cache。
+
+### 2026-12-02 T2I分配二维写入/warp归约/混合消融完成
+
+- 用户确认四各向异性配置各3次＋普通KMeans同期3次，T2I归一化1M×200/K2000、相同seed100初始中心/T=.1/100轮/tol1e-5、GEMM形状/完整缓存/中心更新融合＋求解256/增量刷新保持不变；单卡GPU5串行。正式包含全部准备、迭代、最终分配、倒排整理及同步，排除IO/归一化/H2D/JIT，无量化查询。新入口`baseline/assignment_layout_v2/`，结果`V100/index_build_optimization/20261202_assignment_layout_v2/`。
+- 完成22项：3个候选分别1M×100轮正确性，15次正式，4条独立CUPTI。当前/二维写入/warp融合/混合/普通的三次均值秒为10.907913/10.374321/10.423613/10.477600/8.477285；标准差.082017/.017455/.120899/.049674/.017081。二维本轮最快，相对当前降4.89%（节省.534秒），仍比普通慢1.897秒，目标未达到。二维与warp仅差.049秒，不宣称稳定跨场景排名。
+- 新store_2d以grid.y直接定位样本、grid.x切中心，取消扁平元素行列除法；warp_update_min每warp一条样本、128线程block4条，用shuffle替换block同步。hybrid仅所有中心变化时融合。损失FP32表达式/GEMM不变；逐轮标签/损失/中心/统计一致，正式和trace最终SHA与b256_0一致。原生产默认保持，仅隔离入口可选。
+- 目标kernel原store+min/二维store+min/warp在第1轮35.440/34.858/25.486ms，第50轮38.694/38.827/38.768ms，第100轮29.694/29.702/32.577ms。warp前期有效、后期仍回退；二维目标kernel改进很小，不能把全部formal收益归因于取消整数除法。第50轮二维GEMM43.928ms、loss29.168ms、min9.659ms，分配仍主要瓶颈，无DRAM硬件计数器因果结论。
+- 活跃峰值四各向异性均约8.967GiB（包含7.451GiB完整损失缓存），普通约.863GiB，未减少缓存。无新QPS结论。Flash-KMeans（2026/H200）和本地cuVS fused_distance_nn epilogue提示下一步优先GEMM+各向异性损失尾部融合，需SM70/FP32数值审计；随后稀疏变化最优值维护。详见README/INTERPRETATION，后续新网格另确认。
+- REPORT、INTERPRETATION、SUMMARY、KERNEL_COMPONENTS、FINAL_AUDIT、ASSIGNMENT_LAYOUT.png及原始JSON/GPU监测已归档；大trace/中心标签/源码快照在.cache/center_update_profile/20261202_assignment_layout_v2，不上传。既有未提交核心修改保留。
