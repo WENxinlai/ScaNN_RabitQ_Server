@@ -54,3 +54,15 @@ CUDA_VISIBLE_DEVICES=4 /home/lwx/.conda/envs/TCR/bin/python baseline/stpq/offlin
 `run_phase0_parallel.py` 接管现有 SIFT worker，并启动另外两个独立进程；旧串行队列父进程已终止，SIFT 未重启。
 新增 `--no-report` 只控制共享汇总文件的写入，评估算法与参数网格不变。新 worker 各自写数据集目录，
 全部退出后由 supervisor 统一汇总；`QUEUE.json` 保存 PID、GPU、进度及失败状态。Phase 1/2 不会自动启动。
+
+## 解耦两阶段离线验证（2026-12-04）
+
+原块内剪枝 Phase 0 已完成且 NO-GO。后续用户明确授权另一条离线路径：
+先用 FP16 Head 取得每条 query 的全局 Top-R，再以 group-wise 4-bit Tail 精排。
+协议见 [DECOUPLED_PROTOCOL.md](DECOUPLED_PROTOCOL.md)，入口 `decoupled_feasibility.py`；
+`run_decoupled.py` 负责分卡后台调度，`analyze_decoupled.py` 校验并汇总完整结果。
+`test_decoupled.py` 为独立小规模正确性检查，`audit_decoupled_baseline.py` 用于解释矩阵分块舍入差异。
+
+三数据集完整792配置已完成，指定质量/维度门槛下无达标配置。
+报告：`V100/stpq/decoupled_feasibility/INTERPRETATION.md`；完整数据：同目录 `ALL_POINTS.csv`。
+该路径也只做离线验证，尚未实现 CUDA kernel，不修改原生产链路。

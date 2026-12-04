@@ -1425,3 +1425,17 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 
 - SIFT/T2I/LAION各1800条、共5400条离线记录全部完成；GPU4/5/6分卡执行，运行时间不作为性能对比。600条local_topk配置/数据集中质量达标数为46/0/0，Go均0，最终NO-GO。SIFT质量达标的理论FLOPs收益约1.28–1.29倍；T2I/LAION batch10000最佳召回下降为8.599/6.496个百分点。仅对本轮网格有效。
 - CSV、分组JSON、MANIFEST、REPORT、COMPLETION与FINAL_AUDIT归档于`V100/stpq/phase0_feasibility/`。五项CPU测试通过，5400条记录数量及参数组合唯一性通过，三个根目录生产文件hash保持不变。PCA缓存/原始数据不上传。停止于Phase 0，Phase 1/2等待用户决定。
+
+### 2026-12-04：STPQ 解耦两阶段离线验证启动
+
+- 用户明确授权新网格：SIFT/T2I/LAION各1M、batch10000、top_c32/48/64，残差PCA/原向量PCA，Dhead分别32/48/64、32/48/64/80、64/96/128/160，R32/64/100/128；额外local_k16/32与精确全局Top-R，总792配置。复用Phase0分区，禁止stpq_v1.cu与生产修改。
+- 新入口`baseline/stpq/decoupled_feasibility.py`，实际协议`DECOUPLED_PROTOCOL.md`，四项CPU测试及CPU/GPU小规模ID一致性通过。PCA使用同seed100/100K base未中心化二阶矩，原生D128/200/512；尾码为每32维一个FP16 scale、signed[-7,7]四bit槽，末组补齐；head/旋转query为FP16。存储为打包格式模型，非离线PyTorch显存。
+- 同Top-R原向量FP16精排对照分离粗排/量化损失；统计实际R/扫描量及尾部/粗排算术量，<0.5%和<5%均作为待验证假设，不保证实际时间。GPU4/5/6分卡后台运行，supervisor2444426，输出`V100/stpq/decoupled_feasibility/`；最终状态以QUEUE/SUMMARY为准，尚无结论。
+
+### 2026-12-04：解耦两阶段离线验证完成，当前网格无达标项
+
+- SIFT216/T2I288/LAION288共792条全部完成，基于同分区/GT的四项CPU测试、小规模CPU/GPU shortlist与最终ID核对、全网格参数唯一性/覆盖上界/R单调性/Recall公式审计通过。数据与代码来源记录齐全，根目录生产hash未变。
+- delta<=.003且D/Dhead>=2：三个数据集均无达标配置。无每簇限额、最小delta配置均为残差PCA/R128/top_c32，Dhead为64/80/160；FP16基线Recall .95572/.93671/.82013；Stage1覆盖 .96050/.62789/.72423；同Top-R原FP16精排 .95525/.62783/.72353；分组4bit最终 .94198/.61524/.70858，下降1.374/32.147/11.155个百分点。原向量PCA同最大Dhead最小下降1.596/48.609/15.514个百分点。SIFT主要受当前表示打分损失影响，T2I/LAION主要受短维粗排候选丢失影响。
+- 上述残差配置local16/local32最终Recall分别SIFT .93452/.94103、T2I .49829/.56845、LAION .63566/.68608；每簇限额增加损失。平均R/扫描量 .693%/.819%/.945%，并未都小于.5%；额外尾部/Head算术量 .693%/1.228%/2.079%，不等同实际耗时<5%。模型索引压缩比约1.54/1.71/1.96，含分组padding/scales/旋转及共同元数据，不是实测GPU显存。
+- LAION top_c64新旧FP16基线差1个GT命中（.001个百分点），独立同候选形状诊断复现：FP32累加maxdiff6.2585e-7，最终仅query7874第10名不同；其余8个数据集/top_c基线相同。本轮delta统一对本轮基线。详见BASELINE_SHAPE_AUDIT。
+- 完整CSV/JSON、REPORT、INTERPRETATION、CLOSEST_CONFIGS、FINAL_AUDIT在`V100/stpq/decoupled_feasibility/`；脚本`decoupled_feasibility.py`/`run_decoupled.py`/`analyze_decoupled.py`。本轮完成并暂停，不实现stpq_v1.cu，不启动新增Dhead/R等网格。
