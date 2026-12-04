@@ -1,0 +1,233 @@
+{
+  "status": "complete",
+  "repeat": 2,
+  "stages": {
+    "coarse": {
+      "seconds": 0.8706097407266498,
+      "before_active_bytes": 512000000,
+      "end_active_bytes": 538840576,
+      "peak_active_bytes": 861657088,
+      "peak_reserved_bytes": 1459617792
+    },
+    "residual": {
+      "seconds": 0.00382948387414217,
+      "before_active_bytes": 538856960,
+      "end_active_bytes": 1050856960,
+      "peak_active_bytes": 1562856960,
+      "peak_reserved_bytes": 1600126976
+    },
+    "codebook": {
+      "seconds": 5.795534515753388,
+      "before_active_bytes": 1050856960,
+      "end_active_bytes": 1050922496,
+      "peak_active_bytes": 1123932160,
+      "peak_reserved_bytes": 1180696576
+    }
+  },
+  "methods": {
+    "fp16": {
+      "layout": {
+        "seconds": 0.011489682830870152,
+        "before_active_bytes": 538856960,
+        "end_active_bytes": 799377408,
+        "peak_active_bytes": 1315634688,
+        "peak_reserved_bytes": 1379926016
+      },
+      "storage": {
+        "centers": 1024000,
+        "center_half": 512000,
+        "offsets": 8004,
+        "ids": 4000000,
+        "raw": 256000000,
+        "dummy": 0
+      },
+      "total_seconds": 0.8820994235575199,
+      "peak_active_bytes": 1315634688
+    },
+    "pq": {
+      "encoding": {
+        "seconds": 0.24301114305853844,
+        "before_active_bytes": 1050922496,
+        "end_active_bytes": 1114922496,
+        "peak_active_bytes": 3098922496,
+        "peak_reserved_bytes": 4041211904
+      },
+      "layout": {
+        "seconds": 0.0019036070443689823,
+        "before_active_bytes": 1114922496,
+        "end_active_bytes": 1183442944,
+        "peak_active_bytes": 1191700480,
+        "peak_reserved_bytes": 1214251008
+      },
+      "storage": {
+        "centers": 1024000,
+        "center_half": 512000,
+        "offsets": 8004,
+        "ids": 4000000,
+        "codes": 64000000,
+        "books": 65536,
+        "dummy": 0
+      },
+      "total_seconds": 6.914888490457088,
+      "peak_active_bytes": 3098922496,
+      "codes_hash": "49f403fdefb3b01eab8de377c177cc47ae1d98860a18f4b9f2e181caf8d4bcc5"
+    },
+    "avq": {
+      "encoding": {
+        "seconds": 0.8677030769176781,
+        "before_active_bytes": 1050922496,
+        "end_active_bytes": 1114922496,
+        "peak_active_bytes": 3098922496,
+        "peak_reserved_bytes": 4041211904
+      },
+      "layout": {
+        "seconds": 0.0017213053070008755,
+        "before_active_bytes": 1114922496,
+        "end_active_bytes": 1183442944,
+        "peak_active_bytes": 1191700480,
+        "peak_reserved_bytes": 1214251008
+      },
+      "storage": {
+        "centers": 1024000,
+        "center_half": 512000,
+        "offsets": 8004,
+        "ids": 4000000,
+        "codes": 64000000,
+        "books": 65536,
+        "dummy": 0
+      },
+      "total_seconds": 7.539398122578859,
+      "peak_active_bytes": 3098922496,
+      "codes_hash": "a8d170fa96e11d5376484acd80fba9eb374492e9054b508984be08fc5e1a1fc9"
+    },
+    "avq_predecoded": {
+      "encoding": {
+        "seconds": 0.8677030769176781,
+        "before_active_bytes": 1050922496,
+        "end_active_bytes": 1114922496,
+        "peak_active_bytes": 3098922496,
+        "peak_reserved_bytes": 4041211904
+      },
+      "layout": {
+        "seconds": 0.11348079470917583,
+        "before_active_bytes": 1114922496,
+        "end_active_bytes": 1375442944,
+        "peak_active_bytes": 1387302912,
+        "peak_reserved_bytes": 1474297856
+      },
+      "storage": {
+        "centers": 1024000,
+        "center_half": 512000,
+        "offsets": 8004,
+        "ids": 4000000,
+        "raw": 256000000,
+        "dummy": 0
+      },
+      "total_seconds": 7.651157611981034,
+      "peak_active_bytes": 3098922496
+    }
+  },
+  "input": {
+    "base": "/home/lwx/.cache/index_build_comparison/20261118_formal_v1/SIFT/base.fbin",
+    "query": "/home/lwx/.cache/rabitq_comparison/20261124_quantization_sift_v1/query_pairs.npy",
+    "gt": "/home/lwx/.cache/anns_confirmed/SIFT_cosine_gt.npz",
+    "metadata": {
+      "task": "independent_query_anns",
+      "metric": "cosine_normalized_ip",
+      "base_shape": [
+        1000000,
+        128
+      ],
+      "query_shape": [
+        10000,
+        128
+      ],
+      "base_sha256": "63a20f112cbf534415e0c71e278cc2ac1078067b489abadd5c393321a4a54d4f",
+      "query_sha256": "2484708a9883f5ff4f2755dac87ee4768e3d65d81306e2c0916d7ab72c51a116",
+      "torch": "2.6.0+cu124",
+      "tf32": false,
+      "gt_s": 0.6720183310098946,
+      "excludes_self": false,
+      "k": 10,
+      "fp64_check": {
+        "recall_at_10": 1.0,
+        "invalid_ids": 0,
+        "duplicate_ids": 0,
+        "valid": true
+      }
+    },
+    "base_file_sha256": "67559ecba2787b3772f2caa50a222747ff46670cb18cecad0a6c0cf4aaf83abe",
+    "query_file_sha256": "3117d62b99810dffb38abb001f547cd7f24a7aa1d58b6b9a03882e57c9e62048",
+    "gt_file_sha256": "4ec2e4120e19dffdc9e1230054d386d52a79339e71cf9e45debae4317f525907"
+  },
+  "torch": "2.6.0+cu124",
+  "device": "Tesla V100-SXM2-32GB",
+  "start_epoch": 1796352357.4899142,
+  "emeans": {
+    "recipe": {
+      "name": "canonical_v1",
+      "batch_law": "throughput",
+      "batch_law_requested": "auto",
+      "batch_law_reason": "d > 16",
+      "batch_size": 65536,
+      "batch_size_requested": null,
+      "alpha0": 0.9029177406655079,
+      "alpha0_source": "step_law",
+      "nepochs": 5,
+      "steps_per_pass": 16,
+      "total_steps": 80,
+      "epoch_rows": [
+        1000000,
+        1000000,
+        1000000,
+        1000000,
+        1000000
+      ],
+      "epoch_steps": [
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "tail_policy": "keep",
+      "alpha_min_factor": 0.1,
+      "check_unused_every": 5,
+      "unused_threshold": null,
+      "init_usage": 1.52587890625e-05,
+      "seed": 100,
+      "backend": "torch",
+      "assignment_chunk_size": 33554,
+      "assignment_backend": "native",
+      "assignment_backend_requested": "native",
+      "device": "cuda:0",
+      "centroid_chunk_size": 4096,
+      "representation": "float32",
+      "closing_handover": "search"
+    },
+    "assignment_recipe": {
+      "assignment_backend_requested": "native",
+      "assignment_backend": "native",
+      "representation": "float32",
+      "device": "cuda:0",
+      "assignment_chunk_size": 33554
+    },
+    "final_reassignment": true,
+    "source": "/home/lwx/.worktrees/paper-writing/paper_analysis/related_papers/software/faiss_e_means/contrib/e_means",
+    "seed": 100,
+    "epochs": 5
+  },
+  "partition_hashes": {
+    "centers": "e2e095ced1c9d22e773709be481da0809a1c265aa02ebc95bfb40a8a1260ba7d",
+    "labels": "fccb9252e516bb9dece56247c9683d8fa42ffc29103b41b5c9a9601dc869d796"
+  },
+  "cluster_sizes": {
+    "min": 92,
+    "max": 1851,
+    "empty": 0,
+    "mean": 500.0000305175781
+  },
+  "codebook_hash": "8b55c078065f4332ded21d9e8cb31778d8634d14033f0b4dd67060c578020572",
+  "cache": "/home/lwx/.cache/emeans_avq/20261204_sift_v1/build_2",
+  "end_epoch": 1796352366.8324413
+}

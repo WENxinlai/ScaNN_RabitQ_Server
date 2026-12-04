@@ -1,0 +1,87 @@
+{
+  "device": "cuda",
+  "cuda_available": true,
+  "tests": [
+    {
+      "d": 8,
+      "oracle_codes_equal": true,
+      "objective_monotone": true,
+      "parallel_error_monotone": true,
+      "eta1_equals_pq": true,
+      "changed_vectors": 42,
+      "implementation": "batched_torch_fp64_reference",
+      "avq": true,
+      "threshold": 0.2,
+      "max_rounds": 10
+    },
+    {
+      "d": 128,
+      "oracle_codes_equal": true,
+      "objective_monotone": true,
+      "parallel_error_monotone": true,
+      "eta1_equals_pq": true,
+      "changed_vectors": 79,
+      "implementation": "batched_torch_fp64_reference",
+      "avq": true,
+      "threshold": 0.2,
+      "max_rounds": 10
+    }
+  ],
+  "query_source_derivation": {
+    "base_sha256": "8881877c12bc2f062d5a200b024afdb6fee39b4285ba2b59cbb747ec2930316e",
+    "generated": true,
+    "compiled": true,
+    "pq_avq_decode_matches_fp16": true,
+    "cuda_encoder_matches_reference": true
+  },
+  "emeans_smoke": {
+    "final_labels_match_l2": true,
+    "metadata": {
+      "recipe": {
+        "name": "canonical_v1",
+        "batch_law": "throughput",
+        "batch_law_requested": "auto",
+        "batch_law_reason": "d > 16",
+        "batch_size": 2,
+        "batch_size_requested": null,
+        "alpha0": 0.11302494752119231,
+        "alpha0_source": "step_law",
+        "nepochs": 1,
+        "steps_per_pass": 40,
+        "total_steps": 40,
+        "epoch_rows": [
+          80
+        ],
+        "epoch_steps": [
+          40
+        ],
+        "tail_policy": "keep",
+        "alpha_min_factor": 0.1,
+        "check_unused_every": 5,
+        "unused_threshold": null,
+        "init_usage": 1.52587890625e-05,
+        "seed": 100,
+        "backend": "torch",
+        "assignment_chunk_size": 524288,
+        "assignment_backend": "native",
+        "assignment_backend_requested": "native",
+        "device": "cuda:0",
+        "centroid_chunk_size": 4096,
+        "representation": "float32",
+        "closing_handover": "search"
+      },
+      "assignment_recipe": {
+        "assignment_backend_requested": "native",
+        "assignment_backend": "native",
+        "representation": "float32",
+        "device": "cuda:0",
+        "assignment_chunk_size": 524288
+      },
+      "final_reassignment": true,
+      "source": "/home/lwx/.worktrees/paper-writing/paper_analysis/related_papers/software/faiss_e_means/contrib/e_means",
+      "seed": 100,
+      "epochs": 1
+    }
+  },
+  "status": "correctness_passed"
+}

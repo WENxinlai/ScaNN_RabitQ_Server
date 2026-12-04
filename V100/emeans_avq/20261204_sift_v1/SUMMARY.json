@@ -1,0 +1,271 @@
+{
+  "build": {
+    "fp16": {
+      "build_mean_s": 0.9694762527942657,
+      "build_std_s": 0.1379452488732149,
+      "build_median_s": 0.8978266469202936,
+      "build_times_s": [
+        0.8978266469202936,
+        1.1285026879049838,
+        0.8820994235575199
+      ],
+      "storage_bytes": 261544004,
+      "build_peak_active_bytes": 1315634688,
+      "encoding_mean_s": 0,
+      "layout_mean_s": 0.013813471576819817
+    },
+    "pq": {
+      "build_mean_s": 7.017339108046144,
+      "build_std_s": 0.14881890067969733,
+      "build_median_s": 6.949086517561227,
+      "build_times_s": [
+        6.949086517561227,
+        7.188042316120118,
+        6.914888490457088
+      ],
+      "storage_bytes": 69609540,
+      "build_peak_active_bytes": 3098922496,
+      "encoding_mean_s": 0.24295537980894247,
+      "layout_mean_s": 0.001883144024759531
+    },
+    "avq": {
+      "build_mean_s": 7.639420656176905,
+      "build_std_s": 0.1481781589588425,
+      "build_median_s": 7.56920968554914,
+      "build_times_s": [
+        7.56920968554914,
+        7.809654160402715,
+        7.539398122578859
+      ],
+      "storage_bytes": 69609540,
+      "build_peak_active_bytes": 3098922496,
+      "encoding_mean_s": 0.865181888298442,
+      "layout_mean_s": 0.0017381836660206318
+    },
+    "avq_predecoded": {
+      "build_mean_s": 7.705074544530362,
+      "build_std_s": 0.12906104397539742,
+      "build_median_s": 7.651157611981034,
+      "build_times_s": [
+        7.6117147812619805,
+        7.852351240348071,
+        7.651157611981034
+      ],
+      "storage_bytes": 261544004,
+      "build_peak_active_bytes": 3098922496,
+      "encoding_mean_s": 0.865181888298442,
+      "layout_mean_s": 0.06739207201947768
+    }
+  },
+  "stages": {
+    "coarse": 0.955662781217446,
+    "residual": 0.0038657733239233494,
+    "codebook": 5.812972029671073
+  },
+  "matched_recall": [
+    {
+      "batch": 1000,
+      "target": 0.85,
+      "method": "fp16",
+      "measured": {
+        "top_c": 16,
+        "recall": 0.8708999752998352,
+        "qps": 845002.3977221247
+      }
+    },
+    {
+      "batch": 1000,
+      "target": 0.85,
+      "method": "pq",
+      "measured": null
+    },
+    {
+      "batch": 1000,
+      "target": 0.85,
+      "method": "avq",
+      "measured": {
+        "top_c": 40,
+        "recall": 0.8551999926567078,
+        "qps": 272503.45955487026
+      }
+    },
+    {
+      "batch": 1000,
+      "target": 0.9,
+      "method": "fp16",
+      "measured": {
+        "top_c": 24,
+        "recall": 0.9197999835014343,
+        "qps": 839884.7741017586
+      }
+    },
+    {
+      "batch": 1000,
+      "target": 0.9,
+      "method": "pq",
+      "measured": null
+    },
+    {
+      "batch": 1000,
+      "target": 0.9,
+      "method": "avq",
+      "measured": null
+    },
+    {
+      "batch": 1000,
+      "target": 0.95,
+      "method": "fp16",
+      "measured": {
+        "top_c": 40,
+        "recall": 0.9545999765396118,
+        "qps": 741535.9451711571
+      }
+    },
+    {
+      "batch": 1000,
+      "target": 0.95,
+      "method": "pq",
+      "measured": null
+    },
+    {
+      "batch": 1000,
+      "target": 0.95,
+      "method": "avq",
+      "measured": null
+    },
+    {
+      "batch": 1000,
+      "target": 0.98,
+      "method": "fp16",
+      "measured": {
+        "top_c": 80,
+        "recall": 0.9819999933242798,
+        "qps": 572083.9589144834
+      }
+    },
+    {
+      "batch": 1000,
+      "target": 0.98,
+      "method": "pq",
+      "measured": null
+    },
+    {
+      "batch": 1000,
+      "target": 0.98,
+      "method": "avq",
+      "measured": null
+    },
+    {
+      "batch": 10000,
+      "target": 0.85,
+      "method": "fp16",
+      "measured": {
+        "top_c": 16,
+        "recall": 0.8791199922561646,
+        "qps": 2531369.951307741
+      }
+    },
+    {
+      "batch": 10000,
+      "target": 0.85,
+      "method": "pq",
+      "measured": null
+    },
+    {
+      "batch": 10000,
+      "target": 0.85,
+      "method": "avq",
+      "measured": {
+        "top_c": 32,
+        "recall": 0.8512899875640869,
+        "qps": 757725.2716155575
+      }
+    },
+    {
+      "batch": 10000,
+      "target": 0.9,
+      "method": "fp16",
+      "measured": {
+        "top_c": 20,
+        "recall": 0.9056199789047241,
+        "qps": 2232135.6824530074
+      }
+    },
+    {
+      "batch": 10000,
+      "target": 0.9,
+      "method": "pq",
+      "measured": null
+    },
+    {
+      "batch": 10000,
+      "target": 0.9,
+      "method": "avq",
+      "measured": null
+    },
+    {
+      "batch": 10000,
+      "target": 0.95,
+      "method": "fp16",
+      "measured": {
+        "top_c": 40,
+        "recall": 0.9589399695396423,
+        "qps": 1467264.9822161803
+      }
+    },
+    {
+      "batch": 10000,
+      "target": 0.95,
+      "method": "pq",
+      "measured": null
+    },
+    {
+      "batch": 10000,
+      "target": 0.95,
+      "method": "avq",
+      "measured": null
+    },
+    {
+      "batch": 10000,
+      "target": 0.98,
+      "method": "fp16",
+      "measured": {
+        "top_c": 80,
+        "recall": 0.9840199947357178,
+        "qps": 905428.8145860023
+      }
+    },
+    {
+      "batch": 10000,
+      "target": 0.98,
+      "method": "pq",
+      "measured": null
+    },
+    {
+      "batch": 10000,
+      "target": 0.98,
+      "method": "avq",
+      "measured": null
+    }
+  ],
+  "quality": {
+    "pq": {
+      "objective_mean": 0.002595163019803284,
+      "reconstruction_mse": 1.8460213082073273e-05,
+      "parallel_squared_mean": 5.411784355744843e-05,
+      "random_pair_ip_rmse": 0.004455142803937502
+    },
+    "avq": {
+      "objective_mean": 0.0024633386227352417,
+      "reconstruction_mse": 1.9215030056395223e-05,
+      "parallel_squared_mean": 8.888797323471204e-07,
+      "random_pair_ip_rmse": 0.004134971619229495
+    },
+    "sample_hash": "c310a81eb4806691b6f2ad36928a31d6fd062a72e7eb69f490c66f4d7053cf35",
+    "sample_size": 10000,
+    "changed_vector_fraction": 0.9054999947547913,
+    "changed_code_fraction": 0.038737498223781586,
+    "sample_encoder_exact": true,
+    "objective_nonincreasing": true
+  }
+}
