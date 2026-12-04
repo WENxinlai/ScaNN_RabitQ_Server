@@ -1411,3 +1411,11 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - CPU标量/张量编码参考、小规模CUDA查询、实际百万码本抽样128向量编码一致性均通过；另取百万索引3条真实query/top_c40的全部候选做独立打分，三表示top10集合均一致，最大分数误差1.73e-6。3次相同seed的E-means分区hash不同，查询只使用repeat0共同分区/码本；另外两次只用于构建成本重复，没有多种子质量结论。GPU监测638条，无并发外来进程。
 - 结果与完整解释：`V100/emeans_avq/20261204_sift_v1/REPORT.md`、`INTERPRETATION.md`、`SUMMARY.json`、`ALL_POINTS.csv`；主图`QPS_RECALL.png`保留低于.85的完整实测曲线，另有`.85–1.0`局部图、解码代价、候选覆盖及构建/存储PNG。`SOURCE_LOCK.json`/`EMEANS_PROVENANCE.json`/`POSTRUN_MAINTENANCE.json`记录正式源码及后续仅JIT缓存/来源元数据维护。缓存、源码快照在`.cache/emeans_avq/20261204_sift_v1/`，不上传。
 - 本轮结论：新链路跑通，AVQ编码比普通PQ改善排序质量，压缩存储有效；当前片上解码版本无查询加速且高召回不足，保留原生产链路。后续可评估共同精排或更高码率补质量，以及解码profiling/查表评分，但需另确认新网格；T2I/LAION未运行。旧ScaNN+FP16/RaBitQ只作背景参考，分区/backend不同，不将跨轮差距归因于AVQ。
+
+### 2026-12-04：STPQ Phase 0 离线可行性验证启动（尚未完成）
+
+- 用户要求仅 Phase 0，复用现有 IVF 缓存，在 SIFT/T2I/LAION 1M 上验证残差 PCA、Head FP16、Tail 4/2-bit 的在线剪枝与质量；不修改三个根目录生产文件，不进入 Phase 1/2。用户提供规格实际位于 `baseline/stpq/stpq_codex_design_spec.md`，请求中的 DESIGN_SPEC.md 未存在。
+- 隔离入口 `baseline/stpq/offline_feasibility.py`，协议见同目录 README。采用规格 D1=16/32/48/64/96、alpha=1/.8/.65/.5/.4、top_c32/48/64、batch1000/10000、tau .85/.95、query-sort none/pc1，100K base-only PCA/seed100。每 query/簇独立维护 Top-10，每16候选先判断后更新；未使用跨簇或GT门槛。额外保留不剪枝量化质量以区分误差来源。
+- SIFT/T2I 使用指定 kmeans_cache；LAION 使用已有 CPU ScaNN AVQ 的原坐标FP32中心/标签缓存 `.cache/partition_ablation/20261201_cpu_laion_v1/LAION/avq/partition.npz`，并非 GPU P0。每数据集内部所有表示固定同一分区；base/query 与 cosine GT SHA 全匹配。
+- CPU/GPU 小规模 causal scalar oracle、无剪枝 top10、局部独立门槛、短候选行、partial group/tile、固定阈值等号共检查通过。后台队列 `baseline/stpq/run_phase0.py` 已在 GPU4 启动，SIFT→T2I→LAION 串行；日志/CSV/状态在 `V100/stpq/phase0_feasibility/`。完整网格运行中，最终状态以 QUEUE.json/SUMMARY.json 为准，尚无正式 Go/No-Go 结论。
+- 模型 FLOPs/HBM 缩减不是实测QPS。FP16 norm/head 存在舍入，记录 native UB 违反次数，不把 alpha1 宣称浮点严格安全。LAION 是跨模态查询，高固定阈值可能无正例，召回分母为零时留空。门控只使用 local_topk 质量/幸存率/FLOPs，阈值剪枝不能替代它。

@@ -1,0 +1,51 @@
+# STPQ：Phase 0 离线可行性验证
+
+设计来源为本目录用户提供的 `stpq_codex_design_spec.md`（请求中称 `DESIGN_SPEC.md`）。
+本目录目前只实现离线模型，不编译 STPQ CUDA kernel，不改变生产代码。
+
+## 本轮范围
+
+- SIFT/T2I/LAION 各 1M；独立 query 前 1000/10000，归一化 FP32，精确 cosine GT，k=10。
+- 直接加载缓存中心和标签。SIFT/T2I 使用用户指定的 `kmeans_cache_sift.pt`/`kmeans_cache.pt`。
+  LAION 使用已有官方 ScaNN CPU AVQ 分区 `.cache/partition_ablation/20261201_cpu_laion_v1/LAION/avq/partition.npz`：这是保存了原坐标系 FP32 中心的完整缓存，非 GPU P0；不将结果解释成分区之间的比较。
+- PCA：seed100，从 base 残差抽取 100K，未中心化二阶矩，FP64 特征分解，旋转保存为 FP32；补齐 16 维。
+- 规格网格：D1=16/32/48/64/96，alpha=1/.8/.65/.5/.4，Tail=4/2 bit，top_c=32/48/64。
+- 查询按 FP32 内积选簇。同簇候选按原始 base ID 顺序，每 tile16，query group32；none/pc1 两种组法。
+- 只统计单簇独立 online Top-10，以及固定 tau=.85/.95。**不使用跨簇 top-k 门槛，不使用最终 GT 门槛帮助剪枝。**
+- 一个 tile 的所有 pair 用进入该 tile 前的门槛判断，随后才更新该簇 Top-10。每簇重新从 -inf 开始；最终合并各簇局部结果。
+- 量化为规格的半整数网格，scale 用 FP16 保存后重建；Head、旋转后的 query、解码 Tail 均舍入 FP16。离线用这些操作数的 FP32 点积，不声称逐位复现未来 WMMA kernel。
+- FP16 基线直接对原始归一化向量/查询的 FP16 表示打分；候选集与 STPQ 相同。增加不剪枝量化对照，分辨量化与剪枝损失。
+- `delta_recall = baseline_recall - stpq_recall`，门限 .003 为 **0.3 个百分点**。同时保存对基线返回 ID 的保留率。
+- 固定 tau：统计 exact-positive pair 的剪枝保留率，以及全库精确 GT 的 query-level duplicate recall/precision；无正例输出空值，不能当作 100% 召回。LAION 为 image base/text query，固定高阈值结果只用于数值诊断。
+
+## 统计与边界
+
+`p_pair` 以真实候选 pair 为分母；`p_cand_union` 以每个 query group 实际扫描的候选为分母；
+`p_tile_skip` 以 group×candidate tile 为分母。末尾不满32/16的分组只计有效 query/candidate。
+pc1 仅在同簇内按 `q@P[:,0]` 排序，不能跨簇改变候选或依赖未来 top-k。
+
+FP16 有舍入误差。规格中 alpha=1 的柯西界仅对未舍入的 head 和真实 tail 范数成立；
+本轮按规格存 FP16 norm，记录 native UB 对精确分数的违反次数，不把 alpha=1 宣称为浮点严格安全。
+
+理论模型按规格输出 `D/(D1+p_pair*D2*gamma)`（gamma=1/4）、
+`2D/(2D1+p_cand_union*tail_bits*D2/8+4)`。
+这些是扫描算术量/逻辑数据加载的乐观模型，排除了 PCA、query 旋转、top-k、同步、稀疏调度和内存事务损耗；gamma4 是假设情形，仍非实际 QPS 保证。
+额外输出相对原生 D 维 FP16 的 HBM 比例，防止 T2I pad208 带来基线膨胀。
+
+## 选择和门控
+
+对每个 dataset/batch/top_c 的 local_topk 配置，先限制 delta_recall<=.003，再按 gamma1 FLOPs 缩减、HBM 缩减排序。
+全网格原始数据均保存；选择属于本轮探索，未做独立校准/留出验证。
+Go 要求 T2I 和 LAION 的 10K-query local_topk 至少各有一个配置同时满足
+delta<=.003、p_pair<.15、gamma1 FLOPs>=2.2；1K-query 与各 top_c 单独报告。
+阈值模式再高的剪枝率也不能替代 Top-K 门控。无达标组合明确报 No-Go。
+
+## 运行
+
+```bash
+CUDA_VISIBLE_DEVICES=4 /home/lwx/.conda/envs/TCR/bin/python baseline/stpq/offline_feasibility.py --self-test
+CUDA_VISIBLE_DEVICES=4 /home/lwx/.conda/envs/TCR/bin/python baseline/stpq/offline_feasibility.py --dataset sift
+# 同一进程队列串行执行 t2i、laion；完整命令、hash 和进度写入结果目录。
+```
+
+结果目录：`V100/stpq/phase0_feasibility/`。脚本只记录离线评估运行时间，不测 QPS、构建速度或实际 HBM 流量。
