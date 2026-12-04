@@ -1439,3 +1439,13 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 上述残差配置local16/local32最终Recall分别SIFT .93452/.94103、T2I .49829/.56845、LAION .63566/.68608；每簇限额增加损失。平均R/扫描量 .693%/.819%/.945%，并未都小于.5%；额外尾部/Head算术量 .693%/1.228%/2.079%，不等同实际耗时<5%。模型索引压缩比约1.54/1.71/1.96，含分组padding/scales/旋转及共同元数据，不是实测GPU显存。
 - LAION top_c64新旧FP16基线差1个GT命中（.001个百分点），独立同候选形状诊断复现：FP32累加maxdiff6.2585e-7，最终仅query7874第10名不同；其余8个数据集/top_c基线相同。本轮delta统一对本轮基线。详见BASELINE_SHAPE_AUDIT。
 - 完整CSV/JSON、REPORT、INTERPRETATION、CLOSEST_CONFIGS、FINAL_AUDIT在`V100/stpq/decoupled_feasibility/`；脚本`decoupled_feasibility.py`/`run_decoupled.py`/`analyze_decoupled.py`。本轮完成并暂停，不实现stpq_v1.cu，不启动新增Dhead/R等网格。
+
+### 2026-12-04：Decoupled v2 定向补测完成（294条配置）
+
+- 用户授权SIFT8bit精排、同模态高维ID及Query-Aware OOD对照；随后确认LAION为原image前1M base＋末448独立image query，并授权下载GIST/Deep及为新数据建普通GPU KMeans固定分区（K2000/seed100/base-only100K/20轮/空簇保留/全量最终分配）。无CUDA新增，三个根目录生产文件hash未变。代码`baseline/stpq/decoupled_v2.py`及`prepare_decoupled_id.py`/`run_decoupled_id.py`，协议`DECOUPLED_V2_PROTOCOL.md`。
+- GIST/Deep来自ANN-Benchmarks公开HDF5，文件哈希和来源在PREPARE/MANIFEST。GIST1M×960原独立query仅1000条；Deep使用deep-image-96-angular的9.99M train前1M×96，独立test10K，属于额外低维ID对照。数据/分区/GT留`.cache/stpq/decoupled_v2/`，不上传。原生L2/angular GT不用，统一归一化cosine重算；新三组ID各8条FP64 GT抽查均与FP32 Top10集合一致。
+- 所有实验top_c32/48/64，固定候选内原向量FP16基线，head/query FP16、FP32乘加/TF32关闭，group32 signed4bit[-7,7]或8bit[-127,127]、FP16 scale；局部保留128后合并全局R，未用local16/32截断。ID扫描floor(D/{2,3,4,6})、R64/128、残差/原向量二阶矩PCA；SIFT固定残差PCA Dhead64/R128。以0.2个百分点为本轮主要门槛，另保留0.3pp字段。
+- SIFT 6条完成，top_c32/48/64 FP16基线95.572/97.445/98.276%，4bit94.198/95.858/96.566%，8bit95.935/97.845/98.688%。均通过delta<=.002；4bit精确复现v1。旋转残差FP16表示与原向量FP16基线舍入不同，当前8bit最终高于原FP16基线不能解释为超过精确FP32。
+- ID各48条完成：GIST残差Dhead160/R64，D/Dhead6，三个top_c最终82.820/88.610/91.810%，相对基线均下降.100pp，模型索引压缩比1.63。LAION同模态残差Dhead256/R128，维度比2，最终95.357/96.808/97.567%，下降.134/.134/.089pp，模型压缩比1.30；仅448query，不能外推大样本效果。Deep未达标，最佳为原向量Dhead48/R128，最终89.011/90.448/91.155%，下降6.236/6.695/6.954pp。
+- OOD各72条完成：固定test前10K，训练query源文件10000:20000行，保存ID/hash；剔除归一化后舍入5位与test相同的行，T2I训练10K，LAION9994（排除6行）。源文件归一化test与既有cached test逐位一致。Query-Aware使用用户公式中心化Cov(Q)/Cov(R)，分母n，无trace归一化；同时保留纯残差中心化Cov(beta1)和v1未中心化二阶矩，不能混淆。T2I Dhead80/R128最佳beta.5，top_c32/48/64 Stage1覆盖由62.789/63.312/63.573%提高到74.683/75.590/76.067%（+11.894/12.278/12.494pp）；LAION Dhead160最佳beta.75，由72.423/75.385/76.974%至73.459/76.545/78.171%（+1.036/1.160/1.197pp）。改善仍不足以达到原FP16基线；beta为本网格测试集诊断最优，不是独立验证集选定后的盲测。
+- 结果路径`V100/stpq/decoupled_v2/REPORT.md`、`ALL_POINTS.csv`、`ID_BEST.csv`、`QUERY_AWARE_GAINS.csv`、`FINAL_AUDIT.json`、`TRAIN_TEST_AUDIT.json`；6个job共294条。4bit-v1/4与8bit标量/零值短尾组/协方差/CPU-GPU候选及精排测试通过，294条数量唯一性/覆盖上界/delta/源码hash审计通过。D/Dhead是理论Stage1维度比、存储为打包模型，不是实测加速或峰值；尚未验证部署kernel及真实Stage2开销。仍禁止实现原STPQ stpq_v1.cu。
