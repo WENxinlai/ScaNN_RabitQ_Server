@@ -66,3 +66,33 @@ CUDA_VISIBLE_DEVICES=4 /home/lwx/.conda/envs/TCR/bin/python baseline/stpq/offlin
 三数据集完整792配置已完成，指定质量/维度门槛下无达标配置。
 报告：`V100/stpq/decoupled_feasibility/INTERPRETATION.md`；完整数据：同目录 `ALL_POINTS.csv`。
 该路径也只做离线验证，尚未实现 CUDA kernel，不修改原生产链路。
+
+## Decoupled-STPQ CUDA v1（2026-12-04，已完成）
+
+后续8-bit尾码v2通过离线质量门槛后，用户授权了独立CUDA实现与实测。
+协议：[CUDA_V1_PROTOCOL.md](CUDA_V1_PROTOCOL.md)；结果：
+[REPORT.md](../../V100/stpq/cuda_v1/REPORT.md)。原STPQ块内剪枝方案仍为NO-GO，未实现`stpq_v1.cu`。
+
+- `build_decoupled.py`：复用固定分区，生成残差PCA、FP16 head、group32 int8 tail和按簇布局。
+- `decoupled_stage1.cu`：64线程/32条query、WMMA短维评分、LOCAL_K=16/32/R。
+- `tail8_rerank.cu`：每query四warp精排全局R个候选；`decoupled.py`连接GPU路由、归并与精排。
+- `baselines_cuda.py`：同分区FP16/RaBitQ对照；两个`*_960.cu`为GIST维度扩展。
+- `rabitq_quantization.py/.cu`：原融合量化器的隔离副本，不依赖其他未提交开发改动。
+- `test_cuda_decoupled.py`：小规模参考检查；`audit_cuda_v1.py`：全库候选基线审计与反序复测。
+- `analyze_cuda_v1.py`：从保存数据生成PNG/CSV/报告；`final_audit_cuda_v1.py`：完整性、质量和源码审计。
+
+复现（GPU编号应先检查空闲情况；正式重跑将更新该结果目录，归档旧结果后执行）：
+
+```bash
+export PATH=/home/lwx/.conda/envs/TCR/bin:$PATH
+export CUDA_VISIBLE_DEVICES=4 TORCH_CUDA_ARCH_LIST=7.0 MAX_JOBS=2
+python baseline/stpq/test_cuda_decoupled.py
+python baseline/stpq/bench_decoupled.py --dataset SIFT
+python baseline/stpq/bench_decoupled.py --dataset GIST
+python baseline/stpq/bench_decoupled.py --dataset LAION
+python baseline/stpq/analyze_cuda_v1.py
+```
+
+固定目标Recall下，STPQ/FP16吞吐比：SIFT1000/10000为0.753×/0.713×，GIST1000为7.188×，
+LAION同模态448为1.472×。GIST使用新960维基线扩展，尚未专门调优；LAION最快达标点使用local32及更多候选簇。
+完整LOCAL_K=R质量对照复现v2；local16/32存在额外候选截断损失，详见报告。三种根目录生产文件均保持任务开始时的hash。

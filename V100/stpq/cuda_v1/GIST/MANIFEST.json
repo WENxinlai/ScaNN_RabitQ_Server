@@ -1,0 +1,103 @@
+{
+  "dataset": "GIST",
+  "source": "/home/lwx/.cache/stpq/decoupled_v2/downloads/gist.hdf5",
+  "source_url": "https://ann-benchmarks.com/gist-960-euclidean.hdf5",
+  "source_sha256": "8e95831936bfdbfa0a56086942e2cf98cd703517c67f985914183eb4cdbf026a",
+  "source_metadata": {
+    "train_shape": [
+      1000000,
+      960
+    ],
+    "test_shape": [
+      1000,
+      960
+    ],
+    "attrs": {
+      "distance": "euclidean"
+    }
+  },
+  "base_rows": [
+    0,
+    1000000
+  ],
+  "query_rows": [
+    0,
+    1000
+  ],
+  "dimension": 960,
+  "normalized": true,
+  "metric": "cosine",
+  "partition": "ordinary GPU PyTorch KMeans, independent engineering reference",
+  "K": 2000,
+  "seed": 100,
+  "training_samples": 100000,
+  "iterations": 20,
+  "empty_cluster": "keep previous center",
+  "full_final_assignment": true,
+  "training_sample_sha256": "f54c763028a1bb2e8d21da95b8b0f97a59de5a83467c6d0cb942705ede6c714d",
+  "initial_ids_sha256": "cacdbfb5329565ee3968e568fb52fcba4461b211eba7ca40751fb73d27922038",
+  "base_sha256": "eabb921edee774a3ef5a99bc6c74196b366573e4b8386976b8977629abe77678",
+  "query_sha256": "a2898f4447c9bfec2f0d9b20aae8b40dfe16bcda1250ad39c8dbebf547fa2a4f",
+  "centers_sha256": "e6d6bb0abc3670fff427d3062d71a8fc9d5b6aef15d0d6a92fdd11ef7309dc34",
+  "labels_sha256": "23fbbfd9b2269baee194a1bee3320e797de66c4f320f7f902a30118b1d131143",
+  "shifts": [
+    12.895807266235352,
+    3.134122371673584,
+    1.8759180307388306,
+    1.314132571220398,
+    1.001110553741455,
+    0.7478211522102356,
+    0.6573689579963684,
+    0.5104363560676575,
+    0.4360239803791046,
+    0.384296715259552,
+    0.3249194025993347,
+    0.3045083284378052,
+    0.27111387252807617,
+    0.255880743265152,
+    0.22234724462032318,
+    0.20791609585285187,
+    0.17853526771068573,
+    0.15503206849098206,
+    0.14460055530071259,
+    0.15879452228546143
+  ],
+  "partition_wall_s": 24.58806268312037,
+  "timing_note": "preparation observation only; not a formal build benchmark; FP32 atomic sums may vary",
+  "gt_sha256": "cf41fe60661124e836dc088cb353931d5267f7785bb0401ab8eb7908da624085",
+  "gpu": "Tesla V100-SXM2-32GB",
+  "gpu_id": "4",
+  "sources": {
+    "baseline/stpq/run_decoupled_id.py": "33128469ae314e7bd66e165f768240e3b896b79491ef546f62256ec4c956512e",
+    "baseline/stpq/run_decoupled.py": "11dfd6013d1e16f1431538446fcb7b9711c3d5655567478296e1ad05688ded6a",
+    "baseline/stpq/decoupled_feasibility.py": "a24627900a73ab45646c64e61721ac886d31589a7520c60e18ec1a8f1da1f169",
+    "baseline/stpq/analyze_decoupled_v2.py": "c195c06b3584832a76ca501619b23164f4abe96615be311e783645d0f6170c26",
+    "baseline/stpq/test_decoupled_v2.py": "369e96c9c50eb360a15a2a2e99ba1f40d433705d932e6c2af7bb928ff9090e19",
+    "baseline/stpq/bench_decoupled.py": "39fd42d4f6c6824412020ef0240c0462ea53e8257f7d123dc7c87fe9dbcf78a0",
+    "baseline/stpq/run_cuda_v1.py": "26b650f0bdf628d5f5607928b126ff082c76144da68384ed67228f77d26f779d",
+    "baseline/stpq/offline_feasibility.py": "596ea0c0267b26a3b077d40d661e9341b39c01c29d8fab8f2d2dd3e88db91acf",
+    "baseline/stpq/decoupled_v2.py": "fc4877b3895f9b8c8a422f1733376b91a0f8e69b6f5e6c5aa6e59584a57cfca5",
+    "baseline/stpq/run_phase0.py": "12211c93fbe86a40764682fbddf786d41e2cd0513c768391c5a7d0fa0a87c505",
+    "baseline/stpq/audit_cuda_v1.py": "f34695d17522d21554ed4534e3b3bfa241e8510413be0b8a8d89e1508b37c215",
+    "baseline/stpq/prepare_decoupled_id.py": "da93da95090d4545ff29f425a8083404e461b49bd5d582a64e5dce94f75c07e2",
+    "baseline/stpq/build_decoupled.py": "5af67681eaf615cd6a0fe5edb01a353285b1de42e6424fd5feefb4cb4f9afc23",
+    "baseline/stpq/run_phase0_parallel.py": "9ff982db275de7003009b1dfa504644eb395d26c5bbea86ac04b8c7e69601887",
+    "baseline/stpq/test_cuda_decoupled.py": "6c082d41db7131fe20d3ff97fa8cc831a9c5f2c86bfd11f98507d473483f8761",
+    "baseline/stpq/analyze_cuda_v1.py": "e5a46dfed4f4a3072679d99689077e50b9345dd506f9f710486c13668dfa345d",
+    "baseline/stpq/test_decoupled.py": "9dc758de6b6ef287ae4ac05c5271ff4790319bc2be279fa7e918e2c09598a2a4",
+    "baseline/stpq/decoupled.py": "b75e70b50438ec05d3e167b64060165f30117a2935ade3302ced8531302d1a9b",
+    "baseline/stpq/baselines_cuda.py": "c2b01addee0c5bffd714e34fe1886bb2836508c67b436405bec9c4dca947592f",
+    "baseline/stpq/test_phase0.py": "67c3b3ad56d529924172c20402eeec1cf87df6cca717609c03f0b1850c8a795c",
+    "baseline/stpq/analyze_decoupled.py": "b713b992a88e51802ca015d31af2fc58c07ba2e2583cb8924a94c8d84e40f4d3",
+    "baseline/stpq/audit_decoupled_baseline.py": "301c09cc1fbdb4f06b33ee7d906387723ef5b035d4d8b331015367e4e1027b05",
+    "baseline/stpq/tail8_rerank.cu": "4ea9c0bba56b8e8535f5c17ddb844a62a222c7859d86e05e507b078892a22f29",
+    "baseline/stpq/full_fp16_960.cu": "9ff12f2c6857d0d56b541dbe7d3cbb3a49a2f18371358a20de0ea76c20dfcc5a",
+    "baseline/stpq/rabitq_960.cu": "620f008127755523a0d583b13ef6c1b0c1c91502d26d53d80b7294e77897d55b",
+    "baseline/stpq/decoupled_stage1.cu": "6e42ecead59437b02fca083c7919ba984346824c1762f5c3a7939f25d99d9d63",
+    "baseline/stpq/decoupled_bindings.cpp": "b5d93839db1f2692c52539dde85c2c45050a15e5a613da27d73aa4e6481e7003",
+    "baseline/stpq/baseline_bindings.cpp": "381aa286d5bc4e6270cd6698d39de797e2f6e89bf8ff6b947bd6cb6b75a90ac5",
+    "scann_indexing.py": "9d2ec6cbb734506d1d2c81e4a7bd8404677301718371018f51ccaedef331dcec",
+    "gemini_quantize.py": "042860f43ae2f2380841dbfc6c3937a7747d6fa84a30cc22c869b3646a83c877",
+    "integration_copy.py": "4cd130af1e7a50d049b9cfc6d967e5d073858eed0e4e701d4c0112447f4f1500"
+  }
+}
