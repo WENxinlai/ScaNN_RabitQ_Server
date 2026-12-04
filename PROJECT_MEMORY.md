@@ -1459,3 +1459,14 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 常驻FP16/RaBitQ/STPQ分别MiB：SIFT248.94/130.72/191.78，GIST1842.20/932.25/1130.46，LAION984.29/500.32/756.41。含必要索引张量，不含query/临时/池预留。准备成本仅一次观察，包含PCA/量化/布局，不含缓存分区训练；未做完整构建峰值或3次fresh-build声明。
 - 阶段event独立采集，tc64/local16尾部精排占比约SIFT12%、GIST7%、LAION6%，未普遍满足<5%假设。local128达到255寄存器且有192字节栈，局部选择/归并是后续优化候选；SIFT暂不接受为性能替代，高维同模态可继续研究，尚无后续性能网格授权。
 - GIST发现67条零残差导致原RaBitQ校正inf；隔离适配器将残差贡献置零，重跑GIST正式网格并通过输出审计，旧数据留`attempts/GIST_before_zero_residual_fix`。六配置做反序复测；SIFT三处非目标点仍有波动，全部原始值保留，汇总不挑复测最快值。最终报告/CSV/PNG/FINAL_AUDIT在`V100/stpq/cuda_v1/`，协议`baseline/stpq/CUDA_V1_PROTOCOL.md`。
+
+### 2026-12-04：Decoupled-STPQ CUDA v2 正式验证完成
+
+- 用户确认GPU4单卡串行，SIFT1M batch1000/10000、GIST1M batch1000，以及LAION image前990448条base＋末10000条独立query，两个batch1000/10000。LAION重新以base-only100K/K2000/seed100/20轮普通GPU KMeans建立共同分区、PCA和cosine精确GT；8条FP64 GT检查通过。SIFT/GIST沿用v1固定分区/PCA。均top_c16/24/32/48/64/96/128；SIFT新增local12/16及R64/96/128，GIST/LAION local16/32/R。计时GPU FP32 query到GPU Top10，预热2次＋3×3、正反序；包括动态准备/扫描/归并/精排，排除IO/传输/GT/JIT/静态准备。
+- 隔离代码在`baseline/stpq/`：`fused_merge_rerank.cu`每block一query，共享内存堆归并已有序local列表，4warp精排尾码，正常路径不写全局TopR；`decoupled_stage1_v2.cu`仅给v1添加local12；`full_fp16_tiled.cu`为GIST全维FP16做query/candidate双侧Ktile64，将共享内存约90KiB降为6KiB；`cuda_v2.py`为新入口，根目录生产文件hash未变。v1提交f5b3a42和结果保留。
+- 952条正式原始记录、476聚合点完成，另84条波动/回退/目标点反序复核。45组小规模、36组全真实query同候选PyTorch尾码/最终ID/Recall检查通过；LAION新分区另128条分散query的完整PyTorch head与精排9组候选/最终ID一致；GIST新旧FP16三预算ID/分数完全一致。所有目标点复核QPS偏差≤0.46%，主表保留原值，不挑复核最快值。
+- 达标最快点（SIFT/LAION Recall≥.95，GIST≥.90）FP16 / v1 / v2 QPS：SIFT1000 942613 / 711421 / 904896，SIFT10000 2039902 / 1455570 / 1672824；GIST1000 调优FP16 63953 / 290299 / 305728；LAION1000 183052 / 253103 / 265677，LAION10000 306228 / 440192 / 475270。v2相对FP16为.960/.820/4.781/1.451/1.552×，实际Recall见TARGET_POINTS，不等同精确等Recall。GIST原未调优FP16为40402QPS，不能再沿用v1约7×作为公平优化后比值。
+- 相同local/R/top_c融合相对独立归并精排的完整查询加速比中位数为SIFT1K/10K 1.046/1.102×，GIST1K 1.062×，LAION1K/10K 1.039/1.075×；部分小预算SIFT仍小幅回退。SIFT v2-v1总提升还包括减小local/R，不能全部归因于融合。
+- ptxas local12/16/32为80/93/124寄存器、零spill；local64为254/零spill，local128为255寄存器/192B栈/416B spill stores/336B loads。因此没有实现无依据的local32共享内存缓冲替代。融合40寄存器/4KiB shared/零spill。GIST公平FP16为80寄存器/6KiB shared/零spill。
+- 常驻FP16/RaBitQ/STPQ MiB：SIFT248.94/130.72/191.78，GIST1842.20/932.25/1130.46，LAION974.93/495.59/749.23。静态准备与加载单列为一次观察，未声称3次构建或峰值；v1/v2同索引。SIFT停止128D微调；`AdaptiveSearch`实现D<256回退FP16，D≥256需独立校准能量阈值，无阈值默认FP16，只持有选中索引引用。独立谱阈值校准尚未开展，不从本轮测试拟合，也不承诺能量门槛保证质量。
+- 完整产物`V100/stpq/cuda_v2/REPORT.md`、`QPS_RECALL.png`、`STAGE_BREAKDOWN.png`、全部CSV/JSON、`FINAL_AUDIT.json`与`SOURCE_LOCK.json`；调用说明`baseline/stpq/CUDA_V2_README.md`。数据/索引留.cache不上传。启动前曾因局部变量名os冲突退出，修复后重新运行全部网格，失败日志留attempts，未混入主结果。

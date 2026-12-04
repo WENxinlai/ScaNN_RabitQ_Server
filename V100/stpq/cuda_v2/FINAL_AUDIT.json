@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "datasets": [
+    {
+      "dataset": "SIFT",
+      "raw_points": 476,
+      "quality_cases": 18,
+      "production_unchanged": true
+    },
+    {
+      "dataset": "GIST",
+      "raw_points": 168,
+      "quality_cases": 9,
+      "production_unchanged": true
+    },
+    {
+      "dataset": "LAION",
+      "raw_points": 308,
+      "quality_cases": 9,
+      "production_unchanged": true
+    }
+  ],
+  "raw_points": 952,
+  "aggregate_points": 476,
+  "recheck_points": 84,
+  "laion_full_pytorch_queries": 128,
+  "independent_gt_fp64_queries": 8,
+  "smoke_cases": 45,
+  "adaptive_policy": [
+    {
+      "D": 128,
+      "head_energy": 0.99,
+      "threshold": 0,
+      "backend": "fp16"
+    },
+    {
+      "D": 512,
+      "head_energy": 0.9,
+      "threshold": null,
+      "backend": "fp16"
+    },
+    {
+      "D": 512,
+      "head_energy": 0.9,
+      "threshold": 0.95,
+      "backend": "fp16"
+    },
+    {
+      "D": 512,
+      "head_energy": 0.95,
+      "threshold": 0.9,
+      "backend": "decoupled"
+    }
+  ],
+  "independent_spectrum_calibration": "not performed; threshold defaults to None",
+  "production_unchanged": true
+}
