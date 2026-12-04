@@ -49,3 +49,8 @@ CUDA_VISIBLE_DEVICES=4 /home/lwx/.conda/envs/TCR/bin/python baseline/stpq/offlin
 ```
 
 结果目录：`V100/stpq/phase0_feasibility/`。脚本只记录离线评估运行时间，不测 QPS、构建速度或实际 HBM 流量。
+
+2026-12-04 用户追加授权分卡并行：SIFT 原进程继续使用 GPU4，T2I 使用 GPU5，LAION 使用 GPU6。
+`run_phase0_parallel.py` 接管现有 SIFT worker，并启动另外两个独立进程；旧串行队列父进程已终止，SIFT 未重启。
+新增 `--no-report` 只控制共享汇总文件的写入，评估算法与参数网格不变。新 worker 各自写数据集目录，
+全部退出后由 supervisor 统一汇总；`QUEUE.json` 保存 PID、GPU、进度及失败状态。Phase 1/2 不会自动启动。

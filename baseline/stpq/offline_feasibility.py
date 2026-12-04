@@ -211,7 +211,8 @@ def run(args):
         del tail,locs,loci,predictions
     save_csv(out/'ALL_POINTS.csv',rows)
     dump(out/'PROGRESS.json',dict(status='complete',rows=len(rows),elapsed_s=time.monotonic()-start_time))
-    report(Path(args.out_dir))
+    if not args.no_report:
+        report(Path(args.out_dir))
 
 def report(out):
     rows=[]
@@ -237,6 +238,7 @@ def report(out):
 def main():
     p=argparse.ArgumentParser();p.add_argument('--dataset',choices=['sift','t2i','laion']);p.add_argument('--index-cache')
     p.add_argument('--batch-sizes',nargs='+',type=int,default=[1000,10000]);p.add_argument('--d1-list',nargs='+',type=int,default=[16,32,48,64,96]);p.add_argument('--alphas',nargs='+',type=float,default=[1.,.8,.65,.5,.4]);p.add_argument('--tail-bits',nargs='+',type=int,default=[4,2]);p.add_argument('--top-c',nargs='+',type=int,default=[32,48,64]);p.add_argument('--dedup-tau',nargs='+',type=float,default=[.85,.95]);p.add_argument('--query-sort',nargs='+',choices=['none','pc1'],default=['none','pc1']);p.add_argument('--pca-samples',type=int,default=100000);p.add_argument('--out-dir',default=str(ROOT/'V100/stpq/phase0_feasibility'));p.add_argument('--self-test',action='store_true');p.add_argument('--report',action='store_true')
+    p.add_argument('--no-report',action='store_true',help='Leave shared aggregate reporting to the supervising queue')
     a=p.parse_args()
     if a.self_test:
         result=selftest('cuda' if torch.cuda.is_available() else 'cpu');dump(Path(a.out_dir)/'CORRECTNESS.json',result);print(result);return

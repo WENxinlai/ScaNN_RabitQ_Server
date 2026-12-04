@@ -1419,3 +1419,4 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - SIFT/T2I 使用指定 kmeans_cache；LAION 使用已有 CPU ScaNN AVQ 的原坐标FP32中心/标签缓存 `.cache/partition_ablation/20261201_cpu_laion_v1/LAION/avq/partition.npz`，并非 GPU P0。每数据集内部所有表示固定同一分区；base/query 与 cosine GT SHA 全匹配。
 - CPU/GPU 小规模 causal scalar oracle、无剪枝 top10、局部独立门槛、短候选行、partial group/tile、固定阈值等号共检查通过。后台队列 `baseline/stpq/run_phase0.py` 已在 GPU4 启动，SIFT→T2I→LAION 串行；日志/CSV/状态在 `V100/stpq/phase0_feasibility/`。完整网格运行中，最终状态以 QUEUE.json/SUMMARY.json 为准，尚无正式 Go/No-Go 结论。
 - 模型 FLOPs/HBM 缩减不是实测QPS。FP16 norm/head 存在舍入，记录 native UB 违反次数，不把 alpha1 宣称浮点严格安全。LAION 是跨模态查询，高固定阈值可能无正例，召回分母为零时留空。门控只使用 local_topk 质量/幸存率/FLOPs，阈值剪枝不能替代它。
+- 用户随后授权其他空闲卡并行：确认 GPU5/6 空闲后，仅终止原串行队列父进程1777938，保留 SIFT worker1778011/GPU4；新 supervisor1793892 接管并启动 T2I1793964/GPU5、LAION1793965/GPU6。`run_phase0_parallel.py` 和 `--no-report` 仅改变调度/共享报告写入，网格、质量与理论模型不变；不将并发运行时间用于性能比较。CPU五项边界/因果测试和语法检查再次通过。最终状态见 QUEUE.json，当前完整网格仍在运行，尚无总体门控结论。
