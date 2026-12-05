@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "device": "cuda",
+  "tests": [
+    {
+      "d": 17,
+      "operator_max_error": 6.661338147750939e-16,
+      "converged_cg_relative_error": 1.6184764358391442e-15,
+      "native_fp32_relative_error": 6.690505642836797e-07,
+      "cg_objectives": [
+        1.8367793913379926,
+        -0.19286703302655064,
+        -0.19713212057427548,
+        -0.19713959850389343,
+        -0.197139609035479
+      ]
+    },
+    {
+      "d": 128,
+      "operator_max_error": 8.881784197001252e-16,
+      "converged_cg_relative_error": 5.07584294234354e-16,
+      "native_fp32_relative_error": 4.0240141174763266e-07,
+      "cg_objectives": [
+        15.521953890991327,
+        -11.614555695828535,
+        -11.616526086400505,
+        -11.616526135846238,
+        -11.616526135847433
+      ]
+    },
+    {
+      "d": 256,
+      "operator_max_error": 1.1102230246251565e-15,
+      "converged_cg_relative_error": 7.714254118980422e-16,
+      "native_fp32_relative_error": 5.483291261043632e-07,
+      "cg_objectives": [
+        31.387338489520495,
+        -41.560702460684524,
+        -41.69281398849944,
+        -41.692911611905785,
+        -41.69291164146687
+      ]
+    }
+  ],
+  "edge_cases": [
+    "empty cluster",
+    "zero RHS",
+    "singleton",
+    "negative quadratic weight",
+    "exact warm start",
+    "chunked operator"
+  ]
+}

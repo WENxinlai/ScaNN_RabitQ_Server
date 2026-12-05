@@ -1,0 +1,140 @@
+{
+  "group": "A2",
+  "case": "LAION",
+  "method": "cg1",
+  "status": "complete",
+  "pid": 3802934,
+  "gpu_id": "6",
+  "trials": [
+    {
+      "trial": 0,
+      "update_s": 0.07894590264186263,
+      "active_peak_bytes": 2140800000,
+      "input_resident_bytes": 2040457216,
+      "incremental_peak_bytes": 100342784,
+      "reserved_peak_bytes": 2176843776
+    },
+    {
+      "trial": 1,
+      "update_s": 0.07798164011910558,
+      "active_peak_bytes": 2140800000,
+      "input_resident_bytes": 2040457216,
+      "incremental_peak_bytes": 100342784,
+      "reserved_peak_bytes": 2176843776
+    },
+    {
+      "trial": 2,
+      "update_s": 0.07803914276883006,
+      "active_peak_bytes": 2140800000,
+      "input_resident_bytes": 2040457216,
+      "incremental_peak_bytes": 100342784,
+      "reserved_peak_bytes": 2176843776
+    }
+  ],
+  "n": 990448,
+  "k": 2000,
+  "d": 512,
+  "manifest": {
+    "base_path": "LAION/img_emb_0.npy",
+    "base_rows": [
+      0,
+      990448
+    ],
+    "query_rows": [
+      990448,
+      1000448
+    ],
+    "source_id_overlap": 0,
+    "base_count": 990448,
+    "query_count": 10000,
+    "dimension": 512,
+    "metric": "normalized cosine",
+    "K": 2000,
+    "seed": 100,
+    "training_samples": 100000,
+    "iterations": 20,
+    "training_base_only": true,
+    "partition": "ordinary GPU KMeans, fixed common partition",
+    "base_sha256": "ccd019574f709405ff970ef1ed0fdfc85353f448140ace8d4c977c74e801f0eb",
+    "query_sha256": "60c8c33ed71ee0f97c21c0798f1e1169ccfd515685e653fb50cc8b0088720fd1",
+    "centers_sha256": "10cee70218aae672b4e5c537e0e39ed4900581501c45efc41e999a2b397ea384",
+    "labels_sha256": "7b1c60f22c5e629ae4effb8e113d11558a935541abe066baf3eba17ec5e170f5",
+    "gt_sha256": "3d12cf88eceb92ca6ec2b9667feb257b62b4f2b09c5a5813de494bb08081bed5",
+    "training_ids_sha256": "c9d840d3cd1e04ee27d49df97f2a6a8715adf689f0d960fbfa4aaeeb402e27e1",
+    "initial_ids_sha256": "a22099cf47c63ce050d5971cf6240a01f2ac83700df55ea9348c234e44e2c4be",
+    "shifts": [
+      20.78411102294922,
+      4.598587989807129,
+      2.814221143722534,
+      2.095022678375244,
+      1.586686611175537,
+      1.3135138750076294,
+      1.1122647523880005,
+      0.9376233816146851,
+      0.7999904155731201,
+      0.7020666003227234,
+      0.5904435515403748,
+      0.5317533612251282,
+      0.4630577266216278,
+      0.46184054017066956,
+      0.4373818039894104,
+      0.41532692313194275,
+      0.3718738555908203,
+      0.3268756568431854,
+      0.2791343927383423,
+      0.2701251208782196
+    ],
+    "partition_preparation_s": 0.8909580972976983,
+    "fp64_gt_audit": [
+      {
+        "query_id": 0,
+        "gt_overlap": 1.0
+      },
+      {
+        "query_id": 1428,
+        "gt_overlap": 1.0
+      },
+      {
+        "query_id": 2856,
+        "gt_overlap": 1.0
+      },
+      {
+        "query_id": 4285,
+        "gt_overlap": 1.0
+      },
+      {
+        "query_id": 5713,
+        "gt_overlap": 1.0
+      },
+      {
+        "query_id": 7142,
+        "gt_overlap": 1.0
+      },
+      {
+        "query_id": 8570,
+        "gt_overlap": 1.0
+      },
+      {
+        "query_id": 9999,
+        "gt_overlap": 1.0
+      }
+    ],
+    "input_sha256": "ccd019574f709405ff970ef1ed0fdfc85353f448140ace8d4c977c74e801f0eb",
+    "initial_centers_sha256": "10cee70218aae672b4e5c537e0e39ed4900581501c45efc41e999a2b397ea384",
+    "fixed_partition": true,
+    "warm_start": "saved centers (not necessarily previous anisotropic iterate)"
+  },
+  "gpu": "Tesla V100-SXM2-32GB",
+  "torch": "2.6.0+cu124",
+  "quality": {
+    "anisotropic_loss": 520797.5962656329,
+    "zero_vector_count": 0,
+    "loss_scope": "nonzero rows; zero rows have zero legacy update weight and undefined directional loss",
+    "regularized_update_objective": 520797.954519541,
+    "relative_system_residual": 0.011759879610911633,
+    "rel_center_err": 0.062349551142276353,
+    "empty_cluster_preserved": true
+  },
+  "mean_update_s": 0.07832222850993276,
+  "std_update_s": 0.0005408823400797958
+}

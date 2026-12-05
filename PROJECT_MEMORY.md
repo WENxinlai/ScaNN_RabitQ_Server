@@ -1470,3 +1470,14 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - ptxas local12/16/32为80/93/124寄存器、零spill；local64为254/零spill，local128为255寄存器/192B栈/416B spill stores/336B loads。因此没有实现无依据的local32共享内存缓冲替代。融合40寄存器/4KiB shared/零spill。GIST公平FP16为80寄存器/6KiB shared/零spill。
 - 常驻FP16/RaBitQ/STPQ MiB：SIFT248.94/130.72/191.78，GIST1842.20/932.25/1130.46，LAION974.93/495.59/749.23。静态准备与加载单列为一次观察，未声称3次构建或峰值；v1/v2同索引。SIFT停止128D微调；`AdaptiveSearch`实现D<256回退FP16，D≥256需独立校准能量阈值，无阈值默认FP16，只持有选中索引引用。独立谱阈值校准尚未开展，不从本轮测试拟合，也不承诺能量门槛保证质量。
 - 完整产物`V100/stpq/cuda_v2/REPORT.md`、`QPS_RECALL.png`、`STAGE_BREAKDOWN.png`、全部CSV/JSON、`FINAL_AUDIT.json`与`SOURCE_LOCK.json`；调用说明`baseline/stpq/CUDA_V2_README.md`。数据/索引留.cache不上传。启动前曾因局部变量名os冲突退出，修复后重新运行全部网格，失败日志留attempts，未混入主结果。
+
+### 2026-12-05：GPU-ScaNN 分区优化 A2/A5 完成
+
+- 用户确认先完成固定分配求解器消融与高维扩展测试；全部新增实现留 `baseline/partition_opt/`，三个根目录生产文件及本轮依赖的既有kernel哈希未变。用户规格 `gpu_scann_partition_opt_spec.md`，执行协议 `PROTOCOL.md`。单GPU6 V100、独立进程串行，36组×3次正式更新=108次，预热1次，无OOM。
+- `solvers.py` 提供与实际旧更新方程一致的分块matrix-free CG r1/2/3/5与rank1；真实调用分组Builder和IncrementalBuilder首轮完整刷新作两种Cholesky对照。计入权重、分组/统计、工作区、求解与同步，排除IO/H2D/JIT/审计；不含分配、量化和查询。A2固定SIFT1M/GIST1M与LAION990448 image base的已有标签/中心。LAION严格10K image查询拆分沿用STPQ v2；本轮求解不使用query。
+- A2分组Cholesky→CG3更新时间（ms）：SIFT45.409→39.359（1.15×）、LAION213.808→138.641（1.54×）、GIST749.785→261.261（2.87×）。中心相对误差7.49e-7/1.29e-4/2.02e-4；原目标相对增加约2.76e-12/3.28e-9/1.50e-8。SIFT CG1为22.539ms/2.01×，但缓存已近各向异性收敛解，不能推广到训练前期。LAION/GIST普通KMeans中心热启动，CG1误差约6.23%/6.21%，CG3更适合作为下一轮主候选，CG5精度对照。
+- A2新增活跃峰值MiB（分组/全簇缓存/CG3）：SIFT210.92/354.83/33.43，LAION698.06/2597.77/99.63，GIST1643.19/8215.10/176.75。CG3相对全簇缓存节省2.44/7.85GiB，满足规格高维绝对节省门槛；相对分组版只节省0.58/1.43GiB，必须分列。活跃峰值由PyTorch计量，预热后计时基线含输入及库持久工作区，另保存reserved池指标。
+- A5为seed100归一化聚簇合成数据N200K/K2000，每簇100行；D128/256/512/960/1536，CG3为9.897/16.535/30.925/57.010/89.843ms，较分组Cholesky快3.38/3.27/4.19/8.83/17.32×；新增峰值24.28/46.14/89.86/166.36/265.01MiB。高维趋势支持省去显式二阶矩阵的收益，不代表真实数据端到端加速已达到目标。
+- GIST有10条零向量：首次队列在质量审计时停止，归档于attempts/before_zero_vector_fix；修正为原更新器零范数权重规则后重跑全网格。方向损失仅对非零行定义，实际正则更新目标包含全体行。正式质量审计用每配置第3次更新输出，三次耗时/显存全部保存。
+- CPU/GPU显式FP64算子、收敛CG、rank1、有限步目标下降、空簇/零rhs/零向量测试通过；小规模trainer四路径最终标签与统一FP16扫描输出通过。输入三类SHA同case一致，正式源码锁定。结果 `V100/partition_opt/REPORT.md`、`INTERPRETATION.md`、`SOLVER_SUMMARY.csv`、`ALL_TRIALS.csv`、`A2_SOLVERS.png`、`A5_SCALING.png`、`COMPLETION.json`；参考中心仅留`.cache/partition_opt/`不上传。
+- A1/A3/A4尚未正式运行：`trainer.py`/`bench_partition.py`已准备基础入口，仍需补原生E-means/cuVS、明确GIST零向量的训练/最终分配规则并确认具体网格。完整分区Recall≤0.15pp、SIFT<3s、LAION≥3×/GIST≥5×均未验收。旧9.554/24.180秒含量化等完整索引成本，下一轮使用同期纯分区计时基线。
