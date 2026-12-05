@@ -1,0 +1,264 @@
+{
+  "status": "complete",
+  "manifest": {
+    "base_path": "LAION/img_emb_0.npy",
+    "base_rows": [
+      0,
+      990448
+    ],
+    "query_rows": [
+      990448,
+      1000448
+    ],
+    "source_id_overlap": 0,
+    "base_count": 990448,
+    "query_count": 10000,
+    "dimension": 512,
+    "metric": "normalized cosine",
+    "K": 2000,
+    "seed": 100,
+    "training_samples": 100000,
+    "iterations": 20,
+    "training_base_only": true,
+    "partition": "ordinary GPU KMeans, fixed common partition",
+    "base_sha256": "ccd019574f709405ff970ef1ed0fdfc85353f448140ace8d4c977c74e801f0eb",
+    "query_sha256": "60c8c33ed71ee0f97c21c0798f1e1169ccfd515685e653fb50cc8b0088720fd1",
+    "centers_sha256": "10cee70218aae672b4e5c537e0e39ed4900581501c45efc41e999a2b397ea384",
+    "labels_sha256": "7b1c60f22c5e629ae4effb8e113d11558a935541abe066baf3eba17ec5e170f5",
+    "gt_sha256": "3d12cf88eceb92ca6ec2b9667feb257b62b4f2b09c5a5813de494bb08081bed5",
+    "training_ids_sha256": "c9d840d3cd1e04ee27d49df97f2a6a8715adf689f0d960fbfa4aaeeb402e27e1",
+    "initial_ids_sha256": "a22099cf47c63ce050d5971cf6240a01f2ac83700df55ea9348c234e44e2c4be",
+    "shifts": [
+      20.78411102294922,
+      4.598587989807129,
+      2.814221143722534,
+      2.095022678375244,
+      1.586686611175537,
+      1.3135138750076294,
+      1.1122647523880005,
+      0.9376233816146851,
+      0.7999904155731201,
+      0.7020666003227234,
+      0.5904435515403748,
+      0.5317533612251282,
+      0.4630577266216278,
+      0.46184054017066956,
+      0.4373818039894104,
+      0.41532692313194275,
+      0.3718738555908203,
+      0.3268756568431854,
+      0.2791343927383423,
+      0.2701251208782196
+    ],
+    "partition_preparation_s": 0.8909580972976983,
+    "fp64_gt_audit": [
+      {
+        "query_id": 0,
+        "gt_overlap": 1.0
+      },
+      {
+        "query_id": 1428,
+        "gt_overlap": 1.0
+      },
+      {
+        "query_id": 2856,
+        "gt_overlap": 1.0
+      },
+      {
+        "query_id": 4285,
+        "gt_overlap": 1.0
+      },
+      {
+        "query_id": 5713,
+        "gt_overlap": 1.0
+      },
+      {
+        "query_id": 7142,
+        "gt_overlap": 1.0
+      },
+      {
+        "query_id": 8570,
+        "gt_overlap": 1.0
+      },
+      {
+        "query_id": 9999,
+        "gt_overlap": 1.0
+      }
+    ]
+  },
+  "builds": [
+    {
+      "config": {
+        "method": "balanced",
+        "k": 2000,
+        "iterations": 100,
+        "initialization": "native hierarchical"
+      },
+      "times": {
+        "train_time": 5.770503825973719,
+        "final_assign_time": 0.18343288777396083,
+        "organize_time": 0.004475282039493322,
+        "total_partition_time": 5.9584141108207405
+      },
+      "peak_active_bytes": 2108923740,
+      "input_resident_bytes": 2028437504,
+      "incremental_peak_bytes": 80486236,
+      "memory_backend": "RMM statistics + CuPy via RMM allocator",
+      "history": [],
+      "final_reassignment": true
+    },
+    {
+      "config": {
+        "method": "balanced",
+        "k": 2000,
+        "iterations": 100,
+        "initialization": "native hierarchical"
+      },
+      "times": {
+        "train_time": 5.617552523035556,
+        "final_assign_time": 0.3850989490747452,
+        "organize_time": 0.006339325103908777,
+        "total_partition_time": 6.00899413600564
+      },
+      "peak_active_bytes": 2111284104,
+      "input_resident_bytes": 2028437504,
+      "incremental_peak_bytes": 82846600,
+      "memory_backend": "RMM statistics + CuPy via RMM allocator",
+      "history": [],
+      "final_reassignment": true
+    },
+    {
+      "config": {
+        "method": "balanced",
+        "k": 2000,
+        "iterations": 100,
+        "initialization": "native hierarchical"
+      },
+      "times": {
+        "train_time": 5.8844073549844325,
+        "final_assign_time": 0.1846284898929298,
+        "organize_time": 0.004953598137944937,
+        "total_partition_time": 6.073992205783725
+      },
+      "peak_active_bytes": 2110366528,
+      "input_resident_bytes": 2028437504,
+      "incremental_peak_bytes": 81929024,
+      "memory_backend": "RMM statistics + CuPy via RMM allocator",
+      "history": [],
+      "final_reassignment": true
+    }
+  ],
+  "points": [
+    {
+      "batch": 1000,
+      "top_c": 32,
+      "candidate_coverage_at10": 0.9438999891281128,
+      "recall_at10": 0.9390999674797058,
+      "mean_scanned_vectors": 17003.396484375,
+      "p95_scanned_vectors": 18933.44921875
+    },
+    {
+      "batch": 1000,
+      "top_c": 48,
+      "candidate_coverage_at10": 0.9607999920845032,
+      "recall_at10": 0.9559999704360962,
+      "mean_scanned_vectors": 25394.564453125,
+      "p95_scanned_vectors": 27872.94921875
+    },
+    {
+      "batch": 1000,
+      "top_c": 64,
+      "candidate_coverage_at10": 0.9691999554634094,
+      "recall_at10": 0.9642999768257141,
+      "mean_scanned_vectors": 33719.90625,
+      "p95_scanned_vectors": 36500.19921875
+    },
+    {
+      "batch": 1000,
+      "top_c": 96,
+      "candidate_coverage_at10": 0.9795999526977539,
+      "recall_at10": 0.9745999574661255,
+      "mean_scanned_vectors": 50310.171875,
+      "p95_scanned_vectors": 53955.0
+    },
+    {
+      "batch": 10000,
+      "top_c": 32,
+      "candidate_coverage_at10": 0.9457899928092957,
+      "recall_at10": 0.9420299530029297,
+      "mean_scanned_vectors": 16942.197265625,
+      "p95_scanned_vectors": 18856.0
+    },
+    {
+      "batch": 10000,
+      "top_c": 48,
+      "candidate_coverage_at10": 0.9610299468040466,
+      "recall_at10": 0.9570799469947815,
+      "mean_scanned_vectors": 25307.720703125,
+      "p95_scanned_vectors": 27695.0
+    },
+    {
+      "batch": 10000,
+      "top_c": 64,
+      "candidate_coverage_at10": 0.9697499871253967,
+      "recall_at10": 0.9656800031661987,
+      "mean_scanned_vectors": 33637.1484375,
+      "p95_scanned_vectors": 36431.19921875
+    },
+    {
+      "batch": 10000,
+      "top_c": 96,
+      "candidate_coverage_at10": 0.97871994972229,
+      "recall_at10": 0.9745499491691589,
+      "mean_scanned_vectors": 50201.52734375,
+      "p95_scanned_vectors": 53866.0
+    }
+  ],
+  "targets": [
+    {
+      "batch": 1000,
+      "target": 0.95,
+      "best_measured": {
+        "batch": 1000,
+        "top_c": 48,
+        "candidate_coverage_at10": 0.9607999920845032,
+        "recall_at10": 0.9559999704360962,
+        "mean_scanned_vectors": 25394.564453125,
+        "p95_scanned_vectors": 27872.94921875
+      }
+    },
+    {
+      "batch": 10000,
+      "target": 0.95,
+      "best_measured": {
+        "batch": 10000,
+        "top_c": 48,
+        "candidate_coverage_at10": 0.9610299468040466,
+        "recall_at10": 0.9570799469947815,
+        "mean_scanned_vectors": 25307.720703125,
+        "p95_scanned_vectors": 27695.0
+      }
+    }
+  ],
+  "assignment_audit": {
+    "sample_size": 2048,
+    "max_fp64_excess_loss": 0.0,
+    "assigned_min_id_fraction": 1.0
+  },
+  "objective": {
+    "anisotropic_loss": 864879.447012909,
+    "zero_vector_count": 0,
+    "loss_scope": "nonzero rows; zero rows have zero legacy update weight and undefined directional loss",
+    "regularized_update_objective": 864879.691064938,
+    "relative_system_residual": 0.26705029051891743
+  },
+  "fp16_layout_preparation_s": 0.036349272821098566,
+  "clusters": {
+    "cluster_size_cv": 0.27099016308784485,
+    "max_cluster_size": 1219,
+    "empty_clusters": 0
+  },
+  "partition_cache": "/home/lwx/.cache/partition_opt/e2e/LAION/balanced/partition.npz",
+  "gpu": "Tesla V100-SXM2-32GB",
+  "note": "Stage diagnostics are CUDA events; total time is synchronized wallclock. Quality uses final build."
+}

@@ -1,0 +1,340 @@
+{
+  "status": "complete",
+  "manifest": {
+    "base": "/home/lwx/.cache/index_build_comparison/20261118_formal_v1/SIFT/base.fbin",
+    "query": "/home/lwx/.cache/rabitq_comparison/20261124_quantization_sift_v1/query_pairs.npy",
+    "gt": "/home/lwx/.cache/anns_confirmed/SIFT_cosine_gt.npz",
+    "partition": "/home/lwx/kmeans_cache_sift.pt",
+    "base_sha256": "63a20f112cbf534415e0c71e278cc2ac1078067b489abadd5c393321a4a54d4f",
+    "query_sha256": "2484708a9883f5ff4f2755dac87ee4768e3d65d81306e2c0916d7ab72c51a116",
+    "centers_sha256": "56fc2dcadbbe3856134a311f48a4638dfd2c649b1f7b14e924f897e2e4eef81e",
+    "labels_sha256": "d70d89dfac57ed938e3623a7f868448bc77a486e9f49e88c7b0dff81cd0309af",
+    "partition_origin": "GPU anisotropic cache",
+    "gt_sha256": "473175a987978ebe29b9d26ce951cdf53974e097f86571014517ea92d177674d"
+  },
+  "builds": [
+    {
+      "config": {
+        "method": "emeans",
+        "k": 2000,
+        "seed": 100,
+        "epochs": 5
+      },
+      "history": [],
+      "source": "/home/lwx/.worktrees/paper-writing/paper_analysis/related_papers/software/faiss_e_means/contrib/e_means",
+      "recipe": {
+        "name": "canonical_v1",
+        "batch_law": "throughput",
+        "batch_law_requested": "auto",
+        "batch_law_reason": "d > 16",
+        "batch_size": 65536,
+        "batch_size_requested": null,
+        "alpha0": 0.9029177406655079,
+        "alpha0_source": "step_law",
+        "nepochs": 5,
+        "steps_per_pass": 16,
+        "total_steps": 80,
+        "epoch_rows": [
+          1000000,
+          1000000,
+          1000000,
+          1000000,
+          1000000
+        ],
+        "epoch_steps": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "tail_policy": "keep",
+        "alpha_min_factor": 0.1,
+        "check_unused_every": 5,
+        "unused_threshold": null,
+        "init_usage": 1.52587890625e-05,
+        "seed": 100,
+        "backend": "torch",
+        "assignment_chunk_size": 33554,
+        "assignment_backend": "native",
+        "assignment_backend_requested": "native",
+        "device": "cuda:0",
+        "centroid_chunk_size": 4096,
+        "representation": "float32",
+        "closing_handover": "search"
+      },
+      "assignment_recipe": {
+        "assignment_backend_requested": "native",
+        "assignment_backend": "native",
+        "representation": "float32",
+        "device": "cuda:0",
+        "assignment_chunk_size": 33554
+      },
+      "times": {
+        "train_time": 0.5015194690786302,
+        "final_assign_time": 0.06344963703304529,
+        "organize_time": 0.0007752957753837109,
+        "total_partition_time": 0.5657457490451634
+      },
+      "peak_active_bytes": 869657088,
+      "input_resident_bytes": 529039360,
+      "incremental_peak_bytes": 340617728,
+      "reserved_peak_bytes": 1480589312,
+      "final_reassignment": true,
+      "note": "Native initialization and schedule; no common initial centers."
+    },
+    {
+      "config": {
+        "method": "emeans",
+        "k": 2000,
+        "seed": 100,
+        "epochs": 5
+      },
+      "history": [],
+      "source": "/home/lwx/.worktrees/paper-writing/paper_analysis/related_papers/software/faiss_e_means/contrib/e_means",
+      "recipe": {
+        "name": "canonical_v1",
+        "batch_law": "throughput",
+        "batch_law_requested": "auto",
+        "batch_law_reason": "d > 16",
+        "batch_size": 65536,
+        "batch_size_requested": null,
+        "alpha0": 0.9029177406655079,
+        "alpha0_source": "step_law",
+        "nepochs": 5,
+        "steps_per_pass": 16,
+        "total_steps": 80,
+        "epoch_rows": [
+          1000000,
+          1000000,
+          1000000,
+          1000000,
+          1000000
+        ],
+        "epoch_steps": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "tail_policy": "keep",
+        "alpha_min_factor": 0.1,
+        "check_unused_every": 5,
+        "unused_threshold": null,
+        "init_usage": 1.52587890625e-05,
+        "seed": 100,
+        "backend": "torch",
+        "assignment_chunk_size": 33554,
+        "assignment_backend": "native",
+        "assignment_backend_requested": "native",
+        "device": "cuda:0",
+        "centroid_chunk_size": 4096,
+        "representation": "float32",
+        "closing_handover": "search"
+      },
+      "assignment_recipe": {
+        "assignment_backend_requested": "native",
+        "assignment_backend": "native",
+        "representation": "float32",
+        "device": "cuda:0",
+        "assignment_chunk_size": 33554
+      },
+      "times": {
+        "train_time": 0.5023159449920058,
+        "final_assign_time": 0.06341820117086172,
+        "organize_time": 0.0007728240452706814,
+        "total_partition_time": 0.5665083369240165
+      },
+      "peak_active_bytes": 878176768,
+      "input_resident_bytes": 537559040,
+      "incremental_peak_bytes": 340617728,
+      "reserved_peak_bytes": 1501560832,
+      "final_reassignment": true,
+      "note": "Native initialization and schedule; no common initial centers."
+    },
+    {
+      "config": {
+        "method": "emeans",
+        "k": 2000,
+        "seed": 100,
+        "epochs": 5
+      },
+      "history": [],
+      "source": "/home/lwx/.worktrees/paper-writing/paper_analysis/related_papers/software/faiss_e_means/contrib/e_means",
+      "recipe": {
+        "name": "canonical_v1",
+        "batch_law": "throughput",
+        "batch_law_requested": "auto",
+        "batch_law_reason": "d > 16",
+        "batch_size": 65536,
+        "batch_size_requested": null,
+        "alpha0": 0.9029177406655079,
+        "alpha0_source": "step_law",
+        "nepochs": 5,
+        "steps_per_pass": 16,
+        "total_steps": 80,
+        "epoch_rows": [
+          1000000,
+          1000000,
+          1000000,
+          1000000,
+          1000000
+        ],
+        "epoch_steps": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "tail_policy": "keep",
+        "alpha_min_factor": 0.1,
+        "check_unused_every": 5,
+        "unused_threshold": null,
+        "init_usage": 1.52587890625e-05,
+        "seed": 100,
+        "backend": "torch",
+        "assignment_chunk_size": 33554,
+        "assignment_backend": "native",
+        "assignment_backend_requested": "native",
+        "device": "cuda:0",
+        "centroid_chunk_size": 4096,
+        "representation": "float32",
+        "closing_handover": "search"
+      },
+      "assignment_recipe": {
+        "assignment_backend_requested": "native",
+        "assignment_backend": "native",
+        "representation": "float32",
+        "device": "cuda:0",
+        "assignment_chunk_size": 33554
+      },
+      "times": {
+        "train_time": 0.5105698341503739,
+        "final_assign_time": 0.06316615827381611,
+        "organize_time": 0.000776669941842556,
+        "total_partition_time": 0.5745142209343612
+      },
+      "peak_active_bytes": 886696448,
+      "input_resident_bytes": 546078720,
+      "incremental_peak_bytes": 340617728,
+      "reserved_peak_bytes": 1522532352,
+      "final_reassignment": true,
+      "note": "Native initialization and schedule; no common initial centers."
+    }
+  ],
+  "points": [
+    {
+      "batch": 1000,
+      "top_c": 32,
+      "candidate_coverage_at10": 0.9411999583244324,
+      "recall_at10": 0.9359999895095825,
+      "mean_scanned_vectors": 20388.76171875,
+      "p95_scanned_vectors": 26427.25
+    },
+    {
+      "batch": 1000,
+      "top_c": 48,
+      "candidate_coverage_at10": 0.9698999524116516,
+      "recall_at10": 0.963699996471405,
+      "mean_scanned_vectors": 30005.20703125,
+      "p95_scanned_vectors": 37861.19921875
+    },
+    {
+      "batch": 1000,
+      "top_c": 64,
+      "candidate_coverage_at10": 0.9822999835014343,
+      "recall_at10": 0.9759999513626099,
+      "mean_scanned_vectors": 39411.0,
+      "p95_scanned_vectors": 48763.1484375
+    },
+    {
+      "batch": 1000,
+      "top_c": 96,
+      "candidate_coverage_at10": 0.9932999610900879,
+      "recall_at10": 0.9865999817848206,
+      "mean_scanned_vectors": 57804.32421875,
+      "p95_scanned_vectors": 69615.4453125
+    },
+    {
+      "batch": 10000,
+      "top_c": 32,
+      "candidate_coverage_at10": 0.9499799609184265,
+      "recall_at10": 0.9448399543762207,
+      "mean_scanned_vectors": 20265.4609375,
+      "p95_scanned_vectors": 26190.05078125
+    },
+    {
+      "batch": 10000,
+      "top_c": 48,
+      "candidate_coverage_at10": 0.9734599590301514,
+      "recall_at10": 0.9676499962806702,
+      "mean_scanned_vectors": 29855.3046875,
+      "p95_scanned_vectors": 37428.0
+    },
+    {
+      "batch": 10000,
+      "top_c": 64,
+      "candidate_coverage_at10": 0.9841499924659729,
+      "recall_at10": 0.9780699610710144,
+      "mean_scanned_vectors": 39248.19921875,
+      "p95_scanned_vectors": 48355.1015625
+    },
+    {
+      "batch": 10000,
+      "top_c": 96,
+      "candidate_coverage_at10": 0.9935299754142761,
+      "recall_at10": 0.9871399998664856,
+      "mean_scanned_vectors": 57593.6875,
+      "p95_scanned_vectors": 69213.0
+    }
+  ],
+  "targets": [
+    {
+      "batch": 1000,
+      "target": 0.95,
+      "best_measured": {
+        "batch": 1000,
+        "top_c": 48,
+        "candidate_coverage_at10": 0.9698999524116516,
+        "recall_at10": 0.963699996471405,
+        "mean_scanned_vectors": 30005.20703125,
+        "p95_scanned_vectors": 37861.19921875
+      }
+    },
+    {
+      "batch": 10000,
+      "target": 0.95,
+      "best_measured": {
+        "batch": 10000,
+        "top_c": 48,
+        "candidate_coverage_at10": 0.9734599590301514,
+        "recall_at10": 0.9676499962806702,
+        "mean_scanned_vectors": 29855.3046875,
+        "p95_scanned_vectors": 37428.0
+      }
+    }
+  ],
+  "assignment_audit": {
+    "sample_size": 2048,
+    "max_fp64_excess_loss": 0.0,
+    "assigned_min_id_fraction": 1.0
+  },
+  "objective": {
+    "anisotropic_loss": 193177.86238653,
+    "zero_vector_count": 0,
+    "loss_scope": "nonzero rows; zero rows have zero legacy update weight and undefined directional loss",
+    "regularized_update_objective": 193177.85973538877,
+    "relative_system_residual": 0.038503948266991855
+  },
+  "fp16_layout_preparation_s": 0.0035520768724381924,
+  "clusters": {
+    "cluster_size_cv": 0.3295653760433197,
+    "max_cluster_size": 1842,
+    "empty_clusters": 0
+  },
+  "partition_cache": "/home/lwx/.cache/partition_opt/e2e/SIFT/emeans/partition.npz",
+  "gpu": "Tesla V100-SXM2-32GB",
+  "note": "Stage diagnostics are CUDA events; total time is synchronized wallclock. Quality uses final build."
+}

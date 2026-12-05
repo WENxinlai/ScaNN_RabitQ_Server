@@ -1,0 +1,207 @@
+{
+  "status": "complete",
+  "manifest": {
+    "dataset": "GIST",
+    "source": "/home/lwx/.cache/stpq/decoupled_v2/downloads/gist.hdf5",
+    "source_url": "https://ann-benchmarks.com/gist-960-euclidean.hdf5",
+    "source_sha256": "8e95831936bfdbfa0a56086942e2cf98cd703517c67f985914183eb4cdbf026a",
+    "source_metadata": {
+      "train_shape": [
+        1000000,
+        960
+      ],
+      "test_shape": [
+        1000,
+        960
+      ],
+      "attrs": {
+        "distance": "euclidean"
+      }
+    },
+    "base_rows": [
+      0,
+      1000000
+    ],
+    "query_rows": [
+      0,
+      1000
+    ],
+    "dimension": 960,
+    "normalized": true,
+    "metric": "cosine",
+    "partition": "ordinary GPU PyTorch KMeans, independent engineering reference",
+    "K": 2000,
+    "seed": 100,
+    "training_samples": 100000,
+    "iterations": 20,
+    "empty_cluster": "keep previous center",
+    "full_final_assignment": true,
+    "training_sample_sha256": "f54c763028a1bb2e8d21da95b8b0f97a59de5a83467c6d0cb942705ede6c714d",
+    "initial_ids_sha256": "cacdbfb5329565ee3968e568fb52fcba4461b211eba7ca40751fb73d27922038",
+    "base_sha256": "eabb921edee774a3ef5a99bc6c74196b366573e4b8386976b8977629abe77678",
+    "query_sha256": "a2898f4447c9bfec2f0d9b20aae8b40dfe16bcda1250ad39c8dbebf547fa2a4f",
+    "centers_sha256": "e6d6bb0abc3670fff427d3062d71a8fc9d5b6aef15d0d6a92fdd11ef7309dc34",
+    "labels_sha256": "23fbbfd9b2269baee194a1bee3320e797de66c4f320f7f902a30118b1d131143",
+    "shifts": [
+      12.895807266235352,
+      3.134122371673584,
+      1.8759180307388306,
+      1.314132571220398,
+      1.001110553741455,
+      0.7478211522102356,
+      0.6573689579963684,
+      0.5104363560676575,
+      0.4360239803791046,
+      0.384296715259552,
+      0.3249194025993347,
+      0.3045083284378052,
+      0.27111387252807617,
+      0.255880743265152,
+      0.22234724462032318,
+      0.20791609585285187,
+      0.17853526771068573,
+      0.15503206849098206,
+      0.14460055530071259,
+      0.15879452228546143
+    ],
+    "partition_wall_s": 24.58806268312037,
+    "timing_note": "preparation observation only; not a formal build benchmark; FP32 atomic sums may vary",
+    "gt_sha256": "cf41fe60661124e836dc088cb353931d5267f7785bb0401ab8eb7908da624085"
+  },
+  "builds": [
+    {
+      "config": {
+        "method": "balanced",
+        "k": 2000,
+        "iterations": 100,
+        "initialization": "native hierarchical"
+      },
+      "times": {
+        "train_time": 10.464249718934298,
+        "final_assign_time": 0.34826873475685716,
+        "organize_time": 0.004481784999370575,
+        "total_partition_time": 10.817003094125539
+      },
+      "peak_active_bytes": 4024005424,
+      "input_resident_bytes": 3840000000,
+      "incremental_peak_bytes": 184005424,
+      "memory_backend": "RMM statistics + CuPy via RMM allocator",
+      "history": [],
+      "final_reassignment": true
+    },
+    {
+      "config": {
+        "method": "balanced",
+        "k": 2000,
+        "iterations": 100,
+        "initialization": "native hierarchical"
+      },
+      "times": {
+        "train_time": 10.091283079702407,
+        "final_assign_time": 0.3617544090375304,
+        "organize_time": 0.0044813258573412895,
+        "total_partition_time": 10.457521535921842
+      },
+      "peak_active_bytes": 4023982312,
+      "input_resident_bytes": 3840000000,
+      "incremental_peak_bytes": 183982312,
+      "memory_backend": "RMM statistics + CuPy via RMM allocator",
+      "history": [],
+      "final_reassignment": true
+    },
+    {
+      "config": {
+        "method": "balanced",
+        "k": 2000,
+        "iterations": 100,
+        "initialization": "native hierarchical"
+      },
+      "times": {
+        "train_time": 10.61443379195407,
+        "final_assign_time": 0.34864966571331024,
+        "organize_time": 0.004818043205887079,
+        "total_partition_time": 10.967904609628022
+      },
+      "peak_active_bytes": 4023978460,
+      "input_resident_bytes": 3840000000,
+      "incremental_peak_bytes": 183978460,
+      "memory_backend": "RMM statistics + CuPy via RMM allocator",
+      "history": [],
+      "final_reassignment": true
+    }
+  ],
+  "points": [
+    {
+      "batch": 1000,
+      "top_c": 32,
+      "candidate_coverage_at10": 0.7953999638557434,
+      "recall_at10": 0.7947999835014343,
+      "mean_scanned_vectors": 21544.677734375,
+      "p95_scanned_vectors": 27324.75
+    },
+    {
+      "batch": 1000,
+      "top_c": 48,
+      "candidate_coverage_at10": 0.8563999533653259,
+      "recall_at10": 0.8556999564170837,
+      "mean_scanned_vectors": 32145.173828125,
+      "p95_scanned_vectors": 39720.69921875
+    },
+    {
+      "batch": 1000,
+      "top_c": 64,
+      "candidate_coverage_at10": 0.8901000022888184,
+      "recall_at10": 0.8892999887466431,
+      "mean_scanned_vectors": 42689.4375,
+      "p95_scanned_vectors": 51988.55078125
+    },
+    {
+      "batch": 1000,
+      "top_c": 96,
+      "candidate_coverage_at10": 0.9335999488830566,
+      "recall_at10": 0.9323999881744385,
+      "mean_scanned_vectors": 63534.5234375,
+      "p95_scanned_vectors": 75364.6484375
+    }
+  ],
+  "targets": [
+    {
+      "batch": 1000,
+      "target": 0.9,
+      "best_measured": {
+        "batch": 1000,
+        "top_c": 96,
+        "candidate_coverage_at10": 0.9335999488830566,
+        "recall_at10": 0.9323999881744385,
+        "mean_scanned_vectors": 63534.5234375,
+        "p95_scanned_vectors": 75364.6484375
+      }
+    },
+    {
+      "batch": 1000,
+      "target": 0.95,
+      "best_measured": null
+    }
+  ],
+  "assignment_audit": {
+    "sample_size": 2048,
+    "max_fp64_excess_loss": 0.0,
+    "assigned_min_id_fraction": 1.0
+  },
+  "objective": {
+    "anisotropic_loss": 360250.501068454,
+    "zero_vector_count": 10,
+    "loss_scope": "nonzero rows; zero rows have zero legacy update weight and undefined directional loss",
+    "regularized_update_objective": 360251.0871534925,
+    "relative_system_residual": 0.13172065644360706
+  },
+  "fp16_layout_preparation_s": 0.05019862577319145,
+  "clusters": {
+    "cluster_size_cv": 0.326908677816391,
+    "max_cluster_size": 1369,
+    "empty_clusters": 0
+  },
+  "partition_cache": "/home/lwx/.cache/partition_opt/e2e/GIST/balanced/partition.npz",
+  "gpu": "Tesla V100-SXM2-32GB",
+  "note": "Stage diagnostics are CUDA events; total time is synchronized wallclock. Quality uses final build."
+}

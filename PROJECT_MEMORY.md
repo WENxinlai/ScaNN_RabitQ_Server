@@ -1481,3 +1481,16 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - GIST有10条零向量：首次队列在质量审计时停止，归档于attempts/before_zero_vector_fix；修正为原更新器零范数权重规则后重跑全网格。方向损失仅对非零行定义，实际正则更新目标包含全体行。正式质量审计用每配置第3次更新输出，三次耗时/显存全部保存。
 - CPU/GPU显式FP64算子、收敛CG、rank1、有限步目标下降、空簇/零rhs/零向量测试通过；小规模trainer四路径最终标签与统一FP16扫描输出通过。输入三类SHA同case一致，正式源码锁定。结果 `V100/partition_opt/REPORT.md`、`INTERPRETATION.md`、`SOLVER_SUMMARY.csv`、`ALL_TRIALS.csv`、`A2_SOLVERS.png`、`A5_SCALING.png`、`COMPLETION.json`；参考中心仅留`.cache/partition_opt/`不上传。
 - A1/A3/A4尚未正式运行：`trainer.py`/`bench_partition.py`已准备基础入口，仍需补原生E-means/cuVS、明确GIST零向量的训练/最终分配规则并确认具体网格。完整分区Recall≤0.15pp、SIFT<3s、LAION≥3×/GIST≥5×均未验收。旧9.554/24.180秒含量化等完整索引成本，下一轮使用同期纯分区计时基线。
+
+### 2026-12-05：A1/A3/A4 端到端分区消融完成
+
+- 用户明确确认12组CG3交叉网格（warm/refine20/0、15/3、15/5、20/5 × frac.25/.5/1），加5个同期基线和匹配CG5，共54组、162次正式fresh分区；每组另有完整预热1次。GPU6 V100串行，SIFT1M/LAION990448 image base＋独立10K image query/GIST1M＋独立1K query，K2000、seed100、T=.1。GIST10个零向量保留，初始中心排除零方向，分配和更新按E2E_PROTOCOL规则。根目录生产文件及冻结依赖哈希未变。
+- 隔离实现 `baseline/partition_opt/trainer.py`、`bench_partition.py`、`native.py`、`cuvs_worker.py`、`run_e2e.py`；环境TCR，cuVS原生工作进程用cuvs_env。新路径支持子采样、球面热启动、matrix-free CG3/5精修、早停、最终全量各向异性分配与倒排整理。训练/最终分配/整理均计入分区时间，排除IO/共同归一化/H2D/JIT/量化/查询；FP16布局另列。受控Full/普通/球面全部实际100轮，原生E-means5epochs、cuVS hierarchical100轮且原生初始化。
+- 同期Full/普通/球面纯分区均值秒：SIFT10.708/6.215/5.833；LAION26.607/19.676/19.451；GIST75.347/34.036/33.784。Full使用完整损失与增量统计缓存、分组Cholesky。不能与历史含量化的9.554/24.180秒直接计算加速比。
+- 按预定规则“相对Full所有预算Recall下降≤.15pp后选最快”：SIFT和LAION都选frac.25/warm20/refine0，分别.469±.149秒和1.191±.024秒，相对Full22.84/22.34×，最大下降.070pp/提升至少.308pp；二者没有实际CG步骤，匹配CG5退化为同算法重复，不能归因于CG。SIFT CV .322→.393/max1982→2415，LAION CV .411→.467，均衡门槛未全部通过。
+- GIST按上述规则选frac.25/warm15/refine3 CG3，2.092±.079秒、36.02×，相对Full所有预算至少提升.940pp；但比普通/cuVS最差低10.440pp且均衡变差，不通过综合验收。同参数CG5为2.354秒，相对Full至少提升1.000pp，没有解决与普通/球面的质量差距。
+- 补充逐项综合验收（保留原选择规则与原始数据）：SIFT暂无同时满足质量/均衡/速度的配置。LAION全量warm15/refine3 CG3为4.037±.006秒、6.59×、最大下降.056pp，CV .411→.378/max1572→1520，且目标.95扫描量降低，满足本轮综合要求。GIST frac.5/warm20/refine0为3.733±.100秒、20.18×、相对Full至少提升6.180pp，CV .540→.485/max1719→1660；.90扫描量53528→31479，.95在top96达到.9665（扫描63233），Full在本网格未到.95。GIST通过的是无CG精修配置，不能表述为CG端到端算法胜出。
+- 全过程活跃峰值Full/上述综合代表配置GiB：SIFT8.424/.699（仍有均衡退化），LAION11.851/2.068，GIST19.102/5.481。整条流程同时取消N×K损失缓存、K×D×D统计缓存并改变训练样本/轮数，峰值下降不能单独归因于CG；A2单步CG归因保留原结论。cuVS用统一CuPy/RMM活跃分配器，池预留/上下文排除。
+- 统一FP32内积选簇、全维FP16扫描（无量化）、cosine GT，top_c32/48/64/96；SIFT/LAION两个batch，GIST1K，共360质量点。候选覆盖率与FP16最终Recall分列；目标扫描量取实际达标点，无插值。LAION/GIST球面基线在全部预算下高于Full，说明降低各向异性目标/固定分配求解误差不能保证候选路由质量提高。参数选择使用本轮query，仅作探索性消融；没有新增QPS、其他seed或独立验证集盲测。
+- 小规模六受控配置/native接口检查、54份最终分区2048样本FP64分配核验、中心/标签尺寸与计数、输入GT哈希、选择规则、冻结源码审计通过。实际输出指纹在OUTPUT_PARTITION_HASHES.json；RESULT.manifest继承的旧partition指纹只描述数据加载源，不能当新分区指纹。GPU_MONITOR从LAION期间起覆盖87次采样，GPU6最大并发进程1；未覆盖初始SIFT全过程。
+- 正式输出 `V100/partition_opt/e2e/REPORT.md`、`INTERPRETATION.md`、`FINAL_AUDIT.json`、`FINAL_REPRESENTATIVES.csv`、`CONFIGURATION_GATES.csv`、`PARTITION_SUMMARY.csv`、`ALL_POINTS.csv`、`TARGET_SCAN.csv`及4张PNG。54份原始RESULT保存三次耗时/轨迹/峰值；实际分区缓存 `.cache/partition_opt/e2e/`不上传。A1/A3/A4执行已完成，实验完成不等于三数据集全部科学验收通过。

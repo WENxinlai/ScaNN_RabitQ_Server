@@ -1,0 +1,364 @@
+{
+  "status": "complete",
+  "manifest": {
+    "dataset": "GIST",
+    "source": "/home/lwx/.cache/stpq/decoupled_v2/downloads/gist.hdf5",
+    "source_url": "https://ann-benchmarks.com/gist-960-euclidean.hdf5",
+    "source_sha256": "8e95831936bfdbfa0a56086942e2cf98cd703517c67f985914183eb4cdbf026a",
+    "source_metadata": {
+      "train_shape": [
+        1000000,
+        960
+      ],
+      "test_shape": [
+        1000,
+        960
+      ],
+      "attrs": {
+        "distance": "euclidean"
+      }
+    },
+    "base_rows": [
+      0,
+      1000000
+    ],
+    "query_rows": [
+      0,
+      1000
+    ],
+    "dimension": 960,
+    "normalized": true,
+    "metric": "cosine",
+    "partition": "ordinary GPU PyTorch KMeans, independent engineering reference",
+    "K": 2000,
+    "seed": 100,
+    "training_samples": 100000,
+    "iterations": 20,
+    "empty_cluster": "keep previous center",
+    "full_final_assignment": true,
+    "training_sample_sha256": "f54c763028a1bb2e8d21da95b8b0f97a59de5a83467c6d0cb942705ede6c714d",
+    "initial_ids_sha256": "cacdbfb5329565ee3968e568fb52fcba4461b211eba7ca40751fb73d27922038",
+    "base_sha256": "eabb921edee774a3ef5a99bc6c74196b366573e4b8386976b8977629abe77678",
+    "query_sha256": "a2898f4447c9bfec2f0d9b20aae8b40dfe16bcda1250ad39c8dbebf547fa2a4f",
+    "centers_sha256": "e6d6bb0abc3670fff427d3062d71a8fc9d5b6aef15d0d6a92fdd11ef7309dc34",
+    "labels_sha256": "23fbbfd9b2269baee194a1bee3320e797de66c4f320f7f902a30118b1d131143",
+    "shifts": [
+      12.895807266235352,
+      3.134122371673584,
+      1.8759180307388306,
+      1.314132571220398,
+      1.001110553741455,
+      0.7478211522102356,
+      0.6573689579963684,
+      0.5104363560676575,
+      0.4360239803791046,
+      0.384296715259552,
+      0.3249194025993347,
+      0.3045083284378052,
+      0.27111387252807617,
+      0.255880743265152,
+      0.22234724462032318,
+      0.20791609585285187,
+      0.17853526771068573,
+      0.15503206849098206,
+      0.14460055530071259,
+      0.15879452228546143
+    ],
+    "partition_wall_s": 24.58806268312037,
+    "timing_note": "preparation observation only; not a formal build benchmark; FP32 atomic sums may vary",
+    "gt_sha256": "cf41fe60661124e836dc088cb353931d5267f7785bb0401ab8eb7908da624085"
+  },
+  "builds": [
+    {
+      "config": {
+        "method": "emeans",
+        "k": 2000,
+        "seed": 100,
+        "epochs": 5
+      },
+      "history": [],
+      "source": "/home/lwx/.worktrees/paper-writing/paper_analysis/related_papers/software/faiss_e_means/contrib/e_means",
+      "recipe": {
+        "name": "canonical_v1",
+        "batch_law": "throughput",
+        "batch_law_requested": "auto",
+        "batch_law_reason": "d > 16",
+        "batch_size": 65536,
+        "batch_size_requested": null,
+        "alpha0": 0.9029177406655079,
+        "alpha0_source": "step_law",
+        "nepochs": 5,
+        "steps_per_pass": 16,
+        "total_steps": 80,
+        "epoch_rows": [
+          1000000,
+          1000000,
+          1000000,
+          1000000,
+          1000000
+        ],
+        "epoch_steps": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "tail_policy": "keep",
+        "alpha_min_factor": 0.1,
+        "check_unused_every": 5,
+        "unused_threshold": null,
+        "init_usage": 1.52587890625e-05,
+        "seed": 100,
+        "backend": "torch",
+        "assignment_chunk_size": 33554,
+        "assignment_backend": "native",
+        "assignment_backend_requested": "native",
+        "device": "cuda:0",
+        "centroid_chunk_size": 4096,
+        "representation": "float32",
+        "closing_handover": "search"
+      },
+      "assignment_recipe": {
+        "assignment_backend_requested": "native",
+        "assignment_backend": "native",
+        "representation": "float32",
+        "device": "cuda:0",
+        "assignment_chunk_size": 33554
+      },
+      "times": {
+        "train_time": 2.426641467027366,
+        "final_assign_time": 0.3152649197727442,
+        "organize_time": 0.0009981668554246426,
+        "total_partition_time": 2.7429062547162175
+      },
+      "peak_active_bytes": 4575834112,
+      "input_resident_bytes": 3857039360,
+      "incremental_peak_bytes": 718794752,
+      "reserved_peak_bytes": 5385486336,
+      "final_reassignment": true,
+      "note": "Native initialization and schedule; no common initial centers."
+    },
+    {
+      "config": {
+        "method": "emeans",
+        "k": 2000,
+        "seed": 100,
+        "epochs": 5
+      },
+      "history": [],
+      "source": "/home/lwx/.worktrees/paper-writing/paper_analysis/related_papers/software/faiss_e_means/contrib/e_means",
+      "recipe": {
+        "name": "canonical_v1",
+        "batch_law": "throughput",
+        "batch_law_requested": "auto",
+        "batch_law_reason": "d > 16",
+        "batch_size": 65536,
+        "batch_size_requested": null,
+        "alpha0": 0.9029177406655079,
+        "alpha0_source": "step_law",
+        "nepochs": 5,
+        "steps_per_pass": 16,
+        "total_steps": 80,
+        "epoch_rows": [
+          1000000,
+          1000000,
+          1000000,
+          1000000,
+          1000000
+        ],
+        "epoch_steps": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "tail_policy": "keep",
+        "alpha_min_factor": 0.1,
+        "check_unused_every": 5,
+        "unused_threshold": null,
+        "init_usage": 1.52587890625e-05,
+        "seed": 100,
+        "backend": "torch",
+        "assignment_chunk_size": 33554,
+        "assignment_backend": "native",
+        "assignment_backend_requested": "native",
+        "device": "cuda:0",
+        "centroid_chunk_size": 4096,
+        "representation": "float32",
+        "closing_handover": "search"
+      },
+      "assignment_recipe": {
+        "assignment_backend_requested": "native",
+        "assignment_backend": "native",
+        "representation": "float32",
+        "device": "cuda:0",
+        "assignment_chunk_size": 33554
+      },
+      "times": {
+        "train_time": 4.2750903610140085,
+        "final_assign_time": 0.3138446221128106,
+        "organize_time": 0.0008977958932518959,
+        "total_partition_time": 4.589835835620761
+      },
+      "peak_active_bytes": 4584353792,
+      "input_resident_bytes": 3865559040,
+      "incremental_peak_bytes": 718794752,
+      "reserved_peak_bytes": 5406457856,
+      "final_reassignment": true,
+      "note": "Native initialization and schedule; no common initial centers."
+    },
+    {
+      "config": {
+        "method": "emeans",
+        "k": 2000,
+        "seed": 100,
+        "epochs": 5
+      },
+      "history": [],
+      "source": "/home/lwx/.worktrees/paper-writing/paper_analysis/related_papers/software/faiss_e_means/contrib/e_means",
+      "recipe": {
+        "name": "canonical_v1",
+        "batch_law": "throughput",
+        "batch_law_requested": "auto",
+        "batch_law_reason": "d > 16",
+        "batch_size": 65536,
+        "batch_size_requested": null,
+        "alpha0": 0.9029177406655079,
+        "alpha0_source": "step_law",
+        "nepochs": 5,
+        "steps_per_pass": 16,
+        "total_steps": 80,
+        "epoch_rows": [
+          1000000,
+          1000000,
+          1000000,
+          1000000,
+          1000000
+        ],
+        "epoch_steps": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "tail_policy": "keep",
+        "alpha_min_factor": 0.1,
+        "check_unused_every": 5,
+        "unused_threshold": null,
+        "init_usage": 1.52587890625e-05,
+        "seed": 100,
+        "backend": "torch",
+        "assignment_chunk_size": 33554,
+        "assignment_backend": "native",
+        "assignment_backend_requested": "native",
+        "device": "cuda:0",
+        "centroid_chunk_size": 4096,
+        "representation": "float32",
+        "closing_handover": "search"
+      },
+      "assignment_recipe": {
+        "assignment_backend_requested": "native",
+        "assignment_backend": "native",
+        "representation": "float32",
+        "device": "cuda:0",
+        "assignment_chunk_size": 33554
+      },
+      "times": {
+        "train_time": 2.686824972741306,
+        "final_assign_time": 0.31624132534489036,
+        "organize_time": 0.0008608940988779068,
+        "total_partition_time": 3.0039296578615904
+      },
+      "peak_active_bytes": 4592873472,
+      "input_resident_bytes": 3874078720,
+      "incremental_peak_bytes": 718794752,
+      "reserved_peak_bytes": 5427429376,
+      "final_reassignment": true,
+      "note": "Native initialization and schedule; no common initial centers."
+    }
+  ],
+  "points": [
+    {
+      "batch": 1000,
+      "top_c": 32,
+      "candidate_coverage_at10": 0.8370999693870544,
+      "recall_at10": 0.8364999890327454,
+      "mean_scanned_vectors": 26752.5859375,
+      "p95_scanned_vectors": 40038.69921875
+    },
+    {
+      "batch": 1000,
+      "top_c": 48,
+      "candidate_coverage_at10": 0.8904999494552612,
+      "recall_at10": 0.8896999955177307,
+      "mean_scanned_vectors": 40157.5078125,
+      "p95_scanned_vectors": 57492.09765625
+    },
+    {
+      "batch": 1000,
+      "top_c": 64,
+      "candidate_coverage_at10": 0.9199000000953674,
+      "recall_at10": 0.9190999865531921,
+      "mean_scanned_vectors": 53387.7890625,
+      "p95_scanned_vectors": 74295.5
+    },
+    {
+      "batch": 1000,
+      "top_c": 96,
+      "candidate_coverage_at10": 0.953499972820282,
+      "recall_at10": 0.952299952507019,
+      "mean_scanned_vectors": 79558.8203125,
+      "p95_scanned_vectors": 105961.59375
+    }
+  ],
+  "targets": [
+    {
+      "batch": 1000,
+      "target": 0.9,
+      "best_measured": {
+        "batch": 1000,
+        "top_c": 64,
+        "candidate_coverage_at10": 0.9199000000953674,
+        "recall_at10": 0.9190999865531921,
+        "mean_scanned_vectors": 53387.7890625,
+        "p95_scanned_vectors": 74295.5
+      }
+    },
+    {
+      "batch": 1000,
+      "target": 0.95,
+      "best_measured": {
+        "batch": 1000,
+        "top_c": 96,
+        "candidate_coverage_at10": 0.953499972820282,
+        "recall_at10": 0.952299952507019,
+        "mean_scanned_vectors": 79558.8203125,
+        "p95_scanned_vectors": 105961.59375
+      }
+    }
+  ],
+  "assignment_audit": {
+    "sample_size": 2048,
+    "max_fp64_excess_loss": 0.0,
+    "assigned_min_id_fraction": 1.0
+  },
+  "objective": {
+    "anisotropic_loss": 358200.0831461689,
+    "zero_vector_count": 10,
+    "loss_scope": "nonzero rows; zero rows have zero legacy update weight and undefined directional loss",
+    "regularized_update_objective": 358200.6697844416,
+    "relative_system_residual": 0.12857728995939127
+  },
+  "fp16_layout_preparation_s": 0.020784001797437668,
+  "clusters": {
+    "cluster_size_cv": 0.5650518536567688,
+    "max_cluster_size": 1966,
+    "empty_clusters": 0
+  },
+  "partition_cache": "/home/lwx/.cache/partition_opt/e2e/GIST/emeans/partition.npz",
+  "gpu": "Tesla V100-SXM2-32GB",
+  "note": "Stage diagnostics are CUDA events; total time is synchronized wallclock. Quality uses final build."
+}
