@@ -1494,3 +1494,14 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 统一FP32内积选簇、全维FP16扫描（无量化）、cosine GT，top_c32/48/64/96；SIFT/LAION两个batch，GIST1K，共360质量点。候选覆盖率与FP16最终Recall分列；目标扫描量取实际达标点，无插值。LAION/GIST球面基线在全部预算下高于Full，说明降低各向异性目标/固定分配求解误差不能保证候选路由质量提高。参数选择使用本轮query，仅作探索性消融；没有新增QPS、其他seed或独立验证集盲测。
 - 小规模六受控配置/native接口检查、54份最终分区2048样本FP64分配核验、中心/标签尺寸与计数、输入GT哈希、选择规则、冻结源码审计通过。实际输出指纹在OUTPUT_PARTITION_HASHES.json；RESULT.manifest继承的旧partition指纹只描述数据加载源，不能当新分区指纹。GPU_MONITOR从LAION期间起覆盖87次采样，GPU6最大并发进程1；未覆盖初始SIFT全过程。
 - 正式输出 `V100/partition_opt/e2e/REPORT.md`、`INTERPRETATION.md`、`FINAL_AUDIT.json`、`FINAL_REPRESENTATIVES.csv`、`CONFIGURATION_GATES.csv`、`PARTITION_SUMMARY.csv`、`ALL_POINTS.csv`、`TARGET_SCAN.csv`及4张PNG。54份原始RESULT保存三次耗时/轨迹/峰值；实际分区缓存 `.cache/partition_opt/e2e/`不上传。A1/A3/A4执行已完成，实验完成不等于三数据集全部科学验收通过。
+
+### 2026-12-06：W1 分区阈值决胜实验完成
+
+- 用户批准48配置固定轮数：SIFT1M/LAION990448 image base＋严格独立10K image query/GIST1M＋1K query，各frac=.5/1；球面20轮两配置与球面15轮＋CG3精修3轮×7个T（.02/.05/.1/.2/.4/.6/.8）共16配置/数据集。GPU6 V100独立进程串行，seed100、K2000，预热1次＋正式3次，共144次构建、960个质量点。全部三次输出均审计；原生产与依赖源码哈希未变。
+- 新代码仅在`baseline/partition_opt/`：`t_sweep.py`、`test_t_sweep.py`、`report_t_sweep.py`、`interpret_t_sweep.py`，协议`T_SWEEP_PROTOCOL.md`。保持已存trainer与FP16扫描器；计时含抽样/准备/训练/最终分配/倒排整理/同步，排除IO/归一化/H2D/JIT/量化/查询审计，不测QPS。球面最终按IP分配，CG按对应T各向异性分配；旧e2e warm20/refine0仍有各向异性最终分配，两者不能混称。
+- 决策：本轮没有CG配置在三个数据集同预算下全面稳定胜出；建议W2默认球面KMeans，CG保留为各向异性目标的可选加速求解器。frac1球面 vs 质量代表CG分区均值秒：SIFT1.231 vs1.240(T=.1)，LAION4.005 vs4.129(T=.05)，GIST7.014 vs7.113(T=.05)。同预算top64 Recall三次均值分别98.404% vs98.214%、98.497% vs97.956%、93.773% vs93.427%（前两者10Kquery，GIST1K）。GIST T=.1仅83.670%，调T有效改善但仍略低于球面。
+- 达标扫描成本有小幅权衡：LAION10Kquery目标.95，frac1球面17131向量/query，CG T=.1为16222（约少5.3%，实际Recall96.961% vs95.507%，均top32）；GIST目标.90为30947 vs30439、.95为62321 vs61429（CG T=.05，均top48/96）。仅四档32/48/64/96实测达标点，无插值；不代表严格等Recall或完整扫描预算下优势。SIFT CG T=.1达标扫描量更高。
+- SIFT均衡尚未严格验收：全量球面1.231±.001s、CV最差.3328、最大簇1960、空簇0，半量球面.660s/CV.3536/最大2223。较原Full CV约.322仍高，16配置无同时通过Recall≤.15pp退化、CV/max/empty不劣且<2s的配置。极低T改善均衡但质量严重下降，不能称修复完成。
+- GT Top10 cosine均值/中位数：SIFT .910316/.909413，LAION .799971/.813963，GIST .902301/.904875。实际单位范数η=T²(D−1)/(1−T²)，SIFT T=.02/.05、LAION/GIST T=.02出现η<1，保留原实现且未裁剪。这些小T点不属于增强平行惩罚；GT相似度只作诊断，不能直接当最佳T。子采样路径峰值包含GPU全量输入与训练子集副本，故frac=.5峰值可能高于frac=1。
+- CPU/GPU小规模数学及固定轮数测试、每次最终分配2048样本FP64审计、相同输入/初始化、144次轨迹轮数与48份输出检查通过。GPU监测123次采样最大并发1，覆盖SIFT中段至结束，非启动全过程。三次固定seed重复反映计时/原子归约波动；T调参为探索性结果，未做独立seed/验证集确认。
+- 完整结果`V100/partition_opt/t_sweep/REPORT.md`及`INTERPRETATION.md`；`SUMMARY.csv`、`BUILD_TRIALS.csv`、`ALL_POINTS.csv`、`QUALITY_SUMMARY.csv`、`TARGET_SCAN.csv`、`CONTRASTS.csv`、`MEAN_CONTRASTS.csv`、`SIFT_GATES.csv`；图`T_EFFECT.png`和`RECALL_SCAN.png`。每配置`RESULT.json`保留三次时间/显存/质量/轨迹与缓存指纹；分区`.cache/partition_opt/t_sweep/`不上传。W1执行完成，W2全链路评测尚未运行。
