@@ -5,7 +5,7 @@
 
 | 数据集 | 状态 | D′ / R / local_k | 最差验证delta(pp) | 最差测试delta(pp) | 理论D/D′ |
 |---|---|---|---:|---:|---:|
-| COHERE | 进行中：pending | — | — | — | — |
+| COHERE | GO | 192 / 128 / 32 | 0.0530 | 0.0590 | 4.00 |
 | OPENAI | 进行中：pending | — | — | — | — |
 
 每数据集 DATA_MANIFEST.json 记录下载来源、文件指纹和无交集划分；MANIFEST.json 记录代码与输入锁定；

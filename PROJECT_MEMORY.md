@@ -1533,3 +1533,10 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 检查发现原下载在Cohere 2,499,805,184/3,164,160,008字节（79.00%）处遇到连接超时和代理隧道RemoteDisconnected，12次重试后退出；原串行队列随之报错退出。尚无完整数据划分、分区或正式质量点，OpenAI尚未开始。GPU有空闲，/home仍约30GiB，故本次阻塞来自网络。
 - 同一偏移实测直连与环境代理均已恢复HTTP206，Range/长度正确。隔离下载脚本新增直连/代理回退、暂时网络错误持续退避重试、单实例文件锁；继续保留Range/ETag严格验证，文件系统与源版本错误不掩盖。模拟Range/ETag检查和py_compile通过；未更改实验参数或生产代码。
 - 已从原提交断点后台恢复。先用直连成功增加已提交字节至2,516,582,400，但16MiB耗时约90秒；代理1MiB实测1.96秒，因此最终优先使用已恢复的环境代理，失败回退直连。当前下载PID2700234、串行队列PID2700339（替换本次初始恢复2697174/2697318）。原失败日志/状态保存在`V100/e2e_final/stage1_new_datasets/attempts/download_network_failure_01/`，直连恢复记录在`attempts/recovery_direct_slow/`，最新启动记录`RECOVERY_LAUNCH.json`。后续是否进入GPU评估以实时状态为准，不能将重新启动等同完成。
+
+### 2026-12-06：阶段1 Cohere离线验证完成，OpenAI下载中
+
+- Cohere768D已完成1M base/10K验证/10K独立test划分、球面K2000全量20轮、base-only残差PCA及全部128验证点；排除2条跨集精确重复query，base内部85条重复保留。CPU源行与归一化向量无跨集交集；验证/test各8条FP64 GT抽查ID完全一致。
+- 验证集冻结Dhead192/R128/local32后，独立test 1K/10K×top_c32/48/64/96共8点均通过delta≤.003，GO。最差验证下降.053个百分点，最差test下降.059个百分点；维度比768/192=4仅为粗扫理论维度比，尚无新CUDA QPS结果。test10K在top_c48时FP16 Recall95.207%、STPQ95.155%，top_c64为96.413%/96.354%，top_c96为97.746%/97.687%；top_c32为93.206%/93.151%，未达绝对.95，不应把相对误差门槛等同全部预算绝对Recall达标。
+- 必需索引张量模型STPQ961.799MiB、FP16 1474.533MiB（1.533×压缩比）；离线临时解码张量不计入该模型。球面分区5.905秒为一次观察，不作三次均值结论。
+- 数据集结果在`V100/e2e_final/stage1_new_datasets/COHERE/`，包括VALIDATION.csv、TEST.csv、SELECTION.json、RESULT.json、输入与GT审计。已核对128验证＋8冻结测试记录完整无重复及门槛计算。总REPORT.md/ALL_POINTS.csv现包含Cohere；OpenAI-ArXiv1536D仍在后台下载（本次检查约42%），队列等待其数据准备后自动使用GPU1串行评估。阶段2未启动。
