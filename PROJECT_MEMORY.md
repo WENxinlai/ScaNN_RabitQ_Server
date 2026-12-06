@@ -1505,3 +1505,10 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - GT Top10 cosine均值/中位数：SIFT .910316/.909413，LAION .799971/.813963，GIST .902301/.904875。实际单位范数η=T²(D−1)/(1−T²)，SIFT T=.02/.05、LAION/GIST T=.02出现η<1，保留原实现且未裁剪。这些小T点不属于增强平行惩罚；GT相似度只作诊断，不能直接当最佳T。子采样路径峰值包含GPU全量输入与训练子集副本，故frac=.5峰值可能高于frac=1。
 - CPU/GPU小规模数学及固定轮数测试、每次最终分配2048样本FP64审计、相同输入/初始化、144次轨迹轮数与48份输出检查通过。GPU监测123次采样最大并发1，覆盖SIFT中段至结束，非启动全过程。三次固定seed重复反映计时/原子归约波动；T调参为探索性结果，未做独立seed/验证集确认。
 - 完整结果`V100/partition_opt/t_sweep/REPORT.md`及`INTERPRETATION.md`；`SUMMARY.csv`、`BUILD_TRIALS.csv`、`ALL_POINTS.csv`、`QUALITY_SUMMARY.csv`、`TARGET_SCAN.csv`、`CONTRASTS.csv`、`MEAN_CONTRASTS.csv`、`SIFT_GATES.csv`；图`T_EFFECT.png`和`RECALL_SCAN.png`。每配置`RESULT.json`保留三次时间/显存/质量/轨迹与缓存指纹；分区`.cache/partition_opt/t_sweep/`不上传。W1执行完成，W2全链路评测尚未运行。
+
+### 2026-12-06：最终实验范围定型与高维文本阶段1预检
+
+- 用户正式选定GPU球面KMeans `spherical_f1` 为默认分区，附frac=.5建库对照；主测高维ID/同模态，取消W4路由校准和后续跨模态T2I。分区及全链路对照必须加入已有E-means（`baseline/emeans_avq/partition.py`）。根目录生产文件不修改；各阶段先汇报再进入下一阶段。
+- 阶段1拟新增Cohere Wikipedia768D及OpenAI-ArXiv1536D。Big-ANN源文件8字节头实测分别35M×768、2,321,096×1536，HTTP Range206可用。Cohere标准查询来自Simple Wikipedia，因此拟从English base语料重新划出独立验证/测试，与训练base严格隔离；具体划分和网格仍待确认。
+- 预检/home仅余约5.3GiB、/tmp约3.1GiB，两份FP32百万底库本身约8.58GiB；已请用户释放空间或提供其他目录，没有删除缓存或下载完整数据，没有启动正式评测。
+- 待确认协议`baseline/stpq/FINAL_STAGE1_PROTOCOL.md`；结果目标`V100/e2e_final/stage1_new_datasets/`。后续阶段2包含分区基线与全链路GPU常驻查询；现有CUDA v2旧分区结果不代表新球面分区链路已验证。
