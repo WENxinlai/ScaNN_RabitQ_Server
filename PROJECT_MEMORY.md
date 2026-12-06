@@ -1527,3 +1527,9 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - GPU2小规模测试通过分配、扫描/归并/精排与dense参考、8bit零组/padding、GT FP64检查、并列ID规则、带人工重复的跨集去重与选择门槛，见结果目录`CORRECTNESS.log/JSON`。最初编译检查因后台PATH缺少TCR/bin未找到ninja；补齐PATH/CUDA_HOME后通过，环境未重新安装。
 - 后台下载进程PID2414842、评估队列PID2420564，均独立session。最初shell nohup启动的下载PID2411389未存活，检查发现后改为start_new_session并确认存活。当前下载Cohere，评估等待数据；下载每16MiB提交检查点，质量每head保存检查点。队列自动找空闲≥30000MiB V100，两数据集同卡独立进程串行；状态以`V100/e2e_final/stage1_new_datasets/QUEUE_STATUS.json`和各数据集PROGRESS.json为准，不能把已提交记成已完成。
 - 数据/分区/PCA/GT留`.cache/e2e_final/stage1/`不上传；脚本、协议、日志及后续CSV/REPORT在Git维护。恢复和查看命令见`baseline/stpq/FINAL_STAGE1_README.md`。阶段1完成后先汇报，尚未授权启动阶段2具体测量。
+
+### 2026-12-06：阶段1进度检查与网络中断恢复
+
+- 检查发现原下载在Cohere 2,499,805,184/3,164,160,008字节（79.00%）处遇到连接超时和代理隧道RemoteDisconnected，12次重试后退出；原串行队列随之报错退出。尚无完整数据划分、分区或正式质量点，OpenAI尚未开始。GPU有空闲，/home仍约30GiB，故本次阻塞来自网络。
+- 同一偏移实测直连与环境代理均已恢复HTTP206，Range/长度正确。隔离下载脚本新增直连/代理回退、暂时网络错误持续退避重试、单实例文件锁；继续保留Range/ETag严格验证，文件系统与源版本错误不掩盖。模拟Range/ETag检查和py_compile通过；未更改实验参数或生产代码。
+- 已从原提交断点后台恢复。先用直连成功增加已提交字节至2,516,582,400，但16MiB耗时约90秒；代理1MiB实测1.96秒，因此最终优先使用已恢复的环境代理，失败回退直连。当前下载PID2700234、串行队列PID2700339（替换本次初始恢复2697174/2697318）。原失败日志/状态保存在`V100/e2e_final/stage1_new_datasets/attempts/download_network_failure_01/`，直连恢复记录在`attempts/recovery_direct_slow/`，最新启动记录`RECOVERY_LAUNCH.json`。后续是否进入GPU评估以实时状态为准，不能将重新启动等同完成。

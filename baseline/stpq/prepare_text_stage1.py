@@ -1,11 +1,14 @@
 """Resumable public fbin prefix download and disjoint, base-only ID splits."""
 import argparse
+import fcntl
 import hashlib
 import json
 import os
 import struct
 import time
 import urllib.request
+import urllib.error
+import http.client
 from pathlib import Path
 
 import numpy as np
@@ -17,6 +20,21 @@ SOURCES = {
     'COHERE': ('https://comp21storage.z5.web.core.windows.net/wiki-cohere-35M/wikipedia_base.bin', 35000000, 768),
     'OPENAI': ('https://comp21storage.z5.web.core.windows.net/arxiv-openaiv2-2M/openai_base.bin', 2321096, 1536),
 }
+
+
+def fetch_range(url, begin, stop, total, etag, opener):
+    req = urllib.request.Request(url, headers={'Range': f'bytes={begin}-{stop-1}'})
+    with opener.open(req, timeout=90) as response:
+        expected = f'bytes {begin}-{stop-1}/{total}'
+        if response.status != 206 or response.headers.get('Content-Range') != expected:
+            raise RuntimeError(f'Range mismatch: {dict(response.headers)}')
+        current_etag = response.headers.get('ETag')
+        if etag and etag != current_etag:
+            raise RuntimeError('Source ETag changed; refuse mixing revisions')
+        data = response.read()
+    if len(data) != stop-begin:
+        raise http.client.IncompleteRead(data, stop-begin-len(data))
+    return data, current_etag
 
 
 def write_json(path, obj):
@@ -48,31 +66,39 @@ def download(ds, rows=1030000):
         with path.open('r+b') as f: f.truncate(committed)
     elif committed: raise RuntimeError('Missing committed download')
     state.update(url=url, source_shape=[n, d], rows=rows, target_bytes=end)
+    # A forwarded proxy can disappear when its owning session closes. Keep
+    # both routes available; transient network failures must not kill the queue.
+    transports = [('environment_proxy', urllib.request.build_opener()),
+                  ('direct', urllib.request.build_opener(urllib.request.ProxyHandler({})))]
+    active = 0
     while committed < end:
         stop = min(end, committed + (16 << 20))
-        for attempt in range(12):
+        attempt = 0
+        while True:
+            route, opener = transports[active]
             try:
-                req = urllib.request.Request(url, headers={'Range': f'bytes={committed}-{stop-1}'})
-                with urllib.request.urlopen(req, timeout=90) as response:
-                    expected = f'bytes {committed}-{stop-1}/{8+n*d*4}'
-                    if response.status != 206 or response.headers.get('Content-Range') != expected:
-                        raise RuntimeError(f'Range mismatch: {dict(response.headers)}')
-                    etag = response.headers.get('ETag')
-                    if state.get('etag') and state['etag'] != etag:
-                        raise RuntimeError('Source ETag changed; refuse mixing revisions')
-                    data = response.read()
-                if len(data) != stop - committed: raise RuntimeError('Short HTTP range')
-                with path.open('ab') as f: f.write(data); f.flush(); os.fsync(f.fileno())
-                committed = stop
-                state.update(committed_bytes=committed, etag=etag, updated=time.time())
-                write_json(manifest, state)
-                write_json(out / 'DOWNLOAD_PROGRESS.json', state)
-                print(ds, 'download', committed, '/', end, flush=True)
+                data, etag = fetch_range(url, committed, stop, 8+n*d*4, state.get('etag'), opener)
                 break
-            except Exception as exc:
-                print(ds, 'download retry', attempt, repr(exc), flush=True)
-                if attempt == 11: raise
-                time.sleep(min(30, 2 ** attempt))
+            except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as exc:
+                if isinstance(exc, urllib.error.HTTPError) and 400<=exc.code<500 and exc.code not in (408,429):
+                    raise
+                attempt += 1
+                state.update(status='retry_wait', retry_attempt=attempt, route=route,
+                             last_error=repr(exc), updated=time.time())
+                write_json(out / 'DOWNLOAD_PROGRESS.json', state)
+                print(ds, 'download retry', attempt, route, repr(exc), flush=True)
+                active = 1-active
+                time.sleep(min(60, 2 ** min(attempt,6)))
+        # File-system and integrity errors are fatal; never retry an incomplete
+        # local write by appending a second copy of the same network range.
+        with path.open('r+b' if path.exists() else 'wb') as f:
+            f.seek(committed); f.truncate(); f.write(data); f.flush(); os.fsync(f.fileno())
+        committed = stop
+        state.update(committed_bytes=committed, etag=etag, updated=time.time(),
+                     status='downloading', route=route, retry_attempt=0, last_error=None)
+        write_json(manifest, state)
+        write_json(out / 'DOWNLOAD_PROGRESS.json', state)
+        print(ds, 'download', committed, '/', end, route, flush=True)
     with path.open('rb') as f: header = struct.unpack('<II', f.read(8))
     if header != (n, d): raise RuntimeError(f'Unexpected header {header}')
     return path, rows, d
@@ -136,4 +162,7 @@ def prepare(ds, nbase=1000000, nq=10000, rows=1030000):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('--dataset', choices=list(SOURCES)+['all'], default='all')
     a = p.parse_args()
+    CACHE.mkdir(parents=True, exist_ok=True)
+    guard = (CACHE / 'download.lock').open('a')
+    fcntl.flock(guard, fcntl.LOCK_EX | fcntl.LOCK_NB)
     for ds in SOURCES if a.dataset == 'all' else [a.dataset]: prepare(ds)

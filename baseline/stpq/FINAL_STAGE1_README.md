@@ -9,7 +9,7 @@
 - `.cache/e2e_final/stage1/{COHERE,OPENAI}/`：源片段、标准化向量、源行ID、分区/PCA和GT。均不上传Git。
 - `V100/e2e_final/stage1_new_datasets/`：日志、进度、输入审计、CSV和汇总报告。
 
-后台进程使用 `subprocess.Popen(..., start_new_session=True)` 脱离终端，stdout/stderr写日志。下载按16MiB提交检查点并验证HTTP Range/ETag；评估每个Dhead保存检查点。进程退出后不会静默跳过失败，错误保存在QUEUE_STATUS.json/ERROR.json。
+后台进程使用 `subprocess.Popen(..., start_new_session=True)` 脱离终端，stdout/stderr写日志。下载按16MiB提交检查点并验证HTTP Range/ETag；评估每个Dhead保存检查点。网络暂时故障时在直连和环境代理之间切换，持续退避重试，最长单次退避60秒，状态记录在DOWNLOAD_PROGRESS.json；源文件版本/Range不匹配、不可恢复HTTP错误或本地文件写入失败仍停止。下载器有文件锁，避免重复进程同时写入。评估进程退出后不会静默跳过失败，错误保存在QUEUE_STATUS.json/ERROR.json。
 
 查看进度：
 
