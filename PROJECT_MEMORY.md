@@ -1512,3 +1512,9 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 阶段1拟新增Cohere Wikipedia768D及OpenAI-ArXiv1536D。Big-ANN源文件8字节头实测分别35M×768、2,321,096×1536，HTTP Range206可用。Cohere标准查询来自Simple Wikipedia，因此拟从English base语料重新划出独立验证/测试，与训练base严格隔离；具体划分和网格仍待确认。
 - 预检/home仅余约5.3GiB、/tmp约3.1GiB，两份FP32百万底库本身约8.58GiB；已请用户释放空间或提供其他目录，没有删除缓存或下载完整数据，没有启动正式评测。
 - 待确认协议`baseline/stpq/FINAL_STAGE1_PROTOCOL.md`；结果目标`V100/e2e_final/stage1_new_datasets/`。后续阶段2包含分区基线与全链路GPU常驻查询；现有CUDA v2旧分区结果不代表新球面分区链路已验证。
+
+### 2026-12-06：阶段1磁盘空间问题已解决
+
+- 用户要求检查其他挂载盘并清理不再需要的缓存。没有其他足够空闲的持久盘；清理pip下载缓存、Conda安装压缩包/索引/解压缓存，以及已完成标准化转换的GIST/Deep原始HDF5下载副本，实际释放27.02GiB，/home可用32.26GiB。未删除任何实验结果、GT、分区/索引缓存、标准化数据，也未修改环境目录。
+- GIST/Deep标准化base/query哈希与原manifest一致，来源与原始文件hash保留；以后重新预处理或使用Deep全部原始数据需重新下载HDF5。当前STPQ/分区评测直接读取保留的.npy。TCR PyTorch、cuvs_env主要模块导入、cuvs_bench_env Python/NumPy/NVCC检查通过；未运行性能测试。
+- 逐项审计`V100/e2e_final/stage1_new_datasets/DISK_CLEANUP.json`及说明`DISK_CLEANUP.md`。新数据拟存`.cache/e2e_final/`，正式阶段1网格仍待确认。
