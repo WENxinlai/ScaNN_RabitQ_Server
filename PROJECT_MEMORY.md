@@ -1518,3 +1518,12 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 用户要求检查其他挂载盘并清理不再需要的缓存。没有其他足够空闲的持久盘；清理pip下载缓存、Conda安装压缩包/索引/解压缓存，以及已完成标准化转换的GIST/Deep原始HDF5下载副本，实际释放27.02GiB，/home可用32.26GiB。未删除任何实验结果、GT、分区/索引缓存、标准化数据，也未修改环境目录。
 - GIST/Deep标准化base/query哈希与原manifest一致，来源与原始文件hash保留；以后重新预处理或使用Deep全部原始数据需重新下载HDF5。当前STPQ/分区评测直接读取保留的.npy。TCR PyTorch、cuvs_env主要模块导入、cuvs_bench_env Python/NumPy/NVCC检查通过；未运行性能测试。
 - 逐项审计`V100/e2e_final/stage1_new_datasets/DISK_CLEANUP.json`及说明`DISK_CLEANUP.md`。新数据拟存`.cache/e2e_final/`，正式阶段1网格仍待确认。
+
+### 2026-12-06：高维文本阶段1已授权并后台提交
+
+- 用户确认“开始完成阶段1的实验，记得后台提交”。沿用`baseline/stpq/FINAL_STAGE1_PROTOCOL.md`：Cohere Wikipedia768D、OpenAI-ArXiv1536D各从公开源前1.03M行随机划分1M base/10K validation/10K test，seed100，归一化FP32，排除跨集精确相同向量；source ID/文件哈希及前缀抽样局限记录。所有训练只用base。
+- 新代码仅在`baseline/stpq/`：`prepare_text_stage1.py`下载/划分，`final_stage1.py`离线质量，`run_final_stage1.py`串行队列，`test_final_stage1.py`正确性。球面K2000/全量20轮＋最终全量IP分配，100K base残差未中心化二阶矩PCA；768D head128/192/256/384，1536D head192/256/384/512，R64/128、local16/32、top_c32/48/64/96、8bit/group32/half scales。
+- 每数据集验证128行，要求全部4预算/两个query前缀delta≤.003且D/Dhead≥2，按最小head/R/local选择并冻结；独立test只验所选配置8行，不用test反调。无达标配置则NO-GO，不因理论维度比高就声称实际加速。本轮无QPS或三次构建性能结论，准备成本是一次观察，索引字节为必需张量模型。
+- GPU2小规模测试通过分配、扫描/归并/精排与dense参考、8bit零组/padding、GT FP64检查、并列ID规则、带人工重复的跨集去重与选择门槛，见结果目录`CORRECTNESS.log/JSON`。最初编译检查因后台PATH缺少TCR/bin未找到ninja；补齐PATH/CUDA_HOME后通过，环境未重新安装。
+- 后台下载进程PID2414842、评估队列PID2420564，均独立session。最初shell nohup启动的下载PID2411389未存活，检查发现后改为start_new_session并确认存活。当前下载Cohere，评估等待数据；下载每16MiB提交检查点，质量每head保存检查点。队列自动找空闲≥30000MiB V100，两数据集同卡独立进程串行；状态以`V100/e2e_final/stage1_new_datasets/QUEUE_STATUS.json`和各数据集PROGRESS.json为准，不能把已提交记成已完成。
+- 数据/分区/PCA/GT留`.cache/e2e_final/stage1/`不上传；脚本、协议、日志及后续CSV/REPORT在Git维护。恢复和查看命令见`baseline/stpq/FINAL_STAGE1_README.md`。阶段1完成后先汇报，尚未授权启动阶段2具体测量。

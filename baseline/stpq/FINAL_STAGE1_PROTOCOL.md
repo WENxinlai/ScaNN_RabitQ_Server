@@ -1,6 +1,6 @@
-# 高维 ID 最终实验：阶段1协议（待确认）
+# 高维 ID 最终实验：阶段1协议（已确认）
 
-日期：2026-12-06。当前状态：完成来源检查与磁盘缓存清理，/home可用32.26GiB；尚未下载完整数据、构建新分区或启动正式测量。具体实验网格等待用户确认。
+日期：2026-12-06。用户确认“开始完成阶段1的实验，记得后台提交”。本协议网格已获授权；下载与离线评估使用独立session后台进程，可从已校验下载段和维度级质量检查点恢复。完成后先汇报，阶段2另行确认。
 
 ## 已确定的研究范围
 
@@ -19,13 +19,13 @@
 |Cohere Wikipedia|https://comp21storage.z5.web.core.windows.net/wiki-cohere-35M/wikipedia_base.bin|35,000,000 × 768|HTTP206；总107,520,000,008字节|
 |OpenAI-ArXiv|https://comp21storage.z5.web.core.windows.net/arxiv-openaiv2-2M/openai_base.bin|2,321,096 × 1536|HTTP206；总14,260,813,832字节|
 
-仅实际读取各8字节头；可截取所需前缀，避免下载完整35M/2.32M。OpenAI-ArXiv为ada-002论文摘要嵌入，不标作C4。
+预检读取各8字节头；正式截取1,030,000条源向量前缀，避免下载完整35M/2.32M，额外10K作为重复过滤余量。OpenAI-ArXiv为ada-002论文摘要嵌入，不标作C4。
 
 Cohere标准test来自Simple Wikipedia，base来自English Wikipedia；本轮拟改为同一base语料重新划分，避免混用该标准query。两个数据集拟各取至少1.02M源向量，固定seed100打乱划为1M base、10K验证、10K测试。保存源行ID/划分种子/文件hash，检查ID交集与精确相同向量跨集重叠，若需补足则从后续源行补充并记录。不是整份35M库的全局随机样本，应明确记录前缀取样限制。所有分区及PCA训练只接触base。
 
 本地按名称检索未找到这两份数据。/home剩余约5.3GiB，/tmp约3.1GiB；仅两份1M FP32底库共9,216,000,000字节（8.58GiB）。建议数据目录至少空闲30GiB用于源片段、归一化数据及后续布局缓存；正式下载前重新检查。未经用户授权不删除已有缓存/数据。持久数据和索引缓存不提交Git。
 
-## 拟确认网格
+## 已确认网格
 
 - 单张空闲V100、两个数据集独立进程串行；环境沿用TCR。
 - 归一化FP32；精确cosine GT k10，关闭TF32，分块计算并抽样FP64核验。记录零范数、非有限值及重复行处理。
@@ -40,4 +40,6 @@ Cohere标准test来自Simple Wikipedia，base来自English Wikipedia；本轮拟
 
 ## 产物与下一步
 
-`V100/e2e_final/stage1_new_datasets/` 保存来源/划分/输入审计、全部CSV、最优配置和Markdown报告。磁盘已于2026-12-06清理至32.26GiB可用，清理记录见结果目录DISK_CLEANUP.md/JSON；拟使用`.cache/e2e_final/`。网格确认后下载、实现适配、正确性检查、运行阶段1。完成后先汇报，等待确认所选参数再开展后续实验。E-means与其他外部基线不混入阶段1离线网格。
+`V100/e2e_final/stage1_new_datasets/` 保存来源/划分/输入审计、全部CSV、最优配置和Markdown报告。磁盘已于2026-12-06清理至32.26GiB可用，清理记录见结果目录DISK_CLEANUP.md/JSON；数据使用`.cache/e2e_final/stage1/`。完成后先汇报，等待确认所选参数再开展后续实验。E-means与其他外部基线不混入阶段1离线网格。
+
+实现与恢复说明：`prepare_text_stage1.py`负责Range下载、归一化、独立划分及哈希；`final_stage1.py`复用现有trainer/local_scan/merge/rerank/quantize；`run_final_stage1.py`等待数据与空闲GPU并串行评估；`test_final_stage1.py`验证局部到全局候选、GT、零尾码、并列规则和防泄露。调用与状态见`FINAL_STAGE1_README.md`。常驻字节仅为该离线表示的必需张量模型，不混入临时解码为FP16的审计表示；实际CUDA静态缓存/布局额外成本留阶段2测量。
