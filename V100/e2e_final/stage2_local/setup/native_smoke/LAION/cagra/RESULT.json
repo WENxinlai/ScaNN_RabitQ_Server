@@ -1,0 +1,69 @@
+{
+  "status": "complete",
+  "dataset": "LAION",
+  "method": "cagra",
+  "version": "26.2.0",
+  "builds": [
+    {
+      "total_build_s": 1.026217743754387,
+      "peak_active_bytes": 35651584,
+      "incremental_peak_bytes": 18874368,
+      "resident_allocator_bytes": 1048576,
+      "resident_kind": "RMM live allocation difference; opaque index buffer inventory unavailable",
+      "config": {
+        "metric": "inner_product",
+        "intermediate_graph_degree": 64,
+        "graph_degree": 32,
+        "build_algo": "nn_descent",
+        "nn_descent_niter": 20
+      }
+    }
+  ],
+  "points": [
+    {
+      "dataset": "LAION",
+      "method": "cagra",
+      "batch": 16,
+      "parameters": {
+        "itopk_size": 32,
+        "max_iterations": 16,
+        "search_width": 1
+      },
+      "recall": 0.99375,
+      "seconds": 0.0015593248471203775,
+      "qps": 10260.851053292312
+    }
+  ],
+  "raw": [
+    {
+      "batch": 16,
+      "parameters": {
+        "itopk_size": 32,
+        "max_iterations": 16,
+        "search_width": 1
+      },
+      "direction": "forward",
+      "recall": 0.99375,
+      "trials_s": [
+        0.0017666174098849297,
+        0.0017573130317032337,
+        0.00161622262870272
+      ]
+    },
+    {
+      "batch": 16,
+      "parameters": {
+        "itopk_size": 32,
+        "max_iterations": 16,
+        "search_width": 1
+      },
+      "direction": "reverse",
+      "recall": 0.99375,
+      "trials_s": [
+        0.0011589283434053261,
+        0.0012635866490503151,
+        0.0017932810199757416
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
-# 最终实验阶段2：本地三数据集（待用户确认）
+# 最终实验阶段2：本地三数据集（已确认，后台执行）
 
-本协议为2026-12-06预检后的建议网格。尚未启动正式测量；用户确认后按2A→2B执行。新增编排/适配器放baseline/stpq/final_e2e/，结果放V100/e2e_final/stage2_local/。根目录生产文件保持不变；现有下载目录、文件和下载进程不修改。Cohere/OpenAI仅预留数据注册接口，本次不自动追加其正式测量。
+本协议于2026-12-06获用户确认，并追加Faiss GPU安装与两档训练比例。已后台提交，按2A→2B执行。新增编排/适配器放baseline/stpq/final_e2e/，结果放V100/e2e_final/stage2_local/。根目录生产文件保持不变；现有下载目录、文件和下载进程不修改。Cohere/OpenAI仅预留数据注册接口，本次不自动追加其正式测量。
 
 ## 1. 环境及预检
 
@@ -10,7 +10,7 @@
 |cuVS分区、IVF-Flat/PQ、CAGRA|/home/lwx/.conda/envs/cuvs_env|Python3.10.20，cuVS/pylibraft/RMM26.2.0，CuPy14.0.1|
 |cuVS IVF-RaBitQ C++|/home/lwx/.conda/envs/cuvs_bench_env|源码VERSION26.06.00，HEAD52793fc83b61d52e44922b45d0e7a764ca24c657，有既有本地修改；cpp/build/libivf_rabitq.a存在|
 |E-means|baseline/emeans_avq/partition.py|加载本地官方tensor native实现，外部仓库HEAD07240b2437523629102dc766a97e3f5611d2124a；运行前另锁实际源码hash|
-|Faiss GPU|上述三个Conda环境|均无faiss模块；本轮标为未安装、不测、不临时安装|
+|Faiss GPU|既有TCR环境|faiss-gpu-cu12 1.14.1.post1；模块1.14.1，8张GPU可见，正式进程只暴露1张|
 
 cuVS模块导入需要LD_LIBRARY_PATH优先指向cuvs_env/lib；未设置时系统libstdc++缺CXXABI_1.3.15。已验证设置后相关模块可导入；尚未将导入成功视为所有新维度的GPU正确性通过。RaBitQ保存源码diff指纹、静态库/新适配器hash，不称未修改的上游发行版。cuVS公共KMeans接口未暴露seed；如内部固定seed无法设置，记录原生行为，不声称所有库共享初始中心。
 
@@ -23,7 +23,7 @@ cuVS模块导入需要LD_LIBRARY_PATH优先指向cuvs_env/lib；未设置时系�
 
 ## 3. 2A 分区网格
 
-统一K2000、受控实现seed100；预热1次、正式3次fresh分区（18配置、54次正式构建）。同一受控初始化文件；原生库初始化差异单列。
+统一K2000、受控实现seed100；预热1次、正式3次fresh分区（24配置、72次正式构建）。同一受控初始化文件；原生库初始化差异单列。
 
 |方法|训练设置|最终全量分配|
 |---|---|---|
@@ -32,6 +32,9 @@ cuVS模块导入需要LD_LIBRARY_PATH优先指向cuvs_env/lib；未设置时系�
 |优化ScaNN CG3|全量球面15轮+CG3精修3轮；SIFT T=.1、LAION/GIST T=.05，reg1e-8，固定轮数|对应各向异性损失|
 |cuVS balanced/hierarchical|原生hierarchical，100轮，sqeuclidean|原生predict|
 |E-means|native FP32、quantizer=None、seed100、5epochs|最终中心重新assign|
+|Faiss GPU球面 f1/f0.5|20轮、nredo1、seed100，显式训练子集frac1/.5，max_points_per_centroid≥1000|GpuIndexFlatIP全量assign|
+
+Faiss仅用`pip install --no-cache-dir --no-deps faiss-gpu-cu12`轻量安装，未建环境或改动其他依赖。Faiss训练内的CPU中心更新、归一化及必要CPU/GPU拷贝全部计时。Torch活跃计数器不覆盖Faiss原生分配，其总活跃峰值标为不可直接获得，GPU进程采样含上下文/池预留，单列为诊断估计，不能冒充活跃峰值。
 
 CG3的T由已有W1探索结果预先固定，报告选择来源，不称独立盲测最佳T。普通与球面同20轮，原生100轮/5epochs记录清楚，性能差距不全归于kernel。
 
@@ -86,4 +89,8 @@ L2 RaBitQ与cosine排序仅在非零单位向量上等价。GIST原10条零向�
 
 ## 7. 当前状态
 
-环境/接口及既有结果已只读核验。正式2A/2B待本协议确认；确认后先小规模正确性门槛，再后台独立session串行执行，2A完成先汇报，再按已确认范围继续2B。与新数据下载并行，不占用其数据目录、不删除缓存。
+Faiss安装与小规模GPU接口检查通过。2A已在GPU6后台独立session串行执行；2B在独立正确性检查通过并写入QUERY_READY.json后自动接续，2A结果单独生成报告。与新数据下载并行，不占用其数据目录、不删除缓存。
+
+## 原生RaBitQ接入审计
+
+本地GPU build产生逐向量short-code布局，而LUT16消费逐簇转置布局；官方deserialize的`IVFGPU::load_transposed`包含这一转换。本适配器在构建末尾以GPU kernel执行相同转置（计入完整准备时间），不改原生库源码、不改变量化/搜索算法。初次仅检查有效ID未发现错误，随后全探针精确GT检查发现并修复；失败记录保留在setup/attempts/rabitq_untransposed，正式评测需先通过Recall正确性门槛。

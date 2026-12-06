@@ -1,0 +1,79 @@
+{
+  "status": "complete",
+  "dataset": "GIST",
+  "method": "pq",
+  "version": "26.2.0",
+  "builds": [
+    {
+      "total_build_s": 3.061901011969894,
+      "peak_active_bytes": 115389824,
+      "incremental_peak_bytes": 83932544,
+      "resident_allocator_bytes": 16068224,
+      "resident_kind": "RMM live allocation difference; opaque index buffer inventory unavailable",
+      "config": {
+        "metric": "inner_product",
+        "n_lists": 32,
+        "kmeans_n_iters": 20,
+        "kmeans_trainset_fraction": 0.5,
+        "add_data_on_build": true,
+        "pq_bits": 8,
+        "pq_dim": 960,
+        "codebook_kind": "subspace",
+        "force_random_rotation": false
+      }
+    }
+  ],
+  "points": [
+    {
+      "dataset": "GIST",
+      "method": "pq",
+      "batch": 16,
+      "parameters": {
+        "n_probes": 32,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "recall": 0.93125,
+      "seconds": 0.003455451042908761,
+      "qps": 4630.365124933553
+    }
+  ],
+  "raw": [
+    {
+      "batch": 16,
+      "parameters": {
+        "n_probes": 32,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "direction": "forward",
+      "recall": 0.93125,
+      "trials_s": [
+        0.0034154395883282027,
+        0.003319036370764176,
+        0.003633592432985703
+      ]
+    },
+    {
+      "batch": 16,
+      "parameters": {
+        "n_probes": 32,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "direction": "reverse",
+      "recall": 0.93125,
+      "trials_s": [
+        0.0036673606373369694,
+        0.003420763649046421,
+        0.003276513578991095
+      ]
+    }
+  ]
+}

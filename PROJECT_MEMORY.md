@@ -1547,3 +1547,15 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 实测TCR为PyTorch2.6.0+cu124/Python3.10.20；cuvs_env为cuVS/pylibraft/RMM26.2.0、CuPy14.0.1，相关模块需LD_LIBRARY_PATH指向环境lib后可导入。三个Conda环境均无Faiss；按用户范围本轮明确缺席。RaBitQ为cuvs_rabitq本地修改源码/静态库，VERSION26.06.00、HEAD52793fc83b61d52e44922b45d0e7a764ca24c657，不能标为无修改发行版。E-means沿用既有native FP32入口。
 - 完整待确认协议`baseline/stpq/FINAL_STAGE2_PROTOCOL.md`：2A六配置/数据集（Faiss缺席），2B固定STPQ维度与local/R、SIFT回退FP16；外部IVF13档nprobe、CAGRA90档候选/迭代/宽度网格。建议E-means低维也回退FP16，原系统使用pre-STPQ已接纳优化查询。原始生产文件及其他未提交改动保持不变。
 - 注意GIST10条零向量：原生L2 RaBitQ需独立零ID/零得分处理并计入查询开销，才能与cosine GT口径一致。高维FP16双方K-tiling；新分区下重新测全链路，不沿用旧CUDA v2 QPS作新结果。目标结果目录`V100/e2e_final/stage2_local/`，文本数据尚未自动纳入正式阶段2网格。
+
+### 2026-12-06：阶段2授权、Faiss GPU安装与后台执行
+
+- 用户确认2A/2B具体协议及SIFT D<256 FP16回退；SIFT Ours与同分区Full FP16共享一次结果。追加Faiss GPU球面20轮、frac1/.5，两档max_points_per_centroid≥1000避免隐式512K上限，内部CPU更新及搬运纳入计时。
+- 在既有TCR中用`pip install --no-cache-dir --no-deps faiss-gpu-cu12`安装约48MB wheel，distribution1.14.1.post1/module1.14.1，get_num_gpus()全局8/隔离进程1，未创建环境、未升级其他依赖。小规模GPU训练/最终分配通过。Faiss原生分配不被Torch活跃计数器覆盖，总活跃峰值暂标未知，采样进程显存含上下文与池、仅作诊断。
+- 新代码只在`baseline/stpq/final_e2e/`，协议`baseline/stpq/FINAL_STAGE2_PROTOCOL.md`更新为已确认；数据注册支持以后追加。结果`V100/e2e_final/stage2_local/`，缓存`.cache/e2e_final/stage2_local/`不上传。根生产代码及既有未提交工作未改，stage1下载与文件保留。
+- GPU6独立session队列PID2842598，2A三数据集×8配置×3正式构建，含Faiss两档。每方法独立进程，失败记录后继续其他配置；2B通过setup/QUERY_READY.json正确性门槛后自动接续。状态以QUEUE_STATUS.json为准，提交不等于完成。恢复命令见该代码目录README。
+- 本次阶段快照：SIFT/LAION各8组2A完成，GIST待队列完成；SIFT球面f1 1.238±.018s、Faiss f1 4.354±.079s；LAION球面f1 4.013±.003s、Faiss f1 13.175±.396s。仅分区准备成本，最终结合质量/扫描量分析；尚无2B完整QPS结论。
+- 自有FP16、STPQ、原8bit扫描在128/512/960维小规模检查通过：FP16 dense top10相同，STPQ尾码精排ID相同、分数误差≤1.2e-7，原8bit与独立密集公式邻居一致。cuVS flat/PQ/CAGRA以及RaBitQ两种量化策略均核验实际维度；具体记录在setup/。
+- 接入发现本地cuVS RaBitQ GPU build输出逐向量short-code，LUT16需要逐簇转置；官方load_transposed在加载时完成转换。隔离桥接器补充同等GPU转置、纳入构建时间；未修改第三方源码或搜索算法。原失败样本保留setup/attempts/rabitq_untransposed，修复后小规模全探针Recall≥.975。GIST零向量单列ID和0分合并，开销计入搜索。
+- cuVS公共基线使用cuvs_env26.2.0；RaBitQ仍为既有本地修改26.06源码/静态库，编译命令/源码与库hash记录RABITQ_BUILD.json。正式查询均正反序2warm+3×3均值、固定第一份构建索引，保留所有原始点；源码指纹/输入指纹/GPU占用监测随结果保存。当前采样未见GPU6外部进程重叠，最终仍需完整审计。
+- 查询实现门槛现已通过并写入`setup/QUERY_READY.json`：8项自有查询数值检查、6项独立阶段重放ID/分数逐位一致、15项三维度原生baseline小规模检查；后台无需人工介入即可由2A转入2B。诊断时间仅用于拆解，不能作正式QPS。
