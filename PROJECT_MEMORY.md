@@ -1540,3 +1540,10 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 验证集冻结Dhead192/R128/local32后，独立test 1K/10K×top_c32/48/64/96共8点均通过delta≤.003，GO。最差验证下降.053个百分点，最差test下降.059个百分点；维度比768/192=4仅为粗扫理论维度比，尚无新CUDA QPS结果。test10K在top_c48时FP16 Recall95.207%、STPQ95.155%，top_c64为96.413%/96.354%，top_c96为97.746%/97.687%；top_c32为93.206%/93.151%，未达绝对.95，不应把相对误差门槛等同全部预算绝对Recall达标。
 - 必需索引张量模型STPQ961.799MiB、FP16 1474.533MiB（1.533×压缩比）；离线临时解码张量不计入该模型。球面分区5.905秒为一次观察，不作三次均值结论。
 - 数据集结果在`V100/e2e_final/stage1_new_datasets/COHERE/`，包括VALIDATION.csv、TEST.csv、SELECTION.json、RESULT.json、输入与GT审计。已核对128验证＋8冻结测试记录完整无重复及门槛计算。总REPORT.md/ALL_POINTS.csv现包含Cohere；OpenAI-ArXiv1536D仍在后台下载（本次检查约42%），队列等待其数据准备后自动使用GPU1串行评估。阶段2未启动。
+
+### 2026-12-06：阶段2本地三数据集预检与待确认协议
+
+- 用户改为先开展LAION990448同模态/GIST1M/SIFT1M阶段2，保留阶段1下载目录与文件，等文本数据就绪后再追加。本轮先核验版本与具体网格，未启动新性能测量。
+- 实测TCR为PyTorch2.6.0+cu124/Python3.10.20；cuvs_env为cuVS/pylibraft/RMM26.2.0、CuPy14.0.1，相关模块需LD_LIBRARY_PATH指向环境lib后可导入。三个Conda环境均无Faiss；按用户范围本轮明确缺席。RaBitQ为cuvs_rabitq本地修改源码/静态库，VERSION26.06.00、HEAD52793fc83b61d52e44922b45d0e7a764ca24c657，不能标为无修改发行版。E-means沿用既有native FP32入口。
+- 完整待确认协议`baseline/stpq/FINAL_STAGE2_PROTOCOL.md`：2A六配置/数据集（Faiss缺席），2B固定STPQ维度与local/R、SIFT回退FP16；外部IVF13档nprobe、CAGRA90档候选/迭代/宽度网格。建议E-means低维也回退FP16，原系统使用pre-STPQ已接纳优化查询。原始生产文件及其他未提交改动保持不变。
+- 注意GIST10条零向量：原生L2 RaBitQ需独立零ID/零得分处理并计入查询开销，才能与cosine GT口径一致。高维FP16双方K-tiling；新分区下重新测全链路，不沿用旧CUDA v2 QPS作新结果。目标结果目录`V100/e2e_final/stage2_local/`，文本数据尚未自动纳入正式阶段2网格。
