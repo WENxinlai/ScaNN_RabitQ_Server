@@ -1559,3 +1559,9 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 接入发现本地cuVS RaBitQ GPU build输出逐向量short-code，LUT16需要逐簇转置；官方load_transposed在加载时完成转换。隔离桥接器补充同等GPU转置、纳入构建时间；未修改第三方源码或搜索算法。原失败样本保留setup/attempts/rabitq_untransposed，修复后小规模全探针Recall≥.975。GIST零向量单列ID和0分合并，开销计入搜索。
 - cuVS公共基线使用cuvs_env26.2.0；RaBitQ仍为既有本地修改26.06源码/静态库，编译命令/源码与库hash记录RABITQ_BUILD.json。正式查询均正反序2warm+3×3均值、固定第一份构建索引，保留所有原始点；源码指纹/输入指纹/GPU占用监测随结果保存。当前采样未见GPU6外部进程重叠，最终仍需完整审计。
 - 查询实现门槛现已通过并写入`setup/QUERY_READY.json`：8项自有查询数值检查、6项独立阶段重放ID/分数逐位一致、15项三维度原生baseline小规模检查；后台无需人工介入即可由2A转入2B。诊断时间仅用于拆解，不能作正式QPS。
+
+### 2026-12-06：阶段一OpenAI转至空闲GPU7
+
+- OpenAI1536D下载及1M base/10K validation/10K test无交集划分已完成；原队列2700339仍绑定Cohere使用过的GPU1，因其他任务占用而等待。用户要求检查其他空闲卡后，恢复到GPU7，保持原离线网格、缓存、数据及GT流程。
+- 为避免阶段二GPU6任务间隙被自动选中，`run_final_stage1.py`新增可选`--gpu`参数；最终命令显式`--gpu 7`，后台队列PID2885211。首次自动重启短暂选到6后立即终止启动进程组，未产生OpenAI正式质量结果；迁移记录`V100/e2e_final/stage1_new_datasets/GPU_RESELECTION.json`。阶段二独立保持GPU6。
+- Python编译检查通过，实时状态已确认为OPENAI/evaluating/GPU7；完成与否仍以RESULT.json为准。Cohere已完成GO结果不重复运行。

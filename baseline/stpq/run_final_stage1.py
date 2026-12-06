@@ -1,4 +1,5 @@
 """Detached serial queue; wait for data and an idle GPU, preserve checkpoints."""
+import argparse
 import fcntl
 import json
 import os
@@ -17,12 +18,12 @@ def idle_gpu(required=None):
     return None
 
 
-def main():
+def main(required_gpu=None):
     OUT.mkdir(parents=True,exist_ok=True)
     lock=open(OUT/'queue.lock','a')
     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     write_json(OUT/'QUEUE_STATUS.json',dict(status='running',pid=os.getpid(),started=time.time()))
-    fixed_gpu=None
+    fixed_gpu=required_gpu
     for ds in ['COHERE','OPENAI']:
         if (OUT/ds/'RESULT.json').exists():continue
         while not (CACHE/ds/'SPLIT.json').exists():
@@ -59,7 +60,10 @@ def main():
 
 
 if __name__=='__main__':
-    try:main()
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--gpu',type=int,help='Pin to a physical GPU to avoid other queues.')
+    args=parser.parse_args()
+    try:main(args.gpu)
     except Exception as exc:
         write_json(OUT/'QUEUE_STATUS.json',dict(status='failed',pid=os.getpid(),error=repr(exc),updated=time.time()))
         raise
