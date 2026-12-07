@@ -60,7 +60,7 @@ def main():
     fig.suptitle('Partition quality: recall versus candidate-access cost', y=.995, fontsize=16)
     fig.legend(handles.values(), handles.keys(), loc='upper center', bbox_to_anchor=(.5,.97), ncol=2, fontsize=10, frameon=False)
     fig.text(.5,.012,'Shared FP16 scanner; top_c = 32 / 48 / 64 / 96. Archived configurations; measured points joined without smoothing.',ha='center',fontsize=10)
-    fig.tight_layout(rect=(0,.035,1,.85), h_pad=2.0)
+    fig.tight_layout(rect=(0,.035,1,.945), h_pad=2.0)
     fig.savefig(OUT/'RECALL_SCAN_ALL_BATCHES.png', dpi=160)
     plt.close(fig)
     with (OUT/'RECALL_SCAN_POINTS.csv').open('w') as f:
