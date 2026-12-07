@@ -1572,3 +1572,10 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 阶段二2A 24配置×3正式构建全部完成。球面f1/Faissf1均值秒：SIFT1.2376/4.3539、LAION4.0130/13.1754、GIST6.9974/22.1837；E-means更快(.5677/1.5378/3.4614s)，但当前离散预算下达到质量门槛需要扫描更多样本。
 - 2B已结束，22独立链路完成＋SIFT FP161项别名，4项失败：LAION/GIST的Ours与E-means+STPQ均在小batch正序top_c256触发`candidate limits`；`fused_merge_rerank.cu:57`限制候选簇数≤128，不能把9个已保存单向点当完整正式曲线。需扩展归并容量并验证，或等价多阶段归并后按原网格复测；当前尚未修复/重新后台提交。
 - GPU6监测2442条采样未发现外部进程重叠（采样不能证明间隙内绝无干扰）。CAGRA常驻分配差分仅约122MiB，未覆盖查询仍需持有的外部base存储，不能作为完整索引显存结论；后续必须补计原向量/别名审计。阶段二完整QPS与显存优势尚未验收。审计快照`stage2_local/PROGRESS_REVIEW_20261207.json`。
+
+### 2026-12-07：STPQ融合容量修复与CAGRA显存更正
+
+- fused归并tc动态共享16tc字节＋固定R空间2048字节，支持tc≤1024，跨步初始化；tail/scales地址乘法size_t，未融合参考同步加固。Full FP16入口扩至1536D，64D双侧tiling不变。根生产文件未改。
+- 48组容量测试全部逐位一致（tc32/64/128/256/512/1024、四种维度、两种local/R、并列/填充/debug）；head192/256及Full768/1536四组扫描对密集参考ID一致。证据stage2_local/setup/MERGE_CAPACITY_CORRECTNESS.json。只验证正确性，尚不声称修复后QPS无回退。
+- cuVS26.2公开dataset/graph接口小规模五维度审计确认CAGRA别名输入FP32。DeviceTensorView.strides为DLPack元素单位，不能按CAI字节直接用；新运行清点真实视图跨度并去重。旧百万RMM差分补外部原向量后SIFT610.352/LAION2055.373/GIST3784.180MiB，明确重建口径，原RESULT/耗时/Recall保留。旧图/报告留attempts/pre_capacity_fix_accounting，修正版汇总已生成。
+- 步骤2补四条STPQ链路＋步骤3两文本2A/2B的待确认协议：baseline/stpq/FINAL_STAGE2_RECOVERY_TEXT_PROTOCOL.md。原网格含tc2000，新fused上限1024；建议2000走未融合等价回退并全部计时，需确认。文本CG3尚无最优T，拟沿用.05并明确非新数据调优。正式补测尚未启动。

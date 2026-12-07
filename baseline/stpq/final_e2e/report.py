@@ -1,10 +1,22 @@
 """Rebuild summary from actual completed records; never invent missing points."""
 import json,numpy as np
 from .common import *
+def read_result(path):
+    z=json.loads(path.read_text())
+    correction=OUT/'setup/CAGRA_MEMORY_CORRECTION.json'
+    if z.get('method')=='cagra' and correction.exists():
+        entries=json.loads(correction.read_text())['builds'].get(z['dataset'],[])
+        for b,c in zip(z.get('builds',[]),entries):
+            if 'total_resident_bytes' not in b:b.update(c)
+    return z
+
 def main():
     rows=[];quality=[];targets=[];lines=['# 阶段2本地三数据集：进度与结果','', '按 FINAL_STAGE2_PROTOCOL.md 执行；尚无 RESULT 的配置不代表已完成。','', '## 2A 分区', '', '|数据集|方法|分区时间 mean ± sd (s)|正式次数|','|---|---|---:|---:|']
+    missing=[f'{ds}/{method}' for ds in DATASETS for method in ('ours','emeans') if not (OUT/'query'/ds/method/'RESULT.json').exists()]
+    if missing:
+        lines[2:2]=['当前缺少完整STPQ结果：'+', '.join(missing)+'。容量修复测试已通过，正式补测待确认；现图不能作为完整最终比较。','']
     for p in sorted((OUT/'partition').glob('*/*/RESULT.json')):
-        z=json.loads(p.read_text());ts=[r['times']['total_partition_time'] for r in z['builds']]
+        z=read_result(p);ts=[r['times']['total_partition_time'] for r in z['builds']]
         peaks=[b.get('peak_active_bytes') for b in z['builds']]
         clusters=[q['clusters'] for q in z['quality']]
         rows.append(dict(dataset=z['dataset'],method=z['method'],mean_s=np.mean(ts),std_s=np.std(ts,ddof=1),repeats=len(ts),peak_active_bytes=max(peaks) if all(v is not None for v in peaks) else None,cluster_cv_mean=np.mean([q['cluster_size_cv'] for q in clusters]),max_cluster_size=max(q['max_cluster_size'] for q in clusters),empty_clusters=max(q['empty_clusters'] for q in clusters)))
@@ -24,7 +36,7 @@ def main():
     points=[];builds=[];stage_rows=[];best_rows=[];index_rows=[]
     lines += ['', '## 2B 全链路', '', '|数据集|方法|batch|目标Recall|实测Recall|QPS|', '|---|---|---:|---:|---:|---:|']
     for p in sorted((OUT/'query').glob('*/*/RESULT.json')):
-        z=json.loads(p.read_text())
+        z=read_result(p)
         if z['status']=='alias':continue
         pp=z.get('points',[]);points.extend(pp)
         stage_rows.extend(dict(dataset=z['dataset'],method=z['method'],**r) for r in z.get('diagnostics',[]))
@@ -37,7 +49,7 @@ def main():
     csv_write(OUT/'ALL_QUERY_POINTS.csv',points);csv_write(OUT/'BUILD_TRIALS.csv',builds)
     lines+=['', '## 2B 完整建库与常驻量', '', '|数据集|方法|完整建库 mean ± sd (s)|常驻 MiB|常驻口径|','|---|---|---:|---:|---|']
     for p in sorted((OUT/'query').glob('*/*/RESULT.json')):
-        z=json.loads(p.read_text())
+        z=read_result(p)
         if z['status']=='alias':continue
         bb=z.get('builds',[])
         if not bb:continue
@@ -53,7 +65,7 @@ def main():
     for o in best_rows:
         if o['dataset']=='SIFT' and o['method']=='ours':ratios.append(dict(dataset='SIFT',batch=o['batch'],baseline='fp16',target=o['target'],ours_recall=o['recall'],baseline_recall=o['recall'],ours_qps=o['qps'],baseline_qps=o['qps'],speedup=1.,shared_measurement=True))
     csv_write(OUT/'TARGET_QPS.csv',best_rows);csv_write(OUT/'SPEEDUPS.csv',ratios);csv_write(OUT/'QUERY_STAGES.csv',stage_rows);csv_write(OUT/'INDEX_SUMMARY.csv',index_rows)
-    lines+=['','SIFT：Ours 与同分区 FP16 使用相同回退路径，共享一份查询结果。','Faiss：内部CPU更新与CPU/GPU搬运计时；显存峰值需结合GPU_MONITOR采样，Torch计数器不覆盖Faiss原生分配。','原生cuVS不透明索引的常驻量用RMM活跃分配差分，标作估计，不能与精确张量清点混称。']
+    lines+=['','SIFT：Ours 与同分区 FP16 使用相同回退路径，共享一份查询结果。','Faiss：内部CPU更新与CPU/GPU搬运计时；显存峰值需结合GPU_MONITOR采样，Torch计数器不覆盖Faiss原生分配。','CAGRA常驻量已补计查询所需外部FP32原向量，旧记录按RMM差分加原向量重建，原始RESULT保留；新运行直接清点dataset/graph视图。其他cuVS不透明索引仍为RMM活跃差分估计。']
     (OUT/'REPORT.md').write_text('\n'.join(lines)+'\n')
     import matplotlib;matplotlib.use('Agg')
     import matplotlib.pyplot as plt

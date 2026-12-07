@@ -48,6 +48,9 @@ def main(ds,method,smoke=False):
         idx=module.build(bp,x);sync();elapsed=time.perf_counter()-start;stats=statistics.pop_statistics()
         resident=statistics.get_statistics().current_bytes-baseline
         builds.append(dict(total_build_s=elapsed,peak_active_bytes=baseline+stats.peak_bytes,incremental_peak_bytes=stats.peak_bytes,resident_allocator_bytes=resident,resident_kind='RMM live allocation difference; opaque index buffer inventory unavailable',config=build_kw))
+        if method=='cagra':
+            from .cagra_memory import inventory
+            builds[-1].update(inventory(idx,x,resident))
         q=cp.asarray(qq)
         if trial==0:
             for batch in ([16] if smoke else batches(ds)):

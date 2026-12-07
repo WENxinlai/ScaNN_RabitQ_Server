@@ -1,6 +1,6 @@
 # 阶段2本地三数据集：进度与结果
 
-2026-12-07核验：2A全部24配置完成；2B完成22条独立链路及1项共享结果，LAION/GIST的Ours和E-means+STPQ共4项在top_c256触发候选簇数≤128的实现限制，尚待修复补测。下列查询图缺少这些完整曲线。CAGRA常驻分配差分未包含外部base原向量存储，不能将此列作为完整索引显存比较。详见PROGRESS_REVIEW_20261207.json。
+当前缺少完整STPQ结果：LAION/ours, LAION/emeans, GIST/ours, GIST/emeans。容量修复测试已通过，正式补测待确认；现图不能作为完整最终比较。
 
 按 FINAL_STAGE2_PROTOCOL.md 执行；尚无 RESULT 的配置不代表已完成。
 
@@ -81,21 +81,21 @@
 
 |数据集|方法|完整建库 mean ± sd (s)|常驻 MiB|常驻口径|
 |---|---|---:|---:|---|
-|GIST|cagra|35.8580 ± 0.3590|122.07|RMM live allocation difference; opaque index buffer inventory unavailable|
+|GIST|cagra|35.8580 ± 0.3590|3784.18|Reconstructed: recorded RMM index delta + external FP32 dataset; alias verified in same-version small audit, original million-row pointers not recorded|
 |GIST|flat|7.5977 ± 0.5593|5027.10|RMM live allocation difference; opaque index buffer inventory unavailable|
 |GIST|fp16|7.1827 ± 0.1088|1842.20|实际查询必需张量字节去重|
 |GIST|original|76.4033 ± 0.1277|932.25|实际查询必需张量字节去重|
 |GIST|pq|41.3867 ± 29.3101|1267.37|RMM live allocation difference; opaque index buffer inventory unavailable|
 |GIST|rabitq_fast|2.0005 ± 0.1109|1014.00|device free-memory difference estimate includes native allocator effects; not exact inventory|
 |GIST|rabitq_individual|2.4302 ± 0.1344|1014.00|device free-memory difference estimate includes native allocator effects; not exact inventory|
-|LAION|cagra|26.7624 ± 1.2441|120.90|RMM live allocation difference; opaque index buffer inventory unavailable|
+|LAION|cagra|26.7624 ± 1.2441|2055.37|Reconstructed: recorded RMM index delta + external FP32 dataset; alias verified in same-version small audit, original million-row pointers not recorded|
 |LAION|flat|2.9704 ± 0.4048|2717.06|RMM live allocation difference; opaque index buffer inventory unavailable|
 |LAION|fp16|4.2117 ± 0.1768|974.93|实际查询必需张量字节去重|
 |LAION|original|26.6343 ± 0.0910|495.59|实际查询必需张量字节去重|
 |LAION|pq|6.8088 ± 0.0945|699.29|RMM live allocation difference; opaque index buffer inventory unavailable|
 |LAION|rabitq_fast|1.7128 ± 0.4633|586.00|device free-memory difference estimate includes native allocator effects; not exact inventory|
 |LAION|rabitq_individual|1.6427 ± 0.2334|586.00|device free-memory difference estimate includes native allocator effects; not exact inventory|
-|SIFT|cagra|16.0673 ± 0.4851|122.07|RMM live allocation difference; opaque index buffer inventory unavailable|
+|SIFT|cagra|16.0673 ± 0.4851|610.35|Reconstructed: recorded RMM index delta + external FP32 dataset; alias verified in same-version small audit, original million-row pointers not recorded|
 |SIFT|emeans|0.5714 ± 0.0043|248.94|实际查询必需张量字节去重|
 |SIFT|flat|1.2858 ± 0.0306|694.78|RMM live allocation difference; opaque index buffer inventory unavailable|
 |SIFT|original|11.1761 ± 0.0898|130.72|实际查询必需张量字节去重|
@@ -106,4 +106,4 @@
 
 SIFT：Ours 与同分区 FP16 使用相同回退路径，共享一份查询结果。
 Faiss：内部CPU更新与CPU/GPU搬运计时；显存峰值需结合GPU_MONITOR采样，Torch计数器不覆盖Faiss原生分配。
-原生cuVS不透明索引的常驻量用RMM活跃分配差分，标作估计，不能与精确张量清点混称。
+CAGRA常驻量已补计查询所需外部FP32原向量，旧记录按RMM差分加原向量重建，原始RESULT保留；新运行直接清点dataset/graph视图。其他cuVS不透明索引仍为RMM活跃差分估计。

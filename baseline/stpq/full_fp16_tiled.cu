@@ -41,7 +41,7 @@ template<int LK> __global__ void full_scan(const half* head,const half* q,int d,
    for(int i=tid;i<16*8;i+=64){
     int row=i/8,col=(i%8)*8;int dst=(col/16)*256+row*16+col%16;
     uint4 v=make_uint4(0,0,0,0);
-    if(cb+row<end&&kd+col<d)v=*reinterpret_cast<const uint4*>(head+(cb+row)*d+kd+col);
+    if(cb+row<end&&kd+col<d)v=*reinterpret_cast<const uint4*>(head+static_cast<size_t>(cb+row)*d+kd+col);
     *reinterpret_cast<uint4*>(sv+dst)=v;
    }
    __syncthreads();
@@ -77,7 +77,7 @@ std::vector<torch::Tensor> full_tiled(torch::Tensor h,torch::Tensor q,torch::Ten
  TORCH_CHECK(q.device()==h.device()&&q.scalar_type()==torch::kFloat16&&q.is_contiguous()&&q.dim()==2&&q.size(1)==h.size(1),"query");
  for(auto t:{offsets,qids,ranks,ptr})TORCH_CHECK(t.device()==h.device()&&t.scalar_type()==torch::kInt32&&t.is_contiguous()&&t.dim()==1,"routing");
  int d=h.size(1),nc=offsets.numel()-1;
- TORCH_CHECK(d>0&&d<=1024&&d%16==0&&tc>0&&tc<=nc&&ptr.numel()==nc+1&&qids.numel()==q.size(0)*tc&&ranks.numel()==qids.numel(),"sizes");
+ TORCH_CHECK(d>0&&d<=1536&&d%16==0&&tc>0&&tc<=nc&&ptr.numel()==nc+1&&qids.numel()==q.size(0)*tc&&ranks.numel()==qids.numel(),"sizes");
  c10::cuda::CUDAGuard guard(h.device());auto stream=c10::cuda::getCurrentCUDAStream();
  auto oi=h.options().dtype(torch::kInt32),of=h.options().dtype(torch::kFloat32);
  auto counts=torch::floor_divide(ptr.slice(0,1,nc+1)-ptr.slice(0,0,nc)+31,32);

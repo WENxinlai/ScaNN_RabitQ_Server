@@ -12,8 +12,8 @@ __global__ void tail_rank(const int8_t* tail,const half* scale,const half* q,con
   int row=cand[qi*r+j];float sum=0.f;
   if(row>=0){
    for(int col=lane*4;col<dt;col+=128){
-    unsigned v=*reinterpret_cast<const unsigned*>(tail+row*dt+col);
-    float sc=__half2float(scale[row*ng+col/32]);
+    unsigned v=*reinterpret_cast<const unsigned*>(tail+static_cast<size_t>(row)*dt+col);
+    float sc=__half2float(scale[static_cast<size_t>(row)*ng+col/32]);
     #pragma unroll
     for(int t=0;t<4;++t){int value=static_cast<int>(static_cast<signed char>((v>>(8*t))&255));
      float decoded=__half2float(__float2half_rn(value*sc));
