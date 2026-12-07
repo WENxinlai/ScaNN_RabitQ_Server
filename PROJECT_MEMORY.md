@@ -1621,3 +1621,9 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 公共样式`baseline/stpq/plot_style.py`统一清晰名称、Okabe-Ito颜色+marker/hatch/线型；Ours置前、加粗边框，柱顶标值。8色不能覆盖无限方法，超8时以不同标记/纹理区分。说明`baseline/stpq/PLOT_STYLE.md`。新阶段2与W3报告入口已接入。
 - 新图`V100/e2e_final/presentation/`含5数据集分区/完整建库/常驻量/查询与阶段图，local/为三数据集简版；40个分区配置120次正式构建的数据源/hash及原RESULT快照保存。W3新图在`V100/e2e_dedup/presentation/`，严格原始点Pareto，无平滑。所有历史PNG保留。
 - 旧`partition_opt/e2e/BUILD_MEMORY.png`的Spherical为自有最多100轮受控实现，未包含Faiss；Warm only为20轮球面热启动、0轮精修、最终各向异性分配，与当前默认spherical_f1不同。新图标题将分区准备（含最终分配/倒排整理）、完整索引构建、活跃峰值、进程峰值和常驻存储分开，不能把分区准备标作纯Clustering Only。
+
+### 2026-12-07：历史分区质量图统一标签重绘
+
+- 用户提供的Recall–扫描量图为`V100/partition_opt/e2e/RECALL_SCAN_ALL_BATCHES.png`。保留旧图，新增`presentation/RECALL_SCAN_ALL_BATCHES.png`；移除SIFT/LAION两条warm-only，使用公共样式与明确名称，保留GIST的CG3/CG5（frac=.25、15 warm+3 refine）。
+- 绘图入口`draw/draw_partition_quality_presentation.py`；108个点逐一与原RESULT.json核对，保存绘图CSV及来源SHA256，旧PNG哈希不变。仅重绘，无新性能评测。
+- 球面曲线为自有全量、最多100轮历史配置，不能与当前20轮spherical_f1的耗时直接组合。横轴为同一FP16扫描器最终Recall，纵轴为平均扫描量；同Recall下越低表示候选访问成本越低。每条曲线仅4个实测top_c（32/48/64/96），无平滑或外推。当前阶段2A质量数据另存`V100/e2e_final/presentation/PARTITION_QUALITY.csv`。
