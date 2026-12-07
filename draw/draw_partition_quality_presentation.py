@@ -70,7 +70,7 @@ def main():
     fig.savefig(OUT/'RECALL_SCAN_ALL_BATCHES.png', dpi=160)
     plt.close(fig)
     with (OUT/'RECALL_SCAN_POINTS.csv').open('w') as f:
-        w=csv.DictWriter(f,list(selected[0]));w.writeheader();w.writerows(selected)
+        w=csv.DictWriter(f,list(selected[0]),lineterminator="\n");w.writeheader();w.writerows(selected)
     assert len(selected)==108
     assert all('_r0_' not in r['method'] for r in selected)
     assert digest(old)==old_hash
