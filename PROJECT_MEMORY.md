@@ -1599,3 +1599,10 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 统一主存FP32 query到主存标记/保留ID（包含精确核验、传输与诊断witness回传），正反序各2warm＋5formal，共10次中位/IQR；每索引准备一次，准备+单次查询总成本与含原向量常驻量单列。所有图仅来自RAW.csv，严格Pareto函数、无平滑、PNG；禁止polished路径。
 - Ours/原系统三维度接入与SemHash/NeMo小规模检查通过；Pareto、指标及源路径保护3项单测通过。NeMo临时Parquet/Ray位于本任务专属/dev/shm目录以避免/home不足；已修复Ray Unix socket路径过长问题并复核通过。GIST零向量只在NeMo原生聚类中跳过，正阈值下cosine0不构成重复，原ID映射保留。
 - 后台队列PID356590，状态QUEUE_STATUS.json，GPU_MONITOR记录外来占用；若出现外来GPU7进程会停止自身任务并标无效，绝不终止其他任务。首个SIFT Ours已完成45配置/450次正式计时，标记重复一致；其余方法/数据集仍在队列，不代表四方法最终完成。NeMo低K全pairwise可能较慢，逐配置持久化，不缩减规模或悄悄改成ANN。
+
+### 2026-12-07：W3 SemHash跳过完全匹配修正与NeMo缓存核对
+
+- 用户确认恢复历史skip-record-exact口径。W3原SemHash在每次query调用中执行remove_exact_duplicates，遍历1M条base记录；S:i/Q:i记录ID不相同，此步骤增加开销。实例私有函数globals改为透传记录，仅跳过该步骤；保留同一USearch M16/efConstruction128构建、8×8参数网格、原生1000候选扩展、余弦复算及FP64 witness核验，不修改安装包。
+- 小规模同图3档预算核对flags/witness/scores/retained及候选请求序列完全一致，共享包globals未改，证据`V100/e2e_dedup/setup/semhash_CORRECTNESS.json`。指标/严格Pareto等3项单测通过。报告入口拒绝将record_exact_matching非false的SemHash数据混入当前主曲线。
+- 旧SIFT完整SemHash、LAION部分SemHash及当时图表原样归档`V100/e2e_dedup/attempts/with_record_exact_20261207/`。修正版后台队列PID1646915、SIFT worker1647047已启动，当前仍在建图；新QPS尚未产出，不能提前声称恢复到历史速度。启动记录`setup/SKIP_EXACT_RESTART.json`。已完成自有链路复用，不重复运行；阶段二GPU6进程286355保持运行，W3后续GPU任务仍隔离在GPU7。
+- NeMo源码审计确认`CachedNeMoRunner`构造时每K对S聚类一次并保留centers/labels/partitions/router；route/query无fit或pipeline.run，只路由新query并调用官方簇内pairwise。不同Q/tau/计时重复复用同一runner，聚类与准备成本单列；不同K仍各自构建。证据`setup/NEMO_CACHE_AUDIT.json`。保留此前簇内完整pairwise（含S–S）适配，不改为新算法。

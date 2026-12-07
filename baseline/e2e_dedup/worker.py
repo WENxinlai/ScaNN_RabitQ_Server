@@ -54,7 +54,9 @@ def smoke(method):
         for knob in knobs:
             flags,_,diag=invoke(runner,q,.9,method,knob);validate(x,q,flags,diag,truth)
             assert flags[:4].all(), 'Exact-match queries must be detected in smoke'
-            result.append(dict(dataset=ds,knob=knob,**decision_metrics(flags,truth)))
+            extra={}
+            if method=='semhash':extra=runner.audit_skip_exact(q,.9,knob['ef_search'],knob['k_init'])
+            result.append(dict(dataset=ds,knob=knob,**decision_metrics(flags,truth),**extra))
         del runner
         if folder.exists():shutil.rmtree(folder)
         ray_folder=Path('/dev/shm')/f'w3r{os.getpid()}'

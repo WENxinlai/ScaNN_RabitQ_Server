@@ -79,7 +79,24 @@ class SemHashQuery:
     def __init__(self,base):
         from baseline.dedup_extensions.semhash_adapter import SemHashRunner
         self.native=SemHashRunner(base);self.base=base
+        adapter_start=time.perf_counter()
+        # This benchmark supplies disjoint S:i/Q:i record IDs and precomputed
+        # embeddings. Reuse the historical skip-exact policy without changing
+        # the graph, package globals, candidate expansion or cosine rescoring.
+        original_deduplicate=self.native.instance.deduplicate.__func__
+        assert 'remove_exact_duplicates' in original_deduplicate.__code__.co_names
+        self.native_deduplicate=types.MethodType(original_deduplicate,self.native.instance)
+        private_globals=dict(original_deduplicate.__globals__)
+        self.original_exact_function=private_globals['remove_exact_duplicates']
+        private_globals['remove_exact_duplicates']=lambda records,columns,reference_records=None:(records,[])
+        modified=types.FunctionType(original_deduplicate.__code__,private_globals,
+            original_deduplicate.__name__,original_deduplicate.__defaults__,original_deduplicate.__closure__)
+        modified.__kwdefaults__=original_deduplicate.__kwdefaults__
+        self.skip_deduplicate=types.MethodType(modified,self.native.instance)
+        self.native.instance.deduplicate=self.skip_deduplicate
         self.preparation=self.native.preparation
+        self.preparation.update(variant='skip_record_exact_matching',record_exact_matching=False,
+            native_candidate_expansion_retained=True,native_cosine_rescore_retained=True)
         self.preparation['resident_gpu_bytes']=0
         self.preparation['usearch_native_memory_bytes']=int(self.native.instance.index.backend.index.memory_usage)
         self.preparation['cpu_vector_bytes']=int(self.native.instance.index.vectors.nbytes)
@@ -93,6 +110,22 @@ class SemHashQuery:
             self.query_calls.append(dict(queries=len(vectors),requested_k=int(k),returned_candidates=sum(len(row[0]) for row in result)))
             return result
         self.native.instance.index.backend.query=counted_query
+        self.preparation['adapter_static_s']=time.perf_counter()-adapter_start
+        self.preparation['build_s']+=self.preparation['adapter_static_s']
+
+    def audit_skip_exact(self,q,tau,ef,k_init):
+        """Same graph/output equivalence; outside all formal timing."""
+        flags,_,diag=self.query(q,tau,ef,k_init)
+        self.native.instance.deduplicate=self.native_deduplicate
+        try:ref,_,rd=self.query(q,tau,ef,k_init)
+        finally:self.native.instance.deduplicate=self.skip_deduplicate
+        assert np.array_equal(flags,ref)
+        for key in ['witness','scores','retained']:
+            assert np.array_equal(diag[key],rd[key]),key
+        assert diag['query_calls']==rd['query_calls']
+        assert self.native_deduplicate.__func__.__globals__['remove_exact_duplicates'] is self.original_exact_function
+        return dict(same_graph_flags_witness_scores_equal=True,candidate_calls_equal=True,
+                    package_globals_unchanged=True,record_exact_matching=False)
 
     def query(self,q,tau,ef,k_init):
         start=time.perf_counter()

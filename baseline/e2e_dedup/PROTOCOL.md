@@ -24,7 +24,7 @@ GIST保留原数据/GT的10条零向量，cosine=0。NeMo原生归一化不支�
 - 原系统：阶段二相同 full_scann 分区＋TCR 8bit＋pre-STPQ已接纳查询。沿用现有参数，fresh准备一次。
 - 两条自有链路：top_c=1/2/4/8/16/24/32/48/64/96/128/256/512/1024/2000；Top10输出后取原始FP32向量，用FP64 cosine核验、形成标记。原始向量纳入常驻显存，核验、传输纳入查询计时。
 - NeMo：复用 `baseline/dedup_extensions/nemo_cached_adapter.py` 的固定S官方流程适配。官方 S-only KMeansStage，seed100/max_iter300/tol1e-4/init k-means||/n_init1；按 source/id 确定性排序，query按官方L2中心路由到一个簇，保留已审计的跨集合Q来源屏蔽及官方全簇pairwise路径（仍执行S–S计算）。K=8000/4000/2000/1000/500/250/125/64/32/16/8/4/2/1；pairwise batch1024。每K单独构建；同一索引用于各Q和阈值，构建成本单列。这是跨集合适配，不声称官方原生增量接口。
-- SemHash：官方 from_embeddings/deduplicate＋CPU USearch；M16、efConstruction128；ef_search与k_init各1/2/4/8/16/32/64/100完整交叉。k_init仅通过实例私有函数globals替换首次候选数；保留官方1000候选扩展及记录精确匹配。记录实际候选请求/返回数，不把k_init称为总访问上限。不修改安装包或共享模块globals。
+- SemHash：官方 from_embeddings/deduplicate＋CPU USearch；M16、efConstruction128；ef_search与k_init各1/2/4/8/16/32/64/100完整交叉。k_init仅通过实例私有函数globals替换首次候选数；保留官方1000候选扩展；按2026-12-07用户更正，跳过记录完全匹配（S:i/Q:i天然不同），保留原生候选余弦复算。记录实际候选请求/返回数，不把k_init称为总访问上限。不修改安装包或共享模块globals。
 - 原生 NeMo/SemHash 返回的正例 witness 在计时内再做 FP64 cosine 核验，保证全方法采用同一个 >= tau 边界。该检查只确认实际候选，不引入GT帮助检索。
 
 ## 计时与记录
@@ -50,3 +50,9 @@ GIST保留原数据/GT的10条零向量，cosine=0。NeMo原生归一化不支�
 共同函数 `metrics.pareto_frontier`，逐方法/数据集/Q/tau精确应用用户定义的支配关系，保留等坐标并列原始点；先计算完整前沿，再限制显示x=.90–1.00。直连折线，y为log QPS，PNGonly，注明 `Pareto frontier over raw measured points; no smoothing`。不补点、不插值、不平滑；没有点达到显示区间则如实留空。
 
 只读取本次 runs/*/RAW.csv；解析软链接后拒绝任何 V100/polished 路径。SOURCES.json记录原始CSV SHA256，逐query决策CSV.gz与每次flags哈希用于追溯。由于本任务专门要求重复检测横轴，使用 Query-level duplicate recall，而非ANN recall@10。
+
+## 2026-12-07 口径修正与恢复
+
+用户要求恢复历史SemHash skip-record-exact口径，其他参数、M16/efConstruction128、8×8搜索网格、10次计时及精确核验不变。实例私有globals仅将remove_exact_duplicates设为透传；不改安装包、共享模块或图构建。小规模同一图上比较原/跳过路径的flags、witness、scores及候选请求序列。含完全匹配的SIFT完整结果、LAION部分结果与旧图表归档attempts/with_record_exact_20261207，主图重新从runs下原始CSV生成。自有方法已完成结果复用。
+
+NeMo已核实：CachedNeMoRunner构造时仅对S运行一次KMeansStage，保留centers、labels、partitions及已拟合router；query仅predict路由和访问命中簇的pairwise，无fit或pipeline.run。每个K各建一次、成本单列；不同Q/tau/重复计时共享同一runner。簇内仍采用已审计的原生全pairwise路径，包含S–S计算。这与重新执行整套聚类流水线不同。

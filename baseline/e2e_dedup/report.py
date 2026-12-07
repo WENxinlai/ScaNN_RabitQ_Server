@@ -10,6 +10,9 @@ def main():
     sources=[];groups=collections.defaultdict(list);builds=[]
     for path in sorted((OUT/'runs').glob('*/RAW.csv')):
         if (path.parent/'INVALID_RESOURCE_OVERLAP.json').exists():continue
+        if path.parent.name.endswith('_semhash'):
+            build=json.loads((path.parent/'BUILD.json').read_text())
+            assert build.get('record_exact_matching') is False, 'Do not mix record-exact SemHash into skip-exact main curves'
         rows,src=load_raw_csv(path,OUT/'runs');sources.append(src)
         for r in rows:groups[(r['dataset'],r['method'],int(r['batch']),float(r['tau']),r['configuration'])].append(r)
     points=[]
@@ -65,7 +68,7 @@ def main():
                     rr=[r for r in points if (r['dataset'],r['batch'],r['tau'],r['method'])==(ds,b,tau,method) and r['duplicate_recall'] is not None and r['duplicate_recall']>=.95]
                     if rr:
                         r=max(rr,key=lambda x:x['qps']);lines.append(f"|{ds}|{b}|{tau}|{method}|{r['qps']:.1f}|{r['duplicate_recall']:.6f}|")
-    lines+=['','索引准备单独计时且每索引仅一次，见BUILD_COMPARISON.csv与各BUILD.json；一次性任务总耗时为build_s+对应median_s。','常驻量包含自有方法用于精确核验的FP32原向量；NeMo分区与SemHash原向量常驻CPU，不将CPU存储误计成GPU索引。','NeMo为已审计的固定S跨集合适配，保留官方簇内全pairwise路径（含S–S计算）。低K可能很慢，保留真实结果和失败记录。','SemHash保留原生文本记录精确匹配和1000候选扩展；k_init是首次请求数，不是全程候选上限。','GIST零向量cosine规定为0；NeMo聚类排除零向量再映射回原ID，对正阈值重复判定等价。','未使用V100/polished；所有方法统一严格Pareto筛选，直线连点，不平滑、不外推。']
+    lines+=['','索引准备单独计时且每索引仅一次，见BUILD_COMPARISON.csv与各BUILD.json；一次性任务总耗时为build_s+对应median_s。','常驻量包含自有方法用于精确核验的FP32原向量；NeMo分区与SemHash原向量常驻CPU，不将CPU存储误计成GPU索引。','NeMo为已审计的固定S跨集合适配，保留官方簇内全pairwise路径（含S–S计算）。低K可能很慢，保留真实结果和失败记录。','SemHash跳过记录完全匹配，保留原生1000候选扩展、候选精确余弦复算与输出整理；k_init是首次请求数，不是全程候选上限。旧含完全匹配结果保留在attempts/with_record_exact_20261207，不进入主图。','GIST零向量cosine规定为0；NeMo聚类排除零向量再映射回原ID，对正阈值重复判定等价。','未使用V100/polished；所有方法统一严格Pareto筛选，直线连点，不平滑、不外推。']
     (OUT/'REPORT.md').write_text('\n'.join(lines)+'\n')
 
 

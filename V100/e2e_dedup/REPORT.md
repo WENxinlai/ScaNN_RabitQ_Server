@@ -3,10 +3,22 @@
 固定历史库S，独立Q只检测相对于S的重复；不插入Q、不做Q–Q去重。主计时为主存FP32 query到主存去重标记及保留ID，含精确余弦核验和传输。
 以下只统计正反序各5次均已完成的配置。完整队列状态见QUEUE_STATUS.json。
 
-当前完整配置数：90。原始逐次结果：runs/*/RAW.csv；逐查询判定：runs/*/*_DECISIONS.csv.gz；来源哈希：SOURCES.json。
+当前完整配置数：270。原始逐次结果：runs/*/RAW.csv；逐查询判定：runs/*/*_DECISIONS.csv.gz；来源哈希：SOURCES.json。
 
 |数据集|Q|tau|方法|duplicate recall≥0.95的最快实测QPS|实际recall|
 |---|---:|---:|---|---:|---:|
+|LAION|100|0.85|ours|65442.6|0.973684|
+|LAION|100|0.85|original|56291.4|0.973684|
+|LAION|100|0.9|ours|57589.4|1.000000|
+|LAION|100|0.9|original|42504.7|1.000000|
+|LAION|1000|0.85|ours|321323.4|0.971239|
+|LAION|1000|0.85|original|184442.9|0.971239|
+|LAION|1000|0.9|ours|319649.4|0.975000|
+|LAION|1000|0.9|original|214124.3|0.954167|
+|LAION|10000|0.85|ours|691608.3|0.960518|
+|LAION|10000|0.85|original|574933.4|0.968160|
+|LAION|10000|0.9|ours|673265.6|0.965594|
+|LAION|10000|0.9|original|574695.1|0.975871|
 |SIFT|100|0.95|ours|109828.4|1.000000|
 |SIFT|100|0.95|original|98918.3|0.972222|
 |SIFT|1000|0.95|ours|684438.8|0.970833|
@@ -17,6 +29,6 @@
 索引准备单独计时且每索引仅一次，见BUILD_COMPARISON.csv与各BUILD.json；一次性任务总耗时为build_s+对应median_s。
 常驻量包含自有方法用于精确核验的FP32原向量；NeMo分区与SemHash原向量常驻CPU，不将CPU存储误计成GPU索引。
 NeMo为已审计的固定S跨集合适配，保留官方簇内全pairwise路径（含S–S计算）。低K可能很慢，保留真实结果和失败记录。
-SemHash保留原生文本记录精确匹配和1000候选扩展；k_init是首次请求数，不是全程候选上限。
+SemHash跳过记录完全匹配，保留原生1000候选扩展、候选精确余弦复算与输出整理；k_init是首次请求数，不是全程候选上限。旧含完全匹配结果保留在attempts/with_record_exact_20261207，不进入主图。
 GIST零向量cosine规定为0；NeMo聚类排除零向量再映射回原ID，对正阈值重复判定等价。
 未使用V100/polished；所有方法统一严格Pareto筛选，直线连点，不平滑、不外推。
