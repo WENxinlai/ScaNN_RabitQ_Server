@@ -2,8 +2,8 @@
 
 - 新图：`RECALL_SCAN_ALL_BATCHES.png`；旧图保留在上一级同名路径。
 - 复现：在项目根目录执行 `python draw/draw_partition_quality_presentation.py`。仅CPU绘图，无新训练或查询测量。
-- 来源：上一级 `ALL_POINTS.csv`，逐点核对 `<dataset>/<method>/RESULT.json`；来源SHA256及验证见 `RECALL_SCAN_SOURCES.json`。108个绘图点另存 `RECALL_SCAN_POINTS.csv`。
-- 删除 SIFT/LAION 的 Warm only 和 Warm only (repeat)；保留原图其余曲线及全部真实测点，不平滑、不外推。
+- 来源：上一级 `ALL_POINTS.csv`，逐点核对 `<dataset>/<method>/RESULT.json`；来源SHA256及验证见 `RECALL_SCAN_SOURCES.json`。100个绘图点另存 `RECALL_SCAN_POINTS.csv`。
+- 删除 SIFT/LAION 的 Warm only 和 Warm only (repeat)，并删除 GIST 的 CG3/CG5；ScaNN仅保留Full版本，其余方法保留全部真实测点，不平滑、不外推。
 
 ## 口径与阅读方法
 
@@ -17,6 +17,6 @@
 - Ordinary K-Means (GPU)：自有受控普通GPU KMeans。
 - Full GPU-ScaNN (Cholesky)：完整各向异性迭代、Cholesky中心更新。
 - cuVS Balanced / Hierarchical、E-means (GPU)：对应原生实现。
-- GIST的ScaNN CG3/CG5：frac=0.25、15轮球面热启动＋最多3轮各向异性精修，对应原图选择配置；不标作当前默认Ours。
+- 上一版含CG3/CG5的展示图与CSV保留在 `with_cg_comparisons/`；本版维持3×2版式与原有配色。
 
 当前阶段2A各方法（包含Faiss GPU及20轮自有球面）的质量数据另见 `V100/e2e_final/presentation/PARTITION_QUALITY.csv`。本图仅重绘历史实验，不拼接不同版本。此次不需重测；若需要更密集的相同Recall比较，需另行补充搜索预算，四点间连线只辅助阅读。

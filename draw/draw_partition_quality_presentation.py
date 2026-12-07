@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from baseline.stpq.plot_style import line_kwargs, PURPLE, ORANGE
+from baseline.stpq.plot_style import line_kwargs
 
 SRC = ROOT / 'V100/partition_opt/e2e'
 OUT = SRC / 'presentation'
@@ -24,7 +24,6 @@ def main():
     with (SRC / 'ALL_POINTS.csv').open() as f:
         raw = list(csv.DictReader(f))
     methods = ['spherical', 'ordinary', 'balanced', 'emeans', 'full_scann']
-    cg = ['w15_r3_f0.25_cg3', 'w15_r3_f0.25_cg5']
     selected = []
     sources = {str(p.relative_to(ROOT)):digest(p) for p in [SRC/'ALL_POINTS.csv', old]}
     fig, axes = plt.subplots(3, 2, figsize=(14, 13))
@@ -36,7 +35,7 @@ def main():
                 ax.axis('off')
                 ax.text(.5, .5, 'GIST has 1,000 independent queries.\n\nAt the same recall, fewer scanned vectors\nindicate lower candidate-access cost.', ha='center', va='center', fontsize=12)
                 continue
-            for m in methods + (cg if ds == 'GIST' else []):
+            for m in methods:
                 points = sorted([r for r in raw if r['dataset']==ds and r['method']==m and int(r['batch'])==batch], key=lambda r:int(r['top_c']))
                 assert [int(r['top_c']) for r in points] == [32,48,64,96]
                 result_path = SRC / ds / m / 'RESULT.json'
@@ -46,14 +45,9 @@ def main():
                     reference = next(r for r in z['points'] if r['batch']==batch and r['top_c']==int(p['top_c']))
                     for k in ('recall_at10','candidate_coverage_at10','mean_scanned_vectors'):
                         assert float(p[k]) == reference[k], (ds,m,k)
-                if m in cg:
-                    solver = 'CG3' if m.endswith('cg3') else 'CG5'
-                    kw = dict(label=f'ScaNN {solver} (15 warm + 3 refine, frac=0.25)', color=PURPLE if solver=='CG3' else ORANGE,
-                              marker='X' if solver=='CG3' else 'v', linestyle='--' if solver=='CG3' else ':', linewidth=1.6, markersize=5, markerfacecolor='white')
-                else:
-                    kw = line_kwargs(m, context='partition')
-                    if m == 'spherical': kw['linewidth'] = 2.3
-                    if m == 'full_scann': kw['linestyle'] = '--'
+                kw = line_kwargs(m, context='partition')
+                if m == 'spherical': kw['linewidth'] = 2.3
+                if m == 'full_scann': kw['linestyle'] = '--'
                 line, = ax.plot([float(p['recall_at10']) for p in points], [float(p['mean_scanned_vectors']) for p in points], **kw)
                 handles.setdefault(kw['label'], line)
                 selected.extend(dict(p, display_name=kw['label']) for p in points)
@@ -71,7 +65,7 @@ def main():
     plt.close(fig)
     with (OUT/'RECALL_SCAN_POINTS.csv').open('w') as f:
         w=csv.DictWriter(f,list(selected[0]),lineterminator="\n");w.writeheader();w.writerows(selected)
-    assert len(selected)==108
+    assert len(selected)==100
     assert all('_r0_' not in r['method'] for r in selected)
     assert digest(old)==old_hash
     (OUT/'RECALL_SCAN_SOURCES.json').write_text(json.dumps(dict(sources=sources, plotted_points=len(selected), checked_against_result_json=True, historical_png_preserved=True), indent=2)+'\n')
@@ -79,8 +73,8 @@ def main():
 
 - 新图：`RECALL_SCAN_ALL_BATCHES.png`；旧图保留在上一级同名路径。
 - 复现：在项目根目录执行 `python draw/draw_partition_quality_presentation.py`。仅CPU绘图，无新训练或查询测量。
-- 来源：上一级 `ALL_POINTS.csv`，逐点核对 `<dataset>/<method>/RESULT.json`；来源SHA256及验证见 `RECALL_SCAN_SOURCES.json`。108个绘图点另存 `RECALL_SCAN_POINTS.csv`。
-- 删除 SIFT/LAION 的 Warm only 和 Warm only (repeat)；保留原图其余曲线及全部真实测点，不平滑、不外推。
+- 来源：上一级 `ALL_POINTS.csv`，逐点核对 `<dataset>/<method>/RESULT.json`；来源SHA256及验证见 `RECALL_SCAN_SOURCES.json`。100个绘图点另存 `RECALL_SCAN_POINTS.csv`。
+- 删除 SIFT/LAION 的 Warm only 和 Warm only (repeat)，并删除 GIST 的 CG3/CG5；ScaNN仅保留Full版本，其余方法保留全部真实测点，不平滑、不外推。
 
 ## 口径与阅读方法
 
@@ -94,12 +88,12 @@ def main():
 - Ordinary K-Means (GPU)：自有受控普通GPU KMeans。
 - Full GPU-ScaNN (Cholesky)：完整各向异性迭代、Cholesky中心更新。
 - cuVS Balanced / Hierarchical、E-means (GPU)：对应原生实现。
-- GIST的ScaNN CG3/CG5：frac=0.25、15轮球面热启动＋最多3轮各向异性精修，对应原图选择配置；不标作当前默认Ours。
+- 上一版含CG3/CG5的展示图与CSV保留在 `with_cg_comparisons/`；本版维持3×2版式与原有配色。
 
 当前阶段2A各方法（包含Faiss GPU及20轮自有球面）的质量数据另见 `V100/e2e_final/presentation/PARTITION_QUALITY.csv`。本图仅重绘历史实验，不拼接不同版本。此次不需重测；若需要更密集的相同Recall比较，需另行补充搜索预算，四点间连线只辅助阅读。
 ''')
     print(OUT/'RECALL_SCAN_ALL_BATCHES.png')
-    print('Validated 108 plotted points against RESULT.json; historical figure unchanged.')
+    print('Validated 100 plotted points against RESULT.json; historical figure unchanged.')
 
 if __name__ == '__main__':
     main()
