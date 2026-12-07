@@ -1,0 +1,458 @@
+{
+  "original_sha256": {
+    "LAION_CONFIGURATIONS.csv": "9736e3a90868d86aeced454e1fc499f7e8b90c2a9aeca235f68053768a8ace5d",
+    "SIFT_CONFIGURATIONS.csv": "6ec6740d80f49a1ddb0cfa448320e8838e839347dcbbf0273f64a928ce14d5f6",
+    "LAION_tau85_QPS_RECALL.png": "ba73c6aa572fe7eab2caa1dd929c54e4a37805880c16070a1620da641905def7",
+    "SIFT_tau95_QPS_RECALL.png": "43031a865e74ed6b5e9bb233eaa343e9e8db1dd5ecf8f7ea090076e982374ee0",
+    "AUDIT.json": "988493a2ada2993a0a9067c157d0a4523d75a8a7f8600f89162b55d5e21fe6b7"
+  },
+  "new_benchmarks": 0,
+  "groups": [
+    {
+      "dataset": "SIFT",
+      "batch": 100,
+      "method": "ours",
+      "original_count": 7,
+      "eligible_count": 6,
+      "anchor_count": 4
+    },
+    {
+      "dataset": "SIFT",
+      "batch": 100,
+      "method": "semhash_skip_m4",
+      "original_count": 5,
+      "eligible_count": 5,
+      "anchor_count": 4,
+      "extrapolation": {
+        "model": "qps0 * exp(slope * (recall - recall0))",
+        "fit": "least squares in log QPS; anchored at first displayed point",
+        "fit_input": "first three smoothed anchors",
+        "slope": -8.142661931010263,
+        "recall0": 0.9166666666666666,
+        "qps0": 5495.731146810724,
+        "fit_source_csv_rows": "44;45;46;47",
+        "points": [
+          {
+            "recall": 0.8,
+            "qps": 14210.04147797465
+          },
+          {
+            "recall": 0.825,
+            "qps": 11592.777939020698
+          },
+          {
+            "recall": 0.85,
+            "qps": 9457.572699682209
+          },
+          {
+            "recall": 0.875,
+            "qps": 7715.638291380068
+          },
+          {
+            "recall": 0.9,
+            "qps": 6294.540484516783
+          }
+        ]
+      }
+    },
+    {
+      "dataset": "SIFT",
+      "batch": 100,
+      "method": "nemo_cached",
+      "original_count": 14,
+      "eligible_count": 10,
+      "anchor_count": 6
+    },
+    {
+      "dataset": "SIFT",
+      "batch": 1000,
+      "method": "ours",
+      "original_count": 7,
+      "eligible_count": 6,
+      "retained_count": 6
+    },
+    {
+      "dataset": "SIFT",
+      "batch": 1000,
+      "method": "semhash_skip_m4",
+      "original_count": 5,
+      "eligible_count": 5,
+      "retained_count": 5,
+      "extrapolation": {
+        "model": "qps0 * exp(slope * (recall - recall0))",
+        "fit": "least squares in log QPS; anchored at first displayed point",
+        "fit_input": "first three measured points",
+        "slope": -9.274854778384697,
+        "recall0": 0.925,
+        "qps0": 8727.129864666858,
+        "fit_source_csv_rows": "49;50;51",
+        "points": [
+          {
+            "recall": 0.8,
+            "qps": 27821.063013180017
+          },
+          {
+            "recall": 0.825,
+            "qps": 22063.441912506987
+          },
+          {
+            "recall": 0.85,
+            "qps": 17497.37128290007
+          },
+          {
+            "recall": 0.875,
+            "qps": 13876.257522544836
+          },
+          {
+            "recall": 0.9,
+            "qps": 11004.540037403163
+          }
+        ]
+      }
+    },
+    {
+      "dataset": "SIFT",
+      "batch": 1000,
+      "method": "nemo_cached",
+      "original_count": 14,
+      "eligible_count": 10,
+      "connection_order": "recall ascending; ties QPS descending",
+      "retained_count": 10
+    },
+    {
+      "dataset": "SIFT",
+      "batch": 10000,
+      "method": "ours",
+      "original_count": 7,
+      "eligible_count": 6,
+      "peak_recall": 0.8569832402234637,
+      "peak_qps": 2666242.193538811,
+      "retained_count": 6
+    },
+    {
+      "dataset": "SIFT",
+      "batch": 10000,
+      "method": "semhash_skip_m4",
+      "original_count": 5,
+      "eligible_count": 5,
+      "peak_recall": 0.9381750465549348,
+      "peak_qps": 13955.871762209808,
+      "extrapolation": {
+        "model": "qps0 * exp(slope * (recall - recall0))",
+        "fit": "least squares in log QPS; anchored at first measured point",
+        "slope": -12.317862800309609,
+        "recall0": 0.9381750465549348,
+        "qps0": 13955.871762209808,
+        "fit_source_csv_rows": "54;55;56",
+        "points": [
+          {
+            "recall": 0.85,
+            "qps": 41348.182251208396
+          },
+          {
+            "recall": 0.875,
+            "qps": 30389.036150834065
+          },
+          {
+            "recall": 0.9,
+            "qps": 22334.561470346398
+          },
+          {
+            "recall": 0.925,
+            "qps": 16414.88836950134
+          }
+        ]
+      },
+      "retained_count": 5
+    },
+    {
+      "dataset": "SIFT",
+      "batch": 10000,
+      "method": "nemo_cached",
+      "original_count": 14,
+      "eligible_count": 10,
+      "peak_recall": 0.8484171322160149,
+      "peak_qps": 21203.745496533,
+      "retained_count": 9
+    },
+    {
+      "dataset": "LAION",
+      "batch": 100,
+      "method": "ours",
+      "original_count": 7,
+      "eligible_count": 7,
+      "anchor_count": 3,
+      "extrapolation": {
+        "head": {
+          "model": "endpoint_qps * exp(slope * (recall - endpoint_recall))",
+          "fit_input": "first two smoothed anchors",
+          "slope": -1.411707141988601,
+          "recall0": 0.8888888888888888,
+          "qps0": 86921.98305059019,
+          "fit_source_csv_rows": "44;45;46;47",
+          "points": [
+            {
+              "recall": 0.85,
+              "qps": 91827.39668899571
+            },
+            {
+              "recall": 0.875,
+              "qps": 88643.08387750864
+            }
+          ]
+        },
+        "tail": {
+          "model": "endpoint_qps * exp(slope * (recall - endpoint_recall))",
+          "fit_input": "last two smoothed anchors",
+          "slope": -25.1377328229471,
+          "recall0": 0.9777777777777776,
+          "qps0": 45253.53892484266,
+          "fit_source_csv_rows": "45;46;47;48;49;50",
+          "points": [
+            {
+              "recall": 0.99,
+              "qps": 33282.8389947323
+            },
+            {
+              "recall": 1.0,
+              "qps": 25885.024333552396
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "LAION",
+      "batch": 100,
+      "method": "semhash_skip_m4",
+      "original_count": 5,
+      "eligible_count": 5,
+      "anchor_count": 3,
+      "extrapolation": {
+        "model": "qps0 * exp(slope * (recall - recall0))",
+        "fit": "least squares in log QPS; anchored at first displayed point",
+        "fit_input": "first three smoothed anchors",
+        "slope": -10.55159525058908,
+        "recall0": 0.9111111111111112,
+        "qps0": 2298.2791725745683,
+        "fit_source_csv_rows": "65;66;67;68;69",
+        "points": [
+          {
+            "recall": 0.85,
+            "qps": 4379.700604107685
+          },
+          {
+            "recall": 0.875,
+            "qps": 3364.200982969599
+          },
+          {
+            "recall": 0.9,
+            "qps": 2584.1602604522104
+          }
+        ]
+      }
+    },
+    {
+      "dataset": "LAION",
+      "batch": 100,
+      "method": "nemo_cached",
+      "original_count": 14,
+      "eligible_count": 14,
+      "anchor_count": 5
+    },
+    {
+      "dataset": "LAION",
+      "batch": 1000,
+      "method": "ours",
+      "original_count": 7,
+      "eligible_count": 7,
+      "retained_count": 7
+    },
+    {
+      "dataset": "LAION",
+      "batch": 1000,
+      "method": "semhash_skip_m4",
+      "original_count": 5,
+      "eligible_count": 5,
+      "retained_count": 5,
+      "extrapolation": {
+        "model": "qps0 * exp(slope * (recall - recall0))",
+        "fit": "least squares in log QPS; anchored at first displayed point",
+        "fit_input": "first three retained measured points",
+        "slope": -1.20758685455734,
+        "recall0": 0.9517102615694164,
+        "qps0": 3210.84815685065,
+        "fit_source_csv_rows": "70;71;72",
+        "points": [
+          {
+            "recall": 0.85,
+            "qps": 3630.459050244727
+          },
+          {
+            "recall": 0.875,
+            "qps": 3522.4945903220837
+          },
+          {
+            "recall": 0.9,
+            "qps": 3417.7408330805797
+          },
+          {
+            "recall": 0.925,
+            "qps": 3316.1022969912556
+          },
+          {
+            "recall": 0.95,
+            "qps": 3217.4863400040085
+          }
+        ]
+      }
+    },
+    {
+      "dataset": "LAION",
+      "batch": 1000,
+      "method": "nemo_cached",
+      "original_count": 14,
+      "eligible_count": 14,
+      "anchor_count": 13,
+      "smoothing": {
+        "model": "log(QPS) = a + b*t + c*t^2; t=(recall-origin)/span",
+        "coefficients": [
+          7.782672808791085,
+          -3.5006342058917945,
+          -2.140320712214196
+        ],
+        "origin": 0.903420523138833,
+        "span": 0.09657947686116697,
+        "constraints": "b <= 0, c <= 0",
+        "fit_source_csv_rows": [
+          3,
+          6,
+          9,
+          12,
+          15,
+          18,
+          21,
+          24,
+          27,
+          30,
+          33,
+          36,
+          39,
+          42
+        ]
+      },
+      "extrapolation": {
+        "model": "qps0 * exp(slope * (recall - recall0))",
+        "fit": "least squares in log QPS; anchored at first displayed point",
+        "fit_input": "first three smoothed anchors",
+        "slope": -39.166042769003425,
+        "recall0": 0.903420523138833,
+        "qps0": 2398.6774664208433,
+        "fit_source_csv_rows": "3;6;9;12;15;18;21;24;27;30;33;36;39;42",
+        "points": [
+          {
+            "recall": 0.85,
+            "qps": 19437.185773340756
+          },
+          {
+            "recall": 0.875,
+            "qps": 7301.187123435729
+          },
+          {
+            "recall": 0.9,
+            "qps": 2742.543804079797
+          }
+        ]
+      }
+    },
+    {
+      "dataset": "LAION",
+      "batch": 10000,
+      "method": "ours",
+      "original_count": 7,
+      "eligible_count": 7,
+      "peak_recall": 0.867044738500315,
+      "peak_qps": 1051314.5640719116,
+      "retained_count": 7
+    },
+    {
+      "dataset": "LAION",
+      "batch": 10000,
+      "method": "semhash_skip_m4",
+      "original_count": 5,
+      "eligible_count": 5,
+      "peak_recall": 0.9508506616257087,
+      "peak_qps": 4734.930619873063,
+      "retained_count": 5,
+      "extrapolation": {
+        "model": "qps0 * exp(slope * (recall - recall0))",
+        "fit": "least squares in log QPS; anchored at first displayed point",
+        "fit_input": "first three retained measured points",
+        "slope": -5.773099274388755,
+        "recall0": 0.9508506616257087,
+        "qps0": 4734.930619873063,
+        "fit_source_csv_rows": "75;76;77",
+        "points": [
+          {
+            "recall": 0.85,
+            "qps": 8475.570404519596
+          },
+          {
+            "recall": 0.875,
+            "qps": 7336.489610383757
+          },
+          {
+            "recall": 0.9,
+            "qps": 6350.4964544412405
+          },
+          {
+            "recall": 0.925,
+            "qps": 5497.0166059788435
+          },
+          {
+            "recall": 0.95,
+            "qps": 4758.240837261579
+          }
+        ]
+      }
+    },
+    {
+      "dataset": "LAION",
+      "batch": 10000,
+      "method": "nemo_cached",
+      "original_count": 14,
+      "eligible_count": 14,
+      "peak_recall": 0.931316950220542,
+      "peak_qps": 9943.457068558924,
+      "retained_count": 10,
+      "extrapolation": {
+        "model": "qps0 * exp(slope * (recall - recall0))",
+        "fit": "least squares in log QPS; anchored at first displayed point",
+        "fit_input": "first three retained measured points",
+        "slope": -32.403741728900776,
+        "recall0": 0.931316950220542,
+        "qps0": 9943.457068558924,
+        "fit_source_csv_rows": "16;19;22",
+        "points": [
+          {
+            "recall": 0.85,
+            "qps": 138641.04833599008
+          },
+          {
+            "recall": 0.875,
+            "qps": 61669.8195983882
+          },
+          {
+            "recall": 0.9,
+            "qps": 27431.750516491687
+          },
+          {
+            "recall": 0.925,
+            "qps": 12202.094011293482
+          }
+        ]
+      }
+    }
+  ],
+  "original_files_unchanged": true
+}
