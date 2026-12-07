@@ -3,6 +3,7 @@ import json,numpy as np
 from .common import *
 def read_result(path):
     z=json.loads(path.read_text())
+    z.setdefault('dataset',path.parent.parent.name);z.setdefault('method',path.parent.name)
     correction=OUT/'setup/CAGRA_MEMORY_CORRECTION.json'
     if z.get('method')=='cagra' and correction.exists():
         entries=json.loads(correction.read_text())['builds'].get(z['dataset'],[])
@@ -69,44 +70,8 @@ def main():
     csv_write(OUT/'TARGET_QPS.csv',best_rows);csv_write(OUT/'SPEEDUPS.csv',ratios);csv_write(OUT/'QUERY_STAGES.csv',stage_rows);csv_write(OUT/'INDEX_SUMMARY.csv',index_rows)
     lines+=['','SIFT：Ours 与同分区 FP16 使用相同回退路径，共享一份查询结果。','Faiss：内部CPU更新与CPU/GPU搬运计时；显存峰值需结合GPU_MONITOR采样，Torch计数器不覆盖Faiss原生分配。','CAGRA常驻量已补计查询所需外部FP32原向量，旧记录按RMM差分加原向量重建，原始RESULT保留；新运行直接清点dataset/graph视图。其他cuVS不透明索引仍为RMM活跃差分估计。']
     (OUT/'REPORT.md').write_text('\n'.join(lines)+'\n')
-    import matplotlib;matplotlib.use('Agg')
-    import matplotlib.pyplot as plt
-    if rows:
-        fig,axs=plt.subplots(1,len(DATASETS),figsize=(6*len(DATASETS),5))
-        for ax,ds in zip(axs,DATASETS):
-            rr=[r for r in rows if r['dataset']==ds]
-            ax.bar([r['method'] for r in rr],[r['mean_s'] for r in rr],yerr=[r['std_s'] for r in rr]);ax.tick_params(axis='x',rotation=60);ax.set(title=ds,ylabel='Partition time (s)')
-        fig.tight_layout();fig.savefig(OUT/'PARTITION_TIME.png',dpi=160);plt.close(fig)
-    if points:
-        import matplotlib;matplotlib.use('Agg')
-        import matplotlib.pyplot as plt
-        fig,axs=plt.subplots(len(DATASETS),2,figsize=(13,4.5*len(DATASETS)));labels={'ours':'Ours','fp16':'Full FP16','emeans':'E-means + STPQ/FP16','original':'ScaNN + RaBitQ','flat':'cuVS IVF-Flat','pq':'cuVS IVF-PQ','cagra':'CAGRA','rabitq_fast':'cuVS RaBitQ fast','rabitq_individual':'cuVS RaBitQ individual'}
-        for row,ds in enumerate(DATASETS):
-            for col,batch in enumerate([1000,10000]):
-                ax=axs[row,col]
-                if ds=='GIST' and batch==10000:ax.axis('off');continue
-                for style_i,(method,label) in enumerate(labels.items()):
-                    rr=[r for r in points if r['dataset']==ds and r['batch']==batch and r['method']==method]
-                    # Only measured nondominated points; no extrapolated recall.
-                    rr=[r for r in rr if not any(s['recall']>=r['recall'] and s['qps']>r['qps'] for s in rr)];rr.sort(key=lambda r:r['recall'])
-                    if rr:ax.plot([r['recall'] for r in rr],[r['qps'] for r in rr],color=f'C{style_i}',linestyle=['-','--','-.',':'][style_i%4],marker=['o','s','^','D','v','P','x','+','*'][style_i],markersize=3,label=label)
-                ax.set(xlabel='recall@10',ylabel='QPS',yscale='log',xlim=(.85,1),title=f'{ds}, batch={batch}');ax.grid(alpha=.2);ax.legend(fontsize=7)
-        fig.tight_layout();fig.savefig(OUT/'QPS_RECALL.png',dpi=160);plt.close(fig)
-    if index_rows:
-        for key,name,ylabel in [('build_mean_s','BUILD_TIME.png','Complete build time (s)'),('resident_mib','INDEX_MEMORY.png','Resident MiB (opaque libraries: estimates)')]:
-            fig,axs=plt.subplots(1,len(DATASETS),figsize=(6*len(DATASETS),5))
-            for ax,ds in zip(axs,DATASETS):
-                rr=[r for r in index_rows if r['dataset']==ds]
-                bars=ax.bar([r['method'] for r in rr],[r[key] for r in rr])
-                if key=='resident_mib':
-                    for bar,r in zip(bars,rr):
-                        if r['resident_kind']!='实际查询必需张量字节去重':bar.set_hatch('//')
-                ax.tick_params(axis='x',rotation=65);ax.set(title=ds,ylabel=ylabel)
-            fig.tight_layout();fig.savefig(OUT/name,dpi=160);plt.close(fig)
-    if stage_rows:
-        rr=[r for r in stage_rows if r['top_c']==64]
-        fig,ax=plt.subplots(figsize=(14,5));bottom=np.zeros(len(rr))
-        for stage in ['preprocess','coarse','routing','stage1','scan','merge','stage2','merge_rerank']:
-            v=np.array([r.get(stage,0) for r in rr]);ax.bar(range(len(rr)),v,bottom=bottom,label=stage);bottom+=v
-        ax.set_xticks(range(len(rr)),[f"{r['dataset']} {r['method']} b{r['batch']}" for r in rr],rotation=75);ax.set_ylabel('CUDA-event ms (diagnostic only, top_c=64)');ax.legend();fig.tight_layout();fig.savefig(OUT/'QUERY_STAGES.png',dpi=160);plt.close(fig)
+    # New presentation versions preserve all prior publication figures.
+    from baseline.stpq.plot_final_results import render
+    partition_plot=[dict(r,peak_gib=r['peak_active_bytes']/2**30 if r['peak_active_bytes'] is not None else None) for r in rows]
+    render(OUT/'presentation',partition_plot,index_rows,points,stage_rows,list(DATASETS))
 if __name__=='__main__':main()

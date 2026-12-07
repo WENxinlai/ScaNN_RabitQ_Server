@@ -1,0 +1,362 @@
+{
+  "status": "complete",
+  "dataset": "OPENAI",
+  "method": "faiss_f05",
+  "builds": [
+    {
+      "times": {
+        "total_partition_time": 17.995475453790277,
+        "train_time": 17.4199798819609,
+        "final_assign_time": 0.5744272167794406,
+        "organize_time": 0.001064435113221407
+      },
+      "config": {
+        "method": "faiss_spherical",
+        "version": "1.14.1",
+        "frac": 0.5,
+        "niter": 20,
+        "nredo": 1,
+        "seed": 100,
+        "ntrain": 500000,
+        "max_points_per_centroid": 1000
+      },
+      "peak_active_bytes": null,
+      "torch_only_peak_bytes": 9220983296,
+      "input_resident_bytes": 6144655360,
+      "memory_note": "Faiss allocations bypass Torch. External sampled process peak recorded separately; Torch-only is not total active peak.",
+      "required_internal_d2h_included": true
+    },
+    {
+      "times": {
+        "total_partition_time": 17.93319847434759,
+        "train_time": 17.356282776221633,
+        "final_assign_time": 0.5757608241401613,
+        "organize_time": 0.0011508637107908726
+      },
+      "config": {
+        "method": "faiss_spherical",
+        "version": "1.14.1",
+        "frac": 0.5,
+        "niter": 20,
+        "nredo": 1,
+        "seed": 100,
+        "ntrain": 500000,
+        "max_points_per_centroid": 1000
+      },
+      "peak_active_bytes": null,
+      "torch_only_peak_bytes": 9229502976,
+      "input_resident_bytes": 6153175040,
+      "memory_note": "Faiss allocations bypass Torch. External sampled process peak recorded separately; Torch-only is not total active peak.",
+      "required_internal_d2h_included": true
+    },
+    {
+      "times": {
+        "total_partition_time": 18.201665447093546,
+        "train_time": 17.574940101243556,
+        "final_assign_time": 0.5755879357457161,
+        "organize_time": 0.051133330911397934
+      },
+      "config": {
+        "method": "faiss_spherical",
+        "version": "1.14.1",
+        "frac": 0.5,
+        "niter": 20,
+        "nredo": 1,
+        "seed": 100,
+        "ntrain": 500000,
+        "max_points_per_centroid": 1000
+      },
+      "peak_active_bytes": null,
+      "torch_only_peak_bytes": 9229502976,
+      "input_resident_bytes": 6153175040,
+      "memory_note": "Faiss allocations bypass Torch. External sampled process peak recorded separately; Torch-only is not total active peak.",
+      "required_internal_d2h_included": true
+    }
+  ],
+  "quality": [
+    {
+      "trial": 0,
+      "points": [
+        {
+          "batch": 1000,
+          "top_c": 32,
+          "candidate_coverage_at10": 0.9644999504089355,
+          "recall_at10": 0.9594999551773071,
+          "mean_scanned_vectors": 17509.9296875,
+          "p95_scanned_vectors": 20722.25
+        },
+        {
+          "batch": 1000,
+          "top_c": 48,
+          "candidate_coverage_at10": 0.9769999980926514,
+          "recall_at10": 0.971299946308136,
+          "mean_scanned_vectors": 26095.8203125,
+          "p95_scanned_vectors": 30317.099609375
+        },
+        {
+          "batch": 1000,
+          "top_c": 64,
+          "candidate_coverage_at10": 0.9837999939918518,
+          "recall_at10": 0.9769999980926514,
+          "mean_scanned_vectors": 34605.03515625,
+          "p95_scanned_vectors": 39676.55078125
+        },
+        {
+          "batch": 1000,
+          "top_c": 96,
+          "candidate_coverage_at10": 0.9921000003814697,
+          "recall_at10": 0.9850999712944031,
+          "mean_scanned_vectors": 51497.828125,
+          "p95_scanned_vectors": 58224.8515625
+        },
+        {
+          "batch": 10000,
+          "top_c": 32,
+          "candidate_coverage_at10": 0.9606899619102478,
+          "recall_at10": 0.9559800028800964,
+          "mean_scanned_vectors": 17540.578125,
+          "p95_scanned_vectors": 20624.05078125
+        },
+        {
+          "batch": 10000,
+          "top_c": 48,
+          "candidate_coverage_at10": 0.9750099778175354,
+          "recall_at10": 0.9697199463844299,
+          "mean_scanned_vectors": 26085.4140625,
+          "p95_scanned_vectors": 30137.1484375
+        },
+        {
+          "batch": 10000,
+          "top_c": 64,
+          "candidate_coverage_at10": 0.9825699925422668,
+          "recall_at10": 0.9767899513244629,
+          "mean_scanned_vectors": 34574.21484375,
+          "p95_scanned_vectors": 39492.05078125
+        },
+        {
+          "batch": 10000,
+          "top_c": 96,
+          "candidate_coverage_at10": 0.9901599884033203,
+          "recall_at10": 0.9841299653053284,
+          "mean_scanned_vectors": 51462.13671875,
+          "p95_scanned_vectors": 57915.0
+        }
+      ],
+      "clusters": {
+        "cluster_size_cv": 0.37958037853240967,
+        "max_cluster_size": 1253,
+        "empty_clusters": 0
+      },
+      "assignment_audit": {
+        "max_fp64_excess_loss": 0.0,
+        "sample_size": 2048
+      },
+      "partition_sha": {
+        "centers": "77e8dc10ba87af28dd3b436060703188b4d4de4672a370d6162fcfff0fa587a5",
+        "labels": "5f7a6f1f02ba4452592108a250f786cf90b1d38c8ce511e2f89a47a039766e8f"
+      },
+      "fp16_layout_s": 0.033436612226068974
+    },
+    {
+      "trial": 1,
+      "points": [
+        {
+          "batch": 1000,
+          "top_c": 32,
+          "candidate_coverage_at10": 0.9644999504089355,
+          "recall_at10": 0.9594999551773071,
+          "mean_scanned_vectors": 17509.9296875,
+          "p95_scanned_vectors": 20722.25
+        },
+        {
+          "batch": 1000,
+          "top_c": 48,
+          "candidate_coverage_at10": 0.9769999980926514,
+          "recall_at10": 0.971299946308136,
+          "mean_scanned_vectors": 26095.8203125,
+          "p95_scanned_vectors": 30317.099609375
+        },
+        {
+          "batch": 1000,
+          "top_c": 64,
+          "candidate_coverage_at10": 0.9837999939918518,
+          "recall_at10": 0.9769999980926514,
+          "mean_scanned_vectors": 34605.03515625,
+          "p95_scanned_vectors": 39676.55078125
+        },
+        {
+          "batch": 1000,
+          "top_c": 96,
+          "candidate_coverage_at10": 0.9921000003814697,
+          "recall_at10": 0.9850999712944031,
+          "mean_scanned_vectors": 51497.828125,
+          "p95_scanned_vectors": 58224.8515625
+        },
+        {
+          "batch": 10000,
+          "top_c": 32,
+          "candidate_coverage_at10": 0.9606899619102478,
+          "recall_at10": 0.9559800028800964,
+          "mean_scanned_vectors": 17540.578125,
+          "p95_scanned_vectors": 20624.05078125
+        },
+        {
+          "batch": 10000,
+          "top_c": 48,
+          "candidate_coverage_at10": 0.9750099778175354,
+          "recall_at10": 0.9697199463844299,
+          "mean_scanned_vectors": 26085.4140625,
+          "p95_scanned_vectors": 30137.1484375
+        },
+        {
+          "batch": 10000,
+          "top_c": 64,
+          "candidate_coverage_at10": 0.9825699925422668,
+          "recall_at10": 0.9767899513244629,
+          "mean_scanned_vectors": 34574.21484375,
+          "p95_scanned_vectors": 39492.05078125
+        },
+        {
+          "batch": 10000,
+          "top_c": 96,
+          "candidate_coverage_at10": 0.9901599884033203,
+          "recall_at10": 0.9841299653053284,
+          "mean_scanned_vectors": 51462.13671875,
+          "p95_scanned_vectors": 57915.0
+        }
+      ],
+      "clusters": {
+        "cluster_size_cv": 0.37958037853240967,
+        "max_cluster_size": 1253,
+        "empty_clusters": 0
+      },
+      "assignment_audit": {
+        "max_fp64_excess_loss": 0.0,
+        "sample_size": 2048
+      },
+      "partition_sha": {
+        "centers": "77e8dc10ba87af28dd3b436060703188b4d4de4672a370d6162fcfff0fa587a5",
+        "labels": "5f7a6f1f02ba4452592108a250f786cf90b1d38c8ce511e2f89a47a039766e8f"
+      },
+      "fp16_layout_s": 0.033538552932441235
+    },
+    {
+      "trial": 2,
+      "points": [
+        {
+          "batch": 1000,
+          "top_c": 32,
+          "candidate_coverage_at10": 0.9644999504089355,
+          "recall_at10": 0.9594999551773071,
+          "mean_scanned_vectors": 17509.9296875,
+          "p95_scanned_vectors": 20722.25
+        },
+        {
+          "batch": 1000,
+          "top_c": 48,
+          "candidate_coverage_at10": 0.9769999980926514,
+          "recall_at10": 0.971299946308136,
+          "mean_scanned_vectors": 26095.8203125,
+          "p95_scanned_vectors": 30317.099609375
+        },
+        {
+          "batch": 1000,
+          "top_c": 64,
+          "candidate_coverage_at10": 0.9837999939918518,
+          "recall_at10": 0.9769999980926514,
+          "mean_scanned_vectors": 34605.03515625,
+          "p95_scanned_vectors": 39676.55078125
+        },
+        {
+          "batch": 1000,
+          "top_c": 96,
+          "candidate_coverage_at10": 0.9921000003814697,
+          "recall_at10": 0.9850999712944031,
+          "mean_scanned_vectors": 51497.828125,
+          "p95_scanned_vectors": 58224.8515625
+        },
+        {
+          "batch": 10000,
+          "top_c": 32,
+          "candidate_coverage_at10": 0.9606899619102478,
+          "recall_at10": 0.9559800028800964,
+          "mean_scanned_vectors": 17540.578125,
+          "p95_scanned_vectors": 20624.05078125
+        },
+        {
+          "batch": 10000,
+          "top_c": 48,
+          "candidate_coverage_at10": 0.9750099778175354,
+          "recall_at10": 0.9697199463844299,
+          "mean_scanned_vectors": 26085.4140625,
+          "p95_scanned_vectors": 30137.1484375
+        },
+        {
+          "batch": 10000,
+          "top_c": 64,
+          "candidate_coverage_at10": 0.9825699925422668,
+          "recall_at10": 0.9767899513244629,
+          "mean_scanned_vectors": 34574.21484375,
+          "p95_scanned_vectors": 39492.05078125
+        },
+        {
+          "batch": 10000,
+          "top_c": 96,
+          "candidate_coverage_at10": 0.9901599884033203,
+          "recall_at10": 0.9841299653053284,
+          "mean_scanned_vectors": 51462.13671875,
+          "p95_scanned_vectors": 57915.0
+        }
+      ],
+      "clusters": {
+        "cluster_size_cv": 0.37958037853240967,
+        "max_cluster_size": 1253,
+        "empty_clusters": 0
+      },
+      "assignment_audit": {
+        "max_fp64_excess_loss": 0.0,
+        "sample_size": 2048
+      },
+      "partition_sha": {
+        "centers": "77e8dc10ba87af28dd3b436060703188b4d4de4672a370d6162fcfff0fa587a5",
+        "labels": "5f7a6f1f02ba4452592108a250f786cf90b1d38c8ce511e2f89a47a039766e8f"
+      },
+      "fp16_layout_s": 0.03364613000303507
+    }
+  ],
+  "manifest": {
+    "dataset": "OPENAI",
+    "source_url": "https://comp21storage.z5.web.core.windows.net/arxiv-openaiv2-2M/openai_base.bin",
+    "source_shape": [
+      2321096,
+      1536
+    ],
+    "source_prefix_rows": 1030000,
+    "source_sha256": "8a9b89e34bb52bb7a3fb8fc7cf2442fcd5e17a7e115f236ff6a3e4cd92a9246b",
+    "base_rows": 1000000,
+    "validation_rows": 10000,
+    "test_rows": 10000,
+    "dimension": 1536,
+    "split_seed": 100,
+    "sampling": "random split within downloaded source prefix, not entire source corpus",
+    "normalization": "FP32 L2; exact normalized-byte SHA256 across-split duplicate exclusion",
+    "excluded_query_duplicates": 0,
+    "duplicate_rows_within_base_preserved": 0,
+    "source_ids_disjoint": true,
+    "exact_normalized_vectors_disjoint": true,
+    "file_sha256": {
+      "base.npy": "54453aa4cbd0d8de60758c180c40458824fee3d506b87f908537df8820fa08b5",
+      "validation.npy": "b3fd9b9d61355c88747eeb6357725c35017ff2ff9d1a4070fe921a12478550fb",
+      "test.npy": "64494c666402878d38852830e7fbda5c704b4a399a1d96606d7946d6a90355d8",
+      "source_ids.npz": "02e861480561cae4ae55600a9fe1ac4ae8215eeca329a7b6d733f2db7fb4a9ef"
+    },
+    "source_folder": "/home/lwx/.cache/e2e_final/stage1/OPENAI",
+    "query_split": "test",
+    "validation_used_for_frozen_parameters": true,
+    "base_sha256": "c8b5918ff3cd7249d55cd45c36c97d9b48c85fb5d2ad451a9e769f06b0ab609a",
+    "query_sha256": "cd77ecfbe3797d8e5b178758307b3462086ca7828cd3beede78acb00b10f7d19",
+    "gt_sha256": "c3c6bdf17c6d0e2c0eaa4c9a70b54660622c75b709a251714358f950b9e27266"
+  },
+  "gpu": "6",
+  "cache": "/home/lwx/.cache/e2e_final/stage2_text/partition/OPENAI/faiss_f05"
+}

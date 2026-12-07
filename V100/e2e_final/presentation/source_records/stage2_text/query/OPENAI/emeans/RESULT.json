@@ -1,0 +1,1415 @@
+{
+  "status": "complete",
+  "dataset": "OPENAI",
+  "method": "emeans",
+  "manifest": {
+    "dataset": "OPENAI",
+    "source_url": "https://comp21storage.z5.web.core.windows.net/arxiv-openaiv2-2M/openai_base.bin",
+    "source_shape": [
+      2321096,
+      1536
+    ],
+    "source_prefix_rows": 1030000,
+    "source_sha256": "8a9b89e34bb52bb7a3fb8fc7cf2442fcd5e17a7e115f236ff6a3e4cd92a9246b",
+    "base_rows": 1000000,
+    "validation_rows": 10000,
+    "test_rows": 10000,
+    "dimension": 1536,
+    "split_seed": 100,
+    "sampling": "random split within downloaded source prefix, not entire source corpus",
+    "normalization": "FP32 L2; exact normalized-byte SHA256 across-split duplicate exclusion",
+    "excluded_query_duplicates": 0,
+    "duplicate_rows_within_base_preserved": 0,
+    "source_ids_disjoint": true,
+    "exact_normalized_vectors_disjoint": true,
+    "file_sha256": {
+      "base.npy": "54453aa4cbd0d8de60758c180c40458824fee3d506b87f908537df8820fa08b5",
+      "validation.npy": "b3fd9b9d61355c88747eeb6357725c35017ff2ff9d1a4070fe921a12478550fb",
+      "test.npy": "64494c666402878d38852830e7fbda5c704b4a399a1d96606d7946d6a90355d8",
+      "source_ids.npz": "02e861480561cae4ae55600a9fe1ac4ae8215eeca329a7b6d733f2db7fb4a9ef"
+    },
+    "source_folder": "/home/lwx/.cache/e2e_final/stage1/OPENAI",
+    "query_split": "test",
+    "validation_used_for_frozen_parameters": true
+  },
+  "builds": [
+    {
+      "total_build_s": 4.8621762208640575,
+      "partition": {
+        "config": {
+          "method": "emeans",
+          "k": 2000,
+          "seed": 100,
+          "epochs": 5
+        },
+        "history": [],
+        "source": "/home/lwx/.worktrees/paper-writing/paper_analysis/related_papers/software/faiss_e_means/contrib/e_means",
+        "recipe": {
+          "name": "canonical_v1",
+          "batch_law": "throughput",
+          "batch_law_requested": "auto",
+          "batch_law_reason": "d > 16",
+          "batch_size": 65536,
+          "batch_size_requested": null,
+          "alpha0": 0.9029177406655079,
+          "alpha0_source": "step_law",
+          "nepochs": 5,
+          "steps_per_pass": 16,
+          "total_steps": 80,
+          "epoch_rows": [
+            1000000,
+            1000000,
+            1000000,
+            1000000,
+            1000000
+          ],
+          "epoch_steps": [
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "tail_policy": "keep",
+          "alpha_min_factor": 0.1,
+          "check_unused_every": 5,
+          "unused_threshold": null,
+          "init_usage": 1.52587890625e-05,
+          "seed": 100,
+          "backend": "torch",
+          "assignment_chunk_size": 33554,
+          "assignment_backend": "native",
+          "assignment_backend_requested": "native",
+          "device": "cuda:0",
+          "centroid_chunk_size": 4096,
+          "representation": "float32",
+          "closing_handover": "search"
+        },
+        "assignment_recipe": {
+          "assignment_backend_requested": "native",
+          "assignment_backend": "native",
+          "representation": "float32",
+          "device": "cuda:0",
+          "assignment_chunk_size": 33554
+        },
+        "times": {
+          "train_time": 3.719770952127874,
+          "final_assign_time": 0.4902448570355773,
+          "organize_time": 0.0009145853109657764,
+          "total_partition_time": 4.210932705085725
+        },
+        "peak_active_bytes": 7295287808,
+        "input_resident_bytes": 6161694720,
+        "incremental_peak_bytes": 1133593088,
+        "reserved_peak_bytes": 8348762112,
+        "final_reassignment": true,
+        "note": "Native initialization and schedule; no common initial centers."
+      },
+      "preparation": {
+        "pca_s": 0.11569302482530475,
+        "rotate_encode_layout_s": 0.5343748307786882,
+        "total_s": 0.6500678556039929
+      },
+      "peak_active_bytes": 10396167168,
+      "resident_bytes": {
+        "head": 512000000,
+        "tail": 1280000000,
+        "scales": 80000000,
+        "p": 9437184,
+        "centers": 12288000,
+        "offsets": 8004,
+        "originals": 4000000
+      },
+      "total_resident_bytes": 1897733188,
+      "centers_sha": "86419dd7d4094c1932410dbb29ac13b3ae32d0cef9ca84f4d04354f78bc93b29",
+      "labels_sha": "5a4adc3a85f486ed6b6d33f13853dccc124eca7c4a45e8036283ddd2b862beaa"
+    },
+    {
+      "total_build_s": 5.106851428747177,
+      "partition": {
+        "config": {
+          "method": "emeans",
+          "k": 2000,
+          "seed": 100,
+          "epochs": 5
+        },
+        "history": [],
+        "source": "/home/lwx/.worktrees/paper-writing/paper_analysis/related_papers/software/faiss_e_means/contrib/e_means",
+        "recipe": {
+          "name": "canonical_v1",
+          "batch_law": "throughput",
+          "batch_law_requested": "auto",
+          "batch_law_reason": "d > 16",
+          "batch_size": 65536,
+          "batch_size_requested": null,
+          "alpha0": 0.9029177406655079,
+          "alpha0_source": "step_law",
+          "nepochs": 5,
+          "steps_per_pass": 16,
+          "total_steps": 80,
+          "epoch_rows": [
+            1000000,
+            1000000,
+            1000000,
+            1000000,
+            1000000
+          ],
+          "epoch_steps": [
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "tail_policy": "keep",
+          "alpha_min_factor": 0.1,
+          "check_unused_every": 5,
+          "unused_threshold": null,
+          "init_usage": 1.52587890625e-05,
+          "seed": 100,
+          "backend": "torch",
+          "assignment_chunk_size": 33554,
+          "assignment_backend": "native",
+          "assignment_backend_requested": "native",
+          "device": "cuda:0",
+          "centroid_chunk_size": 4096,
+          "representation": "float32",
+          "closing_handover": "search"
+        },
+        "assignment_recipe": {
+          "assignment_backend_requested": "native",
+          "assignment_backend": "native",
+          "representation": "float32",
+          "device": "cuda:0",
+          "assignment_chunk_size": 33554
+        },
+        "times": {
+          "train_time": 3.9577290802262723,
+          "final_assign_time": 0.4903369350358844,
+          "organize_time": 0.0009821541607379913,
+          "total_partition_time": 4.449052160140127
+        },
+        "peak_active_bytes": 7303807488,
+        "input_resident_bytes": 6170214400,
+        "incremental_peak_bytes": 1133593088,
+        "reserved_peak_bytes": 8369733632,
+        "final_reassignment": true,
+        "note": "Native initialization and schedule; no common initial centers."
+      },
+      "preparation": {
+        "pca_s": 0.1183427139185369,
+        "rotate_encode_layout_s": 0.5383045193739235,
+        "total_s": 0.6566472332924604
+      },
+      "peak_active_bytes": 10404686848,
+      "resident_bytes": {
+        "head": 512000000,
+        "tail": 1280000000,
+        "scales": 80000000,
+        "p": 9437184,
+        "centers": 12288000,
+        "offsets": 8004,
+        "originals": 4000000
+      },
+      "total_resident_bytes": 1897733188,
+      "centers_sha": "7c4cbe17dd9b68d23a3f02e3050fd87ae06686ec7ebded7ffaa8191e6c31484e",
+      "labels_sha": "a372694eebccac4bffe364a1376dae7e56078d6d639e6e37482b23fee9340b21"
+    },
+    {
+      "total_build_s": 4.970322876237333,
+      "partition": {
+        "config": {
+          "method": "emeans",
+          "k": 2000,
+          "seed": 100,
+          "epochs": 5
+        },
+        "history": [],
+        "source": "/home/lwx/.worktrees/paper-writing/paper_analysis/related_papers/software/faiss_e_means/contrib/e_means",
+        "recipe": {
+          "name": "canonical_v1",
+          "batch_law": "throughput",
+          "batch_law_requested": "auto",
+          "batch_law_reason": "d > 16",
+          "batch_size": 65536,
+          "batch_size_requested": null,
+          "alpha0": 0.9029177406655079,
+          "alpha0_source": "step_law",
+          "nepochs": 5,
+          "steps_per_pass": 16,
+          "total_steps": 80,
+          "epoch_rows": [
+            1000000,
+            1000000,
+            1000000,
+            1000000,
+            1000000
+          ],
+          "epoch_steps": [
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "tail_policy": "keep",
+          "alpha_min_factor": 0.1,
+          "check_unused_every": 5,
+          "unused_threshold": null,
+          "init_usage": 1.52587890625e-05,
+          "seed": 100,
+          "backend": "torch",
+          "assignment_chunk_size": 33554,
+          "assignment_backend": "native",
+          "assignment_backend_requested": "native",
+          "device": "cuda:0",
+          "centroid_chunk_size": 4096,
+          "representation": "float32",
+          "closing_handover": "search"
+        },
+        "assignment_recipe": {
+          "assignment_backend_requested": "native",
+          "assignment_backend": "native",
+          "representation": "float32",
+          "device": "cuda:0",
+          "assignment_chunk_size": 33554
+        },
+        "times": {
+          "train_time": 3.822424923069775,
+          "final_assign_time": 0.49211788596585393,
+          "organize_time": 0.001071658916771412,
+          "total_partition_time": 4.315617396030575
+        },
+        "peak_active_bytes": 7312327168,
+        "input_resident_bytes": 6178734080,
+        "incremental_peak_bytes": 1133593088,
+        "reserved_peak_bytes": 8390705152,
+        "final_reassignment": true,
+        "note": "Native initialization and schedule; no common initial centers."
+      },
+      "preparation": {
+        "pca_s": 0.11479254765436053,
+        "rotate_encode_layout_s": 0.5387391452677548,
+        "total_s": 0.6535316929221153
+      },
+      "peak_active_bytes": 10413206528,
+      "resident_bytes": {
+        "head": 512000000,
+        "tail": 1280000000,
+        "scales": 80000000,
+        "p": 9437184,
+        "centers": 12288000,
+        "offsets": 8004,
+        "originals": 4000000
+      },
+      "total_resident_bytes": 1897733188,
+      "centers_sha": "8f15b7db1536586f659f9c64c77c10e81a4aad28b851edf162755ab5c39b9183",
+      "labels_sha": "d03262316d63149f497b27d276208cd65fadf9c6893aff499bd82e096a212db0"
+    }
+  ],
+  "points": [
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 4,
+      "merge_backend": "fused",
+      "recall": 0.7573,
+      "seconds": 0.002952045243647363,
+      "qps": 338748.19573038194
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 8,
+      "merge_backend": "fused",
+      "recall": 0.8449,
+      "seconds": 0.0031750741052544774,
+      "qps": 314953.27883688925
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 16,
+      "merge_backend": "fused",
+      "recall": 0.9017,
+      "seconds": 0.003365483652386401,
+      "qps": 297134.11303927115
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 24,
+      "merge_backend": "fused",
+      "recall": 0.9261,
+      "seconds": 0.0035419932877024016,
+      "qps": 282326.904308922
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 32,
+      "merge_backend": "fused",
+      "recall": 0.9372,
+      "seconds": 0.0036892919904655884,
+      "qps": 271054.7179741661
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 48,
+      "merge_backend": "fused",
+      "recall": 0.9537,
+      "seconds": 0.004116404128985274,
+      "qps": 242930.4724865554
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 64,
+      "merge_backend": "fused",
+      "recall": 0.9601,
+      "seconds": 0.004568006532887618,
+      "qps": 218913.87256135565
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 96,
+      "merge_backend": "fused",
+      "recall": 0.9687,
+      "seconds": 0.0054426276797635694,
+      "qps": 183734.78011698948
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 128,
+      "merge_backend": "fused",
+      "recall": 0.9736,
+      "seconds": 0.006302871379173464,
+      "qps": 158657.8465339295
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 256,
+      "merge_backend": "fused",
+      "recall": 0.9785,
+      "seconds": 0.009842432026440898,
+      "qps": 101600.90486920111
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 512,
+      "merge_backend": "fused",
+      "recall": 0.9802,
+      "seconds": 0.016582883221821654,
+      "qps": 60303.14430991624
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 1024,
+      "merge_backend": "fused",
+      "recall": 0.9804,
+      "seconds": 0.02977658891015583,
+      "qps": 33583.430359242135
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 2000,
+      "merge_backend": "unfused_capacity_fallback",
+      "recall": 0.9804,
+      "seconds": 0.059094132131172546,
+      "qps": 16922.153925203234
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 4,
+      "merge_backend": "fused",
+      "recall": 0.74891,
+      "seconds": 0.013562408405252628,
+      "qps": 737332.1685348355
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 8,
+      "merge_backend": "fused",
+      "recall": 0.83736,
+      "seconds": 0.01471658400259912,
+      "qps": 679505.5155621633
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 16,
+      "merge_backend": "fused",
+      "recall": 0.89745,
+      "seconds": 0.01691886619664729,
+      "qps": 591056.1549320391
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 24,
+      "merge_backend": "fused",
+      "recall": 0.92151,
+      "seconds": 0.019110883456758324,
+      "qps": 523262.0471275819
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 32,
+      "merge_backend": "fused",
+      "recall": 0.93586,
+      "seconds": 0.021260862471535802,
+      "qps": 470347.8051931371
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 48,
+      "merge_backend": "fused",
+      "recall": 0.95154,
+      "seconds": 0.025725521561172277,
+      "qps": 388719.038260164
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 64,
+      "merge_backend": "fused",
+      "recall": 0.95934,
+      "seconds": 0.03004248401460548,
+      "qps": 332861.9562596219
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 96,
+      "merge_backend": "fused",
+      "recall": 0.96814,
+      "seconds": 0.03861502050939533,
+      "qps": 258966.5852324725
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 128,
+      "merge_backend": "fused",
+      "recall": 0.97274,
+      "seconds": 0.0471480703757455,
+      "qps": 212097.75756049447
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 256,
+      "merge_backend": "fused",
+      "recall": 0.97797,
+      "seconds": 0.08153371228319076,
+      "qps": 122648.65317633319
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 512,
+      "merge_backend": "fused",
+      "recall": 0.98018,
+      "seconds": 0.14850552866442338,
+      "qps": 67337.56035842215
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 1024,
+      "merge_backend": "fused",
+      "recall": 0.9807,
+      "seconds": 0.27869119070884246,
+      "qps": 35882.00967014891
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 2000,
+      "merge_backend": "unfused_capacity_fallback",
+      "recall": 0.98074,
+      "seconds": 0.5663713056387173,
+      "qps": 17656.261714605476
+    }
+  ],
+  "raw": [
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 4,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.7573,
+      "seconds": 0.0029974906808800162,
+      "trials_s": [
+        0.0030003655701875687,
+        0.002999101455012957,
+        0.002993005017439524
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 8,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.8449,
+      "seconds": 0.0032217510872417023,
+      "trials_s": [
+        0.0032259561121463776,
+        0.003217191124955813,
+        0.003222106024622917
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 16,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.9017,
+      "seconds": 0.0034159759783910382,
+      "trials_s": [
+        0.0034112449114521346,
+        0.0034259307819108167,
+        0.003410752241810163
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 24,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.9261,
+      "seconds": 0.0035943488279978433,
+      "trials_s": [
+        0.003596703211466471,
+        0.0035931343833605447,
+        0.003593208889166514
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 32,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.9372,
+      "seconds": 0.003684715626554357,
+      "trials_s": [
+        0.0036912267096340656,
+        0.0036846380680799484,
+        0.003678282101949056
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 48,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.9537,
+      "seconds": 0.004114649982915985,
+      "trials_s": [
+        0.004126166924834251,
+        0.004107115014145772,
+        0.00411066800976793
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 64,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.9601,
+      "seconds": 0.004571350084410773,
+      "trials_s": [
+        0.0045699309557676315,
+        0.004571155024071534,
+        0.004572964273393154
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 96,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.9687,
+      "seconds": 0.005438105772352881,
+      "trials_s": [
+        0.0054458364223440485,
+        0.005432761584719022,
+        0.005435719309995572
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 128,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.9736,
+      "seconds": 0.006308974336004919,
+      "trials_s": [
+        0.006309488633026679,
+        0.006319055023292701,
+        0.006298379351695378
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 256,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.9785,
+      "seconds": 0.00985149128569497,
+      "trials_s": [
+        0.009849469643086195,
+        0.009852217976003885,
+        0.00985278623799483
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 512,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.9802,
+      "seconds": 0.01658982364460826,
+      "trials_s": [
+        0.016601330290238064,
+        0.016589977623273928,
+        0.016578163020312786
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 1024,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.9804,
+      "seconds": 0.029770854653583635,
+      "trials_s": [
+        0.02976584496597449,
+        0.029757929655412834,
+        0.029788789339363575
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 2000,
+      "direction": "forward",
+      "merge_backend": "unfused_capacity_fallback",
+      "recall": 0.9804,
+      "seconds": 0.05909202268554104,
+      "trials_s": [
+        0.05909125910451015,
+        0.05912222402791182,
+        0.05906258492420117
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 2000,
+      "direction": "reverse",
+      "merge_backend": "unfused_capacity_fallback",
+      "recall": 0.9804,
+      "seconds": 0.05909624157680405,
+      "trials_s": [
+        0.05910826536516348,
+        0.05908354868491491,
+        0.05909691068033377
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 1024,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.9804,
+      "seconds": 0.02978232316672802,
+      "trials_s": [
+        0.029779662067691486,
+        0.02980543952435255,
+        0.029761867908140022
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 512,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.9802,
+      "seconds": 0.016575942799035046,
+      "trials_s": [
+        0.0165698048658669,
+        0.016570796879629295,
+        0.016587226651608944
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 256,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.9785,
+      "seconds": 0.009833372767186828,
+      "trials_s": [
+        0.00984235666692257,
+        0.009823966305702925,
+        0.009833795328934988
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 128,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.9736,
+      "seconds": 0.006296768422342009,
+      "trials_s": [
+        0.006289398608108361,
+        0.00629225807885329,
+        0.006308648580064376
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 96,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.9687,
+      "seconds": 0.005447149587174256,
+      "trials_s": [
+        0.005450182283918063,
+        0.005450413717577855,
+        0.005440852760026853
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 64,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.9601,
+      "seconds": 0.0045646629813644625,
+      "trials_s": [
+        0.0045646655683716135,
+        0.004564270066718261,
+        0.004565053309003512
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 48,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.9537,
+      "seconds": 0.004118158275054561,
+      "trials_s": [
+        0.004122289052853982,
+        0.004127761038641135,
+        0.004104424733668566
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 32,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.9372,
+      "seconds": 0.0036938683543768194,
+      "trials_s": [
+        0.0036843128812809787,
+        0.0037120552733540535,
+        0.003685236908495426
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 24,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.9261,
+      "seconds": 0.0034896377474069595,
+      "trials_s": [
+        0.0034823686194916568,
+        0.0034927536423007646,
+        0.0034937909804284573
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 16,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.9017,
+      "seconds": 0.003314991326381763,
+      "trials_s": [
+        0.0033151653284827867,
+        0.0033155313382546106,
+        0.003314277312407891
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 8,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.8449,
+      "seconds": 0.0031283971232672534,
+      "trials_s": [
+        0.0031279316172003746,
+        0.003134780718634526,
+        0.0031224790339668593
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 4,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.7573,
+      "seconds": 0.0029065998064147103,
+      "trials_s": [
+        0.0029006865806877613,
+        0.002909403759986162,
+        0.002909709078570207
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 4,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.74891,
+      "seconds": 0.013521549343648883,
+      "trials_s": [
+        0.013388265079508225,
+        0.013557517590622107,
+        0.01361886536081632
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 8,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.83736,
+      "seconds": 0.014722899430327945,
+      "trials_s": [
+        0.014712604383627573,
+        0.01473688924064239,
+        0.014719204666713873
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 16,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.89745,
+      "seconds": 0.01691219329627024,
+      "trials_s": [
+        0.016932818262527388,
+        0.01690100599080324,
+        0.016902755635480087
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 24,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.92151,
+      "seconds": 0.019144200823373262,
+      "trials_s": [
+        0.01906876064216097,
+        0.019138955045491457,
+        0.019224886782467365
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 32,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.93586,
+      "seconds": 0.021283049860762227,
+      "trials_s": [
+        0.021372910278538864,
+        0.021269951947033405,
+        0.02120628735671441
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 48,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.95154,
+      "seconds": 0.025725387709422246,
+      "trials_s": [
+        0.025714849587529898,
+        0.02574834522480766,
+        0.025712968315929174
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 64,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.95934,
+      "seconds": 0.030046113301068544,
+      "trials_s": [
+        0.03003028593957424,
+        0.0300553726653258,
+        0.03005268129830559
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 96,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.96814,
+      "seconds": 0.038604221461961664,
+      "trials_s": [
+        0.03858955530449748,
+        0.03862509302174052,
+        0.038598016059647
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 128,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.97274,
+      "seconds": 0.04713718148155344,
+      "trials_s": [
+        0.047130864268789686,
+        0.047157255777468286,
+        0.04712342439840237
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 256,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.97797,
+      "seconds": 0.08153797753362192,
+      "trials_s": [
+        0.08153059069688122,
+        0.08158032797897856,
+        0.08150301392500599
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 512,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.98018,
+      "seconds": 0.14845073419726557,
+      "trials_s": [
+        0.1485119752275447,
+        0.14845277896771827,
+        0.14838744839653373
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 1024,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.9807,
+      "seconds": 0.27866187960737276,
+      "trials_s": [
+        0.2786581915182372,
+        0.27860258566215634,
+        0.2787248616417249
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 2000,
+      "direction": "forward",
+      "merge_backend": "unfused_capacity_fallback",
+      "recall": 0.98074,
+      "seconds": 0.5663525588396522,
+      "trials_s": [
+        0.5663061710074544,
+        0.5664207564356426,
+        0.5663307490758598
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 2000,
+      "direction": "reverse",
+      "merge_backend": "unfused_capacity_fallback",
+      "recall": 0.98074,
+      "seconds": 0.5663900524377823,
+      "trials_s": [
+        0.5663697786318759,
+        0.5663167022479078,
+        0.5664836764335632
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 1024,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.9807,
+      "seconds": 0.27872050181031227,
+      "trials_s": [
+        0.27863983701293665,
+        0.27869734245662886,
+        0.27882432596137124
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 512,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.98018,
+      "seconds": 0.14856032313158116,
+      "trials_s": [
+        0.14842922271539769,
+        0.14860935726513466,
+        0.14864238941421112
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 256,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.97797,
+      "seconds": 0.08152944703275959,
+      "trials_s": [
+        0.08155160443857312,
+        0.0815131557174027,
+        0.08152358094230294
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 128,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.97274,
+      "seconds": 0.04715895926993754,
+      "trials_s": [
+        0.04716191735739509,
+        0.04715466871857643,
+        0.0471602917338411
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 96,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.96814,
+      "seconds": 0.038625819556829,
+      "trials_s": [
+        0.038608757934222616,
+        0.038633369375020266,
+        0.03863533136124412
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 64,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.95934,
+      "seconds": 0.03003885472814242,
+      "trials_s": [
+        0.03004450025036931,
+        0.03003123061110576,
+        0.030040833322952192
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 48,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.95154,
+      "seconds": 0.025725655412922304,
+      "trials_s": [
+        0.02573478703076641,
+        0.02572105809425314,
+        0.02572112111374736
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 32,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.93586,
+      "seconds": 0.02123867508230938,
+      "trials_s": [
+        0.02126481259862582,
+        0.02123241995771726,
+        0.021218792690585058
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 24,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.92151,
+      "seconds": 0.019077566090143386,
+      "trials_s": [
+        0.0190709939536949,
+        0.019074719088772934,
+        0.019086985227962334
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 16,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.89745,
+      "seconds": 0.016925539097024336,
+      "trials_s": [
+        0.01682762724036972,
+        0.01700496006136139,
+        0.016944029989341896
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 8,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.83736,
+      "seconds": 0.014710268574870294,
+      "trials_s": [
+        0.014706070690105358,
+        0.014699021043876806,
+        0.01472571399062872
+      ]
+    },
+    {
+      "dataset": "OPENAI",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 4,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.74891,
+      "seconds": 0.013603267466856375,
+      "trials_s": [
+        0.013556559104472399,
+        0.013624495671441158,
+        0.013628747624655565
+      ]
+    }
+  ],
+  "audits": [
+    {
+      "trial": 0,
+      "torch_tail_ids_equal": true,
+      "max_score_error": 5.960464477539063e-08,
+      "queries": 64
+    },
+    {
+      "trial": 1,
+      "torch_tail_ids_equal": true,
+      "max_score_error": 5.960464477539063e-08,
+      "queries": 64,
+      "representative_recall": 0.9594
+    },
+    {
+      "trial": 2,
+      "torch_tail_ids_equal": true,
+      "max_score_error": 5.960464477539063e-08,
+      "queries": 64,
+      "representative_recall": 0.9602
+    }
+  ],
+  "diagnostics": [
+    {
+      "batch": 1000,
+      "top_c": 48,
+      "preprocess": 0.41459200779596966,
+      "coarse": 0.66184534629186,
+      "routing": 0.03242666646838188,
+      "stage1": 2.596181313196818,
+      "merge_rerank": 0.44236799081166583
+    },
+    {
+      "batch": 1000,
+      "top_c": 64,
+      "preprocess": 0.41359999775886536,
+      "coarse": 0.6611626744270325,
+      "routing": 0.035840000957250595,
+      "stage1": 3.0190933545430503,
+      "merge_rerank": 0.44646400213241577
+    },
+    {
+      "batch": 10000,
+      "top_c": 48,
+      "preprocess": 3.3681600093841553,
+      "coarse": 5.4036478996276855,
+      "routing": 0.12765867014726004,
+      "stage1": 14.298453330993652,
+      "merge_rerank": 2.7880106767018638
+    },
+    {
+      "batch": 10000,
+      "top_c": 64,
+      "preprocess": 3.356053352355957,
+      "coarse": 5.371562639872233,
+      "routing": 0.16247466703255972,
+      "stage1": 18.49787712097168,
+      "merge_rerank": 2.8323840300242105
+    }
+  ],
+  "gpu": "6"
+}

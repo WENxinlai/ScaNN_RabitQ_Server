@@ -1611,3 +1611,13 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 
 - 按用户要求从原始LAION/GIST POINTS.csv重绘，仅保留两数据集三面板、去除v1，v2标STPQ，FP16标No quantization，保留RaBitQ及GIST K-tiled强对照；PNG、绘图点、目标点和来源hash位于`V100/stpq/cuda_v2/meeting_laion_gist/`，入口`draw/draw_stpq_cuda_v2_meeting.py`。原图/测量数据保留，未重新计时。
 - 本图是此前普通GPU KMeans固定分区上的表示/查询消融，区别于当前阶段二球面分区主实验；相同Recall门槛下STPQ相对FP16为LAION1.451×/1.552×、GIST相对K-tiled4.781×，实际Recall不完全相等。完整测量及配置选择口径见新目录README。
+
+### 2026-12-07：统一图表样式与三数据集分区显存补测完成
+
+- 用户确认只补显存诊断，既有2A分区耗时直接复用。GPU6独占、CPU16–23，SIFT/LAION990448/GIST，五方法（自有球面f1/.5、Faiss球面f1/.5、cuVS balanced），每项预热1+正式3；15配置/45正式构建全部完成。未改根目录生产代码、未重扫查询，W3保持GPU7。
+- 结果`V100/e2e_final/partition_memory_diagnostic/`：PROCESS_PEAK_MEMORY.png为NVML进程采样峰值（含上下文、内存池）；ACTIVE_PEAK_MEMORY.png单列Torch/RMM活跃峰值；Faiss活跃峰值未知，标N/A。TRIALS.csv保留每次构建，原始NVML_SAMPLES.csv与窗口JSON完整保存，VALIDATION.json核对45窗口及峰值通过；未检测到外来GPU进程。请求10ms采样，实际最大间隔143–240ms，采样峰值可能漏短瞬态，不能称精确瞬时峰值。
+- 进程采样峰值GiB（全量自有/Faiss全量/cuVS）：SIFT1.418/2.365/.809；LAION4.271/3.836/2.270；GIST7.664/5.527/4.053。构建显存优势不普遍成立；自有在SIFT低于Faiss，在高维两集高于Faiss，三集均高于cuVS进程峰值。活跃分配与进程峰值不可混用，frac.5的额外训练子集可增加峰值。
+- 分区正式均值秒（自有f1/Faissf1/cuVS）：SIFT1.238/4.354/2.236；LAION4.013/13.175/6.149；GIST6.997/22.184/10.784。自有/Faiss均20轮，cuVS原生hierarchical100轮；为既定工程配置对照，质量另见CSV。E-means更快，保留展示。
+- 公共样式`baseline/stpq/plot_style.py`统一清晰名称、Okabe-Ito颜色+marker/hatch/线型；Ours置前、加粗边框，柱顶标值。8色不能覆盖无限方法，超8时以不同标记/纹理区分。说明`baseline/stpq/PLOT_STYLE.md`。新阶段2与W3报告入口已接入。
+- 新图`V100/e2e_final/presentation/`含5数据集分区/完整建库/常驻量/查询与阶段图，local/为三数据集简版；40个分区配置120次正式构建的数据源/hash及原RESULT快照保存。W3新图在`V100/e2e_dedup/presentation/`，严格原始点Pareto，无平滑。所有历史PNG保留。
+- 旧`partition_opt/e2e/BUILD_MEMORY.png`的Spherical为自有最多100轮受控实现，未包含Faiss；Warm only为20轮球面热启动、0轮精修、最终各向异性分配，与当前默认spherical_f1不同。新图标题将分区准备（含最终分配/倒排整理）、完整索引构建、活跃峰值、进程峰值和常驻存储分开，不能把分区准备标作纯Clustering Only。

@@ -1,0 +1,415 @@
+{
+  "status": "complete",
+  "dataset": "LAION",
+  "method": "faiss_f05",
+  "builds": [
+    {
+      "times": {
+        "total_partition_time": 7.268291705753654,
+        "train_time": 7.077818724792451,
+        "final_assign_time": 0.1895958799868822,
+        "organize_time": 0.0008733049035072327
+      },
+      "config": {
+        "method": "faiss_spherical",
+        "version": "1.14.1",
+        "frac": 0.5,
+        "niter": 20,
+        "nredo": 1,
+        "seed": 100,
+        "ntrain": 495224,
+        "max_points_per_centroid": 1000
+      },
+      "peak_active_bytes": null,
+      "torch_only_peak_bytes": 3047420928,
+      "input_resident_bytes": 2028437504,
+      "memory_note": "Faiss allocations bypass Torch. External sampled process peak recorded separately; Torch-only is not total active peak.",
+      "required_internal_d2h_included": true
+    },
+    {
+      "times": {
+        "total_partition_time": 7.422493829857558,
+        "train_time": 7.231970191001892,
+        "final_assign_time": 0.18951216712594032,
+        "organize_time": 0.0010074847377836704
+      },
+      "config": {
+        "method": "faiss_spherical",
+        "version": "1.14.1",
+        "frac": 0.5,
+        "niter": 20,
+        "nredo": 1,
+        "seed": 100,
+        "ntrain": 495224,
+        "max_points_per_centroid": 1000
+      },
+      "peak_active_bytes": null,
+      "torch_only_peak_bytes": 3055940608,
+      "input_resident_bytes": 2036957184,
+      "memory_note": "Faiss allocations bypass Torch. External sampled process peak recorded separately; Torch-only is not total active peak.",
+      "required_internal_d2h_included": true
+    },
+    {
+      "times": {
+        "total_partition_time": 7.629502828698605,
+        "train_time": 7.439003441948444,
+        "final_assign_time": 0.1896070782095194,
+        "organize_time": 0.0008886056020855904
+      },
+      "config": {
+        "method": "faiss_spherical",
+        "version": "1.14.1",
+        "frac": 0.5,
+        "niter": 20,
+        "nredo": 1,
+        "seed": 100,
+        "ntrain": 495224,
+        "max_points_per_centroid": 1000
+      },
+      "peak_active_bytes": null,
+      "torch_only_peak_bytes": 3055940608,
+      "input_resident_bytes": 2036957184,
+      "memory_note": "Faiss allocations bypass Torch. External sampled process peak recorded separately; Torch-only is not total active peak.",
+      "required_internal_d2h_included": true
+    }
+  ],
+  "quality": [
+    {
+      "trial": 0,
+      "points": [
+        {
+          "batch": 1000,
+          "top_c": 32,
+          "candidate_coverage_at10": 0.9735999703407288,
+          "recall_at10": 0.9684000015258789,
+          "mean_scanned_vectors": 17731.916015625,
+          "p95_scanned_vectors": 22831.298828125
+        },
+        {
+          "batch": 1000,
+          "top_c": 48,
+          "candidate_coverage_at10": 0.9854999780654907,
+          "recall_at10": 0.9802999496459961,
+          "mean_scanned_vectors": 26384.669921875,
+          "p95_scanned_vectors": 33326.1015625
+        },
+        {
+          "batch": 1000,
+          "top_c": 64,
+          "candidate_coverage_at10": 0.9891999959945679,
+          "recall_at10": 0.9839999675750732,
+          "mean_scanned_vectors": 34961.2265625,
+          "p95_scanned_vectors": 43666.19921875
+        },
+        {
+          "batch": 1000,
+          "top_c": 96,
+          "candidate_coverage_at10": 0.9928999543190002,
+          "recall_at10": 0.9876999855041504,
+          "mean_scanned_vectors": 52085.515625,
+          "p95_scanned_vectors": 64101.25
+        },
+        {
+          "batch": 10000,
+          "top_c": 32,
+          "candidate_coverage_at10": 0.9749400019645691,
+          "recall_at10": 0.9708799719810486,
+          "mean_scanned_vectors": 17544.58984375,
+          "p95_scanned_vectors": 22367.05078125
+        },
+        {
+          "batch": 10000,
+          "top_c": 48,
+          "candidate_coverage_at10": 0.98471999168396,
+          "recall_at10": 0.9805099964141846,
+          "mean_scanned_vectors": 26155.98828125,
+          "p95_scanned_vectors": 32911.19921875
+        },
+        {
+          "batch": 10000,
+          "top_c": 64,
+          "candidate_coverage_at10": 0.989359974861145,
+          "recall_at10": 0.9850599765777588,
+          "mean_scanned_vectors": 34725.15234375,
+          "p95_scanned_vectors": 43207.1484375
+        },
+        {
+          "batch": 10000,
+          "top_c": 96,
+          "candidate_coverage_at10": 0.9940899610519409,
+          "recall_at10": 0.9896799921989441,
+          "mean_scanned_vectors": 51850.38671875,
+          "p95_scanned_vectors": 63520.1015625
+        }
+      ],
+      "clusters": {
+        "cluster_size_cv": 0.4117441773414612,
+        "max_cluster_size": 1403,
+        "empty_clusters": 0
+      },
+      "assignment_audit": {
+        "max_fp64_excess_loss": 0.0,
+        "sample_size": 2048
+      },
+      "partition_sha": {
+        "centers": "d9f7cc6a72b11e38459a7c2052d057f2dc55e11be3244a2d31096b6f4468b77f",
+        "labels": "e3ffe541f12d2e90284c1bf960471ca9b7f105c07386e26ee13ac32103d344c5"
+      },
+      "fp16_layout_s": 0.011851208284497261
+    },
+    {
+      "trial": 1,
+      "points": [
+        {
+          "batch": 1000,
+          "top_c": 32,
+          "candidate_coverage_at10": 0.9735999703407288,
+          "recall_at10": 0.9684000015258789,
+          "mean_scanned_vectors": 17731.916015625,
+          "p95_scanned_vectors": 22831.298828125
+        },
+        {
+          "batch": 1000,
+          "top_c": 48,
+          "candidate_coverage_at10": 0.9854999780654907,
+          "recall_at10": 0.9802999496459961,
+          "mean_scanned_vectors": 26384.669921875,
+          "p95_scanned_vectors": 33326.1015625
+        },
+        {
+          "batch": 1000,
+          "top_c": 64,
+          "candidate_coverage_at10": 0.9891999959945679,
+          "recall_at10": 0.9839999675750732,
+          "mean_scanned_vectors": 34961.2265625,
+          "p95_scanned_vectors": 43666.19921875
+        },
+        {
+          "batch": 1000,
+          "top_c": 96,
+          "candidate_coverage_at10": 0.9928999543190002,
+          "recall_at10": 0.9876999855041504,
+          "mean_scanned_vectors": 52085.515625,
+          "p95_scanned_vectors": 64101.25
+        },
+        {
+          "batch": 10000,
+          "top_c": 32,
+          "candidate_coverage_at10": 0.9749400019645691,
+          "recall_at10": 0.9708799719810486,
+          "mean_scanned_vectors": 17544.58984375,
+          "p95_scanned_vectors": 22367.05078125
+        },
+        {
+          "batch": 10000,
+          "top_c": 48,
+          "candidate_coverage_at10": 0.98471999168396,
+          "recall_at10": 0.9805099964141846,
+          "mean_scanned_vectors": 26155.98828125,
+          "p95_scanned_vectors": 32911.19921875
+        },
+        {
+          "batch": 10000,
+          "top_c": 64,
+          "candidate_coverage_at10": 0.989359974861145,
+          "recall_at10": 0.9850599765777588,
+          "mean_scanned_vectors": 34725.15234375,
+          "p95_scanned_vectors": 43207.1484375
+        },
+        {
+          "batch": 10000,
+          "top_c": 96,
+          "candidate_coverage_at10": 0.9940899610519409,
+          "recall_at10": 0.9896799921989441,
+          "mean_scanned_vectors": 51850.38671875,
+          "p95_scanned_vectors": 63520.1015625
+        }
+      ],
+      "clusters": {
+        "cluster_size_cv": 0.4117441773414612,
+        "max_cluster_size": 1403,
+        "empty_clusters": 0
+      },
+      "assignment_audit": {
+        "max_fp64_excess_loss": 0.0,
+        "sample_size": 2048
+      },
+      "partition_sha": {
+        "centers": "d9f7cc6a72b11e38459a7c2052d057f2dc55e11be3244a2d31096b6f4468b77f",
+        "labels": "e3ffe541f12d2e90284c1bf960471ca9b7f105c07386e26ee13ac32103d344c5"
+      },
+      "fp16_layout_s": 0.011560035403817892
+    },
+    {
+      "trial": 2,
+      "points": [
+        {
+          "batch": 1000,
+          "top_c": 32,
+          "candidate_coverage_at10": 0.9735999703407288,
+          "recall_at10": 0.9684000015258789,
+          "mean_scanned_vectors": 17731.916015625,
+          "p95_scanned_vectors": 22831.298828125
+        },
+        {
+          "batch": 1000,
+          "top_c": 48,
+          "candidate_coverage_at10": 0.9854999780654907,
+          "recall_at10": 0.9802999496459961,
+          "mean_scanned_vectors": 26384.669921875,
+          "p95_scanned_vectors": 33326.1015625
+        },
+        {
+          "batch": 1000,
+          "top_c": 64,
+          "candidate_coverage_at10": 0.9891999959945679,
+          "recall_at10": 0.9839999675750732,
+          "mean_scanned_vectors": 34961.2265625,
+          "p95_scanned_vectors": 43666.19921875
+        },
+        {
+          "batch": 1000,
+          "top_c": 96,
+          "candidate_coverage_at10": 0.9928999543190002,
+          "recall_at10": 0.9876999855041504,
+          "mean_scanned_vectors": 52085.515625,
+          "p95_scanned_vectors": 64101.25
+        },
+        {
+          "batch": 10000,
+          "top_c": 32,
+          "candidate_coverage_at10": 0.9749400019645691,
+          "recall_at10": 0.9708799719810486,
+          "mean_scanned_vectors": 17544.58984375,
+          "p95_scanned_vectors": 22367.05078125
+        },
+        {
+          "batch": 10000,
+          "top_c": 48,
+          "candidate_coverage_at10": 0.98471999168396,
+          "recall_at10": 0.9805099964141846,
+          "mean_scanned_vectors": 26155.98828125,
+          "p95_scanned_vectors": 32911.19921875
+        },
+        {
+          "batch": 10000,
+          "top_c": 64,
+          "candidate_coverage_at10": 0.989359974861145,
+          "recall_at10": 0.9850599765777588,
+          "mean_scanned_vectors": 34725.15234375,
+          "p95_scanned_vectors": 43207.1484375
+        },
+        {
+          "batch": 10000,
+          "top_c": 96,
+          "candidate_coverage_at10": 0.9940899610519409,
+          "recall_at10": 0.9896799921989441,
+          "mean_scanned_vectors": 51850.38671875,
+          "p95_scanned_vectors": 63520.1015625
+        }
+      ],
+      "clusters": {
+        "cluster_size_cv": 0.4117441773414612,
+        "max_cluster_size": 1403,
+        "empty_clusters": 0
+      },
+      "assignment_audit": {
+        "max_fp64_excess_loss": 0.0,
+        "sample_size": 2048
+      },
+      "partition_sha": {
+        "centers": "d9f7cc6a72b11e38459a7c2052d057f2dc55e11be3244a2d31096b6f4468b77f",
+        "labels": "e3ffe541f12d2e90284c1bf960471ca9b7f105c07386e26ee13ac32103d344c5"
+      },
+      "fp16_layout_s": 0.011648413259536028
+    }
+  ],
+  "manifest": {
+    "base_path": "LAION/img_emb_0.npy",
+    "base_rows": [
+      0,
+      990448
+    ],
+    "query_rows": [
+      990448,
+      1000448
+    ],
+    "source_id_overlap": 0,
+    "base_count": 990448,
+    "query_count": 10000,
+    "dimension": 512,
+    "metric": "normalized cosine",
+    "K": 2000,
+    "seed": 100,
+    "training_samples": 100000,
+    "iterations": 20,
+    "training_base_only": true,
+    "partition": "ordinary GPU KMeans, fixed common partition",
+    "base_sha256": "ccd019574f709405ff970ef1ed0fdfc85353f448140ace8d4c977c74e801f0eb",
+    "query_sha256": "60c8c33ed71ee0f97c21c0798f1e1169ccfd515685e653fb50cc8b0088720fd1",
+    "centers_sha256": "10cee70218aae672b4e5c537e0e39ed4900581501c45efc41e999a2b397ea384",
+    "labels_sha256": "7b1c60f22c5e629ae4effb8e113d11558a935541abe066baf3eba17ec5e170f5",
+    "gt_sha256": "3d12cf88eceb92ca6ec2b9667feb257b62b4f2b09c5a5813de494bb08081bed5",
+    "training_ids_sha256": "c9d840d3cd1e04ee27d49df97f2a6a8715adf689f0d960fbfa4aaeeb402e27e1",
+    "initial_ids_sha256": "a22099cf47c63ce050d5971cf6240a01f2ac83700df55ea9348c234e44e2c4be",
+    "shifts": [
+      20.78411102294922,
+      4.598587989807129,
+      2.814221143722534,
+      2.095022678375244,
+      1.586686611175537,
+      1.3135138750076294,
+      1.1122647523880005,
+      0.9376233816146851,
+      0.7999904155731201,
+      0.7020666003227234,
+      0.5904435515403748,
+      0.5317533612251282,
+      0.4630577266216278,
+      0.46184054017066956,
+      0.4373818039894104,
+      0.41532692313194275,
+      0.3718738555908203,
+      0.3268756568431854,
+      0.2791343927383423,
+      0.2701251208782196
+    ],
+    "partition_preparation_s": 0.8909580972976983,
+    "fp64_gt_audit": [
+      {
+        "query_id": 0,
+        "gt_overlap": 1.0
+      },
+      {
+        "query_id": 1428,
+        "gt_overlap": 1.0
+      },
+      {
+        "query_id": 2856,
+        "gt_overlap": 1.0
+      },
+      {
+        "query_id": 4285,
+        "gt_overlap": 1.0
+      },
+      {
+        "query_id": 5713,
+        "gt_overlap": 1.0
+      },
+      {
+        "query_id": 7142,
+        "gt_overlap": 1.0
+      },
+      {
+        "query_id": 8570,
+        "gt_overlap": 1.0
+      },
+      {
+        "query_id": 9999,
+        "gt_overlap": 1.0
+      }
+    ]
+  },
+  "gpu": "6",
+  "cache": "/home/lwx/.cache/e2e_final/stage2_local/partition/LAION/faiss_f05"
+}

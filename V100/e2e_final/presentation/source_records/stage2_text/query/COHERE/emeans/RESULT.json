@@ -1,0 +1,1415 @@
+{
+  "status": "complete",
+  "dataset": "COHERE",
+  "method": "emeans",
+  "manifest": {
+    "dataset": "COHERE",
+    "source_url": "https://comp21storage.z5.web.core.windows.net/wiki-cohere-35M/wikipedia_base.bin",
+    "source_shape": [
+      35000000,
+      768
+    ],
+    "source_prefix_rows": 1030000,
+    "source_sha256": "e204b46dc5ab8c262d8d4037cff9a38cd9ff85b9605071ced67348825ded2887",
+    "base_rows": 1000000,
+    "validation_rows": 10000,
+    "test_rows": 10000,
+    "dimension": 768,
+    "split_seed": 100,
+    "sampling": "random split within downloaded source prefix, not entire source corpus",
+    "normalization": "FP32 L2; exact normalized-byte SHA256 across-split duplicate exclusion",
+    "excluded_query_duplicates": 2,
+    "duplicate_rows_within_base_preserved": 85,
+    "source_ids_disjoint": true,
+    "exact_normalized_vectors_disjoint": true,
+    "file_sha256": {
+      "base.npy": "763201f0fb501474ab3deb43e0861a12b17eb7aa5d6dec3ac9f8b06519e1eb10",
+      "validation.npy": "1a6b80cea55869c8249fd33bf9a76e4c65e3e5a41a9b94a8871ad65ea9a75f3a",
+      "test.npy": "0072b6cf3e381c77e837ecfe0929e8fcb72b0ba5716d8cf3d6e220017ab50097",
+      "source_ids.npz": "60d56b83996f1f22aceb79e72d73452ac917617e0f85a9b7222603bbf8b9cd33"
+    },
+    "source_folder": "/home/lwx/.cache/e2e_final/stage1/COHERE",
+    "query_split": "test",
+    "validation_used_for_frozen_parameters": true
+  },
+  "builds": [
+    {
+      "total_build_s": 2.6542181810364127,
+      "partition": {
+        "config": {
+          "method": "emeans",
+          "k": 2000,
+          "seed": 100,
+          "epochs": 5
+        },
+        "history": [],
+        "source": "/home/lwx/.worktrees/paper-writing/paper_analysis/related_papers/software/faiss_e_means/contrib/e_means",
+        "recipe": {
+          "name": "canonical_v1",
+          "batch_law": "throughput",
+          "batch_law_requested": "auto",
+          "batch_law_reason": "d > 16",
+          "batch_size": 65536,
+          "batch_size_requested": null,
+          "alpha0": 0.9029177406655079,
+          "alpha0_source": "step_law",
+          "nepochs": 5,
+          "steps_per_pass": 16,
+          "total_steps": 80,
+          "epoch_rows": [
+            1000000,
+            1000000,
+            1000000,
+            1000000,
+            1000000
+          ],
+          "epoch_steps": [
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "tail_policy": "keep",
+          "alpha_min_factor": 0.1,
+          "check_unused_every": 5,
+          "unused_threshold": null,
+          "init_usage": 1.52587890625e-05,
+          "seed": 100,
+          "backend": "torch",
+          "assignment_chunk_size": 33554,
+          "assignment_backend": "native",
+          "assignment_backend_requested": "native",
+          "device": "cuda:0",
+          "centroid_chunk_size": 4096,
+          "representation": "float32",
+          "closing_handover": "search"
+        },
+        "assignment_recipe": {
+          "assignment_backend_requested": "native",
+          "assignment_backend": "native",
+          "representation": "float32",
+          "device": "cuda:0",
+          "assignment_chunk_size": 33554
+        },
+        "times": {
+          "train_time": 2.1651912298984826,
+          "final_assign_time": 0.2588938041590154,
+          "organize_time": 0.0008641639724373817,
+          "total_partition_time": 2.424951358232647
+        },
+        "peak_active_bytes": 3714784768,
+        "input_resident_bytes": 3089367040,
+        "incremental_peak_bytes": 625417728,
+        "reserved_peak_bytes": 4496293888,
+        "final_reassignment": true,
+        "note": "Native initialization and schedule; no common initial centers."
+      },
+      "preparation": {
+        "pca_s": 0.03588069602847099,
+        "rotate_encode_layout_s": 0.1924165259115398,
+        "total_s": 0.22829722194001079
+      },
+      "peak_active_bytes": 5321426944,
+      "resident_bytes": {
+        "head": 384000000,
+        "tail": 576000000,
+        "scales": 36000000,
+        "p": 2359296,
+        "centers": 6144000,
+        "offsets": 8004,
+        "originals": 4000000
+      },
+      "total_resident_bytes": 1008511300,
+      "centers_sha": "8b3dbf737d83d48f8a0475f18d51e95f473a518aca909df2a2ebf05fdedb9544",
+      "labels_sha": "a15ad62c5708a7da94e0a2b1e5ec7569bd6040c17268e352cbaa16c024c45857"
+    },
+    {
+      "total_build_s": 2.526667185127735,
+      "partition": {
+        "config": {
+          "method": "emeans",
+          "k": 2000,
+          "seed": 100,
+          "epochs": 5
+        },
+        "history": [],
+        "source": "/home/lwx/.worktrees/paper-writing/paper_analysis/related_papers/software/faiss_e_means/contrib/e_means",
+        "recipe": {
+          "name": "canonical_v1",
+          "batch_law": "throughput",
+          "batch_law_requested": "auto",
+          "batch_law_reason": "d > 16",
+          "batch_size": 65536,
+          "batch_size_requested": null,
+          "alpha0": 0.9029177406655079,
+          "alpha0_source": "step_law",
+          "nepochs": 5,
+          "steps_per_pass": 16,
+          "total_steps": 80,
+          "epoch_rows": [
+            1000000,
+            1000000,
+            1000000,
+            1000000,
+            1000000
+          ],
+          "epoch_steps": [
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "tail_policy": "keep",
+          "alpha_min_factor": 0.1,
+          "check_unused_every": 5,
+          "unused_threshold": null,
+          "init_usage": 1.52587890625e-05,
+          "seed": 100,
+          "backend": "torch",
+          "assignment_chunk_size": 33554,
+          "assignment_backend": "native",
+          "assignment_backend_requested": "native",
+          "device": "cuda:0",
+          "centroid_chunk_size": 4096,
+          "representation": "float32",
+          "closing_handover": "search"
+        },
+        "assignment_recipe": {
+          "assignment_backend_requested": "native",
+          "assignment_backend": "native",
+          "representation": "float32",
+          "device": "cuda:0",
+          "assignment_chunk_size": 33554
+        },
+        "times": {
+          "train_time": 1.9788370011374354,
+          "final_assign_time": 0.2584926299750805,
+          "organize_time": 0.0008276957087218761,
+          "total_partition_time": 2.238158702850342
+        },
+        "peak_active_bytes": 3723304448,
+        "input_resident_bytes": 3097886720,
+        "incremental_peak_bytes": 625417728,
+        "reserved_peak_bytes": 4517265408,
+        "final_reassignment": true,
+        "note": "Native initialization and schedule; no common initial centers."
+      },
+      "preparation": {
+        "pca_s": 0.09578813472762704,
+        "rotate_encode_layout_s": 0.19170648092404008,
+        "total_s": 0.2874946156516671
+      },
+      "peak_active_bytes": 5329946624,
+      "resident_bytes": {
+        "head": 384000000,
+        "tail": 576000000,
+        "scales": 36000000,
+        "p": 2359296,
+        "centers": 6144000,
+        "offsets": 8004,
+        "originals": 4000000
+      },
+      "total_resident_bytes": 1008511300,
+      "centers_sha": "92d19b03b3349bf7e4ca381fd4d2822b3ba4c33559d3c4d992f9618e40b13d87",
+      "labels_sha": "2a533f042a057dd6f406e2253842ec4c74707f52fe162dc5cbbca3097a78b54e"
+    },
+    {
+      "total_build_s": 2.499812277033925,
+      "partition": {
+        "config": {
+          "method": "emeans",
+          "k": 2000,
+          "seed": 100,
+          "epochs": 5
+        },
+        "history": [],
+        "source": "/home/lwx/.worktrees/paper-writing/paper_analysis/related_papers/software/faiss_e_means/contrib/e_means",
+        "recipe": {
+          "name": "canonical_v1",
+          "batch_law": "throughput",
+          "batch_law_requested": "auto",
+          "batch_law_reason": "d > 16",
+          "batch_size": 65536,
+          "batch_size_requested": null,
+          "alpha0": 0.9029177406655079,
+          "alpha0_source": "step_law",
+          "nepochs": 5,
+          "steps_per_pass": 16,
+          "total_steps": 80,
+          "epoch_rows": [
+            1000000,
+            1000000,
+            1000000,
+            1000000,
+            1000000
+          ],
+          "epoch_steps": [
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "tail_policy": "keep",
+          "alpha_min_factor": 0.1,
+          "check_unused_every": 5,
+          "unused_threshold": null,
+          "init_usage": 1.52587890625e-05,
+          "seed": 100,
+          "backend": "torch",
+          "assignment_chunk_size": 33554,
+          "assignment_backend": "native",
+          "assignment_backend_requested": "native",
+          "device": "cuda:0",
+          "centroid_chunk_size": 4096,
+          "representation": "float32",
+          "closing_handover": "search"
+        },
+        "assignment_recipe": {
+          "assignment_backend_requested": "native",
+          "assignment_backend": "native",
+          "representation": "float32",
+          "device": "cuda:0",
+          "assignment_chunk_size": 33554
+        },
+        "times": {
+          "train_time": 1.9602244389243424,
+          "final_assign_time": 0.2599712214432657,
+          "organize_time": 0.0008041448891162872,
+          "total_partition_time": 2.2210011510178447
+        },
+        "peak_active_bytes": 3731824128,
+        "input_resident_bytes": 3106406400,
+        "incremental_peak_bytes": 625417728,
+        "reserved_peak_bytes": 4538236928,
+        "final_reassignment": true,
+        "note": "Native initialization and schedule; no common initial centers."
+      },
+      "preparation": {
+        "pca_s": 0.0844255480915308,
+        "rotate_encode_layout_s": 0.19339920720085502,
+        "total_s": 0.2778247552923858
+      },
+      "peak_active_bytes": 5338466304,
+      "resident_bytes": {
+        "head": 384000000,
+        "tail": 576000000,
+        "scales": 36000000,
+        "p": 2359296,
+        "centers": 6144000,
+        "offsets": 8004,
+        "originals": 4000000
+      },
+      "total_resident_bytes": 1008511300,
+      "centers_sha": "ca87abec29e0d741bf4356972ca13c1df509dd003dc86a87bde3b4887ee66f82",
+      "labels_sha": "9fb585ebeb97ddfcb4179ae29143743d8bc8b6c5c5b65b8f27b8f32cc7384b5c"
+    }
+  ],
+  "points": [
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 4,
+      "merge_backend": "fused",
+      "recall": 0.6629,
+      "seconds": 0.0024400737860964406,
+      "qps": 409823.67242253403
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 8,
+      "merge_backend": "fused",
+      "recall": 0.761,
+      "seconds": 0.0026091294000960053,
+      "qps": 383269.6070816588
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 16,
+      "merge_backend": "fused",
+      "recall": 0.834,
+      "seconds": 0.002855093606437246,
+      "qps": 350251.2133911641
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 24,
+      "merge_backend": "fused",
+      "recall": 0.8671,
+      "seconds": 0.0030588049493316147,
+      "qps": 326925.0627499187
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 32,
+      "merge_backend": "fused",
+      "recall": 0.8882,
+      "seconds": 0.0031888125360839893,
+      "qps": 313596.3587336014
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 48,
+      "merge_backend": "fused",
+      "recall": 0.914,
+      "seconds": 0.0035509666324489643,
+      "qps": 281613.46008209
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 64,
+      "merge_backend": "fused",
+      "recall": 0.93,
+      "seconds": 0.003914429418121775,
+      "qps": 255465.07375264438
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 96,
+      "merge_backend": "fused",
+      "recall": 0.9481,
+      "seconds": 0.004570826267202695,
+      "qps": 218778.82499611852
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 128,
+      "merge_backend": "fused",
+      "recall": 0.959,
+      "seconds": 0.005184172187000513,
+      "qps": 192894.82754981282
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 256,
+      "merge_backend": "fused",
+      "recall": 0.978,
+      "seconds": 0.007875102804973723,
+      "qps": 126982.46927880413
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 512,
+      "merge_backend": "fused",
+      "recall": 0.9878,
+      "seconds": 0.012600337569084434,
+      "qps": 79362.95313655332
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 1024,
+      "merge_backend": "fused",
+      "recall": 0.991,
+      "seconds": 0.022012614257012803,
+      "qps": 45428.49787509536
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 2000,
+      "merge_backend": "unfused_capacity_fallback",
+      "recall": 0.9916,
+      "seconds": 0.045475684856582016,
+      "qps": 21989.77328552014
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 4,
+      "merge_backend": "fused",
+      "recall": 0.66562,
+      "seconds": 0.009576390704347027,
+      "qps": 1044234.7549020408
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 8,
+      "merge_backend": "fused",
+      "recall": 0.7568,
+      "seconds": 0.010661852908217244,
+      "qps": 937923.2752585487
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 16,
+      "merge_backend": "fused",
+      "recall": 0.82965,
+      "seconds": 0.012599087811799513,
+      "qps": 793708.2548654537
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 24,
+      "merge_backend": "fused",
+      "recall": 0.86464,
+      "seconds": 0.014596845592475599,
+      "qps": 685079.5219177227
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 32,
+      "merge_backend": "fused",
+      "recall": 0.88607,
+      "seconds": 0.016359226338358387,
+      "qps": 611275.8508972055
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 48,
+      "merge_backend": "fused",
+      "recall": 0.91319,
+      "seconds": 0.019834587402227852,
+      "qps": 504169.8018319647
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 64,
+      "merge_backend": "fused",
+      "recall": 0.92902,
+      "seconds": 0.023204301302838657,
+      "qps": 430954.58335462434
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 96,
+      "merge_backend": "fused",
+      "recall": 0.94749,
+      "seconds": 0.029736800119280815,
+      "qps": 336283.66064565827
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 128,
+      "merge_backend": "fused",
+      "recall": 0.95867,
+      "seconds": 0.036119943407053746,
+      "qps": 276855.36179569794
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 256,
+      "merge_backend": "fused",
+      "recall": 0.97686,
+      "seconds": 0.06103243621894055,
+      "qps": 163847.3018531848
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 512,
+      "merge_backend": "fused",
+      "recall": 0.98683,
+      "seconds": 0.1086109321978357,
+      "qps": 92071.76292147939
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 1024,
+      "merge_backend": "fused",
+      "recall": 0.99059,
+      "seconds": 0.20213212944670686,
+      "qps": 49472.59016848457
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 2000,
+      "merge_backend": "unfused_capacity_fallback",
+      "recall": 0.9913,
+      "seconds": 0.4355139679585894,
+      "qps": 22961.376065327127
+    }
+  ],
+  "raw": [
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 4,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.6629,
+      "seconds": 0.0024493464993105996,
+      "trials_s": [
+        0.0024464836654563746,
+        0.0024587640849252543,
+        0.0024427917475501695
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 8,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.761,
+      "seconds": 0.0026163429332276187,
+      "trials_s": [
+        0.00261938339099288,
+        0.002613479116310676,
+        0.0026161662923792997
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 16,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.834,
+      "seconds": 0.0028611872241728832,
+      "trials_s": [
+        0.0028633090356985727,
+        0.0028621419332921505,
+        0.0028581107035279274
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 24,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.8671,
+      "seconds": 0.0030702587941454514,
+      "trials_s": [
+        0.0030805757269263268,
+        0.003066077052305142,
+        0.003064123603204886
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 32,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.8882,
+      "seconds": 0.0031984028820362356,
+      "trials_s": [
+        0.0032001365907490253,
+        0.0031921820094188056,
+        0.003202890045940876
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 48,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.914,
+      "seconds": 0.003553997363067336,
+      "trials_s": [
+        0.003545044921338558,
+        0.0035513009255131087,
+        0.00356564624235034
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 64,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.93,
+      "seconds": 0.003910358063876629,
+      "trials_s": [
+        0.003914276293168466,
+        0.003913425995657842,
+        0.00390337190280358
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 96,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.9481,
+      "seconds": 0.004568024072796106,
+      "trials_s": [
+        0.0045700655318796635,
+        0.004567666600147883,
+        0.004566340086360772
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 128,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.959,
+      "seconds": 0.005185768991294835,
+      "trials_s": [
+        0.005184884027888377,
+        0.005184764663378398,
+        0.005187658282617728
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 256,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.978,
+      "seconds": 0.00787015823233459,
+      "trials_s": [
+        0.007871243016173443,
+        0.007863434962928295,
+        0.007875796717902025
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 512,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.9878,
+      "seconds": 0.01259788161971503,
+      "trials_s": [
+        0.012593747427066168,
+        0.012612974736839533,
+        0.012586922695239386
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 1024,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.991,
+      "seconds": 0.02201506366125412,
+      "trials_s": [
+        0.0220375779705743,
+        0.022019498671094578,
+        0.021988114342093468
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 2000,
+      "direction": "forward",
+      "merge_backend": "unfused_capacity_fallback",
+      "recall": 0.9916,
+      "seconds": 0.04545605022253261,
+      "trials_s": [
+        0.04545016788567106,
+        0.04549888397256533,
+        0.04541909880936146
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 2000,
+      "direction": "reverse",
+      "merge_backend": "unfused_capacity_fallback",
+      "recall": 0.9916,
+      "seconds": 0.045495319490631424,
+      "trials_s": [
+        0.04545450257137418,
+        0.04550769723330935,
+        0.045523758667210736
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 1024,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.991,
+      "seconds": 0.02201016485277149,
+      "trials_s": [
+        0.022008129705985386,
+        0.022010838457693655,
+        0.02201152639463544
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 512,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.9878,
+      "seconds": 0.012602793518453836,
+      "trials_s": [
+        0.012601046978185574,
+        0.012615416664630175,
+        0.012591916912545761
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 256,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.978,
+      "seconds": 0.007880047377612857,
+      "trials_s": [
+        0.007873080049951872,
+        0.007886363038172325,
+        0.00788069904471437
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 128,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.959,
+      "seconds": 0.005182575382706191,
+      "trials_s": [
+        0.005187262625743945,
+        0.005181977991014719,
+        0.005178485531359911
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 96,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.9481,
+      "seconds": 0.004573628461609284,
+      "trials_s": [
+        0.004572676029056311,
+        0.0045767466848095255,
+        0.004571462670962016
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 64,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.93,
+      "seconds": 0.003918500772366921,
+      "trials_s": [
+        0.003918699299295743,
+        0.003920344325403373,
+        0.003916458692401648
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 48,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.914,
+      "seconds": 0.0035479359018305936,
+      "trials_s": [
+        0.003555045618365208,
+        0.003545794946451982,
+        0.003542967140674591
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 32,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.8882,
+      "seconds": 0.003179222190131744,
+      "trials_s": [
+        0.003179051447659731,
+        0.0031790311137835183,
+        0.003179584008951982
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 24,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.8671,
+      "seconds": 0.003047351104517778,
+      "trials_s": [
+        0.003050636344899734,
+        0.003042129334062338,
+        0.0030492876345912614
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 16,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.834,
+      "seconds": 0.0028489999887016085,
+      "trials_s": [
+        0.002853157309194406,
+        0.0028514163568615913,
+        0.002842426300048828
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 8,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.761,
+      "seconds": 0.002601915866964393,
+      "trials_s": [
+        0.002605175289014975,
+        0.002595130354166031,
+        0.0026054419577121735
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 4,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.6629,
+      "seconds": 0.0024308010728822816,
+      "trials_s": [
+        0.002435115942110618,
+        0.00242693101366361,
+        0.0024303562628726163
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 4,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.66562,
+      "seconds": 0.009585148758358426,
+      "trials_s": [
+        0.009615353619058927,
+        0.009597214249273142,
+        0.009542878406743208
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 8,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.7568,
+      "seconds": 0.01066009524381823,
+      "trials_s": [
+        0.010633936617523432,
+        0.010682039118061462,
+        0.010664309995869795
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 16,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.82965,
+      "seconds": 0.012582869424174229,
+      "trials_s": [
+        0.01259366221105059,
+        0.012566052998105684,
+        0.012588893063366413
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 24,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.86464,
+      "seconds": 0.01461553138991197,
+      "trials_s": [
+        0.014631304734696945,
+        0.014601552082846561,
+        0.014613737352192402
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 32,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.88607,
+      "seconds": 0.016342764927281275,
+      "trials_s": [
+        0.016341067074487608,
+        0.016335252361992996,
+        0.01635197534536322
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 48,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.91319,
+      "seconds": 0.019818760299434263,
+      "trials_s": [
+        0.01982934462527434,
+        0.019828141666948795,
+        0.019798794606079657
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 64,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.92902,
+      "seconds": 0.023194581114997465,
+      "trials_s": [
+        0.023191535379737616,
+        0.02321956694747011,
+        0.023172641017784674
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 96,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.94749,
+      "seconds": 0.02970581455156207,
+      "trials_s": [
+        0.029700917657464743,
+        0.02967017237097025,
+        0.02974635362625122
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 128,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.95867,
+      "seconds": 0.03609262779355049,
+      "trials_s": [
+        0.036047692876309156,
+        0.036132006285091244,
+        0.036098184219251074
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 256,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.97686,
+      "seconds": 0.06096030352637172,
+      "trials_s": [
+        0.061035014068086944,
+        0.06092397744456927,
+        0.06092191906645894
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 512,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.98683,
+      "seconds": 0.10844816402014758,
+      "trials_s": [
+        0.10846210969612002,
+        0.1083729537203908,
+        0.10850942864393194
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 1024,
+      "direction": "forward",
+      "merge_backend": "fused",
+      "recall": 0.99059,
+      "seconds": 0.20204837346035576,
+      "trials_s": [
+        0.20194886376460394,
+        0.20187347196042538,
+        0.2023227846560379
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 2000,
+      "direction": "forward",
+      "merge_backend": "unfused_capacity_fallback",
+      "recall": 0.9913,
+      "seconds": 0.43555364416291314,
+      "trials_s": [
+        0.4354133140295744,
+        0.4356191661208868,
+        0.4356284523382783
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 2000,
+      "direction": "reverse",
+      "merge_backend": "unfused_capacity_fallback",
+      "recall": 0.9913,
+      "seconds": 0.4354742917542656,
+      "trials_s": [
+        0.43552460707724094,
+        0.43541406157116097,
+        0.43548420661439496
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 1024,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.99059,
+      "seconds": 0.20221588543305793,
+      "trials_s": [
+        0.20211661529416838,
+        0.20224931261812648,
+        0.20228172838687897
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 512,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.98683,
+      "seconds": 0.10877370037552382,
+      "trials_s": [
+        0.10889243272443612,
+        0.10873779499282439,
+        0.10869087340931098
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 256,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.97686,
+      "seconds": 0.06110456891150939,
+      "trials_s": [
+        0.06107531472419699,
+        0.06111858428145448,
+        0.06111980772887667
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 128,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.95867,
+      "seconds": 0.03614725902055701,
+      "trials_s": [
+        0.036139351005355515,
+        0.03614063234999776,
+        0.036161793706317745
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 96,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.94749,
+      "seconds": 0.02976778568699956,
+      "trials_s": [
+        0.029769149453689654,
+        0.029752184947331745,
+        0.029782022659977276
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 64,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.92902,
+      "seconds": 0.023214021490679845,
+      "trials_s": [
+        0.023261319069812696,
+        0.023195942708601553,
+        0.02318480269362529
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 48,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.91319,
+      "seconds": 0.019850414505021438,
+      "trials_s": [
+        0.019830407419552405,
+        0.019884337671101093,
+        0.01983649842441082
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 32,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.88607,
+      "seconds": 0.016375687749435503,
+      "trials_s": [
+        0.01637549263735612,
+        0.01637129004423817,
+        0.01638028056671222
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 24,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.86464,
+      "seconds": 0.01457815979503923,
+      "trials_s": [
+        0.014585683743158976,
+        0.014603553960720697,
+        0.014545241681238016
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 16,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.82965,
+      "seconds": 0.012615306199424796,
+      "trials_s": [
+        0.01260066730901599,
+        0.012632642406970263,
+        0.012612608882288137
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 8,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.7568,
+      "seconds": 0.010663610572616259,
+      "trials_s": [
+        0.010629589669406414,
+        0.010717674003293117,
+        0.010643568045149246
+      ]
+    },
+    {
+      "dataset": "COHERE",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 4,
+      "direction": "reverse",
+      "merge_backend": "fused",
+      "recall": 0.66562,
+      "seconds": 0.00956763265033563,
+      "trials_s": [
+        0.009563787374645472,
+        0.009579251365115246,
+        0.009559859211246172
+      ]
+    }
+  ],
+  "audits": [
+    {
+      "trial": 0,
+      "torch_tail_ids_equal": true,
+      "max_score_error": 5.960464477539063e-08,
+      "queries": 64
+    },
+    {
+      "trial": 1,
+      "torch_tail_ids_equal": true,
+      "max_score_error": 5.960464477539063e-08,
+      "queries": 64,
+      "representative_recall": 0.9309
+    },
+    {
+      "trial": 2,
+      "torch_tail_ids_equal": true,
+      "max_score_error": 5.960464477539063e-08,
+      "queries": 64,
+      "representative_recall": 0.9267
+    }
+  ],
+  "diagnostics": [
+    {
+      "batch": 1000,
+      "top_c": 64,
+      "preprocess": 0.15285333494345346,
+      "coarse": 0.43963733315467834,
+      "routing": 0.03822933385769526,
+      "stage1": 2.6791252295176187,
+      "merge_rerank": 0.6249813238779703
+    },
+    {
+      "batch": 1000,
+      "top_c": 128,
+      "preprocess": 0.15120000143845877,
+      "coarse": 0.44339199860890705,
+      "routing": 0.05393066629767418,
+      "stage1": 3.893589417139689,
+      "merge_rerank": 0.6574079990386963
+    },
+    {
+      "batch": 10000,
+      "top_c": 64,
+      "preprocess": 1.0322879552841187,
+      "coarse": 3.310933272043864,
+      "routing": 0.18056532740592957,
+      "stage1": 14.912853240966797,
+      "merge_rerank": 3.7966507275899253
+    },
+    {
+      "batch": 10000,
+      "top_c": 128,
+      "preprocess": 1.0412799914677937,
+      "coarse": 3.284992059071859,
+      "routing": 0.3307520051797231,
+      "stage1": 27.38107681274414,
+      "merge_rerank": 4.00930134455363
+    }
+  ],
+  "gpu": "6"
+}

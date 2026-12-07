@@ -38,9 +38,10 @@ def main():
         import matplotlib
         matplotlib.use('Agg')
         import matplotlib.pyplot as plt
-        names=dict(ours='Ours',original='ScaNN + RaBitQ',nemo='NeMo (fixed-S adapter)',semhash='SemHash')
-        colors=dict(ours='#0072B2',original='#CC79A7',nemo='#D55E00',semhash='#009E73')
-        markers=dict(ours='o',original='s',nemo='^',semhash='D')
+        from baseline.stpq.plot_style import line_kwargs
+        names=['ours','original','nemo','semhash']
+        plot_out=OUT/'presentation';plot_out.mkdir(exist_ok=True)
+        csv_write(plot_out/'POINTS.csv',points);dump(plot_out/'SOURCES.json',sources)
         for ds,cfg in DATA.items():
             if not any(r['dataset']==ds for r in points):continue
             fig,axes=plt.subplots(len(cfg['taus']),len(cfg['batches']),figsize=(5*len(cfg['batches']),4*len(cfg['taus'])),squeeze=False)
@@ -50,12 +51,17 @@ def main():
                     for method in names:
                         rr=[r for r in points if (r['dataset'],r['method'],r['batch'],r['tau'])==(ds,method,b,tau)]
                         pp=pareto_frontier(rr)
-                        if pp:ax.plot([r['duplicate_recall'] for r in pp],[r['qps'] for r in pp],marker=markers[method],color=colors[method],label=names[method],markersize=4,linewidth=1.4)
+                        if pp:ax.plot([r['duplicate_recall'] for r in pp],[r['qps'] for r in pp],**line_kwargs(method,dataset=ds))
                     ax.set(xlim=(.90,1.001),yscale='log',xlabel='Query-level duplicate recall',ylabel='QPS',title=f'{ds} | Q={b:,} | tau={tau}')
                     ax.grid(True,which='both',alpha=.2)
-                    if ax.lines:ax.legend(fontsize=8)
+            handles,labels=[],[]
+            for ax in axes.flat:
+                hh,ll=ax.get_legend_handles_labels()
+                for h,l in zip(hh,ll):
+                    if l not in labels:handles.append(h);labels.append(l)
+            fig.legend(handles,labels,loc='upper center',ncol=2,fontsize=9)
             fig.text(.5,.008,'Pareto frontier over raw measured points; no smoothing',ha='center',fontsize=10)
-            fig.tight_layout(rect=(0,.035,1,1));fig.savefig(OUT/f'{ds}_QPS_RECALL.png',dpi=180);plt.close(fig)
+            fig.tight_layout(rect=(0,.035,1,.90));fig.savefig(plot_out/f'{ds}_QPS_RECALL.png',dpi=180);plt.close(fig)
     lines=['# W3 同模态静态跨集合去重','',
         '固定历史库S，独立Q只检测相对于S的重复；不插入Q、不做Q–Q去重。主计时为主存FP32 query到主存去重标记及保留ID，含精确余弦核验和传输。',
         '以下只统计正反序各5次均已完成的配置。完整队列状态见QUEUE_STATUS.json。',

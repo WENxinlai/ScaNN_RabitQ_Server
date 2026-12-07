@@ -1,0 +1,362 @@
+{
+  "status": "complete",
+  "dataset": "COHERE",
+  "method": "faiss_f05",
+  "builds": [
+    {
+      "times": {
+        "total_partition_time": 10.002242309041321,
+        "train_time": 9.745198471937329,
+        "final_assign_time": 0.2560277860611677,
+        "organize_time": 0.0010102353990077972
+      },
+      "config": {
+        "method": "faiss_spherical",
+        "version": "1.14.1",
+        "frac": 0.5,
+        "niter": 20,
+        "nredo": 1,
+        "seed": 100,
+        "ntrain": 500000,
+        "max_points_per_centroid": 1000
+      },
+      "peak_active_bytes": null,
+      "torch_only_peak_bytes": 4612327936,
+      "input_resident_bytes": 3072327680,
+      "memory_note": "Faiss allocations bypass Torch. External sampled process peak recorded separately; Torch-only is not total active peak.",
+      "required_internal_d2h_included": true
+    },
+    {
+      "times": {
+        "total_partition_time": 10.15767461201176,
+        "train_time": 9.900477154180408,
+        "final_assign_time": 0.2561729568988085,
+        "organize_time": 0.0010192249901592731
+      },
+      "config": {
+        "method": "faiss_spherical",
+        "version": "1.14.1",
+        "frac": 0.5,
+        "niter": 20,
+        "nredo": 1,
+        "seed": 100,
+        "ntrain": 500000,
+        "max_points_per_centroid": 1000
+      },
+      "peak_active_bytes": null,
+      "torch_only_peak_bytes": 4620847616,
+      "input_resident_bytes": 3080847360,
+      "memory_note": "Faiss allocations bypass Torch. External sampled process peak recorded separately; Torch-only is not total active peak.",
+      "required_internal_d2h_included": true
+    },
+    {
+      "times": {
+        "total_partition_time": 9.956084975972772,
+        "train_time": 9.699414485134184,
+        "final_assign_time": 0.25560467317700386,
+        "organize_time": 0.001061122864484787
+      },
+      "config": {
+        "method": "faiss_spherical",
+        "version": "1.14.1",
+        "frac": 0.5,
+        "niter": 20,
+        "nredo": 1,
+        "seed": 100,
+        "ntrain": 500000,
+        "max_points_per_centroid": 1000
+      },
+      "peak_active_bytes": null,
+      "torch_only_peak_bytes": 4620847616,
+      "input_resident_bytes": 3080847360,
+      "memory_note": "Faiss allocations bypass Torch. External sampled process peak recorded separately; Torch-only is not total active peak.",
+      "required_internal_d2h_included": true
+    }
+  ],
+  "quality": [
+    {
+      "trial": 0,
+      "points": [
+        {
+          "batch": 1000,
+          "top_c": 32,
+          "candidate_coverage_at10": 0.9347999691963196,
+          "recall_at10": 0.9325000047683716,
+          "mean_scanned_vectors": 21291.5546875,
+          "p95_scanned_vectors": 29495.748046875
+        },
+        {
+          "batch": 1000,
+          "top_c": 48,
+          "candidate_coverage_at10": 0.9550999999046326,
+          "recall_at10": 0.9524999856948853,
+          "mean_scanned_vectors": 31688.265625,
+          "p95_scanned_vectors": 42585.3515625
+        },
+        {
+          "batch": 1000,
+          "top_c": 64,
+          "candidate_coverage_at10": 0.9666000008583069,
+          "recall_at10": 0.9637999534606934,
+          "mean_scanned_vectors": 42080.47265625,
+          "p95_scanned_vectors": 55592.49609375
+        },
+        {
+          "batch": 1000,
+          "top_c": 96,
+          "candidate_coverage_at10": 0.9795999526977539,
+          "recall_at10": 0.9767999649047852,
+          "mean_scanned_vectors": 62715.33984375,
+          "p95_scanned_vectors": 80840.1484375
+        },
+        {
+          "batch": 10000,
+          "top_c": 32,
+          "candidate_coverage_at10": 0.9348799586296082,
+          "recall_at10": 0.9333699941635132,
+          "mean_scanned_vectors": 21279.466796875,
+          "p95_scanned_vectors": 29110.25
+        },
+        {
+          "batch": 10000,
+          "top_c": 48,
+          "candidate_coverage_at10": 0.955269992351532,
+          "recall_at10": 0.9536599516868591,
+          "mean_scanned_vectors": 31738.396484375,
+          "p95_scanned_vectors": 42432.1015625
+        },
+        {
+          "batch": 10000,
+          "top_c": 64,
+          "candidate_coverage_at10": 0.9672899842262268,
+          "recall_at10": 0.9655900001525879,
+          "mean_scanned_vectors": 42144.32421875,
+          "p95_scanned_vectors": 55248.1015625
+        },
+        {
+          "batch": 10000,
+          "top_c": 96,
+          "candidate_coverage_at10": 0.9801099896430969,
+          "recall_at10": 0.9781999588012695,
+          "mean_scanned_vectors": 62803.453125,
+          "p95_scanned_vectors": 79973.046875
+        }
+      ],
+      "clusters": {
+        "cluster_size_cv": 0.5639386177062988,
+        "max_cluster_size": 1764,
+        "empty_clusters": 0
+      },
+      "assignment_audit": {
+        "max_fp64_excess_loss": 0.0,
+        "sample_size": 2048
+      },
+      "partition_sha": {
+        "centers": "c47dad92827ca029631dbc6afe4145f67501d8bdc2edfd4a916d4ccb2c236a37",
+        "labels": "ef7f0435c9cf885ecd4e617d6fcfc499392912cf00f4798922b563831fef7f98"
+      },
+      "fp16_layout_s": 0.08061658218502998
+    },
+    {
+      "trial": 1,
+      "points": [
+        {
+          "batch": 1000,
+          "top_c": 32,
+          "candidate_coverage_at10": 0.9347999691963196,
+          "recall_at10": 0.9325000047683716,
+          "mean_scanned_vectors": 21291.5546875,
+          "p95_scanned_vectors": 29495.748046875
+        },
+        {
+          "batch": 1000,
+          "top_c": 48,
+          "candidate_coverage_at10": 0.9550999999046326,
+          "recall_at10": 0.9524999856948853,
+          "mean_scanned_vectors": 31688.265625,
+          "p95_scanned_vectors": 42585.3515625
+        },
+        {
+          "batch": 1000,
+          "top_c": 64,
+          "candidate_coverage_at10": 0.9666000008583069,
+          "recall_at10": 0.9637999534606934,
+          "mean_scanned_vectors": 42080.47265625,
+          "p95_scanned_vectors": 55592.49609375
+        },
+        {
+          "batch": 1000,
+          "top_c": 96,
+          "candidate_coverage_at10": 0.9795999526977539,
+          "recall_at10": 0.9767999649047852,
+          "mean_scanned_vectors": 62715.33984375,
+          "p95_scanned_vectors": 80840.1484375
+        },
+        {
+          "batch": 10000,
+          "top_c": 32,
+          "candidate_coverage_at10": 0.9348799586296082,
+          "recall_at10": 0.9333699941635132,
+          "mean_scanned_vectors": 21279.466796875,
+          "p95_scanned_vectors": 29110.25
+        },
+        {
+          "batch": 10000,
+          "top_c": 48,
+          "candidate_coverage_at10": 0.955269992351532,
+          "recall_at10": 0.9536599516868591,
+          "mean_scanned_vectors": 31738.396484375,
+          "p95_scanned_vectors": 42432.1015625
+        },
+        {
+          "batch": 10000,
+          "top_c": 64,
+          "candidate_coverage_at10": 0.9672899842262268,
+          "recall_at10": 0.9655900001525879,
+          "mean_scanned_vectors": 42144.32421875,
+          "p95_scanned_vectors": 55248.1015625
+        },
+        {
+          "batch": 10000,
+          "top_c": 96,
+          "candidate_coverage_at10": 0.9801099896430969,
+          "recall_at10": 0.9781999588012695,
+          "mean_scanned_vectors": 62803.453125,
+          "p95_scanned_vectors": 79973.046875
+        }
+      ],
+      "clusters": {
+        "cluster_size_cv": 0.5639386177062988,
+        "max_cluster_size": 1764,
+        "empty_clusters": 0
+      },
+      "assignment_audit": {
+        "max_fp64_excess_loss": 0.0,
+        "sample_size": 2048
+      },
+      "partition_sha": {
+        "centers": "c47dad92827ca029631dbc6afe4145f67501d8bdc2edfd4a916d4ccb2c236a37",
+        "labels": "ef7f0435c9cf885ecd4e617d6fcfc499392912cf00f4798922b563831fef7f98"
+      },
+      "fp16_layout_s": 0.01764111313968897
+    },
+    {
+      "trial": 2,
+      "points": [
+        {
+          "batch": 1000,
+          "top_c": 32,
+          "candidate_coverage_at10": 0.9347999691963196,
+          "recall_at10": 0.9325000047683716,
+          "mean_scanned_vectors": 21291.5546875,
+          "p95_scanned_vectors": 29495.748046875
+        },
+        {
+          "batch": 1000,
+          "top_c": 48,
+          "candidate_coverage_at10": 0.9550999999046326,
+          "recall_at10": 0.9524999856948853,
+          "mean_scanned_vectors": 31688.265625,
+          "p95_scanned_vectors": 42585.3515625
+        },
+        {
+          "batch": 1000,
+          "top_c": 64,
+          "candidate_coverage_at10": 0.9666000008583069,
+          "recall_at10": 0.9637999534606934,
+          "mean_scanned_vectors": 42080.47265625,
+          "p95_scanned_vectors": 55592.49609375
+        },
+        {
+          "batch": 1000,
+          "top_c": 96,
+          "candidate_coverage_at10": 0.9795999526977539,
+          "recall_at10": 0.9767999649047852,
+          "mean_scanned_vectors": 62715.33984375,
+          "p95_scanned_vectors": 80840.1484375
+        },
+        {
+          "batch": 10000,
+          "top_c": 32,
+          "candidate_coverage_at10": 0.9348799586296082,
+          "recall_at10": 0.9333699941635132,
+          "mean_scanned_vectors": 21279.466796875,
+          "p95_scanned_vectors": 29110.25
+        },
+        {
+          "batch": 10000,
+          "top_c": 48,
+          "candidate_coverage_at10": 0.955269992351532,
+          "recall_at10": 0.9536599516868591,
+          "mean_scanned_vectors": 31738.396484375,
+          "p95_scanned_vectors": 42432.1015625
+        },
+        {
+          "batch": 10000,
+          "top_c": 64,
+          "candidate_coverage_at10": 0.9672899842262268,
+          "recall_at10": 0.9655900001525879,
+          "mean_scanned_vectors": 42144.32421875,
+          "p95_scanned_vectors": 55248.1015625
+        },
+        {
+          "batch": 10000,
+          "top_c": 96,
+          "candidate_coverage_at10": 0.9801099896430969,
+          "recall_at10": 0.9781999588012695,
+          "mean_scanned_vectors": 62803.453125,
+          "p95_scanned_vectors": 79973.046875
+        }
+      ],
+      "clusters": {
+        "cluster_size_cv": 0.5639386177062988,
+        "max_cluster_size": 1764,
+        "empty_clusters": 0
+      },
+      "assignment_audit": {
+        "max_fp64_excess_loss": 0.0,
+        "sample_size": 2048
+      },
+      "partition_sha": {
+        "centers": "c47dad92827ca029631dbc6afe4145f67501d8bdc2edfd4a916d4ccb2c236a37",
+        "labels": "ef7f0435c9cf885ecd4e617d6fcfc499392912cf00f4798922b563831fef7f98"
+      },
+      "fp16_layout_s": 0.017297212965786457
+    }
+  ],
+  "manifest": {
+    "dataset": "COHERE",
+    "source_url": "https://comp21storage.z5.web.core.windows.net/wiki-cohere-35M/wikipedia_base.bin",
+    "source_shape": [
+      35000000,
+      768
+    ],
+    "source_prefix_rows": 1030000,
+    "source_sha256": "e204b46dc5ab8c262d8d4037cff9a38cd9ff85b9605071ced67348825ded2887",
+    "base_rows": 1000000,
+    "validation_rows": 10000,
+    "test_rows": 10000,
+    "dimension": 768,
+    "split_seed": 100,
+    "sampling": "random split within downloaded source prefix, not entire source corpus",
+    "normalization": "FP32 L2; exact normalized-byte SHA256 across-split duplicate exclusion",
+    "excluded_query_duplicates": 2,
+    "duplicate_rows_within_base_preserved": 85,
+    "source_ids_disjoint": true,
+    "exact_normalized_vectors_disjoint": true,
+    "file_sha256": {
+      "base.npy": "763201f0fb501474ab3deb43e0861a12b17eb7aa5d6dec3ac9f8b06519e1eb10",
+      "validation.npy": "1a6b80cea55869c8249fd33bf9a76e4c65e3e5a41a9b94a8871ad65ea9a75f3a",
+      "test.npy": "0072b6cf3e381c77e837ecfe0929e8fcb72b0ba5716d8cf3d6e220017ab50097",
+      "source_ids.npz": "60d56b83996f1f22aceb79e72d73452ac917617e0f85a9b7222603bbf8b9cd33"
+    },
+    "source_folder": "/home/lwx/.cache/e2e_final/stage1/COHERE",
+    "query_split": "test",
+    "validation_used_for_frozen_parameters": true,
+    "base_sha256": "3d1462f1b16e9f32f869c5b053422dbdd04e3bf6429219f53d4e87c6c71ea1f5",
+    "query_sha256": "68c99016c268e2ffaef744d1da60ffc031f65b1d34050d40175836b2bc59991d",
+    "gt_sha256": "460d02e67a05ccfc123a369baba27f1a1a035e0248400e334965a4cc22335472"
+  },
+  "gpu": "6",
+  "cache": "/home/lwx/.cache/e2e_final/stage2_text/partition/COHERE/faiss_f05"
+}
