@@ -1,0 +1,472 @@
+{
+  "cpu_cores": [
+    94,
+    95
+  ],
+  "uses_gpu": false,
+  "method": "FP64 cosine re-evaluation of existing exact top-10 candidates",
+  "limitation": "Relies on saved exact GT candidate completeness away from thresholds; all cases within 1e-5 of a diagnostic threshold rechecked against the full library in FP64.",
+  "human_semantic_labels": false,
+  "inputs": [
+    {
+      "dataset": "LAION",
+      "source": "/home/lwx/.cache/e2e_final/stage2_local/input/LAION",
+      "base_shape": [
+        990448,
+        512
+      ],
+      "query_shape": [
+        10000,
+        512
+      ],
+      "gt_ids_sha256": "3d12cf88eceb92ca6ec2b9667feb257b62b4f2b09c5a5813de494bb08081bed5",
+      "manifest": {
+        "base_path": "LAION/img_emb_0.npy",
+        "base_rows": [
+          0,
+          990448
+        ],
+        "query_rows": [
+          990448,
+          1000448
+        ],
+        "source_id_overlap": 0,
+        "base_count": 990448,
+        "query_count": 10000,
+        "dimension": 512,
+        "metric": "normalized cosine",
+        "K": 2000,
+        "seed": 100,
+        "training_samples": 100000,
+        "iterations": 20,
+        "training_base_only": true,
+        "partition": "ordinary GPU KMeans, fixed common partition",
+        "base_sha256": "ccd019574f709405ff970ef1ed0fdfc85353f448140ace8d4c977c74e801f0eb",
+        "query_sha256": "60c8c33ed71ee0f97c21c0798f1e1169ccfd515685e653fb50cc8b0088720fd1",
+        "centers_sha256": "10cee70218aae672b4e5c537e0e39ed4900581501c45efc41e999a2b397ea384",
+        "labels_sha256": "7b1c60f22c5e629ae4effb8e113d11558a935541abe066baf3eba17ec5e170f5",
+        "gt_sha256": "3d12cf88eceb92ca6ec2b9667feb257b62b4f2b09c5a5813de494bb08081bed5",
+        "training_ids_sha256": "c9d840d3cd1e04ee27d49df97f2a6a8715adf689f0d960fbfa4aaeeb402e27e1",
+        "initial_ids_sha256": "a22099cf47c63ce050d5971cf6240a01f2ac83700df55ea9348c234e44e2c4be",
+        "shifts": [
+          20.78411102294922,
+          4.598587989807129,
+          2.814221143722534,
+          2.095022678375244,
+          1.586686611175537,
+          1.3135138750076294,
+          1.1122647523880005,
+          0.9376233816146851,
+          0.7999904155731201,
+          0.7020666003227234,
+          0.5904435515403748,
+          0.5317533612251282,
+          0.4630577266216278,
+          0.46184054017066956,
+          0.4373818039894104,
+          0.41532692313194275,
+          0.3718738555908203,
+          0.3268756568431854,
+          0.2791343927383423,
+          0.2701251208782196
+        ],
+        "partition_preparation_s": 0.8909580972976983,
+        "fp64_gt_audit": [
+          {
+            "query_id": 0,
+            "gt_overlap": 1.0
+          },
+          {
+            "query_id": 1428,
+            "gt_overlap": 1.0
+          },
+          {
+            "query_id": 2856,
+            "gt_overlap": 1.0
+          },
+          {
+            "query_id": 4285,
+            "gt_overlap": 1.0
+          },
+          {
+            "query_id": 5713,
+            "gt_overlap": 1.0
+          },
+          {
+            "query_id": 7142,
+            "gt_overlap": 1.0
+          },
+          {
+            "query_id": 8570,
+            "gt_overlap": 1.0
+          },
+          {
+            "query_id": 9999,
+            "gt_overlap": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "dataset": "SIFT",
+      "source": "/home/lwx/.cache/e2e_final/stage2_local/input/SIFT",
+      "base_shape": [
+        1000000,
+        128
+      ],
+      "query_shape": [
+        10000,
+        128
+      ],
+      "gt_ids_sha256": "473175a987978ebe29b9d26ce951cdf53974e097f86571014517ea92d177674d",
+      "manifest": {
+        "base": "/home/lwx/.cache/index_build_comparison/20261118_formal_v1/SIFT/base.fbin",
+        "query": "/home/lwx/.cache/rabitq_comparison/20261124_quantization_sift_v1/query_pairs.npy",
+        "gt": "/home/lwx/.cache/anns_confirmed/SIFT_cosine_gt.npz",
+        "partition": "/home/lwx/kmeans_cache_sift.pt",
+        "base_sha256": "63a20f112cbf534415e0c71e278cc2ac1078067b489abadd5c393321a4a54d4f",
+        "query_sha256": "2484708a9883f5ff4f2755dac87ee4768e3d65d81306e2c0916d7ab72c51a116",
+        "centers_sha256": "56fc2dcadbbe3856134a311f48a4638dfd2c649b1f7b14e924f897e2e4eef81e",
+        "labels_sha256": "d70d89dfac57ed938e3623a7f868448bc77a486e9f49e88c7b0dff81cd0309af",
+        "partition_origin": "GPU anisotropic cache",
+        "gt_sha256": "473175a987978ebe29b9d26ce951cdf53974e097f86571014517ea92d177674d"
+      }
+    },
+    {
+      "dataset": "GIST",
+      "source": "/home/lwx/.cache/e2e_final/stage2_local/input/GIST",
+      "base_shape": [
+        1000000,
+        960
+      ],
+      "query_shape": [
+        1000,
+        960
+      ],
+      "gt_ids_sha256": "cf41fe60661124e836dc088cb353931d5267f7785bb0401ab8eb7908da624085",
+      "manifest": {
+        "dataset": "GIST",
+        "source": "/home/lwx/.cache/stpq/decoupled_v2/downloads/gist.hdf5",
+        "source_url": "https://ann-benchmarks.com/gist-960-euclidean.hdf5",
+        "source_sha256": "8e95831936bfdbfa0a56086942e2cf98cd703517c67f985914183eb4cdbf026a",
+        "source_metadata": {
+          "train_shape": [
+            1000000,
+            960
+          ],
+          "test_shape": [
+            1000,
+            960
+          ],
+          "attrs": {
+            "distance": "euclidean"
+          }
+        },
+        "base_rows": [
+          0,
+          1000000
+        ],
+        "query_rows": [
+          0,
+          1000
+        ],
+        "dimension": 960,
+        "normalized": true,
+        "metric": "cosine",
+        "partition": "ordinary GPU PyTorch KMeans, independent engineering reference",
+        "K": 2000,
+        "seed": 100,
+        "training_samples": 100000,
+        "iterations": 20,
+        "empty_cluster": "keep previous center",
+        "full_final_assignment": true,
+        "training_sample_sha256": "f54c763028a1bb2e8d21da95b8b0f97a59de5a83467c6d0cb942705ede6c714d",
+        "initial_ids_sha256": "cacdbfb5329565ee3968e568fb52fcba4461b211eba7ca40751fb73d27922038",
+        "base_sha256": "eabb921edee774a3ef5a99bc6c74196b366573e4b8386976b8977629abe77678",
+        "query_sha256": "a2898f4447c9bfec2f0d9b20aae8b40dfe16bcda1250ad39c8dbebf547fa2a4f",
+        "centers_sha256": "e6d6bb0abc3670fff427d3062d71a8fc9d5b6aef15d0d6a92fdd11ef7309dc34",
+        "labels_sha256": "23fbbfd9b2269baee194a1bee3320e797de66c4f320f7f902a30118b1d131143",
+        "shifts": [
+          12.895807266235352,
+          3.134122371673584,
+          1.8759180307388306,
+          1.314132571220398,
+          1.001110553741455,
+          0.7478211522102356,
+          0.6573689579963684,
+          0.5104363560676575,
+          0.4360239803791046,
+          0.384296715259552,
+          0.3249194025993347,
+          0.3045083284378052,
+          0.27111387252807617,
+          0.255880743265152,
+          0.22234724462032318,
+          0.20791609585285187,
+          0.17853526771068573,
+          0.15503206849098206,
+          0.14460055530071259,
+          0.15879452228546143
+        ],
+        "partition_wall_s": 24.58806268312037,
+        "timing_note": "preparation observation only; not a formal build benchmark; FP32 atomic sums may vary",
+        "gt_sha256": "cf41fe60661124e836dc088cb353931d5267f7785bb0401ab8eb7908da624085"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "dataset": "LAION",
+      "base_count": 990448,
+      "dimension": 512,
+      "queries": 100,
+      "tau": 0.8,
+      "positives": 61,
+      "positive_fraction": 0.61,
+      "near_threshold_1e_5": 0,
+      "min_threshold_margin": 8.464761518711672e-05
+    },
+    {
+      "dataset": "LAION",
+      "base_count": 990448,
+      "dimension": 512,
+      "queries": 100,
+      "tau": 0.85,
+      "positives": 38,
+      "positive_fraction": 0.38,
+      "near_threshold_1e_5": 0,
+      "min_threshold_margin": 0.0006324204433496572
+    },
+    {
+      "dataset": "LAION",
+      "base_count": 990448,
+      "dimension": 512,
+      "queries": 100,
+      "tau": 0.9,
+      "positives": 17,
+      "positive_fraction": 0.17,
+      "near_threshold_1e_5": 0,
+      "min_threshold_margin": 0.0015181956784606765
+    },
+    {
+      "dataset": "LAION",
+      "base_count": 990448,
+      "dimension": 512,
+      "queries": 100,
+      "tau": 0.95,
+      "positives": 4,
+      "positive_fraction": 0.04,
+      "near_threshold_1e_5": 0,
+      "min_threshold_margin": 0.0016133674439985368
+    },
+    {
+      "dataset": "LAION",
+      "base_count": 990448,
+      "dimension": 512,
+      "queries": 1000,
+      "tau": 0.8,
+      "positives": 663,
+      "positive_fraction": 0.663,
+      "near_threshold_1e_5": 0,
+      "min_threshold_margin": 8.044009773566785e-05
+    },
+    {
+      "dataset": "LAION",
+      "base_count": 990448,
+      "dimension": 512,
+      "queries": 1000,
+      "tau": 0.85,
+      "positives": 452,
+      "positive_fraction": 0.452,
+      "near_threshold_1e_5": 0,
+      "min_threshold_margin": 3.107976868299556e-05
+    },
+    {
+      "dataset": "LAION",
+      "base_count": 990448,
+      "dimension": 512,
+      "queries": 1000,
+      "tau": 0.9,
+      "positives": 240,
+      "positive_fraction": 0.24,
+      "near_threshold_1e_5": 0,
+      "min_threshold_margin": 4.793539502989663e-05
+    },
+    {
+      "dataset": "LAION",
+      "base_count": 990448,
+      "dimension": 512,
+      "queries": 1000,
+      "tau": 0.95,
+      "positives": 53,
+      "positive_fraction": 0.053,
+      "near_threshold_1e_5": 0,
+      "min_threshold_margin": 0.0006915876771776963
+    },
+    {
+      "dataset": "LAION",
+      "base_count": 990448,
+      "dimension": 512,
+      "queries": 10000,
+      "tau": 0.8,
+      "positives": 6713,
+      "positive_fraction": 0.6713,
+      "near_threshold_1e_5": 1,
+      "min_threshold_margin": 7.134325452962109e-06
+    },
+    {
+      "dataset": "LAION",
+      "base_count": 990448,
+      "dimension": 512,
+      "queries": 10000,
+      "tau": 0.85,
+      "positives": 4711,
+      "positive_fraction": 0.4711,
+      "near_threshold_1e_5": 0,
+      "min_threshold_margin": 1.1895417877494374e-05
+    },
+    {
+      "dataset": "LAION",
+      "base_count": 990448,
+      "dimension": 512,
+      "queries": 10000,
+      "tau": 0.9,
+      "positives": 2238,
+      "positive_fraction": 0.2238,
+      "near_threshold_1e_5": 0,
+      "min_threshold_margin": 2.968350941434661e-05
+    },
+    {
+      "dataset": "LAION",
+      "base_count": 990448,
+      "dimension": 512,
+      "queries": 10000,
+      "tau": 0.95,
+      "positives": 503,
+      "positive_fraction": 0.0503,
+      "near_threshold_1e_5": 2,
+      "min_threshold_margin": 6.186446385170186e-07
+    },
+    {
+      "dataset": "SIFT",
+      "base_count": 1000000,
+      "dimension": 128,
+      "queries": 100,
+      "tau": 0.95,
+      "positives": 36,
+      "positive_fraction": 0.36,
+      "near_threshold_1e_5": 0,
+      "min_threshold_margin": 0.00031201964876537147
+    },
+    {
+      "dataset": "SIFT",
+      "base_count": 1000000,
+      "dimension": 128,
+      "queries": 1000,
+      "tau": 0.95,
+      "positives": 240,
+      "positive_fraction": 0.24,
+      "near_threshold_1e_5": 0,
+      "min_threshold_margin": 2.1933859941092315e-05
+    },
+    {
+      "dataset": "SIFT",
+      "base_count": 1000000,
+      "dimension": 128,
+      "queries": 10000,
+      "tau": 0.95,
+      "positives": 2685,
+      "positive_fraction": 0.2685,
+      "near_threshold_1e_5": 2,
+      "min_threshold_margin": 4.826560422221959e-06
+    },
+    {
+      "dataset": "GIST",
+      "base_count": 1000000,
+      "dimension": 960,
+      "queries": 100,
+      "tau": 0.8,
+      "positives": 100,
+      "positive_fraction": 1.0,
+      "near_threshold_1e_5": 0,
+      "min_threshold_margin": 0.03936317221468166
+    },
+    {
+      "dataset": "GIST",
+      "base_count": 1000000,
+      "dimension": 960,
+      "queries": 100,
+      "tau": 0.85,
+      "positives": 99,
+      "positive_fraction": 0.99,
+      "near_threshold_1e_5": 0,
+      "min_threshold_margin": 0.01012136901261751
+    },
+    {
+      "dataset": "GIST",
+      "base_count": 1000000,
+      "dimension": 960,
+      "queries": 100,
+      "tau": 0.9,
+      "positives": 71,
+      "positive_fraction": 0.71,
+      "near_threshold_1e_5": 0,
+      "min_threshold_margin": 0.0001611615874032024
+    },
+    {
+      "dataset": "GIST",
+      "base_count": 1000000,
+      "dimension": 960,
+      "queries": 100,
+      "tau": 0.95,
+      "positives": 3,
+      "positive_fraction": 0.03,
+      "near_threshold_1e_5": 0,
+      "min_threshold_margin": 0.010258974995609904
+    },
+    {
+      "dataset": "GIST",
+      "base_count": 1000000,
+      "dimension": 960,
+      "queries": 1000,
+      "tau": 0.8,
+      "positives": 1000,
+      "positive_fraction": 1.0,
+      "near_threshold_1e_5": 0,
+      "min_threshold_margin": 0.01771850029415023
+    },
+    {
+      "dataset": "GIST",
+      "base_count": 1000000,
+      "dimension": 960,
+      "queries": 1000,
+      "tau": 0.85,
+      "positives": 991,
+      "positive_fraction": 0.991,
+      "near_threshold_1e_5": 0,
+      "min_threshold_margin": 0.0038645299990620607
+    },
+    {
+      "dataset": "GIST",
+      "base_count": 1000000,
+      "dimension": 960,
+      "queries": 1000,
+      "tau": 0.9,
+      "positives": 744,
+      "positive_fraction": 0.744,
+      "near_threshold_1e_5": 1,
+      "min_threshold_margin": 3.954015873719463e-06
+    },
+    {
+      "dataset": "GIST",
+      "base_count": 1000000,
+      "dimension": 960,
+      "queries": 1000,
+      "tau": 0.95,
+      "positives": 55,
+      "positive_fraction": 0.055,
+      "near_threshold_1e_5": 0,
+      "min_threshold_margin": 0.0012580284023423483
+    }
+  ]
+}

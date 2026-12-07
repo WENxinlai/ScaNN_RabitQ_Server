@@ -1590,3 +1590,12 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 恢复更新：四条STPQ链路已全部完成（六条batch曲线/78汇总点/156正反向观测），RECOVERY_COMPLETENESS通过。Ours LAION b1000/b10000在.95门槛为360963/772666 QPS，GIST b1000在.90门槛395381 QPS；同门槛网格最快Full FP16对照为1.351×/1.412×/3.897×，实际Recall见原始点，非完全相同Recall插值。
 - 文本smoke发现native_query缺少DIMS导入，已修复并归档接入失败，正式文本尚未开始时重启调度器为PID286355，四条完成结果跳过复用。输入shape/GT/互斥划分核对通过。当前进度见recovery_text_20261207/STATUS.json，阶段报告同目录REPORT.md。
 - OpenAI CAGRA smoke最低预算(32,16,1)在8192条随机1536D合成数据上Recall=.8125，原>.85门槛误将近似预算不足当成接入失败；改用已授权网格高预算(1024,auto,4)在空闲GPU7仅做正确性复核，Recall=1.0、ID有效，正式GPU6网格不变。失败marker已归档并解除，native10项接入检查全部通过；证据stage2_text/setup/attempts/cagra_low_budget_gate/RESOLUTION.json。
+
+### 2026-12-07：W3同模态静态跨集合去重授权与后台启动
+
+- 用户确认LAION990448同模态Q100/1000/10000、tau .85/.90；SIFT1M同三Q/tau .95；GIST1M Q100/1000、tau .90/.95。GPU7独占，CPU8–15，与阶段二GPU6/CPU0–7隔离；新代码仅baseline/e2e_dedup，输出V100/e2e_dedup，不改根生产文件或阶段二。完整协议baseline/e2e_dedup/PROTOCOL.md。
+- 精确cosine阈值诊断：LAION10K在.80/.85/.90/.95正例占比67.13/47.11/22.38/5.03%；GIST1K为100/99.1/74.4/5.5%；SIFT10K在.95为26.85%。6条边界query已全库FP64复核、标记一致；阈值标签不是人工语义重复GT。证据preflight/THRESHOLD_REPORT.md与BOUNDARY_AUDIT。
+- Ours球面f1+STPQv2（LAION256/128/local32、GIST160/64/16，SIFT FP16）及原ScaNN+RaBitQ扫描15档top_c1至2000，Top10后FP64原向量余弦核验。NeMo沿用已审计的固定S官方KMeans＋簇内全pairwise跨集合适配，14档K8000至1，batch1024；SemHash官方USearch M16/efConstruction128，8×8 ef_search/k_init，保留native1000候选扩展并记录实际数量。
+- 统一主存FP32 query到主存标记/保留ID（包含精确核验、传输与诊断witness回传），正反序各2warm＋5formal，共10次中位/IQR；每索引准备一次，准备+单次查询总成本与含原向量常驻量单列。所有图仅来自RAW.csv，严格Pareto函数、无平滑、PNG；禁止polished路径。
+- Ours/原系统三维度接入与SemHash/NeMo小规模检查通过；Pareto、指标及源路径保护3项单测通过。NeMo临时Parquet/Ray位于本任务专属/dev/shm目录以避免/home不足；已修复Ray Unix socket路径过长问题并复核通过。GIST零向量只在NeMo原生聚类中跳过，正阈值下cosine0不构成重复，原ID映射保留。
+- 后台队列PID356590，状态QUEUE_STATUS.json，GPU_MONITOR记录外来占用；若出现外来GPU7进程会停止自身任务并标无效，绝不终止其他任务。首个SIFT Ours已完成45配置/450次正式计时，标记重复一致；其余方法/数据集仍在队列，不代表四方法最终完成。NeMo低K全pairwise可能较慢，逐配置持久化，不缩减规模或悄悄改成ANN。
