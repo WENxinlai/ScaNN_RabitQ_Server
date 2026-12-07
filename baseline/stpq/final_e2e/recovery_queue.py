@@ -13,6 +13,9 @@ def main(gpu):
     os.sched_setaffinity(0,sorted(os.sched_getaffinity(0))[:8])
     env=os.environ.copy();env.update(CUDA_VISIBLE_DEVICES=str(gpu),OMP_NUM_THREADS='8',MKL_NUM_THREADS='8',OPENBLAS_NUM_THREADS='8',PYTHONUNBUFFERED='1',MAX_JOBS='2',TORCH_CUDA_ARCH_LIST='7.0')
     errors=[]
+    if (CONTROL/'FAILURES.json').exists():
+        shutil.copy2(CONTROL/'FAILURES.json',CONTROL/f'FAILURES_previous_{time.time_ns()}.json')
+    dump(CONTROL/'FAILURES.json',errors)
     def job(name,module,args=(),scope='stage2_local',native=False):
         while not idle(gpu):
             dump(CONTROL/'STATUS.json',dict(status='waiting_for_idle_gpu',gpu=gpu,job=name,pid=os.getpid(),updated=time.time()));time.sleep(20)

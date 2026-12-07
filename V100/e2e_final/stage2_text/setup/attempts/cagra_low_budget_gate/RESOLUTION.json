@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "dataset": "OPENAI",
+  "method": "cagra",
+  "gpu": 7,
+  "scope": "small synthetic correctness only; formal timing remains GPU6",
+  "low_budget": {
+    "itopk_size": 32,
+    "max_iterations": 16,
+    "search_width": 1,
+    "recall": 0.8125
+  },
+  "recheck": [
+    {
+      "dataset": "OPENAI",
+      "method": "cagra",
+      "batch": 16,
+      "parameters": {
+        "itopk_size": 1024,
+        "max_iterations": 0,
+        "search_width": 4
+      },
+      "recall": 1.0,
+      "seconds": 0.0047715562654452185,
+      "qps": 3353.2036740023837
+    }
+  ],
+  "formal_grid_changed": false
+}

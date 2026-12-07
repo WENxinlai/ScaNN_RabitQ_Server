@@ -1587,3 +1587,6 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - stage2_text直接复用阶段1base/test文件及精确GT（symlink/mmap），不改下载目录、不复制9GB大数据；head/R/local分别192/128/32和256/64/32，验证集定参保持冻结。新增结果/缓存按scope隔离。
 - OpenAI1536D原系统pre-STPQ full-D RaBitQ扫描入口限制1024D，q32所需共享内存144KiB超过V100单block容量，明确记unsupported_dimension，不擅自替换扫描算法。其他方法继续；外部库新维度先smoke再正式测量，失败记录保留。
 - 原失败partial和旧汇总归档`stage2_local/attempts/pre_recovery_20261207/`；五数据集汇总通过SOURCES.json追溯来源。无根目录生产代码改动；此前未提交研究工作保留。
+- 恢复更新：四条STPQ链路已全部完成（六条batch曲线/78汇总点/156正反向观测），RECOVERY_COMPLETENESS通过。Ours LAION b1000/b10000在.95门槛为360963/772666 QPS，GIST b1000在.90门槛395381 QPS；同门槛网格最快Full FP16对照为1.351×/1.412×/3.897×，实际Recall见原始点，非完全相同Recall插值。
+- 文本smoke发现native_query缺少DIMS导入，已修复并归档接入失败，正式文本尚未开始时重启调度器为PID286355，四条完成结果跳过复用。输入shape/GT/互斥划分核对通过。当前进度见recovery_text_20261207/STATUS.json，阶段报告同目录REPORT.md。
+- OpenAI CAGRA smoke最低预算(32,16,1)在8192条随机1536D合成数据上Recall=.8125，原>.85门槛误将近似预算不足当成接入失败；改用已授权网格高预算(1024,auto,4)在空闲GPU7仅做正确性复核，Recall=1.0、ID有效，正式GPU6网格不变。失败marker已归档并解除，native10项接入检查全部通过；证据stage2_text/setup/attempts/cagra_low_budget_gate/RESOLUTION.json。

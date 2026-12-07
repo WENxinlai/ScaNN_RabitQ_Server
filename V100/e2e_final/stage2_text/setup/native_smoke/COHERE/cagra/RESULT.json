@@ -1,0 +1,100 @@
+{
+  "status": "complete",
+  "dataset": "COHERE",
+  "method": "cagra",
+  "version": "26.2.0",
+  "builds": [
+    {
+      "total_build_s": 0.3389049428515136,
+      "peak_active_bytes": 52428800,
+      "incremental_peak_bytes": 27262976,
+      "resident_allocator_bytes": 1048576,
+      "resident_kind": "CAGRA public dataset+graph storage spans, pointer-deduplicated; allocator-only metadata separately reported",
+      "config": {
+        "metric": "inner_product",
+        "intermediate_graph_degree": 64,
+        "graph_degree": 32,
+        "build_algo": "nn_descent",
+        "nn_descent_niter": 20
+      },
+      "total_resident_bytes": 26214400,
+      "resident_buffers": {
+        "dataset": {
+          "shape": [
+            8192,
+            768
+          ],
+          "dtype": "<class 'numpy.float32'>",
+          "dlpack_element_strides": [
+            768,
+            1
+          ],
+          "logical_bytes": 25165824,
+          "storage_span_bytes": 25165824,
+          "pointer": 139718775799808
+        },
+        "graph": {
+          "shape": [
+            8192,
+            32
+          ],
+          "dtype": "<class 'numpy.uint32'>",
+          "dlpack_element_strides": null,
+          "logical_bytes": 1048576,
+          "storage_span_bytes": 1048576,
+          "pointer": 139718708690944
+        }
+      },
+      "dataset_aliases_input": true,
+      "external_raw_vector_bytes": 25165824,
+      "allocator_plus_external_bytes": 26214400
+    }
+  ],
+  "points": [
+    {
+      "dataset": "COHERE",
+      "method": "cagra",
+      "batch": 16,
+      "parameters": {
+        "itopk_size": 32,
+        "max_iterations": 16,
+        "search_width": 1
+      },
+      "recall": 0.9375,
+      "seconds": 0.0008846646847410336,
+      "qps": 18085.948581392342
+    }
+  ],
+  "raw": [
+    {
+      "batch": 16,
+      "parameters": {
+        "itopk_size": 32,
+        "max_iterations": 16,
+        "search_width": 1
+      },
+      "direction": "forward",
+      "recall": 0.9375,
+      "trials_s": [
+        0.0008722709802289804,
+        0.0008764127269387245,
+        0.0008644843474030495
+      ]
+    },
+    {
+      "batch": 16,
+      "parameters": {
+        "itopk_size": 32,
+        "max_iterations": 16,
+        "search_width": 1
+      },
+      "direction": "reverse",
+      "recall": 0.9375,
+      "trials_s": [
+        0.0009541003964841366,
+        0.0008694746841986974,
+        0.0008712449731926123
+      ]
+    }
+  ]
+}

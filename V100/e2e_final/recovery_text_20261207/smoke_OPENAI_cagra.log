@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/home/lwx/.conda/envs/cuvs_env/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/lwx/.conda/envs/cuvs_env/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/lwx/baseline/stpq/final_e2e/native_query.py", line 78, in <module>
+    p=argparse.ArgumentParser();p.add_argument('dataset');p.add_argument('method');p.add_argument('--smoke',action='store_true');a=p.parse_args();main(a.dataset,a.method,a.smoke)
+  File "/home/lwx/baseline/stpq/final_e2e/native_query.py", line 27, in main
+    d=DIMS[ds]
+NameError: name 'DIMS' is not defined
+Traceback (most recent call last):
+  File "/home/lwx/.conda/envs/cuvs_env/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/lwx/.conda/envs/cuvs_env/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/lwx/baseline/stpq/final_e2e/native_query.py", line 78, in <module>
+    p=argparse.ArgumentParser();p.add_argument('dataset');p.add_argument('method');p.add_argument('--smoke',action='store_true');a=p.parse_args();main(a.dataset,a.method,a.smoke)
+  File "/home/lwx/baseline/stpq/final_e2e/native_query.py", line 74, in main
+    if smoke:assert min(p['recall'] for p in points)>.85,points
+AssertionError: [{'dataset': 'OPENAI', 'method': 'cagra', 'batch': 16, 'parameters': {'itopk_size': 32, 'max_iterations': 16, 'search_width': 1}, 'recall': 0.8125, 'seconds': 0.000932694361027744, 'qps': 17154.601409157724}]

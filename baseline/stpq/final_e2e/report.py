@@ -85,11 +85,11 @@ def main():
             for col,batch in enumerate([1000,10000]):
                 ax=axs[row,col]
                 if ds=='GIST' and batch==10000:ax.axis('off');continue
-                for method,label in labels.items():
+                for style_i,(method,label) in enumerate(labels.items()):
                     rr=[r for r in points if r['dataset']==ds and r['batch']==batch and r['method']==method]
                     # Only measured nondominated points; no extrapolated recall.
                     rr=[r for r in rr if not any(s['recall']>=r['recall'] and s['qps']>r['qps'] for s in rr)];rr.sort(key=lambda r:r['recall'])
-                    if rr:ax.plot([r['recall'] for r in rr],[r['qps'] for r in rr],marker='o',markersize=3,label=label)
+                    if rr:ax.plot([r['recall'] for r in rr],[r['qps'] for r in rr],color=f'C{style_i}',linestyle=['-','--','-.',':'][style_i%4],marker=['o','s','^','D','v','P','x','+','*'][style_i],markersize=3,label=label)
                 ax.set(xlabel='recall@10',ylabel='QPS',yscale='log',xlim=(.85,1),title=f'{ds}, batch={batch}');ax.grid(alpha=.2);ax.legend(fontsize=7)
         fig.tight_layout();fig.savefig(OUT/'QPS_RECALL.png',dpi=160);plt.close(fig)
     if index_rows:

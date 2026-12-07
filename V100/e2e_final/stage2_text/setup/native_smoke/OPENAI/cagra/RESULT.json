@@ -1,0 +1,100 @@
+{
+  "status": "complete",
+  "dataset": "OPENAI",
+  "method": "cagra",
+  "version": "26.2.0",
+  "builds": [
+    {
+      "total_build_s": 0.38473108876496553,
+      "peak_active_bytes": 102760448,
+      "incremental_peak_bytes": 52428800,
+      "resident_allocator_bytes": 1048576,
+      "resident_kind": "CAGRA public dataset+graph storage spans, pointer-deduplicated; allocator-only metadata separately reported",
+      "config": {
+        "metric": "inner_product",
+        "intermediate_graph_degree": 64,
+        "graph_degree": 32,
+        "build_algo": "nn_descent",
+        "nn_descent_niter": 20
+      },
+      "total_resident_bytes": 51380224,
+      "resident_buffers": {
+        "dataset": {
+          "shape": [
+            8192,
+            1536
+          ],
+          "dtype": "<class 'numpy.float32'>",
+          "dlpack_element_strides": [
+            1536,
+            1
+          ],
+          "logical_bytes": 50331648,
+          "storage_span_bytes": 50331648,
+          "pointer": 139706427768832
+        },
+        "graph": {
+          "shape": [
+            8192,
+            32
+          ],
+          "dtype": "<class 'numpy.uint32'>",
+          "dlpack_element_strides": null,
+          "logical_bytes": 1048576,
+          "storage_span_bytes": 1048576,
+          "pointer": 139706354368512
+        }
+      },
+      "dataset_aliases_input": true,
+      "external_raw_vector_bytes": 50331648,
+      "allocator_plus_external_bytes": 51380224
+    }
+  ],
+  "points": [
+    {
+      "dataset": "OPENAI",
+      "method": "cagra",
+      "batch": 16,
+      "parameters": {
+        "itopk_size": 1024,
+        "max_iterations": 0,
+        "search_width": 4
+      },
+      "recall": 1.0,
+      "seconds": 0.0047715562654452185,
+      "qps": 3353.2036740023837
+    }
+  ],
+  "raw": [
+    {
+      "batch": 16,
+      "parameters": {
+        "itopk_size": 1024,
+        "max_iterations": 0,
+        "search_width": 4
+      },
+      "direction": "forward",
+      "recall": 1.0,
+      "trials_s": [
+        0.004663856544842322,
+        0.004565072401116292,
+        0.0052684699185192585
+      ]
+    },
+    {
+      "batch": 16,
+      "parameters": {
+        "itopk_size": 1024,
+        "max_iterations": 0,
+        "search_width": 4
+      },
+      "direction": "reverse",
+      "recall": 1.0,
+      "trials_s": [
+        0.0048837366824348765,
+        0.0045685661025345325,
+        0.004679635943224032
+      ]
+    }
+  ]
+}

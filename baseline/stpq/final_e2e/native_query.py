@@ -5,7 +5,7 @@ import cupy as cp
 import rmm
 from rmm import statistics
 from rmm.allocators.cupy import rmm_cupy_allocator
-from .common import OUT,CACHE,TCS,batches,dump,csv_write,recall,check_ids,provenance
+from .common import DIMS,OUT,CACHE,TCS,batches,dump,csv_write,recall,check_ids,provenance
 from cuvs.neighbors import cagra,ivf_flat,ivf_pq
 
 def sync():cp.cuda.runtime.deviceSynchronize()
@@ -38,7 +38,11 @@ def main(ds,method,smoke=False):
         else:build_kw.update(pq_bits=8,pq_dim=x.shape[1],codebook_kind='subspace',force_random_rotation=False)
     bp=module.IndexParams(**build_kw)
     grid=[dict(itopk_size=i,max_iterations=m,search_width=w) for i,m,w in itertools.product([32,64,128,256,512,1024],[16,32,64,128,0],[1,2,4])] if method=='cagra' else [dict(n_probes=p,**(dict(lut_dtype=dt,internal_distance_dtype='float32',coarse_search_dtype='float32',max_internal_batch_size=4096) if method=='pq' else {})) for dt in (['float32','float16'] if method=='pq' else ['none']) for p in TCS]
-    if smoke:grid=grid[:1];grid[0].update(n_probes=k) if method!='cagra' else None
+    if smoke:
+        # Correctness readiness uses a generous budget from the approved grid.
+        # The weakest approximate-search point is not a correctness oracle.
+        grid=([dict(itopk_size=1024,max_iterations=0,search_width=4)]
+              if method=='cagra' else [dict(grid[0],n_probes=k)])
     def search(index,q,params):
         d,i=module.search(module.SearchParams(**{k:(getattr(np,v) if k.endswith('_dtype') else v) for k,v in params.items()}),index,q,10)
         return cp.asarray(i),cp.asarray(d)

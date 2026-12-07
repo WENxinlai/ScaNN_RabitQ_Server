@@ -1,6 +1,4 @@
-# 阶段2本地三数据集：进度与结果
-
-当前缺少完整STPQ结果：LAION/ours, LAION/emeans, GIST/ours, GIST/emeans。容量修复测试已通过，正式补测待确认；现图不能作为完整最终比较。
+# 阶段2：进度与结果
 
 按 FINAL_STAGE2_PROTOCOL.md 执行；尚无 RESULT 的配置不代表已完成。
 
@@ -40,20 +38,26 @@
 |数据集|方法|batch|目标Recall|实测Recall|QPS|
 |---|---|---:|---:|---:|---:|
 |GIST|cagra|1000|0.9|0.95655|28011|
+|GIST|emeans|1000|0.9|0.91970|332572|
 |GIST|flat|1000|0.9|0.93350|2747|
 |GIST|fp16|1000|0.9|0.90900|101463|
 |GIST|original|1000|0.9|0.92910|28241|
+|GIST|ours|1000|0.9|0.90560|395381|
 |GIST|pq|1000|0.9|0.90020|2508|
 |GIST|rabitq_fast|1000|0.9|0.94925|31587|
 |GIST|rabitq_individual|1000|0.9|0.91520|40484|
 |LAION|cagra|1000|0.95|0.95250|230233|
 |LAION|cagra|10000|0.95|0.96904|273441|
+|LAION|emeans|1000|0.95|0.95510|288410|
+|LAION|emeans|10000|0.95|0.95602|504261|
 |LAION|flat|1000|0.95|0.96150|9237|
 |LAION|flat|10000|0.95|0.95111|14268|
 |LAION|fp16|1000|0.95|0.95970|267214|
 |LAION|fp16|10000|0.95|0.95983|547201|
 |LAION|original|1000|0.95|0.95470|180645|
 |LAION|original|10000|0.95|0.95442|389385|
+|LAION|ours|1000|0.95|0.95620|360963|
+|LAION|ours|10000|0.95|0.95677|772666|
 |LAION|pq|1000|0.95|0.95200|6916|
 |LAION|pq|10000|0.95|0.95389|8258|
 |LAION|rabitq_fast|1000|0.95|0.97220|60702|
@@ -82,16 +86,20 @@
 |数据集|方法|完整建库 mean ± sd (s)|常驻 MiB|常驻口径|
 |---|---|---:|---:|---|
 |GIST|cagra|35.8580 ± 0.3590|3784.18|Reconstructed: recorded RMM index delta + external FP32 dataset; alias verified in same-version small audit, original million-row pointers not recorded|
+|GIST|emeans|3.1710 ± 0.1391|1130.46|实际查询必需张量字节去重|
 |GIST|flat|7.5977 ± 0.5593|5027.10|RMM live allocation difference; opaque index buffer inventory unavailable|
 |GIST|fp16|7.1827 ± 0.1088|1842.20|实际查询必需张量字节去重|
 |GIST|original|76.4033 ± 0.1277|932.25|实际查询必需张量字节去重|
+|GIST|ours|7.3385 ± 0.0226|1130.46|实际查询必需张量字节去重|
 |GIST|pq|41.3867 ± 29.3101|1267.37|RMM live allocation difference; opaque index buffer inventory unavailable|
 |GIST|rabitq_fast|2.0005 ± 0.1109|1014.00|device free-memory difference estimate includes native allocator effects; not exact inventory|
 |GIST|rabitq_individual|2.4302 ± 0.1344|1014.00|device free-memory difference estimate includes native allocator effects; not exact inventory|
 |LAION|cagra|26.7624 ± 1.2441|2055.37|Reconstructed: recorded RMM index delta + external FP32 dataset; alias verified in same-version small audit, original million-row pointers not recorded|
+|LAION|emeans|1.6610 ± 0.0130|749.23|实际查询必需张量字节去重|
 |LAION|flat|2.9704 ± 0.4048|2717.06|RMM live allocation difference; opaque index buffer inventory unavailable|
 |LAION|fp16|4.2117 ± 0.1768|974.93|实际查询必需张量字节去重|
 |LAION|original|26.6343 ± 0.0910|495.59|实际查询必需张量字节去重|
+|LAION|ours|4.1645 ± 0.0240|749.23|实际查询必需张量字节去重|
 |LAION|pq|6.8088 ± 0.0945|699.29|RMM live allocation difference; opaque index buffer inventory unavailable|
 |LAION|rabitq_fast|1.7128 ± 0.4633|586.00|device free-memory difference estimate includes native allocator effects; not exact inventory|
 |LAION|rabitq_individual|1.6427 ± 0.2334|586.00|device free-memory difference estimate includes native allocator effects; not exact inventory|
