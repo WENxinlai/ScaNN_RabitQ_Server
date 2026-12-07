@@ -6,7 +6,7 @@
 | 数据集 | 状态 | D′ / R / local_k | 最差验证delta(pp) | 最差测试delta(pp) | 理论D/D′ |
 |---|---|---|---:|---:|---:|
 | COHERE | GO | 192 / 128 / 32 | 0.0530 | 0.0590 | 4.00 |
-| OPENAI | 进行中：pending | — | — | — | — |
+| OPENAI | GO | 256 / 64 / 32 | 0.1200 | 0.0530 | 6.00 |
 
 每数据集 DATA_MANIFEST.json 记录下载来源、文件指纹和无交集划分；MANIFEST.json 记录代码与输入锁定；
 VALIDATION.csv/TEST.csv 保存全部原始质量点，SELECTION.json 记录冻结选择；PARTITION.json/PCA.json 记录一次准备成本。

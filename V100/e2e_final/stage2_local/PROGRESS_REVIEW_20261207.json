@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-07",
+  "stage1": {
+    "COHERE": {
+      "status": "GO",
+      "selected": {
+        "D_head": 192,
+        "R": 128,
+        "local_k": 32,
+        "worst_validation_delta": 0.0005299999999999194
+      },
+      "worst_test_delta": 0.0005900000000000905
+    },
+    "OPENAI": {
+      "status": "GO",
+      "selected": {
+        "D_head": 256,
+        "R": 64,
+        "local_k": 32,
+        "worst_validation_delta": 0.0012000000000000899
+      },
+      "worst_test_delta": 0.0005300000000000304
+    }
+  },
+  "stage2": {
+    "partition_configurations": 24,
+    "partition_formal_builds": 72,
+    "query_complete": 22,
+    "query_alias": 1,
+    "failed_jobs": [
+      {
+        "job": "2B_LAION_ours",
+        "exit_code": 1,
+        "log": "/home/lwx/V100/e2e_final/stage2_local/logs/2B_LAION_ours.log"
+      },
+      {
+        "job": "2B_LAION_emeans",
+        "exit_code": 1,
+        "log": "/home/lwx/V100/e2e_final/stage2_local/logs/2B_LAION_emeans.log"
+      },
+      {
+        "job": "2B_GIST_ours",
+        "exit_code": 1,
+        "log": "/home/lwx/V100/e2e_final/stage2_local/logs/2B_GIST_ours.log"
+      },
+      {
+        "job": "2B_GIST_emeans",
+        "exit_code": 1,
+        "log": "/home/lwx/V100/e2e_final/stage2_local/logs/2B_GIST_emeans.log"
+      }
+    ],
+    "gpu_monitor_samples": 2442,
+    "observed_external_overlap_samples": 0,
+    "limitations": [
+      "LAION/GIST Ours and E-means+STPQ stop at top_c256: fused kernel supports at most128 candidate clusters. Their9 forward small-batch points are partial only.",
+      "CAGRA RMM allocation difference excludes externally owned base vectors; existing resident-memory column is incomplete and must not support storage comparisons.",
+      "No text-dataset stage2 CUDA performance has been measured."
+    ]
+  }
+}

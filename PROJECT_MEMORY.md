@@ -1565,3 +1565,10 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - OpenAI1536D下载及1M base/10K validation/10K test无交集划分已完成；原队列2700339仍绑定Cohere使用过的GPU1，因其他任务占用而等待。用户要求检查其他空闲卡后，恢复到GPU7，保持原离线网格、缓存、数据及GT流程。
 - 为避免阶段二GPU6任务间隙被自动选中，`run_final_stage1.py`新增可选`--gpu`参数；最终命令显式`--gpu 7`，后台队列PID2885211。首次自动重启短暂选到6后立即终止启动进程组，未产生OpenAI正式质量结果；迁移记录`V100/e2e_final/stage1_new_datasets/GPU_RESELECTION.json`。阶段二独立保持GPU6。
 - Python编译检查通过，实时状态已确认为OPENAI/evaluating/GPU7；完成与否仍以RESULT.json为准。Cohere已完成GO结果不重复运行。
+
+### 2026-12-07：阶段一完成、阶段二进度核验
+
+- 阶段一Cohere/OpenAI各128验证点＋8独立测试点全部完成、GO。Cohere冻结192/128/local32，最差test下降.059个百分点；OpenAI冻结256/64/local32，最差test下降.053个百分点、验证下降.120个百分点。理论粗扫维度比4×/6×，尚非CUDA吞吐结论。OpenAI test10K top32 FP16 .95641/STPQ .95590。
+- 阶段二2A 24配置×3正式构建全部完成。球面f1/Faissf1均值秒：SIFT1.2376/4.3539、LAION4.0130/13.1754、GIST6.9974/22.1837；E-means更快(.5677/1.5378/3.4614s)，但当前离散预算下达到质量门槛需要扫描更多样本。
+- 2B已结束，22独立链路完成＋SIFT FP161项别名，4项失败：LAION/GIST的Ours与E-means+STPQ均在小batch正序top_c256触发`candidate limits`；`fused_merge_rerank.cu:57`限制候选簇数≤128，不能把9个已保存单向点当完整正式曲线。需扩展归并容量并验证，或等价多阶段归并后按原网格复测；当前尚未修复/重新后台提交。
+- GPU6监测2442条采样未发现外部进程重叠（采样不能证明间隙内绝无干扰）。CAGRA常驻分配差分仅约122MiB，未覆盖查询仍需持有的外部base存储，不能作为完整索引显存结论；后续必须补计原向量/别名审计。阶段二完整QPS与显存优势尚未验收。审计快照`stage2_local/PROGRESS_REVIEW_20261207.json`。

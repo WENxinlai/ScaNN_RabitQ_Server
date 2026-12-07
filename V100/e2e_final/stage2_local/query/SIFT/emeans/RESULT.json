@@ -1,0 +1,1303 @@
+{
+  "status": "complete",
+  "dataset": "SIFT",
+  "method": "emeans",
+  "manifest": {
+    "base": "/home/lwx/.cache/index_build_comparison/20261118_formal_v1/SIFT/base.fbin",
+    "query": "/home/lwx/.cache/rabitq_comparison/20261124_quantization_sift_v1/query_pairs.npy",
+    "gt": "/home/lwx/.cache/anns_confirmed/SIFT_cosine_gt.npz",
+    "partition": "/home/lwx/kmeans_cache_sift.pt",
+    "base_sha256": "63a20f112cbf534415e0c71e278cc2ac1078067b489abadd5c393321a4a54d4f",
+    "query_sha256": "2484708a9883f5ff4f2755dac87ee4768e3d65d81306e2c0916d7ab72c51a116",
+    "centers_sha256": "56fc2dcadbbe3856134a311f48a4638dfd2c649b1f7b14e924f897e2e4eef81e",
+    "labels_sha256": "d70d89dfac57ed938e3623a7f868448bc77a486e9f49e88c7b0dff81cd0309af",
+    "partition_origin": "GPU anisotropic cache"
+  },
+  "builds": [
+    {
+      "total_build_s": 0.5759156802669168,
+      "partition": {
+        "config": {
+          "method": "emeans",
+          "k": 2000,
+          "seed": 100,
+          "epochs": 5
+        },
+        "history": [],
+        "source": "/home/lwx/.worktrees/paper-writing/paper_analysis/related_papers/software/faiss_e_means/contrib/e_means",
+        "recipe": {
+          "name": "canonical_v1",
+          "batch_law": "throughput",
+          "batch_law_requested": "auto",
+          "batch_law_reason": "d > 16",
+          "batch_size": 65536,
+          "batch_size_requested": null,
+          "alpha0": 0.9029177406655079,
+          "alpha0_source": "step_law",
+          "nepochs": 5,
+          "steps_per_pass": 16,
+          "total_steps": 80,
+          "epoch_rows": [
+            1000000,
+            1000000,
+            1000000,
+            1000000,
+            1000000
+          ],
+          "epoch_steps": [
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "tail_policy": "keep",
+          "alpha_min_factor": 0.1,
+          "check_unused_every": 5,
+          "unused_threshold": null,
+          "init_usage": 1.52587890625e-05,
+          "seed": 100,
+          "backend": "torch",
+          "assignment_chunk_size": 33554,
+          "assignment_backend": "native",
+          "assignment_backend_requested": "native",
+          "device": "cuda:0",
+          "centroid_chunk_size": 4096,
+          "representation": "float32",
+          "closing_handover": "search"
+        },
+        "assignment_recipe": {
+          "assignment_backend_requested": "native",
+          "assignment_backend": "native",
+          "representation": "float32",
+          "device": "cuda:0",
+          "assignment_chunk_size": 33554
+        },
+        "times": {
+          "train_time": 0.5073555121198297,
+          "final_assign_time": 0.06307156616821885,
+          "organize_time": 0.0007787342183291912,
+          "total_partition_time": 0.5712074972689152
+        },
+        "peak_active_bytes": 869657088,
+        "input_resident_bytes": 529039360,
+        "incremental_peak_bytes": 340617728,
+        "reserved_peak_bytes": 1480589312,
+        "final_reassignment": true,
+        "note": "Native initialization and schedule; no common initial centers."
+      },
+      "preparation": {
+        "layout_quantization_s": 0.003753106575459242
+      },
+      "peak_active_bytes": 1326607872,
+      "resident_bytes": {
+        "centers": 1024000,
+        "offsets": 8004,
+        "originals": 4000000,
+        "vectors": 256000000,
+        "dummy": 0
+      },
+      "total_resident_bytes": 261032004,
+      "centers_sha": "7e9c953da19b8ad60be6ff2942b7151be36ed1b4740c5dced0cb5b3e23fd7565",
+      "labels_sha": "2e636af6a0085db349b1a5f7ac345240f0410c60d129faf275756adddab662ff"
+    },
+    {
+      "total_build_s": 0.5710309287533164,
+      "partition": {
+        "config": {
+          "method": "emeans",
+          "k": 2000,
+          "seed": 100,
+          "epochs": 5
+        },
+        "history": [],
+        "source": "/home/lwx/.worktrees/paper-writing/paper_analysis/related_papers/software/faiss_e_means/contrib/e_means",
+        "recipe": {
+          "name": "canonical_v1",
+          "batch_law": "throughput",
+          "batch_law_requested": "auto",
+          "batch_law_reason": "d > 16",
+          "batch_size": 65536,
+          "batch_size_requested": null,
+          "alpha0": 0.9029177406655079,
+          "alpha0_source": "step_law",
+          "nepochs": 5,
+          "steps_per_pass": 16,
+          "total_steps": 80,
+          "epoch_rows": [
+            1000000,
+            1000000,
+            1000000,
+            1000000,
+            1000000
+          ],
+          "epoch_steps": [
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "tail_policy": "keep",
+          "alpha_min_factor": 0.1,
+          "check_unused_every": 5,
+          "unused_threshold": null,
+          "init_usage": 1.52587890625e-05,
+          "seed": 100,
+          "backend": "torch",
+          "assignment_chunk_size": 33554,
+          "assignment_backend": "native",
+          "assignment_backend_requested": "native",
+          "device": "cuda:0",
+          "centroid_chunk_size": 4096,
+          "representation": "float32",
+          "closing_handover": "search"
+        },
+        "assignment_recipe": {
+          "assignment_backend_requested": "native",
+          "assignment_backend": "native",
+          "representation": "float32",
+          "device": "cuda:0",
+          "assignment_chunk_size": 33554
+        },
+        "times": {
+          "train_time": 0.5007872725836933,
+          "final_assign_time": 0.06352317705750465,
+          "organize_time": 0.0008293502032756805,
+          "total_partition_time": 0.5651412350125611
+        },
+        "peak_active_bytes": 878176768,
+        "input_resident_bytes": 537559040,
+        "incremental_peak_bytes": 340617728,
+        "reserved_peak_bytes": 1501560832,
+        "final_reassignment": true,
+        "note": "Native initialization and schedule; no common initial centers."
+      },
+      "preparation": {
+        "layout_quantization_s": 0.0048650517128407955
+      },
+      "peak_active_bytes": 1335127552,
+      "resident_bytes": {
+        "centers": 1024000,
+        "offsets": 8004,
+        "originals": 4000000,
+        "vectors": 256000000,
+        "dummy": 0
+      },
+      "total_resident_bytes": 261032004,
+      "centers_sha": "0e6a6d2bbfb69eccf208ead7866b2afd5a368f9563345b75f939dbf995a39117",
+      "labels_sha": "ebe665c048994ad904dc9ce89b0ab620a26a2f50857d2aed70d70ac570d64f26"
+    },
+    {
+      "total_build_s": 0.5673285080119967,
+      "partition": {
+        "config": {
+          "method": "emeans",
+          "k": 2000,
+          "seed": 100,
+          "epochs": 5
+        },
+        "history": [],
+        "source": "/home/lwx/.worktrees/paper-writing/paper_analysis/related_papers/software/faiss_e_means/contrib/e_means",
+        "recipe": {
+          "name": "canonical_v1",
+          "batch_law": "throughput",
+          "batch_law_requested": "auto",
+          "batch_law_reason": "d > 16",
+          "batch_size": 65536,
+          "batch_size_requested": null,
+          "alpha0": 0.9029177406655079,
+          "alpha0_source": "step_law",
+          "nepochs": 5,
+          "steps_per_pass": 16,
+          "total_steps": 80,
+          "epoch_rows": [
+            1000000,
+            1000000,
+            1000000,
+            1000000,
+            1000000
+          ],
+          "epoch_steps": [
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "tail_policy": "keep",
+          "alpha_min_factor": 0.1,
+          "check_unused_every": 5,
+          "unused_threshold": null,
+          "init_usage": 1.52587890625e-05,
+          "seed": 100,
+          "backend": "torch",
+          "assignment_chunk_size": 33554,
+          "assignment_backend": "native",
+          "assignment_backend_requested": "native",
+          "device": "cuda:0",
+          "centroid_chunk_size": 4096,
+          "representation": "float32",
+          "closing_handover": "search"
+        },
+        "assignment_recipe": {
+          "assignment_backend_requested": "native",
+          "assignment_backend": "native",
+          "representation": "float32",
+          "device": "cuda:0",
+          "assignment_chunk_size": 33554
+        },
+        "times": {
+          "train_time": 0.4985146871767938,
+          "final_assign_time": 0.06320114899426699,
+          "organize_time": 0.0007765702903270721,
+          "total_partition_time": 0.5624938891269267
+        },
+        "peak_active_bytes": 886696448,
+        "input_resident_bytes": 546078720,
+        "incremental_peak_bytes": 340617728,
+        "reserved_peak_bytes": 1522532352,
+        "final_reassignment": true,
+        "note": "Native initialization and schedule; no common initial centers."
+      },
+      "preparation": {
+        "layout_quantization_s": 0.0038892379961907864
+      },
+      "peak_active_bytes": 1343647232,
+      "resident_bytes": {
+        "centers": 1024000,
+        "offsets": 8004,
+        "originals": 4000000,
+        "vectors": 256000000,
+        "dummy": 0
+      },
+      "total_resident_bytes": 261032004,
+      "centers_sha": "277ad8a43e7ce3e139352001b584397c745e1d8a6b1b0abaf9fde7046d584f27",
+      "labels_sha": "a4d5bab0343e4dc5b29759bf1ce90f052d13b6716526cfd2385bd5fbd2e2192b"
+    }
+  ],
+  "points": [
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 4,
+      "recall": 0.6147,
+      "seconds": 0.0008763182235674724,
+      "qps": 1141137.9714654589
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 8,
+      "recall": 0.7518,
+      "seconds": 0.0009213635542740425,
+      "qps": 1085347.9013372918
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 16,
+      "recall": 0.8677,
+      "seconds": 0.0010010544469373093,
+      "qps": 998946.6637498735
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 24,
+      "recall": 0.9133,
+      "seconds": 0.0010884825088497666,
+      "qps": 918710.2152488708
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 32,
+      "recall": 0.9362,
+      "seconds": 0.0011498227249830961,
+      "qps": 869699.2834392808
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 48,
+      "recall": 0.9634,
+      "seconds": 0.0013118718181633288,
+      "qps": 762269.5953633935
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 64,
+      "recall": 0.9751,
+      "seconds": 0.0014819498432593213,
+      "qps": 674786.6701079798
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 96,
+      "recall": 0.9847,
+      "seconds": 0.0017672826070338488,
+      "qps": 565840.4581247865
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 128,
+      "recall": 0.9888,
+      "seconds": 0.0020617623037348194,
+      "qps": 485021.96309852524
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 256,
+      "recall": 0.9927,
+      "seconds": 0.0033602567337867287,
+      "qps": 297596.3086228484
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 512,
+      "recall": 0.993,
+      "seconds": 0.00556087726727128,
+      "qps": 179827.74154817834
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 1024,
+      "recall": 0.993,
+      "seconds": 0.00966827121252815,
+      "qps": 103431.10759079653
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 2000,
+      "recall": 0.993,
+      "seconds": 0.01841229402149717,
+      "qps": 54311.53765155258
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 4,
+      "recall": 0.63185,
+      "seconds": 0.0024869035825961163,
+      "qps": 4021064.6162489536
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 8,
+      "recall": 0.7723,
+      "seconds": 0.0028210940977765457,
+      "qps": 3544724.0160764335
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 16,
+      "recall": 0.87976,
+      "seconds": 0.003533843956473801,
+      "qps": 2829779.7308453787
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 24,
+      "recall": 0.9228,
+      "seconds": 0.0043408729705131715,
+      "qps": 2303684.0902574984
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 32,
+      "recall": 0.94501,
+      "seconds": 0.005066964387272795,
+      "qps": 1973568.2423815744
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 48,
+      "recall": 0.96796,
+      "seconds": 0.006524172792625097,
+      "qps": 1532761.3657480022
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 64,
+      "recall": 0.97824,
+      "seconds": 0.00786962163531118,
+      "qps": 1270709.1221679274
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 96,
+      "recall": 0.98694,
+      "seconds": 0.01052098925639358,
+      "qps": 950480.9629876795
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 128,
+      "recall": 0.9903,
+      "seconds": 0.013140070329730707,
+      "qps": 761030.9343150175
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 256,
+      "recall": 0.9931,
+      "seconds": 0.023741309841473896,
+      "qps": 421206.7517239893
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 512,
+      "recall": 0.99332,
+      "seconds": 0.04297208180651069,
+      "qps": 232709.22840151773
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 1024,
+      "recall": 0.99333,
+      "seconds": 0.0791930622007284,
+      "qps": 126273.68764517887
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 2000,
+      "recall": 0.99333,
+      "seconds": 0.15669055588336456,
+      "qps": 63820.05567357665
+    }
+  ],
+  "raw": [
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 4,
+      "direction": "forward",
+      "recall": 0.6147,
+      "seconds": 0.0009515370863179365,
+      "trials_s": [
+        0.0009332263531784216,
+        0.0009686543295780817,
+        0.0009527305761973063
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 8,
+      "direction": "forward",
+      "recall": 0.7518,
+      "seconds": 0.0009458744381037024,
+      "trials_s": [
+        0.0009414823725819588,
+        0.0009545710248251756,
+        0.0009415699169039726
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 16,
+      "direction": "forward",
+      "recall": 0.8677,
+      "seconds": 0.0010026814933452343,
+      "trials_s": [
+        0.0009997827000916004,
+        0.0010056581037739913,
+        0.0010026036761701107
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 24,
+      "direction": "forward",
+      "recall": 0.9133,
+      "seconds": 0.0010919304978516365,
+      "trials_s": [
+        0.0010911359762152035,
+        0.0010949589001635711,
+        0.0010896966171761353
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 32,
+      "direction": "forward",
+      "recall": 0.9362,
+      "seconds": 0.0011504610172576374,
+      "trials_s": [
+        0.0011566116785009701,
+        0.001149883959442377,
+        0.001144887413829565
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 48,
+      "direction": "forward",
+      "recall": 0.9634,
+      "seconds": 0.0013159928429457878,
+      "trials_s": [
+        0.0013166579107443492,
+        0.0013203493629892666,
+        0.0013109712551037471
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 64,
+      "direction": "forward",
+      "recall": 0.9751,
+      "seconds": 0.0014891687056256663,
+      "trials_s": [
+        0.0014920770190656185,
+        0.001484634665151437,
+        0.0014907944326599438
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 96,
+      "direction": "forward",
+      "recall": 0.9847,
+      "seconds": 0.0017731388927333886,
+      "trials_s": [
+        0.0017687409805754821,
+        0.0017725893606742222,
+        0.0017780863369504611
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 128,
+      "direction": "forward",
+      "recall": 0.9888,
+      "seconds": 0.002063507265928719,
+      "trials_s": [
+        0.0020690735739966235,
+        0.0020629549399018288,
+        0.0020584932838877044
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 256,
+      "direction": "forward",
+      "recall": 0.9927,
+      "seconds": 0.003395004663616419,
+      "trials_s": [
+        0.0034741644437114396,
+        0.0033722903269032636,
+        0.003338559220234553
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 512,
+      "direction": "forward",
+      "recall": 0.993,
+      "seconds": 0.005544542852375243,
+      "trials_s": [
+        0.005562833199898402,
+        0.005539222309986751,
+        0.005531573047240575
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 1024,
+      "direction": "forward",
+      "recall": 0.993,
+      "seconds": 0.009671887745045954,
+      "trials_s": [
+        0.00966695494328936,
+        0.009656175039708614,
+        0.009692533252139887
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 2000,
+      "direction": "forward",
+      "recall": 0.993,
+      "seconds": 0.018389993036786716,
+      "trials_s": [
+        0.01838790640855829,
+        0.01834006297091643,
+        0.018442009730885427
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 2000,
+      "direction": "reverse",
+      "recall": 0.993,
+      "seconds": 0.018434595006207626,
+      "trials_s": [
+        0.018438975016276043,
+        0.018484659027308226,
+        0.018380150975038607
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 1024,
+      "direction": "reverse",
+      "recall": 0.993,
+      "seconds": 0.009664654680010347,
+      "trials_s": [
+        0.0096466646840175,
+        0.009660687297582626,
+        0.00968661205843091
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 512,
+      "direction": "reverse",
+      "recall": 0.993,
+      "seconds": 0.005577211682167319,
+      "trials_s": [
+        0.0055848049620787306,
+        0.005582711814592282,
+        0.005564118269830942
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 256,
+      "direction": "reverse",
+      "recall": 0.9927,
+      "seconds": 0.003325508803957038,
+      "trials_s": [
+        0.003325103006015221,
+        0.0033241527465482554,
+        0.0033272706593076387
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 128,
+      "direction": "reverse",
+      "recall": 0.9888,
+      "seconds": 0.0020600173415409196,
+      "trials_s": [
+        0.0020523066632449627,
+        0.0020695896819233894,
+        0.0020581556794544062
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 96,
+      "direction": "reverse",
+      "recall": 0.9847,
+      "seconds": 0.001761426321334309,
+      "trials_s": [
+        0.0017758550432821114,
+        0.0017511355690658092,
+        0.0017572883516550064
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 64,
+      "direction": "reverse",
+      "recall": 0.9751,
+      "seconds": 0.001474730980892976,
+      "trials_s": [
+        0.0014766473323106766,
+        0.0014655906707048416,
+        0.0014819549396634102
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 48,
+      "direction": "reverse",
+      "recall": 0.9634,
+      "seconds": 0.0013077507933808698,
+      "trials_s": [
+        0.0013071326538920403,
+        0.001308230683207512,
+        0.0013078890430430572
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 32,
+      "direction": "reverse",
+      "recall": 0.9362,
+      "seconds": 0.001149184432708555,
+      "trials_s": [
+        0.001144943293184042,
+        0.0011531463824212551,
+        0.0011494636225203674
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 24,
+      "direction": "reverse",
+      "recall": 0.9133,
+      "seconds": 0.0010850345198478966,
+      "trials_s": [
+        0.0010840680139760177,
+        0.001078138593584299,
+        0.0010928969519833724
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 16,
+      "direction": "reverse",
+      "recall": 0.8677,
+      "seconds": 0.0009994274005293846,
+      "trials_s": [
+        0.0010062168973187606,
+        0.0009984723292291164,
+        0.0009935929750402768
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 8,
+      "direction": "reverse",
+      "recall": 0.7518,
+      "seconds": 0.0008968526704443825,
+      "trials_s": [
+        0.0008973867322007815,
+        0.0008998556683460871,
+        0.0008933156107862791
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 1000,
+      "top_c": 4,
+      "direction": "reverse",
+      "recall": 0.6147,
+      "seconds": 0.0008010993608170085,
+      "trials_s": [
+        0.0008043243239323298,
+        0.000801622091482083,
+        0.0007973516670366129
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 4,
+      "direction": "forward",
+      "recall": 0.63185,
+      "seconds": 0.002486320264223549,
+      "trials_s": [
+        0.0024802262584368386,
+        0.002488254259030024,
+        0.0024904802752037845
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 8,
+      "direction": "forward",
+      "recall": 0.7723,
+      "seconds": 0.0028211495632098783,
+      "trials_s": [
+        0.002826050699998935,
+        0.0028264042921364307,
+        0.0028109936974942684
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 16,
+      "direction": "forward",
+      "recall": 0.87976,
+      "seconds": 0.003529201365179485,
+      "trials_s": [
+        0.0035375097456077733,
+        0.0035285806904236474,
+        0.003521513659507036
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 24,
+      "direction": "forward",
+      "recall": 0.9228,
+      "seconds": 0.004336383400691881,
+      "trials_s": [
+        0.004341689869761467,
+        0.004336481603483359,
+        0.004330978728830814
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 32,
+      "direction": "forward",
+      "recall": 0.94501,
+      "seconds": 0.005061308335926797,
+      "trials_s": [
+        0.005058525285373132,
+        0.005059742679198583,
+        0.005065657043208678
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 48,
+      "direction": "forward",
+      "recall": 0.96796,
+      "seconds": 0.006516615446243022,
+      "trials_s": [
+        0.006518678584446509,
+        0.006516127071032922,
+        0.006515040683249633
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 64,
+      "direction": "forward",
+      "recall": 0.97824,
+      "seconds": 0.007864244799647068,
+      "trials_s": [
+        0.007860928773880005,
+        0.007865530283500751,
+        0.007866275341560444
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 96,
+      "direction": "forward",
+      "recall": 0.98694,
+      "seconds": 0.010512533183727002,
+      "trials_s": [
+        0.010505943403889736,
+        0.010511498898267746,
+        0.010520157249023518
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 128,
+      "direction": "forward",
+      "recall": 0.9903,
+      "seconds": 0.013130345899197789,
+      "trials_s": [
+        0.013128207996487617,
+        0.013129566020021835,
+        0.013133263681083918
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 256,
+      "direction": "forward",
+      "recall": 0.9931,
+      "seconds": 0.02371695622180899,
+      "trials_s": [
+        0.023724074009805918,
+        0.02370219894995292,
+        0.023724595705668133
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 512,
+      "direction": "forward",
+      "recall": 0.99332,
+      "seconds": 0.04294269330178698,
+      "trials_s": [
+        0.04297405295073986,
+        0.0429309030684332,
+        0.042923123886187874
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 1024,
+      "direction": "forward",
+      "recall": 0.99333,
+      "seconds": 0.0791207713385423,
+      "trials_s": [
+        0.07911247340962291,
+        0.07913525899251302,
+        0.07911458161349098
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 2000,
+      "direction": "forward",
+      "recall": 0.99333,
+      "seconds": 0.15667141735967663,
+      "trials_s": [
+        0.15670038061216474,
+        0.15666710445657372,
+        0.15664676701029143
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 2000,
+      "direction": "reverse",
+      "recall": 0.99333,
+      "seconds": 0.15670969440705249,
+      "trials_s": [
+        0.1566421982521812,
+        0.15669915064548454,
+        0.15678773432349166
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 1024,
+      "direction": "reverse",
+      "recall": 0.99333,
+      "seconds": 0.07926535306291448,
+      "trials_s": [
+        0.07926001508409779,
+        0.07926814599583547,
+        0.07926789810881019
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 512,
+      "direction": "reverse",
+      "recall": 0.99332,
+      "seconds": 0.04300147031123439,
+      "trials_s": [
+        0.04299461065481106,
+        0.04300160457690557,
+        0.04300819570198655
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 256,
+      "direction": "reverse",
+      "recall": 0.9931,
+      "seconds": 0.023765663461138804,
+      "trials_s": [
+        0.023777596031626064,
+        0.023763874700913828,
+        0.023755519650876522
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 128,
+      "direction": "reverse",
+      "recall": 0.9903,
+      "seconds": 0.01314979476026363,
+      "trials_s": [
+        0.013149041372040907,
+        0.013154494886596998,
+        0.01314584802215298
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 96,
+      "direction": "reverse",
+      "recall": 0.98694,
+      "seconds": 0.010529445329060158,
+      "trials_s": [
+        0.010530297023554644,
+        0.010532915592193604,
+        0.010525123371432224
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 64,
+      "direction": "reverse",
+      "recall": 0.97824,
+      "seconds": 0.007874998470975293,
+      "trials_s": [
+        0.007869422435760498,
+        0.007879997293154398,
+        0.007875575684010983
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 48,
+      "direction": "reverse",
+      "recall": 0.96796,
+      "seconds": 0.006531730139007171,
+      "trials_s": [
+        0.006533742416650057,
+        0.006531205649177234,
+        0.0065302423511942225
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 32,
+      "direction": "reverse",
+      "recall": 0.94501,
+      "seconds": 0.005072620438618793,
+      "trials_s": [
+        0.005071301323672135,
+        0.005074646013478438,
+        0.005071913978705804
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 24,
+      "direction": "reverse",
+      "recall": 0.9228,
+      "seconds": 0.004345362540334463,
+      "trials_s": [
+        0.00435586537544926,
+        0.0043405659186343355,
+        0.004339656326919794
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 16,
+      "direction": "reverse",
+      "recall": 0.87976,
+      "seconds": 0.003538486547768116,
+      "trials_s": [
+        0.0035427377248803773,
+        0.0035291582656403384,
+        0.0035435636527836323
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 8,
+      "direction": "reverse",
+      "recall": 0.7723,
+      "seconds": 0.0028210386323432126,
+      "trials_s": [
+        0.002823605046917995,
+        0.002816376897195975,
+        0.0028231339529156685
+      ]
+    },
+    {
+      "dataset": "SIFT",
+      "method": "emeans",
+      "batch": 10000,
+      "top_c": 4,
+      "direction": "reverse",
+      "recall": 0.63185,
+      "seconds": 0.002487486900968684,
+      "trials_s": [
+        0.0024833669885993004,
+        0.002493863614896933,
+        0.0024852300994098186
+      ]
+    }
+  ],
+  "audits": [
+    {
+      "trial": 0,
+      "valid_ids": true,
+      "reference": "existing verified FP16/RaBitQ kernels"
+    },
+    {
+      "trial": 1,
+      "valid_ids": true,
+      "reference": "existing verified FP16/RaBitQ kernels",
+      "representative_recall": 0.976
+    },
+    {
+      "trial": 2,
+      "valid_ids": true,
+      "reference": "existing verified FP16/RaBitQ kernels",
+      "representative_recall": 0.9741
+    }
+  ],
+  "diagnostics": [
+    {
+      "batch": 1000,
+      "top_c": 48,
+      "preprocess": 0.029119999924053747,
+      "coarse": 0.24541866282622019,
+      "routing": 0.033109333366155624,
+      "scan": 0.9912319978078207,
+      "merge": 0.08635733276605606
+    },
+    {
+      "batch": 1000,
+      "top_c": 64,
+      "preprocess": 0.027775999779502552,
+      "coarse": 0.24541867276032767,
+      "routing": 0.03686400130391121,
+      "scan": 1.1158186197280884,
+      "merge": 0.10410666465759277
+    },
+    {
+      "batch": 10000,
+      "top_c": 48,
+      "preprocess": 0.03139200030515591,
+      "coarse": 1.481386661529541,
+      "routing": 0.12731733421484628,
+      "scan": 4.45303471883138,
+      "merge": 0.46148266394933063
+    },
+    {
+      "batch": 10000,
+      "top_c": 64,
+      "preprocess": 0.030410665708283584,
+      "coarse": 1.4820693731307983,
+      "routing": 0.16349866489569345,
+      "scan": 5.702314535776774,
+      "merge": 0.5198506712913513
+    }
+  ],
+  "gpu": "6"
+}
