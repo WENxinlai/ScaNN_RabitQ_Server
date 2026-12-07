@@ -1606,3 +1606,8 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 小规模同图3档预算核对flags/witness/scores/retained及候选请求序列完全一致，共享包globals未改，证据`V100/e2e_dedup/setup/semhash_CORRECTNESS.json`。指标/严格Pareto等3项单测通过。报告入口拒绝将record_exact_matching非false的SemHash数据混入当前主曲线。
 - 旧SIFT完整SemHash、LAION部分SemHash及当时图表原样归档`V100/e2e_dedup/attempts/with_record_exact_20261207/`。修正版后台队列PID1646915、SIFT worker1647047已启动，当前仍在建图；新QPS尚未产出，不能提前声称恢复到历史速度。启动记录`setup/SKIP_EXACT_RESTART.json`。已完成自有链路复用，不重复运行；阶段二GPU6进程286355保持运行，W3后续GPU任务仍隔离在GPU7。
 - NeMo源码审计确认`CachedNeMoRunner`构造时每K对S聚类一次并保留centers/labels/partitions/router；route/query无fit或pipeline.run，只路由新query并调用官方簇内pairwise。不同Q/tau/计时重复复用同一runner，聚类与准备成本单列；不同K仍各自构建。证据`setup/NEMO_CACHE_AUDIT.json`。保留此前簇内完整pairwise（含S–S）适配，不改为新算法。
+
+### 2026-12-07：CUDA v2 LAION/GIST组会图
+
+- 按用户要求从原始LAION/GIST POINTS.csv重绘，仅保留两数据集三面板、去除v1，v2标STPQ，FP16标No quantization，保留RaBitQ及GIST K-tiled强对照；PNG、绘图点、目标点和来源hash位于`V100/stpq/cuda_v2/meeting_laion_gist/`，入口`draw/draw_stpq_cuda_v2_meeting.py`。原图/测量数据保留，未重新计时。
+- 本图是此前普通GPU KMeans固定分区上的表示/查询消融，区别于当前阶段二球面分区主实验；相同Recall门槛下STPQ相对FP16为LAION1.451×/1.552×、GIST相对K-tiled4.781×，实际Recall不完全相等。完整测量及配置选择口径见新目录README。
