@@ -1,10 +1,14 @@
 import csv, gc, hashlib, json, os, time
 from pathlib import Path
 ROOT=Path('/home/lwx')
-OUT=ROOT/'V100/e2e_final/stage2_local'
-CACHE=ROOT/'.cache/e2e_final/stage2_local'
+SCOPE=os.getenv('FINAL_E2E_SCOPE','stage2_local')
+assert SCOPE in ('stage2_local','stage2_text','five_dataset_summary')
+OUT=ROOT/'V100/e2e_final'/SCOPE
+CACHE=ROOT/'.cache/e2e_final'/SCOPE
 TCS=[4,8,16,24,32,48,64,96,128,256,512,1024,2000]
-DATASETS=['SIFT','LAION','GIST']
+DATASETS=['COHERE','OPENAI'] if SCOPE=='stage2_text' else ['SIFT','LAION','GIST']
+if SCOPE=='five_dataset_summary':DATASETS+=['COHERE','OPENAI']
+DIMS=dict(SIFT=128,LAION=512,GIST=960,COHERE=768,OPENAI=1536)
 METHODS=['ordinary','spherical_f1','spherical_f05','cg3','balanced','emeans','faiss_f1','faiss_f05']
 def dump(path,obj):
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
@@ -24,10 +28,17 @@ def configure():
 def provenance():
     import sys, subprocess
     files=[ROOT/f for f in ['scann_indexing.py','gemini_quantize.py','integration_copy.py','baseline/partition_opt/trainer.py','baseline/partition_opt/solvers.py','baseline/index_build_kernels/optimized.py','baseline/index_build_kernels/ops.cu']]
+    files+=list((ROOT/'baseline/stpq').glob('*.cu'))+[ROOT/'baseline/stpq/cuda_v2.py']
     files+=list((ROOT/'baseline/stpq/final_e2e').glob('*.py'))+list((ROOT/'baseline/stpq/final_e2e').glob('*.cu'))
     hashes={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
     dump(OUT/'setup/workers'/f'{os.getpid()}.json',dict(pid=os.getpid(),argv=sys.argv,python=sys.executable,gpu=os.getenv('CUDA_VISIBLE_DEVICES'),cpu_affinity=sorted(os.sched_getaffinity(0)),source_hashes=hashes,time=time.time()))
 def load(ds):
+    if ds in ("COHERE","OPENAI"):
+        import numpy as np
+        folder=ROOT/".cache/e2e_final/stage1"/ds
+        manifest=json.loads((folder/"SPLIT.json").read_text())
+        manifest.update(source_folder=str(folder),query_split="test",validation_used_for_frozen_parameters=True)
+        return np.load(folder/"base.npy",mmap_mode="r"),np.load(folder/"test.npy"),np.load(folder/"test_gt.npz")["ids"],None,None,manifest
     from baseline.stpq.bench_cuda_v2 import load_data
     return load_data(ds)
 def batches(ds):return [1000] if ds=='GIST' else [1000,10000]

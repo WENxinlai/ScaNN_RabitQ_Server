@@ -10,7 +10,7 @@ from baseline.stpq.build_decoupled import build as build_stpq
 
 def mode(ds,method):
     return 'rabitq' if method=='original' else ('fp16' if ds=='SIFT' or method=='fp16' else 'stpq')
-def parameters(ds):return (256,128,32) if ds=='LAION' else (160,64,16)
+def parameters(ds):return dict(LAION=(256,128,32),GIST=(160,64,16),COHERE=(192,128,32),OPENAI=(256,64,32))[ds]
 
 @torch.no_grad()
 def build(x,ds,method):
@@ -58,11 +58,13 @@ def main(ds,method):
     if ds=='SIFT' and method=='fp16':
         dump(dest/'RESULT.json',dict(status='alias',shared_result='../ours/RESULT.json',reason='Identical spherical partition and FP16 fallback; no duplicate benchmark'))
         return
+    if method=='original' and DIMS[ds]>1024:
+        raise RuntimeError('Pre-STPQ original full-D RaBitQ scanner supports <=1024D; 1536D q32 shared memory exceeds V100 capacity. No silent backend/algorithm change.')
     xn,qn,gt,_,_,manifest=load(ds);x=torch.from_numpy(np.array(xn,copy=True)).cuda()
     cuda_v2.extension()
     from baseline.stpq.rabitq_quantization import load_extension
     load_extension()
-    if method=='original' and ds=='GIST':controls.large('rabitq')
+    if method=='original' and DIMS[ds]>512:controls.large('rabitq')
     warm,c,l,_=build(x,ds,method)
     q=torch.from_numpy(np.array(qn,copy=True)).cuda();search(warm,q[:1000],4,ds,method);del warm,c,l,q;clean()
     records=[];rows=[];audits=[];diagnostics=[]
@@ -90,7 +92,7 @@ def main(ds,method):
                         dump(dest/'PROGRESS.json',dict(status='query',batch=batch,top_c=tc,direction=direction,pid=os.getpid()))
                         ts=timing(lambda:search(idx,qq,tc,ds,method))
                         ids,_,_=search(idx,qq,tc,ds,method);ni=ids.cpu().numpy();check_ids(ni,len(x))
-                        rows.append(dict(dataset=ds,method=method,batch=batch,top_c=tc,direction=direction,recall=recall(ni,gt[:batch]),seconds=float(np.mean(ts)),trials_s=ts))
+                        rows.append(dict(dataset=ds,method=method,batch=batch,top_c=tc,direction=direction,merge_backend=("fused" if tc<=1024 else "unfused_capacity_fallback") if mode(ds,method)=="stpq" else "control",recall=recall(ni,gt[:batch]),seconds=float(np.mean(ts)),trials_s=ts))
                         dump(dest/'POINTS.json',rows)
                 # Separate events from formal QPS; fused merge/rerank stays one stage.
                 good=[r for r in rows if r['batch']==batch and r['recall']>=(.9 if ds=='GIST' else .95)]
@@ -123,7 +125,7 @@ def main(ds,method):
         for tc in TCS:
             pair=[r for r in rows if r['batch']==batch and r['top_c']==tc];assert len(pair)==2
             sec=float(np.mean([t for r in pair for t in r['trials_s']]))
-            agg.append(dict(dataset=ds,method=method,batch=batch,top_c=tc,recall=float(np.mean([r['recall'] for r in pair])),seconds=sec,qps=batch/sec))
+            agg.append(dict(dataset=ds,method=method,batch=batch,top_c=tc,merge_backend=pair[0]["merge_backend"],recall=float(np.mean([r['recall'] for r in pair])),seconds=sec,qps=batch/sec))
     csv_write(dest/'POINTS.csv',agg);csv_write(dest/'STAGES.csv',diagnostics)
     dump(dest/'RESULT.json',dict(status='complete',dataset=ds,method=method,manifest=manifest,builds=records,points=agg,raw=rows,audits=audits,diagnostics=diagnostics,gpu=os.getenv('CUDA_VISIBLE_DEVICES')))
 

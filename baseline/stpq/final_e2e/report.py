@@ -11,10 +11,10 @@ def read_result(path):
     return z
 
 def main():
-    rows=[];quality=[];targets=[];lines=['# 阶段2本地三数据集：进度与结果','', '按 FINAL_STAGE2_PROTOCOL.md 执行；尚无 RESULT 的配置不代表已完成。','', '## 2A 分区', '', '|数据集|方法|分区时间 mean ± sd (s)|正式次数|','|---|---|---:|---:|']
+    rows=[];quality=[];targets=[];lines=['# 阶段2：进度与结果','', '按 FINAL_STAGE2_PROTOCOL.md 执行；尚无 RESULT 的配置不代表已完成。','', '## 2A 分区', '', '|数据集|方法|分区时间 mean ± sd (s)|正式次数|','|---|---|---:|---:|']
     missing=[f'{ds}/{method}' for ds in DATASETS for method in ('ours','emeans') if not (OUT/'query'/ds/method/'RESULT.json').exists()]
     if missing:
-        lines[2:2]=['当前缺少完整STPQ结果：'+', '.join(missing)+'。容量修复测试已通过，正式补测待确认；现图不能作为完整最终比较。','']
+        lines[2:2]=['当前缺少完整STPQ结果：'+', '.join(missing)+'。容量修复测试已通过，正式补测已获确认，等待队列完成；现图不能作为完整最终比较。','']
     for p in sorted((OUT/'partition').glob('*/*/RESULT.json')):
         z=read_result(p);ts=[r['times']['total_partition_time'] for r in z['builds']]
         peaks=[b.get('peak_active_bytes') for b in z['builds']]
@@ -38,6 +38,8 @@ def main():
     for p in sorted((OUT/'query').glob('*/*/RESULT.json')):
         z=read_result(p)
         if z['status']=='alias':continue
+        if z['status']!='complete':
+            lines.append(f"|{z['dataset']}|{z['method']}|—|—|{z['status']}|{z.get('reason','')}|");continue
         pp=z.get('points',[]);points.extend(pp)
         stage_rows.extend(dict(dataset=z['dataset'],method=z['method'],**r) for r in z.get('diagnostics',[]))
         for i,b in enumerate(z.get('builds',[])):builds.append(dict(dataset=z['dataset'],method=z['method'],trial=i,**{k:v for k,v in b.items() if not isinstance(v,(dict,list))}))
@@ -70,7 +72,7 @@ def main():
     import matplotlib;matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     if rows:
-        fig,axs=plt.subplots(1,3,figsize=(16,5))
+        fig,axs=plt.subplots(1,len(DATASETS),figsize=(6*len(DATASETS),5))
         for ax,ds in zip(axs,DATASETS):
             rr=[r for r in rows if r['dataset']==ds]
             ax.bar([r['method'] for r in rr],[r['mean_s'] for r in rr],yerr=[r['std_s'] for r in rr]);ax.tick_params(axis='x',rotation=60);ax.set(title=ds,ylabel='Partition time (s)')
@@ -78,7 +80,7 @@ def main():
     if points:
         import matplotlib;matplotlib.use('Agg')
         import matplotlib.pyplot as plt
-        fig,axs=plt.subplots(3,2,figsize=(13,13));labels={'ours':'Ours','fp16':'Full FP16','emeans':'E-means + STPQ/FP16','original':'ScaNN + RaBitQ','flat':'cuVS IVF-Flat','pq':'cuVS IVF-PQ','cagra':'CAGRA','rabitq_fast':'cuVS RaBitQ fast','rabitq_individual':'cuVS RaBitQ individual'}
+        fig,axs=plt.subplots(len(DATASETS),2,figsize=(13,4.5*len(DATASETS)));labels={'ours':'Ours','fp16':'Full FP16','emeans':'E-means + STPQ/FP16','original':'ScaNN + RaBitQ','flat':'cuVS IVF-Flat','pq':'cuVS IVF-PQ','cagra':'CAGRA','rabitq_fast':'cuVS RaBitQ fast','rabitq_individual':'cuVS RaBitQ individual'}
         for row,ds in enumerate(DATASETS):
             for col,batch in enumerate([1000,10000]):
                 ax=axs[row,col]
@@ -92,7 +94,7 @@ def main():
         fig.tight_layout();fig.savefig(OUT/'QPS_RECALL.png',dpi=160);plt.close(fig)
     if index_rows:
         for key,name,ylabel in [('build_mean_s','BUILD_TIME.png','Complete build time (s)'),('resident_mib','INDEX_MEMORY.png','Resident MiB (opaque libraries: estimates)')]:
-            fig,axs=plt.subplots(1,3,figsize=(16,5))
+            fig,axs=plt.subplots(1,len(DATASETS),figsize=(6*len(DATASETS),5))
             for ax,ds in zip(axs,DATASETS):
                 rr=[r for r in index_rows if r['dataset']==ds]
                 bars=ax.bar([r['method'] for r in rr],[r[key] for r in rr])
@@ -104,7 +106,7 @@ def main():
     if stage_rows:
         rr=[r for r in stage_rows if r['top_c']==64]
         fig,ax=plt.subplots(figsize=(14,5));bottom=np.zeros(len(rr))
-        for stage in ['preprocess','coarse','routing','stage1','scan','merge','merge_rerank']:
+        for stage in ['preprocess','coarse','routing','stage1','scan','merge','stage2','merge_rerank']:
             v=np.array([r.get(stage,0) for r in rr]);ax.bar(range(len(rr)),v,bottom=bottom,label=stage);bottom+=v
         ax.set_xticks(range(len(rr)),[f"{r['dataset']} {r['method']} b{r['batch']}" for r in rr],rotation=75);ax.set_ylabel('CUDA-event ms (diagnostic only, top_c=64)');ax.legend();fig.tight_layout();fig.savefig(OUT/'QUERY_STAGES.png',dpi=160);plt.close(fig)
 if __name__=='__main__':main()

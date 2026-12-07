@@ -5,7 +5,7 @@ import torch
 from .common import *
 class Native:
     def __init__(self,x,k,fast):
-        self.lib=ctypes.CDLL(str(CACHE/'librabitq_final.so'))
+        self.lib=ctypes.CDLL(str(ROOT/'.cache/e2e_final/stage2_local/librabitq_final.so'))
         self.lib.rb_error.restype=ctypes.c_char_p
         self.lib.rb_build.restype=ctypes.c_void_p
         self.lib.rb_build.argtypes=[ctypes.c_void_p,ctypes.c_int64,ctypes.c_int64,ctypes.c_int,ctypes.c_int,ctypes.c_void_p]
@@ -26,7 +26,7 @@ def main(ds,kind,smoke=False):
     configure();method='rabitq_'+kind;dest=OUT/('setup/native_smoke' if smoke else 'query')/ds/method;dest.mkdir(parents=True,exist_ok=True)
     if (dest/'RESULT.json').exists():return
     if smoke:
-        d={'SIFT':128,'LAION':512,'GIST':960}[ds]
+        d=DIMS[ds]
         x=torch.nn.functional.normalize(torch.randn(8192,d,device='cuda'),dim=1);x[-10:]=0;q=x[:16].clone();gt=(q@x.T).topk(10).indices.cpu().numpy();k=32
     else:
         src=CACHE/'input'/ds;x=torch.from_numpy(np.array(np.load(src/'base.npy',mmap_mode='r'),copy=True)).cuda();q=torch.from_numpy(np.load(src/'query.npy')).cuda();gt=np.load(src/'gt.npy');k=2000

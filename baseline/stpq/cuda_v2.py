@@ -12,6 +12,7 @@ def extension():
 
 @torch.no_grad()
 def search(index,q,top_c,r,local_k,fused=True,diagnose=False,details=False):
+    fused = fused and top_c <= 1024
     events=[]
     def mark():
         if diagnose:
@@ -25,7 +26,7 @@ def search(index,q,top_c,r,local_k,fused=True,diagnose=False,details=False):
     else:
         hs,ci=v1.merge(scores,rows,index['originals'],r);mark()
         ids,out=v1.extension().stage2(index['tail'],index['scales'],qr,ci,hs,index['originals'],index['dh']);mark()
-    extra={}
+    extra={"merge_backend": "fused" if fused else "unfused_capacity_fallback"}
     if diagnose:
         events[-1].synchronize()
         names=['preprocess','coarse','routing','stage1']+(['merge_rerank'] if fused else ['merge','stage2'])

@@ -46,3 +46,17 @@ nohup /home/lwx/.conda/envs/TCR/bin/python -u -m baseline.stpq.final_e2e.queue -
 
 SIFT Ours和同分区Full FP16完全共享结果，只运行一次；仍独立测E-means分区及原ScaNN+RaBitQ。
 图只使用实测点，不外推或补造召回率；所有原始点留存。后台队列完成不等于质量/速度门槛全部通过，最终需检查未达标、OOM、外部GPU占用和版本一致性。
+
+## 2026-12-07 恢复与两文本扩展
+
+已确认协议：`baseline/stpq/FINAL_STAGE2_RECOVERY_TEXT_PROTOCOL.md`。
+新启动器 `python -m baseline.stpq.final_e2e.recovery_queue --gpu 6`：
+先归档并补齐 LAION/GIST Ours、E-means 四条失败链路，再对文本原生库做小规模检查，串行运行文本2A/2B，最后建立五数据集来源链接及汇总。
+启动前须通过 `python -m baseline.stpq.final_e2e.recovery_correctness`；容量修复的48组测试证据仍保留在 local/setup。
+
+- `FINAL_E2E_SCOPE=stage2_text` 将通用入口的输出/缓存切换至 stage2_text；文本输入直接 mmap/symlink 已锁定阶段一 base/test，仅读出 test GT 的 ids 为小型 npy，不复制大文件、不改下载源。
+- 固定 Cohere head192/R128/local32，OpenAI head256/R64/local32；`top_c=2000` 自动使用未融合 merge+stage2，计时包含中间结果和动态分配，POINTS 的 merge_backend 显式记录。
+- 1536D 原系统 pre-STPQ RaBitQ full-D 扫描需144KiB共享内存，超出V100限制；记 unsupported_dimension，不把另一个算法冒充原系统。其他原生方法若小规模正确性失败，也显式记失败并继续独立方法。
+- 控制状态与监测：`V100/e2e_final/recovery_text_20261207/STATUS.json`、`GPU_MONITOR.jsonl`。文本内部进度：`stage2_text/QUEUE_STATUS.json`。
+- 原失败产物在 `stage2_local/attempts/pre_recovery_20261207/`；新完整结果写回各方法 RESULT，绝不拼接旧索引的partial点。
+- `five_dataset_summary/SOURCES.json` 指向每个原始 RESULT；汇总图不创建缺失结果。

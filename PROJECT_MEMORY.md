@@ -1579,3 +1579,11 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 48组容量测试全部逐位一致（tc32/64/128/256/512/1024、四种维度、两种local/R、并列/填充/debug）；head192/256及Full768/1536四组扫描对密集参考ID一致。证据stage2_local/setup/MERGE_CAPACITY_CORRECTNESS.json。只验证正确性，尚不声称修复后QPS无回退。
 - cuVS26.2公开dataset/graph接口小规模五维度审计确认CAGRA别名输入FP32。DeviceTensorView.strides为DLPack元素单位，不能按CAI字节直接用；新运行清点真实视图跨度并去重。旧百万RMM差分补外部原向量后SIFT610.352/LAION2055.373/GIST3784.180MiB，明确重建口径，原RESULT/耗时/Recall保留。旧图/报告留attempts/pre_capacity_fix_accounting，修正版汇总已生成。
 - 步骤2补四条STPQ链路＋步骤3两文本2A/2B的待确认协议：baseline/stpq/FINAL_STAGE2_RECOVERY_TEXT_PROTOCOL.md。原网格含tc2000，新fused上限1024；建议2000走未融合等价回退并全部计时，需确认。文本CG3尚无最优T，拟沿用.05并明确非新数据调优。正式补测尚未启动。
+
+### 2026-12-07：用户确认步骤2/3，后台恢复并扩展文本
+
+- 已确认13档top_c保留至2000；CUDA v2在tc≤1024走fused，2000自动走未融合等价归并+尾码精排，计入全部开销并记录merge_backend。四种高维实际routing回退检查与显式参考ID/分数逐位一致，独立PyTorch尾码误差检查通过；另768D原RaBitQ密集公式核验通过。证据`stage2_local/setup/RECOVERY_CORRECTNESS.json`。
+- 新启动器`baseline/stpq/final_e2e/recovery_queue.py`：GPU6单卡串行，先LAION/GIST Ours/E-means四条构建链路，再两文本2A/2B和五数据集汇总。后台PID279520，控制状态`V100/e2e_final/recovery_text_20261207/STATUS.json`。提交后已确认LAION Ours正式正反序查询运行，后续完成情况以RESULT为准。
+- stage2_text直接复用阶段1base/test文件及精确GT（symlink/mmap），不改下载目录、不复制9GB大数据；head/R/local分别192/128/32和256/64/32，验证集定参保持冻结。新增结果/缓存按scope隔离。
+- OpenAI1536D原系统pre-STPQ full-D RaBitQ扫描入口限制1024D，q32所需共享内存144KiB超过V100单block容量，明确记unsupported_dimension，不擅自替换扫描算法。其他方法继续；外部库新维度先smoke再正式测量，失败记录保留。
+- 原失败partial和旧汇总归档`stage2_local/attempts/pre_recovery_20261207/`；五数据集汇总通过SOURCES.json追溯来源。无根目录生产代码改动；此前未提交研究工作保留。

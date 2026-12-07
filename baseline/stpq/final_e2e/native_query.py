@@ -24,7 +24,7 @@ def main(ds,method,smoke=False):
     if (dest/'RESULT.json').exists():return
     statistics.enable_statistics();cp.cuda.set_allocator(rmm_cupy_allocator)
     if smoke:
-        d={'SIFT':128,'LAION':512,'GIST':960}[ds]
+        d=DIMS[ds]
         xx=np.random.default_rng(100).normal(size=(8192,d)).astype('float32');xx/=np.linalg.norm(xx,axis=1,keepdims=True)
         qq=xx[:16].copy();gg=(qq@xx.T).argsort(1)[:,-10:][:,::-1].copy();k=32
     else:
