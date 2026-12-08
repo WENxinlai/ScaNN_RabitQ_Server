@@ -1654,3 +1654,11 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - Ours常驻索引756.795/969.428/1138.087MiB，FP16为982.491/1482.162/1849.820MiB，native8-bit为518.811/771.110/956.936MiB（另保留构建workspace9.809/15.029/16.370MiB）。Ours显存小于FP16、大于native8-bit；指针去重payload不是进程峰值。
 - 原生labels与实际簇成员一致，各集2048样本FP64最近中心核验无差；GIST10零向量统一处理。原生旋转FP32与未旋转L2在少量边界有候选簇差异，ROUTING_AUDIT.csv共812个query/budget差异记录（两种编码重复审计），不能声称候选集逐位相同。此前原生Recall波动恢复证据完整保留，既有LAION individual RAW未修改。
 - 报告REPORT.md、五面板QPS_RECALL.png均由原始RAW.csv生成严格Pareto，无polished数据/平滑/合成点，无PDF；历史图不变。12项接入正确性和最终全量审计均通过。实现提交1a2f591已推送；本条记录及完整实验产物随后单独提交同步，其他19项既有tracked改动不纳入。
+
+### 2026-12-08：为何快于 cuVS 的归因消融获批并后台启动
+
+- 用户确认E1–E4完整协议、208点网格、无ncu时的逻辑读取量/上下界口径，并明确要求SSH断联不影响后台执行、E4额外用nsys独立采集主要GPU kernel耗时占比与启动次数。GPU6/CPU16–23，正式脱离会话队列PID3995597；结果`V100/stpq/why_faster_than_cuvs/`，代码`baseline/stpq/why_faster_than_cuvs/`。准确状态查QUEUE_STATUS/各RESULT，启动不等于完成。
+- 已复核三份原生cuVS分区centers/labels及隔离libfixed.so哈希，与上轮一致；不重新分区，不修改根生产或cuVS核心。E1 LAION/Cohere四方法×六batch48点，固定32/96探针；E2三workload四阶梯×13档156点；E3两数据集QT16/32共4点。GT/计时/冻结参数沿用上轮，方法显示名称遵循本轮用户指定。协议与图表严格区分簇级共享及productive block的有效查询数。
+- 独立QT16副本保留候选tile16/Ktile64与WMMA计算顺序，改一warp/16-query分块。36项batch1/16/17/32/33/65×tc4/32×三维度检查全部通过，QT16/QT32/未融合Top-R与Top10相同；正式同一索引也做融合/未融合对照。tc2000延续原未融合容量回退。
+- ncu未安装，驱动RmProfilingAdminOnly=0，并非权限拒绝；Nsight Systems2024.6.2接入检查成功，3次调用精确捕获3个GEMM kernel。E4每配置2预热后仅capture3次查询，CUDA profiler API/NVTX边界，profiling不用于完整QPS。rep/sqlite留忽略缓存，导出kernel CSV、源hash及时间占比。
+- E4 native按(query,cluster)block，长码筛选依赖动态threshold，未修改核心时给条件读取上下界；Ours按实际route/簇大小/Top-R计主payload源级读取。明确不是DRAM计数器、不是全应用总流量；不编造L2命中率或Tensor活跃率。架构阶梯含表示变化，QT改变warp数/占用，不将全部差值归因于单一机制。

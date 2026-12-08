@@ -3,6 +3,8 @@
 > 接手先读本文件、AGENTS.md、PROJECT_MEMORY.md。工作区 `/home/lwx`，分支 `main`，上游 `WENxinlai/ScaNN_RabitQ_Server`。本次只做只读检查和文档交接，**没有停止、重启或提交任何实验任务**。
 > 实时进程快照：2026-12-08 15:17–15:25 +08:00。历史 PID/状态文件不能代替实时进程核验。
 
+**最新任务更新：E1–E4归因消融已获用户确认并后台启动。** GPU6/CPU16–23正式队列PID3995597（start_new_session、stdin=/dev/null、文件日志，SSH断联不影响）；结果`V100/stpq/why_faster_than_cuvs/`，协议同目录PROTOCOL.md。208个QPS点和6个独立nsys配置；36项QT16/QT32/未融合正确性及nsys短采集已通过。下方固定分区联合消融是已完成前置实验，本次复用其原生分区与库哈希。当前完成情况以新目录QUEUE_STATUS和RESULT为准，勿因旧GPU空闲快照重用GPU6。
+
 **最新完成更新：固定cuVS分区联合消融12/12全部完成，FINAL_AUDIT.json为pass。** 结果`V100/stpq/fixed_cuvs_partition_ablation/`，入口`REPORT.md`和`QPS_RECALL.png`；协议`baseline/stpq/fixed_cuvs_partition/PROTOCOL.md`。共260聚合点、1560组均值、4680次查询计时及36次正式准备，分区哈希一致、原始聚合与严格Pareto核验通过。GPU6/CPU16–23队列PID1506814已退出；结束后主机核验GPU6/7均0MiB、0%，GPU0–5仍有其他用户任务，使用前须复查。根生产代码及原cuVS源码/库保持本次任务开始时的内容，工作区其他未提交改动保留。下文此前交接快照中的“联合消融未确认”等状态已被此更新取代。
 
 固定门槛（LAION/Cohere≥.95、GIST≥.90）下，Ours相对两种cuVS中较快者为LAION1K/10K 3.890×/4.917×、Cohere1K/10K 6.034×/7.474×、GIST1K 8.892×；相对K-tiled FP16分别1.288×/1.226×/2.374×/2.575×/3.550×。各方法实际Recall不同，无插值。Ours索引显存低于FP16、高于native8-bit；纯编码与不含分区准备的三次均值、标准差均见报告，不能将结论扩展为所有Recall和资源指标的全面优势。原生旋转FP32与原坐标L2边界选簇差异已逐预算审计，固定分区不等于候选集合逐位相同。
