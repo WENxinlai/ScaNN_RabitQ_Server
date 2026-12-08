@@ -1,0 +1,80 @@
+{
+  "command": [
+    "/home/lwx/.conda/envs/cuvs_bench_env/bin/nvcc",
+    "-O3",
+    "-std=c++20",
+    "-arch=sm_70",
+    "--expt-extended-lambda",
+    "--expt-relaxed-constexpr",
+    "-Xcompiler=-fopenmp,-fPIC",
+    "-shared",
+    "-DRAFT_SYSTEM_LITTLE_ENDIAN=1",
+    "-DCUDA_API_PER_THREAD_DEFAULT_STREAM",
+    "-DCCCL_DISABLE_PDL",
+    "-DTHRUST_IGNORE_ABI_NAMESPACE_ERROR",
+    "-DTHRUST_DISABLE_ABI_NAMESPACE",
+    "-DCUB_DISABLE_NAMESPACE_MAGIC",
+    "-DCUB_IGNORE_NAMESPACE_MAGIC_ERROR",
+    "-I/home/lwx/.cache/stpq/fixed_cuvs_partition_ablation/source",
+    "-I/home/lwx/cuvs_rabitq/cpp/src/neighbors",
+    "-I/home/lwx/cuvs_rabitq/cpp/include",
+    "-I/home/lwx/cuvs_rabitq/cpp/../c/include",
+    "-I/home/lwx/cuvs_rabitq/cpp/build/_deps/benchmark-src/include",
+    "-I/home/lwx/cuvs_rabitq/cpp/build/include",
+    "-I/home/lwx/cuvs_rabitq/cpp/build/_deps/raft-src/cpp/include",
+    "-I/home/lwx/cuvs_rabitq/cpp/build/_deps/raft-build/include",
+    "-I/home/lwx/cuvs_rabitq/cpp/build/_deps/rmm-src/cpp/include",
+    "-I/home/lwx/cuvs_rabitq/cpp/build/_deps/rmm-build/include",
+    "-I/home/lwx/cuvs_rabitq/cpp/build/_deps/cccl-src/lib/cmake/thrust/../../../thrust",
+    "-I/home/lwx/cuvs_rabitq/cpp/build/_deps/cccl-src/lib/cmake/libcudacxx/../../../libcudacxx/include",
+    "-I/home/lwx/cuvs_rabitq/cpp/build/_deps/cccl-src/lib/cmake/cub/../../../cub",
+    "-I/home/lwx/cuvs_rabitq/cpp/build/_deps/sqlite3-src",
+    "-isystem",
+    "/home/lwx/.conda/envs/cuvs_bench_env/targets/x86_64-linux/include",
+    "-isystem",
+    "/home/lwx/.conda/envs/cuvs_bench_env/include",
+    "/home/lwx/baseline/stpq/fixed_cuvs_partition/bridge.cu",
+    "/home/lwx/.cache/stpq/fixed_cuvs_partition_ablation/source/ivf_rabitq.cu",
+    "/home/lwx/.cache/stpq/fixed_cuvs_partition_ablation/source/ivf_rabitq/gpu_index/ivf_gpu.cu",
+    "-o",
+    "/home/lwx/.cache/stpq/fixed_cuvs_partition_ablation/libfixed.so",
+    "/home/lwx/cuvs_rabitq/cpp/build/libivf_rabitq.a",
+    "/home/lwx/cuvs_rabitq/cpp/build/_deps/rmm-build/librmm.a",
+    "-L/home/lwx/.conda/envs/cuvs_bench_env/lib",
+    "-Xlinker=-rpath",
+    "-Xlinker=/home/lwx/.conda/envs/cuvs_bench_env/lib",
+    "-lrapids_logger",
+    "-lcusolver",
+    "-lcublas",
+    "-lcublasLt",
+    "-lcurand",
+    "-lcusparse",
+    "-lcudart",
+    "-ldl",
+    "-lrt",
+    "-lpthread"
+  ],
+  "changes": {
+    "ivf_rabitq.cu": {
+      "original_sha": "3ea212a36e2b7a098938ff3a78d2cdbdf3138c5900242a8127d3c8dfdb3f881b",
+      "snapshot_sha": "c70eea9feab46fe134281945d462b3c96907fccbc3175b389ce6b9e524f314f7"
+    },
+    "ivf_rabitq/gpu_index/ivf_gpu.cuh": {
+      "original_sha": "1f7cf91c941480e08f315bcfb59f8d9f55268064db556ba35f448c187da763fd",
+      "snapshot_sha": "20692cf98ed82cd62bd067ce0724b1d2a44bd94681cc6ef7127a99ce81810440"
+    },
+    "ivf_rabitq/gpu_index/rotator_gpu.cuh": {
+      "original_sha": "4249ee6e6ded1fbc30ebc34881bdf16f1926995eaf4fa202b4f5c00c90f65d85",
+      "snapshot_sha": "fc4272d63fcf9df2f60872e391836f43dc84b67ee8c9544c4f6262e388ece2ea"
+    },
+    "ivf_rabitq/gpu_index/quantizer_gpu.cuh": {
+      "original_sha": "0a2d6da30e816319e0e70b3ddbe7abeeeaf41e151ec0dacb77dd6839e32fb369",
+      "snapshot_sha": "33b8f8f9d93e088a9c367a5403aad0b623db51c2d7f3cf30692bdc8d3f34b5fd"
+    },
+    "ivf_rabitq/gpu_index/ivf_gpu.cu": {
+      "original_sha": "2360764876ddf2960ae54f46985f0f5102d1b4ea2ad106f862b12e4545b5028f",
+      "snapshot_sha": "0a0a28023b3b94a58c0d8772f074b90ce1414497fc2778e4c1b573f837a1fd88"
+    }
+  },
+  "archive_sha": "d0b756c89842cb0e27cf0438423c029ebd369d1de1fe6f6acd8848b896489d47"
+}

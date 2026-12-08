@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/lwx/baseline/stpq/fixed_cuvs_partition/worker.py", line 8, in <module>
+    from . import ours
+  File "/home/lwx/baseline/stpq/fixed_cuvs_partition/ours.py", line 6, in <module>
+    from baseline.stpq.decoupled_v2 import quantize
+  File "/home/lwx/baseline/stpq/decoupled_v2.py", line 7, in <module>
+    from decoupled_feasibility import local_scan, merge, rerank, coverage, csv_write, select
+ModuleNotFoundError: No module named 'decoupled_feasibility'
+Using /home/lwx/.cache/torch_extensions/py310_cu124 as PyTorch extensions root...
+Detected CUDA files, patching ldflags
+Emitting ninja build file /home/lwx/.cache/torch_extensions/py310_cu124/stpq_cuda_v2/build.ninja...
+Building extension module stpq_cuda_v2...
+Using envvar MAX_JOBS (4) as the number of workers...
+ninja: no work to do.
+Loading extension module stpq_cuda_v2...
+Traceback (most recent call last):
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/lwx/baseline/stpq/fixed_cuvs_partition/worker.py", line 185, in <module>
+    if a.job=='smoke':smoke()
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/lwx/baseline/stpq/fixed_cuvs_partition/worker.py", line 168, in smoke
+    assert torch.equal(ids,ri),'native/rebuilt ids'
+AssertionError: native/rebuilt ids

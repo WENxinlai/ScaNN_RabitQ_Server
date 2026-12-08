@@ -1636,3 +1636,12 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 阶段1两文本GO；2A共40配置×3正式构建完成；2B本地26+文本17条独立链路complete，另SIFT FP16 alias及原系统OpenAI1536D unsupported。旧控制文件中的STPQ容量/CAGRA低预算smoke失败已由后续证据解决，不能据此重启全队列。
 - W3当前49项完成、2项GIST NeMo失败（K64恢复路由1条标签不一致、K1 Parquet写出cudaErrorIllegalAddress），1396完整配置；SemHash修正版跳过记录完全匹配，NeMo仍复用聚类。文本W3尚未开展。最新结果见 `V100/e2e_dedup/REPORT.md`，部分结果尚未提交，需后续单独审计归档。
 - 固定cuVS原生分区的量化—查询联合消融仅完成初步只读接口审计；尚未确认具体网格或正式执行。已发现固定centers/labels底层construct_on_gpu和已有编码导出桥，原生中心无损导出及选簇一致性待核验；如需新增cuVS访问器先向用户确认。
+
+### 2026-12-08：固定 cuVS 原生分区联合消融获批并启动
+
+- 用户已明确批准全部协议：LAION990448/Cohere1M/GIST1M；四方法Ours、K-tiled Full FP16、cuVS RaBitQ individual/fast；13档4/8/16/24/32/48/64/96/128/256/512/1024/2000，8-bit/LUT16；GPU常驻FP32 query→Top10、正反序2warm+3×3；固定分区后1warm+3次独立准备、显存指针去重；允许隔离构建副本中的只读导出接口。协议 `baseline/stpq/fixed_cuvs_partition/PROTOCOL.md`。
+- 新实现仅 `baseline/stpq/fixed_cuvs_partition/`；结果 `V100/stpq/fixed_cuvs_partition_ablation/`，分区和独立库留忽略缓存 `.cache/stpq/fixed_cuvs_partition_ablation/`。根生产文件、现有cuVS源码/库未改。使用cuvs_bench_env NVCC12.4编译现有本地26.06源码/库；该环境Python cuvs发行元数据26.4不能当此次实现版本。
+- 原生构建只持久保存旋转中心，隔离副本在原生fit/predict后复制原坐标FP32中心和labels；K2000/20轮/max_train256/原生采样seed137。其后各方法无重新聚类。native标签与实际簇成员核对；Ours/FP16采用L2选簇，STPQ保留q·c残差修正，PCA按新分区base-only重训、head/R/local保持冻结。GIST全1M先分区，再共同将10零向量单列按cosine0合并、非零labels不变。
+- GPU6/CPU16–23后台串行队列PID1497174已启动；12个方法×维度的小规模正确性检查通过（native固定分区重建的非零ID/距离、独立FP16/尾码评分、零query）；相同零向量的原生L2并列ID允许任意顺序，旧接入检查日志保留。正式完成情况查QUEUE_STATUS/各RESULT，不将启动等同完成。
+- LAION原生分区已导出，labels逐位匹配native簇成员，2048样本FP64分配最大差0；Ours/FP16已完成，native测量中。原生旋转L2与Ours原坐标FP32 L2存在少量边界选簇差异，已逐预算全query记录ROUTING_AUDIT，LAION最大约1.49e-6；固定分区一致不代表候选集合逐位相同。最终结果及全网格结论待完成审计。
+- 原生individual正反序Recall轻微波动触发了新增的严格相等断言，首队列停止。GPU6上对未修改原生库和隔离库各两预算重复6次的非计时诊断均复现波动（约.02–.05个百分点）；见setup/RECALL_REPEATABILITY.json。恢复阶段二既有的正反序Recall均值，同时保留min/max和双方向是否达标字段；不挑较好方向、不改查询算法/网格/计时。LAION individual完整RAW逐字保留，只补剩余两次准备。失败证据与旧SOURCE_LOCK在attempts/strict_recall_assertion；新后台队列PID1506814继续GPU6，完成状态仍以RESULT为准。

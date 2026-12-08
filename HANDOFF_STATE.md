@@ -3,6 +3,10 @@
 > 接手先读本文件、AGENTS.md、PROJECT_MEMORY.md。工作区 `/home/lwx`，分支 `main`，上游 `WENxinlai/ScaNN_RabitQ_Server`。本次只做只读检查和文档交接，**没有停止、重启或提交任何实验任务**。
 > 实时进程快照：2026-12-08 15:17–15:25 +08:00。历史 PID/状态文件不能代替实时进程核验。
 
+**后续更新：固定cuVS分区联合消融已获用户全部确认并启动。** GPU6/CPU16–23队列PID1497174；入口`baseline.stpq.fixed_cuvs_partition.queue`，结果`V100/stpq/fixed_cuvs_partition_ablation/`，协议`baseline/stpq/fixed_cuvs_partition/PROTOCOL.md`。小规模12项正确性已通过，LAION分区及Ours/FP16完成、RaBitQ测量中；最新以该目录QUEUE_STATUS和RESULT为准。下文“当前无项目进程/联合消融未确认”是此前15:25交接快照，已被此更新取代。GPU0–5当前为其他用户任务；GPU7最近为空闲，启动前复查。未改根生产代码或原cuVS源码/库，仅编译隔离副本；准备/量化、显存、原生L2选簇数值差异均单列审计。
+
+**恢复更新：当前队列PID1506814。** 初始队列因过严的“正反序Recall相同”断言停止；未修改原生库也复现轻微输出波动，已恢复既有均值口径并保存范围。LAION individual完整原始查询计时复用，只补两次准备；无查询算法、网格或计时改动。旧源码/状态/失败证据保存在结果目录`attempts/strict_recall_assertion/`。
+
 ## 1. 已冻结的方案
 
 - 默认：GPU Spherical K-Means（K=2000、seed100、20轮、frac=1；frac=.5为建库对照）→ STPQ 两阶段表示 → Two-Stage Fused Cluster-Centric Query Kernel。

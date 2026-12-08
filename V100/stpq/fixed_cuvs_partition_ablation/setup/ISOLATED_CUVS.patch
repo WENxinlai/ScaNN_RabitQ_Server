@@ -1,0 +1,119 @@
+--- ivf_rabitq.cu
++++ isolated/ivf_rabitq.cu
+@@ -25,6 +25,8 @@
+ namespace cuvs::neighbors::ivf_rabitq {
+ 
+ namespace detail {
++thread_local float* fixed_centers_out=nullptr;
++thread_local uint32_t* fixed_labels_out=nullptr;
+ 
+ using namespace cuvs::spatial::knn::detail;  // NOLINT
+ 
+@@ -149,6 +151,9 @@
+       handle, kmeans_params, dataset_const_view, centers_const_view, labels_view);
+   }
+ 
++  // Read-only capture of the exact fit/predict outputs; caller owns buffers.
++  if (fixed_centers_out) raft::copy(fixed_centers_out,cluster_centers.data(),params.n_lists*dim,stream);
++  if (fixed_labels_out) raft::copy(fixed_labels_out,labels.data(),n_rows,stream);
+   index<IdxT> index(handle, n_rows, dim, params.n_lists, params.bits_per_dim);
+ 
+   // Call RaBitQ index construct - use streaming if dataset doesn't fit in GPU memory
+
+--- ivf_rabitq/gpu_index/ivf_gpu.cuh
++++ isolated/ivf_rabitq/gpu_index/ivf_gpu.cuh
+@@ -298,6 +298,23 @@
+                                        PID* d_final_pids,
+                                        int query_bits);
+ 
++
++  const float* fixed_rotated_centers() const { return initializer->GetCentroid(0); }
++  void fixed_inventory(uint64_t* out) const {
++    size_t i=0;
++    auto put=[&](const void* p,size_t n){out[2*i]=(uint64_t)p;out[2*i+1]=n;++i;};
++    put(short_data_.data_handle(),short_data_.size()*4);
++    put(long_code_.data_handle(),long_code_.size());
++    put(ex_factor_.data_handle(),ex_factor_.size()*sizeof(ExFactor));
++    put(ids_.data_handle(),ids_.size()*sizeof(PID));
++    put(cluster_meta_.data_handle(),cluster_meta_.size()*sizeof(GPUClusterMeta));
++    put(short_factors_batch_.data_handle(),short_factors_batch_.size()*4);
++    put(initializer->GetCentroid(0),num_centroids*num_padded_dim*4);
++    put(Rota->fixed_matrix(),num_padded_dim*num_padded_dim*4);
++    put(rotated_centroids_.data_handle(),rotated_centroids_.size()*4);
++    DQ->fixed_inventory(out+2*i);
++  }
++
+  private:
+   /**
+    * @brief function to allocate memory based on the cluster
+
+--- ivf_rabitq/gpu_index/rotator_gpu.cuh
++++ isolated/ivf_rabitq/gpu_index/rotator_gpu.cuh
+@@ -66,6 +66,7 @@
+   // This function computes: RAND_A = A * P using cuBLAS.
+   void rotate(const float* d_A, float* d_RAND_A, size_t N) const;
+ 
++  const float* fixed_matrix() const { return rotation_matrix_.data_handle(); }
+  private:
+   raft::resources const& handle_;  // reusable resource handle
+   rmm::cuda_stream_view stream_ =
+
+--- ivf_rabitq/gpu_index/quantizer_gpu.cuh
++++ isolated/ivf_rabitq/gpu_index/quantizer_gpu.cuh
+@@ -186,6 +186,13 @@
+     return block + code_len + num_factors;
+   }
+ 
++  void fixed_inventory(uint64_t* out) const {
++    size_t i=0;auto put=[&](const void* p,size_t n){out[2*i]=(uint64_t)p;out[2*i+1]=n;++i;};
++    put(d_XP_norm.data_handle(),d_XP_norm.size()*4);
++    put(d_bin_XP.data_handle(),d_bin_XP.size()*4);
++    put(d_XP.data_handle(),d_XP.size()*4);
++    put(d_X_and_C_pad.data_handle(),d_X_and_C_pad.size()*4);
++  }
+  private:
+   // Dimension and quantization parameters
+   size_t DIM;                // Original data dimension.
+
+--- ivf_rabitq/gpu_index/ivf_gpu.cu
++++ isolated/ivf_rabitq/gpu_index/ivf_gpu.cu
+@@ -1,3 +1,4 @@
++#include <chrono>
+ /*
+  * SPDX-FileCopyrightText: Copyright (c) 2025-2026, NVIDIA CORPORATION.
+  * SPDX-License-Identifier: Apache-2.0
+@@ -29,6 +30,8 @@
+ #include <vector>
+ 
+ namespace cuvs::neighbors::ivf_rabitq::detail {
++thread_local double fixed_encode_seconds=0;
++thread_local int* fixed_route_out=nullptr;
+ 
+ IVFGPU::IVFGPU(raft::resources const& handle, size_t n, size_t dim, size_t k, size_t bits_per_dim)
+   : handle_(handle),
+@@ -724,6 +727,8 @@
+   }
+   DQ->alloc_buffers(max_cluster_length);
+ 
++  raft::resource::sync_stream(handle_);
++  auto fixed_encode_start=std::chrono::steady_clock::now();
+   // Process clusters sequentially
+   for (size_t i = 0; i < num_centroids; ++i) {
+     const float* cur_centroid = device_centroids + i * num_dimensions;
+@@ -732,6 +737,8 @@
+     quantize_cluster(cp, device_data, cur_centroid, cur_rotated_c);
+   }
+ 
++  raft::resource::sync_stream(handle_);
++  fixed_encode_seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-fixed_encode_start).count();
+   // Add rotated centroids
+   initializer->AddVectors(d_rotated_centroids);
+ 
+@@ -1577,6 +1584,7 @@
+                                      /*sorted=*/true,
+                                      raft::matrix::SelectAlgo::kAuto);
+ 
++  if(fixed_route_out) raft::copy(fixed_route_out,d_raft_idx,batch_size*nprobe,stream_);
+   // Sortpairs
+   ClusterQueryPair* d_sorted_pairs;
+   int total_pairs = batch_size * nprobe;
