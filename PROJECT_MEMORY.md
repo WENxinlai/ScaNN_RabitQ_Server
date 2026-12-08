@@ -1662,3 +1662,13 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 独立QT16副本保留候选tile16/Ktile64与WMMA计算顺序，改一warp/16-query分块。36项batch1/16/17/32/33/65×tc4/32×三维度检查全部通过，QT16/QT32/未融合Top-R与Top10相同；正式同一索引也做融合/未融合对照。tc2000延续原未融合容量回退。
 - ncu未安装，驱动RmProfilingAdminOnly=0，并非权限拒绝；Nsight Systems2024.6.2接入检查成功，3次调用精确捕获3个GEMM kernel。E4每配置2预热后仅capture3次查询，CUDA profiler API/NVTX边界，profiling不用于完整QPS。rep/sqlite留忽略缓存，导出kernel CSV、源hash及时间占比。
 - E4 native按(query,cluster)block，长码筛选依赖动态threshold，未修改核心时给条件读取上下界；Ours按实际route/簇大小/Top-R计主payload源级读取。明确不是DRAM计数器、不是全应用总流量；不编造L2命中率或Tensor活跃率。架构阶梯含表示变化，QT改变warp数/占用，不将全部差值归因于单一机制。
+
+### 2026-12-08：E1–E4归因消融与 Nsight Systems 采集全部完成
+
+- `V100/stpq/why_faster_than_cuvs/QUEUE_STATUS.json`为complete，14/14查询流水线、208点、1248组均值/3744调用完成；6个独立nsys配置/18次捕获查询完成。FINAL_AUDIT为pass：36项QT/融合正确性、分区/库/源码hash、原始聚合、门槛选择、NVTX范围内kernel次数/时长/份额、launch geometry均核验，296次GPU监控无外来进程。后台队列3995597已退出，主机复核GPU6为0MiB/0%，GPU4/7也空闲（后续需复查）。DETACHED_PROCESS.json保存独立SID=PID、PPID1、无终端、stdin=/dev/null与日志证据。
+- E2固定Recall门槛下，LAION10K/Cohere10K/GIST1K四级累计加速比（individual=1）为1→4.686→5.401→5.743、1→3.189→7.382→8.203、1→2.509→8.392→8.893。预算分别32/96/64，四方法各自最快达标点恰好相同预算，12点正反序均达标。STPQ相对无量化阶梯为1.152/2.315/3.345×，融合相对未融合为1.063/1.111/1.060×。Ours QPS为662548/360393/365732；实际Recall .95564/.96202/.9117。第一阶同时改变表示与架构，不能宣称纯Tensor-Core独立因果贡献。
+- E1固定32/96预算，Ours/individual在LAION由batch1的1.528×到10K的4.914×，Cohere由1.731×到7.533×。10K时平均每访问簇共享160/480 queries，而productive block均值为29.213/30.997；不是同一个指标。小batch不保证原.95门槛（LAION Ours batch1 Recall=.6），仅报告前缀实测。LAION fast batch1反序一组32.999ms/调用明显偏慢，仍完整保留；POINTS/报告给组均值SD及波动标记，不剔除/重测择优。E1与E2是独立测量，原生时延有波动，不能混用较快值拼比率。
+- E3 QT32/QT16完整QPS比LAION1.020733、Cohere.995907；Stage1比1.035337/.994596。相同输入的模型头部读取减少1.911951/1.969168×，但没有一致的端到端速度提升；不能将读取模型变化直接写成实测DRAM或相同加速倍率。
+- E4 nsys：individual主扫描/簇内选择耗时LAION53.961ms(94.164% kernel时间)、Cohere175.242ms(97.139%)、GIST21.469ms(95.539%)；Ours head+fused分别11.387/22.236/1.787ms。每query总kernel启动Ours55/55/61、individual38/38/44，Ours并非总启动次数更少。主扫描grid blocks为Ours12000/32000/4000（含guard）、native320000/960000/64000；前者64threads/block，后者256。kernel启动次数、thread block数、productive block数区分报告。KERNEL_PHASES按3个NVTX范围拆分扫描前/主扫描/扫描后纯kernel时长，不与CUDA-event interval或wall-clock混为一谈。
+- 无ncu，DRAM/L2/Tensor activity均N/A。MEMORY_READ_MODEL仅主payload源级逻辑读取；native动态阈值长码读取给上下界，Ours按实际route/簇大小/TopR计数，排除metadata/heap/routing/写回等。模型有效GB/s不是实测DRAM带宽，保留较宽上界而不编造survivor数量。nsys原始rep/sqlite约7MiB留忽略缓存，导出明细及hash归档。
+- REPORT.md、BATCH_SCALING.png、QUERY_SHARING.png、STEP_ABLATION.png、STAGE_TIMES.png、QT_ABLATION.png、MEMORY_READ_MODEL.png、KERNEL_TIME_SHARE.png、KERNEL_LAUNCHES.png完成，使用用户指定五名称与FP16 with K-tiling图注；PNG-only，原始CSV，历史图不变。根生产/cuVS核心未改，原19项tracked未提交工作保留。实现58d7b38已推送，最终结果与报告另提交同步。

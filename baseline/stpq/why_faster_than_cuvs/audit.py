@@ -64,7 +64,21 @@ def main():
             for name in names:assert sum(int(r['launches']) for r in ks if name in r['kernel'])==3,(ds,m,name)
             best=target([t for t in allpoints if t['experiment']=='E2' and t['dataset']==ds and t['method']==m],ds)
             assert w['top_c']==best['top_c'] and mm['top_c']==w['top_c']
+            with (dest/'KERNEL_PHASES_RAW.csv').open() as f:phase_rows=list(csv.DictReader(f))
+            assert {r['query'] for r in phase_rows}=={'formal_query_0','formal_query_1','formal_query_2'}
+            assert sum(int(r['launches']) for r in phase_rows)==p['total_kernel_launches']
+            assert math.isclose(sum(int(r['total_ns']) for r in phase_rows)/3e6,p['gpu_kernel_sum_ms_per_query'],rel_tol=1e-12)
             profs+=1
+    with (OUT/'KERNEL_LAUNCH_GEOMETRY.csv').open() as f:geometry=list(csv.DictReader(f))
+    assert len(geometry)==9
+    for row in geometry:
+        ds=row['dataset'];m=next(k for k,v in NAMES.items() if v==row['method'])
+        pp=target([p for p in allpoints if p['dataset']==ds and p['method']==m and p['experiment']=='E2'],ds)
+        if 'head_scan' in row['kernel']:
+            assert int(row['grid_blocks'])==pp['batch']*pp['top_c']//32+2000 and int(row['threads_per_block'])==64
+        elif 'computeInnerProducts' in row['kernel']:
+            assert int(row['grid_blocks'])==pp['batch']*pp['top_c'] and int(row['threads_per_block'])==256
+        assert int(row['launches'])==3
     monitor=[json.loads(s) for s in (OUT/'GPU_MONITOR.jsonl').read_text().splitlines()]
     assert not any(r['foreign'] for r in monitor)
     sources=json.loads((OUT/'SOURCES.json').read_text());assert all(file_sha(p)==h for p,h in sources.items())

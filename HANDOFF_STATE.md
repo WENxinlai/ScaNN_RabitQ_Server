@@ -3,7 +3,9 @@
 > 接手先读本文件、AGENTS.md、PROJECT_MEMORY.md。工作区 `/home/lwx`，分支 `main`，上游 `WENxinlai/ScaNN_RabitQ_Server`。本次只做只读检查和文档交接，**没有停止、重启或提交任何实验任务**。
 > 实时进程快照：2026-12-08 15:17–15:25 +08:00。历史 PID/状态文件不能代替实时进程核验。
 
-**最新任务更新：E1–E4归因消融已获用户确认并后台启动。** GPU6/CPU16–23正式队列PID3995597（start_new_session、stdin=/dev/null、文件日志，SSH断联不影响）；结果`V100/stpq/why_faster_than_cuvs/`，协议同目录PROTOCOL.md。208个QPS点和6个独立nsys配置；36项QT16/QT32/未融合正确性及nsys短采集已通过。下方固定分区联合消融是已完成前置实验，本次复用其原生分区与库哈希。当前完成情况以新目录QUEUE_STATUS和RESULT为准，勿因旧GPU空闲快照重用GPU6。
+**最新任务更新：E1–E4归因消融全部完成，最终审计pass。** 结果`V100/stpq/why_faster_than_cuvs/REPORT.md`和同目录8张PNG；14条查询流水线、208点/3744调用、6份nsys/18次捕获查询均完成，分区/源码/原始聚合/launch geometry等校验通过，296次监控无外来GPU进程。GPU6后台队列3995597已退出，结束核验GPU6/4/7空闲（使用前复查）；SSH断联保护证据在setup/DETACHED_PROCESS.json。根生产/cuVS核心和前置固定分区产物未改。
+
+E2相对individual累计阶梯：LAION1→4.686→5.401→5.743、Cohere1→3.189→7.382→8.203、GIST1→2.509→8.392→8.893，分别预算32/96/64、门槛.95/.95/.90，各方法实际Recall不同。QT32对QT16完整QPS为LAION1.021×、Cohere.996×，不能宣称普遍收益。nsys发现native主扫描占94–97% kernel时间；Ours总kernel启动更多（55/55/61对38/38/44），优势不来自总启动次数更少。无ncu，访存量为明确范围的逻辑模型/上下界，不是DRAM计数器。原生时延波动、LAION小batch Recall和fast异常计时组完整保留在报告，不择优删点。
 
 **最新完成更新：固定cuVS分区联合消融12/12全部完成，FINAL_AUDIT.json为pass。** 结果`V100/stpq/fixed_cuvs_partition_ablation/`，入口`REPORT.md`和`QPS_RECALL.png`；协议`baseline/stpq/fixed_cuvs_partition/PROTOCOL.md`。共260聚合点、1560组均值、4680次查询计时及36次正式准备，分区哈希一致、原始聚合与严格Pareto核验通过。GPU6/CPU16–23队列PID1506814已退出；结束后主机核验GPU6/7均0MiB、0%，GPU0–5仍有其他用户任务，使用前须复查。根生产代码及原cuVS源码/库保持本次任务开始时的内容，工作区其他未提交改动保留。下文此前交接快照中的“联合消融未确认”等状态已被此更新取代。
 
