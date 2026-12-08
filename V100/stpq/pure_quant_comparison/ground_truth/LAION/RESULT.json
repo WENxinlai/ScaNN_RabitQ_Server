@@ -1,0 +1,53 @@
+{
+  "status": "complete",
+  "dataset": "LAION",
+  "shape": [
+    10000,
+    100
+  ],
+  "algorithm": "exhaustive FP32 GEMM + Top100 merge, TF32 off; 8 query full-db FP64 checks",
+  "legacy_top10_overlap": 1.0,
+  "fp64_checks": [
+    {
+      "query": 0,
+      "fp64_boundary_excess": 1.1102230246251565e-16
+    },
+    {
+      "query": 1428,
+      "fp64_boundary_excess": 0.0
+    },
+    {
+      "query": 2856,
+      "fp64_boundary_excess": 1.1102230246251565e-16
+    },
+    {
+      "query": 4285,
+      "fp64_boundary_excess": 0.0
+    },
+    {
+      "query": 5713,
+      "fp64_boundary_excess": 0.0
+    },
+    {
+      "query": 7142,
+      "fp64_boundary_excess": 0.0
+    },
+    {
+      "query": 8570,
+      "fp64_boundary_excess": 0.0
+    },
+    {
+      "query": 9999,
+      "fp64_boundary_excess": 2.220446049250313e-16
+    }
+  ],
+  "pairs_file": "/home/lwx/.cache/stpq/pure_quant_comparison/LAION/pairs.npz",
+  "pairs_file_sha": "dca6b497167dd862e2c952cdfdff302377c14111e756b8dd53e8ad5bb12cec7e",
+  "pair_hashes": {
+    "gt": "78939d74c20d2157fcc5618a39fc76353b602005ca67f32058d24331d82f3b7c",
+    "random_query": "b47cca5c9007a76457f1ad65615f1fefb2750cc24877ffae8335fb6ff8605604",
+    "random_db": "3d2b70c2c2fc590679e3fb67dc1f1a89b88b2d1da1e3ed8a4a2e00db3cd6260b"
+  },
+  "centers_sha": "cb381ec77c5cc174bd9fbed97aea2d20b7c7dc439abb9f3a955c0b48bd6250e9",
+  "labels_sha": "12680583d7bc248f88784ddd44bd44e28bba2f0a5e230aec744327649489e1a5"
+}

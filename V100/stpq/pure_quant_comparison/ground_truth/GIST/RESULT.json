@@ -1,0 +1,53 @@
+{
+  "status": "complete",
+  "dataset": "GIST",
+  "shape": [
+    1000,
+    100
+  ],
+  "algorithm": "exhaustive FP32 GEMM + Top100 merge, TF32 off; 8 query full-db FP64 checks",
+  "legacy_top10_overlap": 1.0,
+  "fp64_checks": [
+    {
+      "query": 0,
+      "fp64_boundary_excess": 0.0
+    },
+    {
+      "query": 142,
+      "fp64_boundary_excess": 0.0
+    },
+    {
+      "query": 285,
+      "fp64_boundary_excess": 3.3306690738754696e-16
+    },
+    {
+      "query": 428,
+      "fp64_boundary_excess": 0.0
+    },
+    {
+      "query": 570,
+      "fp64_boundary_excess": 0.0
+    },
+    {
+      "query": 713,
+      "fp64_boundary_excess": 1.1102230246251565e-16
+    },
+    {
+      "query": 856,
+      "fp64_boundary_excess": 1.1102230246251565e-16
+    },
+    {
+      "query": 999,
+      "fp64_boundary_excess": 1.1102230246251565e-16
+    }
+  ],
+  "pairs_file": "/home/lwx/.cache/stpq/pure_quant_comparison/GIST/pairs.npz",
+  "pairs_file_sha": "ad60f9cd24a52249a29af5fcf9cba92b0c4e345d9650b470e402d7c008ccfbfd",
+  "pair_hashes": {
+    "gt": "dbb4ae7360589e1ef187f4b38e1ebde370c828075909719128605a98119f79d2",
+    "random_query": "edd74d7c09c55bb3ee87fc1c4cc203d9596fb8a67eb3eb8326aef84688b3483c",
+    "random_db": "489becc459acc6cfb3f6949f5034de90d27eb2516e2409560dda9643b84d4264"
+  },
+  "centers_sha": "781a93025dd84672e7cb9c3cb05e73f13af71af7204fd7bc3eadd0a708057b05",
+  "labels_sha": "713a81092d86aa95b85a7221394972af3ebf87e089aff07010dfcbce9992369b"
+}

@@ -1,0 +1,11 @@
+# Approved fixed-partition pure quantization protocol
+
+User explicitly approved all choices and requested detached GPU6 serial execution on 2026-12-08.
+
+- Three datasets: LAION 990448×512 / Cohere 1M×768 / GIST 1M×960; exact prior native K2000 cuVS partitions, array SHA256 verified. No new clustering. No OpenAI cache, so excluded.
+- Five methods: Ours (STPQ), cuVS RaBitQ (individual), cuVS RaBitQ (fast), Residual PQ, Full FP16. STPQ Dh256/192/160 and int8 group32 tails. Native total8 bits and unchanged isolated construct_on_gpu. Standard residual PQ: 4D, 256 words, 2 bits/dim, FP32 codebooks, 100K seed100 base samples, 20 Lloyd rounds, empty-centroid retention, GPU batched Torch, no OPQ/AVQ.
+- Independent method processes, one full warmup then three fresh builds (45 formal total). GPU FP32 inputs and fixed partition loaded before measurement. Total includes zero filtering, PCA/training/rotation/encoding/layout; encoding includes learned transform application and code/factor generation, excludes training and layout. No query kernel, GT, I/O/H2D or JIT in build time. FP16 conversion measured.
+- Untimed exhaustive FP32 Top100 (TF32 disabled), independently audit 8 queries per dataset with full-base FP64. Shared 100K random pairs seed100 and every query×Top100 pair. Squared error accumulation FP64. Native original code/factors affine IP estimator; STPQ full and head-only; actual FP16 rounding RMSE. GIST zeros exact score0 uniformly.
+- Deduplicated query-required resident payload; native retained workspaces separate. External NVML requested10ms only build windows, mean±sampleSD and max3; record all timestamps/counts/maxgap. Torch active peaks separately, no claim to cover native allocations. Sampling can miss transients.
+- PNG-only four-panel plots per dataset; consistent high-contrast colors, precise annotations and three-repeat errorbars, all trial/block error/NVML raw CSV retained. Pair IDs/GT remain in ignored cache with hashes.
+- CPU16–23, detached session, stdin /dev/null, disk logs. Foreign GPU6 process invalidates/stops only this task's worker. No production or cuVS core edits. SOURCE_LOCK covers measurement sources, original production/core and unchanged isolated binary.

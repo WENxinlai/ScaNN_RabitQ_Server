@@ -3,6 +3,10 @@
 > 接手先读本文件、AGENTS.md、PROJECT_MEMORY.md。工作区 `/home/lwx`，分支 `main`，上游 `WENxinlai/ScaNN_RabitQ_Server`。本次只做只读检查和文档交接，**没有停止、重启或提交任何实验任务**。
 > 实时进程快照：2026-12-08 15:17–15:25 +08:00。历史 PID/状态文件不能代替实时进程核验。
 
+**最新任务更新：固定分区纯量化比较已完成。** `V100/stpq/pure_quant_comparison/REPORT.md`与LAION/COHERE/GIST各自`QUANT_COMPARISON.png`；15项/45次独立fresh构建、三份精确Top100及最终来源/聚合/显存审计完成。GPU6后台队列4182081和独立诊断队列4187435均已退出，结束核验GPU6为0MiB/0%（使用前重查）。所有分区复用哈希，不改根生产/cuVS核心；PQ为4D/256词、2bits/dim。代码和协议在`baseline/stpq/pure_quant_comparison/`。
+
+STPQ总准备.132938/.257413/.363762秒，完整近邻RMSE3.72825e-5/3.71391e-5/1.10497e-5，显存和其他方法见报告。**native fast在三集均出现少数原生码—因子不一致**，额外非计时全base诊断复现；正式异常重复完整保留，不能将其当作RaBitQ算法固有精度。候选共享归约同步问题仅为源码假设，未改动验证。FINAL_AUDIT通过代表测量来源/完整性，不能理解为fast编码无异常。原始CSV、源hash、诊断与失败恢复证据均保留；数据/GT及诊断原始向量留忽略缓存，不上传。
+
 **最新任务更新：E1–E4归因消融全部完成，最终审计pass。** 结果`V100/stpq/why_faster_than_cuvs/REPORT.md`和同目录8张PNG；14条查询流水线、208点/3744调用、6份nsys/18次捕获查询均完成，分区/源码/原始聚合/launch geometry等校验通过，296次监控无外来GPU进程。GPU6后台队列3995597已退出，结束核验GPU6/4/7空闲（使用前复查）；SSH断联保护证据在setup/DETACHED_PROCESS.json。根生产/cuVS核心和前置固定分区产物未改。
 
 E2相对individual累计阶梯：LAION1→4.686→5.401→5.743、Cohere1→3.189→7.382→8.203、GIST1→2.509→8.392→8.893，分别预算32/96/64、门槛.95/.95/.90，各方法实际Recall不同。QT32对QT16完整QPS为LAION1.021×、Cohere.996×，不能宣称普遍收益。nsys发现native主扫描占94–97% kernel时间；Ours总kernel启动更多（55/55/61对38/38/44），优势不来自总启动次数更少。无ncu，访存量为明确范围的逻辑模型/上下界，不是DRAM计数器。原生时延波动、LAION小batch Recall和fast异常计时组完整保留在报告，不择优删点。

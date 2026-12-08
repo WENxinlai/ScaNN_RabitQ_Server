@@ -1,0 +1,53 @@
+{
+  "status": "complete",
+  "dataset": "COHERE",
+  "shape": [
+    10000,
+    100
+  ],
+  "algorithm": "exhaustive FP32 GEMM + Top100 merge, TF32 off; 8 query full-db FP64 checks",
+  "legacy_top10_overlap": 1.0,
+  "fp64_checks": [
+    {
+      "query": 0,
+      "fp64_boundary_excess": 0.0
+    },
+    {
+      "query": 1428,
+      "fp64_boundary_excess": 0.0
+    },
+    {
+      "query": 2856,
+      "fp64_boundary_excess": 1.1102230246251565e-16
+    },
+    {
+      "query": 4285,
+      "fp64_boundary_excess": 0.0
+    },
+    {
+      "query": 5713,
+      "fp64_boundary_excess": 0.0
+    },
+    {
+      "query": 7142,
+      "fp64_boundary_excess": 0.0
+    },
+    {
+      "query": 8570,
+      "fp64_boundary_excess": 0.0
+    },
+    {
+      "query": 9999,
+      "fp64_boundary_excess": 2.220446049250313e-16
+    }
+  ],
+  "pairs_file": "/home/lwx/.cache/stpq/pure_quant_comparison/COHERE/pairs.npz",
+  "pairs_file_sha": "be039e94d7bac67411e6ceec458cd82ad112098b4c6187069c3954ced4d02335",
+  "pair_hashes": {
+    "gt": "e399fad2a1397879c101d012dbe2a2323625b5427de9a694c7f94a187b8a16f9",
+    "random_query": "b47cca5c9007a76457f1ad65615f1fefb2750cc24877ffae8335fb6ff8605604",
+    "random_db": "489becc459acc6cfb3f6949f5034de90d27eb2516e2409560dda9643b84d4264"
+  },
+  "centers_sha": "a90bfa0772846d47eb396bf9e29216e6dba5e64b2fa65f422d9aac8e17855869",
+  "labels_sha": "37e91838d2073f5f508779c60bc25b7ac7a797e6e4aae21b7c6c7fb84494a641"
+}
