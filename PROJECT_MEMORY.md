@@ -1628,3 +1628,11 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 绘图入口`draw/draw_partition_quality_presentation.py`；108个点逐一与原RESULT.json核对，保存绘图CSV及来源SHA256，旧PNG哈希不变。仅重绘，无新性能评测。
 - 球面曲线为自有全量、最多100轮历史配置，不能与当前20轮spherical_f1的耗时直接组合。横轴为同一FP16扫描器最终Recall，纵轴为平均扫描量；同Recall下越低表示候选访问成本越低。每条曲线仅4个实测top_c（32/48/64/96），无平滑或外推。当前阶段2A质量数据另存`V100/e2e_final/presentation/PARTITION_QUALITY.csv`。
 - 后续按用户要求保持展示版3×2版式，ScaNN只保留Full，去掉GIST CG3/CG5；现图100点与原RESULT核对通过。上一版图及CSV等归档`presentation/with_cg_comparisons/`，当前图路径不变。
+
+### 2026-12-08：只读状态核验与新会话交接
+
+- 最新交接入口为根目录 `HANDOFF_STATE.md`，涵盖冻结方案、数据实体位置、环境、报告入口和待办。此次未停止/重启/新增任何后台实验，也未修改生产代码。
+- 主机实时检查：本项目GPU/CPU实验队列均已退出；历史阶段二GPU6 PID286355/288268、W3 GPU7 PID1646915均不存在。GPU6/7空闲，GPU4为其他用户任务；下一会话启动前须重新检查。`/home`约剩4.6GiB，`/`约3.0GiB，主机`/dev/shm`约112GiB可用，RAM available约220GiB；保留下载和缓存。
+- 阶段1两文本GO；2A共40配置×3正式构建完成；2B本地26+文本17条独立链路complete，另SIFT FP16 alias及原系统OpenAI1536D unsupported。旧控制文件中的STPQ容量/CAGRA低预算smoke失败已由后续证据解决，不能据此重启全队列。
+- W3当前49项完成、2项GIST NeMo失败（K64恢复路由1条标签不一致、K1 Parquet写出cudaErrorIllegalAddress），1396完整配置；SemHash修正版跳过记录完全匹配，NeMo仍复用聚类。文本W3尚未开展。最新结果见 `V100/e2e_dedup/REPORT.md`，部分结果尚未提交，需后续单独审计归档。
+- 固定cuVS原生分区的量化—查询联合消融仅完成初步只读接口审计；尚未确认具体网格或正式执行。已发现固定centers/labels底层construct_on_gpu和已有编码导出桥，原生中心无损导出及选簇一致性待核验；如需新增cuVS访问器先向用户确认。
