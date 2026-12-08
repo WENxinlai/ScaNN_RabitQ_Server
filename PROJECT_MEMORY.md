@@ -1682,3 +1682,7 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - NVML外部请求10ms采样，仅取构建窗口；每窗至少2样本，最大实际采样间隔159.364ms，可能漏短峰值。主图为3峰值均值±SD，另列max3和Torch活跃峰值；原始时间戳/窗口/缓冲区指针去重明细保存。STPQ进程峰值均值6244/9226/11430MiB，含输入/上下文/池，不是常驻索引显存或瞬时精确峰值。
 - **重要观测：native fast存在原生输出不一致。** 正式LAION第3次、Cohere前2次、GIST后2次近邻RMSE出现大有限异常；所有重复原样保留。额外非计时6次fresh×3数据集、全base自距离检查复现LAION7/Cohere2/GIST3个row/rebuild的自IP误差>.01；独立FP64原始码/残差因子公式核验发现存储因子不一致。证据diagnostics各CSV/RESULT；不得将这些异常直接宣传为RaBitQ算法固有精度差。原异常索引已释放，额外诊断不能证明每个历史触发点。源码中blockReduceSumdup反复共享归约无末端barrier是候选原因，未经修改验证；本任务没有改cuVS核心或修复该问题。
 - 三张QUANT_COMPARISON.png与REPORT/SUMMARY/TRIALS及全部原始CSV完成；两前面板log轴，其余线性，统一五方法名称/高对比颜色/数值/3重复误差棒。SD大于均值时log图下误差棒截到正数，真实SD保留表格。FINAL_AUDIT的pass仅指测量完整性/来源，不是native fast编码正确性认证。首轮记录器重复trial字段失败已保存在attempts/record_writer_duplicate_trial，修复后只重跑未完成LAION Ours，未择优替换结果。
+
+### 2026-12-08：实验交付展示偏好
+
+- 用户要求今后每次实验完成后，主动逐张列出本次生成结果图的完整路径（提供可点击链接），并说明每张图的实验结论；不能仅给结果目录或REPORT入口。结论应对应原始CSV，区分时间、误差、常驻量与采样峰值，明确实际异常与比较适用范围。本次纯量化图为LAION/COHERE/GIST各自QUANT_COMPARISON.png。
