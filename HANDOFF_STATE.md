@@ -3,9 +3,11 @@
 > 接手先读本文件、AGENTS.md、PROJECT_MEMORY.md。工作区 `/home/lwx`，分支 `main`，上游 `WENxinlai/ScaNN_RabitQ_Server`。本次只做只读检查和文档交接，**没有停止、重启或提交任何实验任务**。
 > 实时进程快照：2026-12-08 15:17–15:25 +08:00。历史 PID/状态文件不能代替实时进程核验。
 
-**后续更新：固定cuVS分区联合消融已获用户全部确认并启动。** GPU6/CPU16–23队列PID1497174；入口`baseline.stpq.fixed_cuvs_partition.queue`，结果`V100/stpq/fixed_cuvs_partition_ablation/`，协议`baseline/stpq/fixed_cuvs_partition/PROTOCOL.md`。小规模12项正确性已通过，LAION分区及Ours/FP16完成、RaBitQ测量中；最新以该目录QUEUE_STATUS和RESULT为准。下文“当前无项目进程/联合消融未确认”是此前15:25交接快照，已被此更新取代。GPU0–5当前为其他用户任务；GPU7最近为空闲，启动前复查。未改根生产代码或原cuVS源码/库，仅编译隔离副本；准备/量化、显存、原生L2选簇数值差异均单列审计。
+**最新完成更新：固定cuVS分区联合消融12/12全部完成，FINAL_AUDIT.json为pass。** 结果`V100/stpq/fixed_cuvs_partition_ablation/`，入口`REPORT.md`和`QPS_RECALL.png`；协议`baseline/stpq/fixed_cuvs_partition/PROTOCOL.md`。共260聚合点、1560组均值、4680次查询计时及36次正式准备，分区哈希一致、原始聚合与严格Pareto核验通过。GPU6/CPU16–23队列PID1506814已退出；结束后主机核验GPU6/7均0MiB、0%，GPU0–5仍有其他用户任务，使用前须复查。根生产代码及原cuVS源码/库保持本次任务开始时的内容，工作区其他未提交改动保留。下文此前交接快照中的“联合消融未确认”等状态已被此更新取代。
 
-**恢复更新：当前队列PID1506814。** 初始队列因过严的“正反序Recall相同”断言停止；未修改原生库也复现轻微输出波动，已恢复既有均值口径并保存范围。LAION individual完整原始查询计时复用，只补两次准备；无查询算法、网格或计时改动。旧源码/状态/失败证据保存在结果目录`attempts/strict_recall_assertion/`。
+固定门槛（LAION/Cohere≥.95、GIST≥.90）下，Ours相对两种cuVS中较快者为LAION1K/10K 3.890×/4.917×、Cohere1K/10K 6.034×/7.474×、GIST1K 8.892×；相对K-tiled FP16分别1.288×/1.226×/2.374×/2.575×/3.550×。各方法实际Recall不同，无插值。Ours索引显存低于FP16、高于native8-bit；纯编码与不含分区准备的三次均值、标准差均见报告，不能将结论扩展为所有Recall和资源指标的全面优势。原生旋转FP32与原坐标L2边界选簇差异已逐预算审计，固定分区不等于候选集合逐位相同。
+
+**恢复历史（现已完成）：队列PID1506814。** 初始队列PID1497174因过严的“正反序Recall相同”断言停止；未修改原生库也复现轻微输出波动，已恢复既有均值口径并保存范围。LAION individual完整原始查询计时复用，只补两次准备；无查询算法、网格或计时改动。旧源码/状态/失败证据保存在结果目录`attempts/strict_recall_assertion/`。
 
 ## 1. 已冻结的方案
 

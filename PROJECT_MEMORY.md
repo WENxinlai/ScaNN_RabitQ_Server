@@ -1645,3 +1645,12 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - GPU6/CPU16–23后台串行队列PID1497174已启动；12个方法×维度的小规模正确性检查通过（native固定分区重建的非零ID/距离、独立FP16/尾码评分、零query）；相同零向量的原生L2并列ID允许任意顺序，旧接入检查日志保留。正式完成情况查QUEUE_STATUS/各RESULT，不将启动等同完成。
 - LAION原生分区已导出，labels逐位匹配native簇成员，2048样本FP64分配最大差0；Ours/FP16已完成，native测量中。原生旋转L2与Ours原坐标FP32 L2存在少量边界选簇差异，已逐预算全query记录ROUTING_AUDIT，LAION最大约1.49e-6；固定分区一致不代表候选集合逐位相同。最终结果及全网格结论待完成审计。
 - 原生individual正反序Recall轻微波动触发了新增的严格相等断言，首队列停止。GPU6上对未修改原生库和隔离库各两预算重复6次的非计时诊断均复现波动（约.02–.05个百分点）；见setup/RECALL_REPEATABILITY.json。恢复阶段二既有的正反序Recall均值，同时保留min/max和双方向是否达标字段；不挑较好方向、不改查询算法/网格/计时。LAION individual完整RAW逐字保留，只补剩余两次准备。失败证据与旧SOURCE_LOCK在attempts/strict_recall_assertion；新后台队列PID1506814继续GPU6，完成状态仍以RESULT为准。
+
+### 2026-12-08：固定 cuVS 原生分区联合消融完成
+
+- `V100/stpq/fixed_cuvs_partition_ablation/QUEUE_STATUS.json`为complete、无未解决失败；12/12方法/数据集流水线、260网格点、1560正反序组均值（4680查询调用）、36次独立准备完成。`FINAL_AUDIT.json`为pass：同分区哈希、原始聚合、严格Pareto、门槛选择、源码锁与原生产/cuVS文件均核验通过，312次GPU监控采样无外来进程。GPU6队列1506814已退出，结束后GPU6/7均0MiB/0%，GPU0–5其他用户占用。
+- 门槛LAION/Cohere≥.95、GIST≥.90，各方法取最快达标实测点，不插值且实际Recall不同。LAION1K/10K、Cohere1K/10K、GIST1K的Ours QPS依次340697/662501/245253/360620/365636；相对K-tiled FP16为1.288/1.226/2.374/2.575/3.550×，相对两种native RaBitQ中较快者为3.890/4.917/6.034/7.474/8.892×。20个门槛选中点正反序均达标，支持指定门槛下同分区的量化—查询联合设计优势，不表示全Recall区间均占优。
+- LAION/Cohere/GIST的Ours固定分区后准备均值为.184995/.315184/.356310秒（含PCA等）；其中纯编码.146899/.179122/.260052秒。三次均值及标准差、全部方法的准备/编码详见PREPARATION_MEMORY.csv和PREPARATION_TRIALS.csv，不含分区，不忽略波动，不称完整端到端建库时间。
+- Ours常驻索引756.795/969.428/1138.087MiB，FP16为982.491/1482.162/1849.820MiB，native8-bit为518.811/771.110/956.936MiB（另保留构建workspace9.809/15.029/16.370MiB）。Ours显存小于FP16、大于native8-bit；指针去重payload不是进程峰值。
+- 原生labels与实际簇成员一致，各集2048样本FP64最近中心核验无差；GIST10零向量统一处理。原生旋转FP32与未旋转L2在少量边界有候选簇差异，ROUTING_AUDIT.csv共812个query/budget差异记录（两种编码重复审计），不能声称候选集逐位相同。此前原生Recall波动恢复证据完整保留，既有LAION individual RAW未修改。
+- 报告REPORT.md、五面板QPS_RECALL.png均由原始RAW.csv生成严格Pareto，无polished数据/平滑/合成点，无PDF；历史图不变。12项接入正确性和最终全量审计均通过。实现提交1a2f591已推送；本条记录及完整实验产物随后单独提交同步，其他19项既有tracked改动不纳入。

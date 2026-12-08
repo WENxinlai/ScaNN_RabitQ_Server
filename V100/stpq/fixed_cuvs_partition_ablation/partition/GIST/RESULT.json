@@ -1,0 +1,87 @@
+{
+  "status": "complete",
+  "dataset": "GIST",
+  "centers_sha": "781a93025dd84672e7cb9c3cb05e73f13af71af7204fd7bc3eadd0a708057b05",
+  "labels_sha": "713a81092d86aa95b85a7221394972af3ebf87e089aff07010dfcbce9992369b",
+  "native_labels_identical": true,
+  "assignment_fp64_max_excess": 0.0,
+  "zero_base_rows": 10,
+  "config": {
+    "n_lists": 2000,
+    "kmeans_n_iters": 20,
+    "max_train_points_per_cluster": 256,
+    "training_rows": 512000,
+    "sampling_seed": 137,
+    "metric": "L2Expanded",
+    "source": "native build; centers captured before temporary destruction"
+  },
+  "input_manifest": {
+    "dataset": "GIST",
+    "source": "/home/lwx/.cache/stpq/decoupled_v2/downloads/gist.hdf5",
+    "source_url": "https://ann-benchmarks.com/gist-960-euclidean.hdf5",
+    "source_sha256": "8e95831936bfdbfa0a56086942e2cf98cd703517c67f985914183eb4cdbf026a",
+    "source_metadata": {
+      "train_shape": [
+        1000000,
+        960
+      ],
+      "test_shape": [
+        1000,
+        960
+      ],
+      "attrs": {
+        "distance": "euclidean"
+      }
+    },
+    "base_rows": [
+      0,
+      1000000
+    ],
+    "query_rows": [
+      0,
+      1000
+    ],
+    "dimension": 960,
+    "normalized": true,
+    "metric": "cosine",
+    "partition": "ordinary GPU PyTorch KMeans, independent engineering reference",
+    "K": 2000,
+    "seed": 100,
+    "training_samples": 100000,
+    "iterations": 20,
+    "empty_cluster": "keep previous center",
+    "full_final_assignment": true,
+    "training_sample_sha256": "f54c763028a1bb2e8d21da95b8b0f97a59de5a83467c6d0cb942705ede6c714d",
+    "initial_ids_sha256": "cacdbfb5329565ee3968e568fb52fcba4461b211eba7ca40751fb73d27922038",
+    "base_sha256": "eabb921edee774a3ef5a99bc6c74196b366573e4b8386976b8977629abe77678",
+    "query_sha256": "a2898f4447c9bfec2f0d9b20aae8b40dfe16bcda1250ad39c8dbebf547fa2a4f",
+    "centers_sha256": "e6d6bb0abc3670fff427d3062d71a8fc9d5b6aef15d0d6a92fdd11ef7309dc34",
+    "labels_sha256": "23fbbfd9b2269baee194a1bee3320e797de66c4f320f7f902a30118b1d131143",
+    "shifts": [
+      12.895807266235352,
+      3.134122371673584,
+      1.8759180307388306,
+      1.314132571220398,
+      1.001110553741455,
+      0.7478211522102356,
+      0.6573689579963684,
+      0.5104363560676575,
+      0.4360239803791046,
+      0.384296715259552,
+      0.3249194025993347,
+      0.3045083284378052,
+      0.27111387252807617,
+      0.255880743265152,
+      0.22234724462032318,
+      0.20791609585285187,
+      0.17853526771068573,
+      0.15503206849098206,
+      0.14460055530071259,
+      0.15879452228546143
+    ],
+    "partition_wall_s": 24.58806268312037,
+    "timing_note": "preparation observation only; not a formal build benchmark; FP32 atomic sums may vary",
+    "gt_sha256": "cf41fe60661124e836dc088cb353931d5267f7785bb0401ab8eb7908da624085"
+  },
+  "partition_file": "/home/lwx/.cache/stpq/fixed_cuvs_partition_ablation/GIST/partition.npz"
+}

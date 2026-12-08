@@ -1,0 +1,52 @@
+{
+  "status": "complete",
+  "dataset": "COHERE",
+  "centers_sha": "a90bfa0772846d47eb396bf9e29216e6dba5e64b2fa65f422d9aac8e17855869",
+  "labels_sha": "37e91838d2073f5f508779c60bc25b7ac7a797e6e4aae21b7c6c7fb84494a641",
+  "native_labels_identical": true,
+  "assignment_fp64_max_excess": 0.0,
+  "zero_base_rows": 0,
+  "config": {
+    "n_lists": 2000,
+    "kmeans_n_iters": 20,
+    "max_train_points_per_cluster": 256,
+    "training_rows": 512000,
+    "sampling_seed": 137,
+    "metric": "L2Expanded",
+    "source": "native build; centers captured before temporary destruction"
+  },
+  "input_manifest": {
+    "dataset": "COHERE",
+    "source_url": "https://comp21storage.z5.web.core.windows.net/wiki-cohere-35M/wikipedia_base.bin",
+    "source_shape": [
+      35000000,
+      768
+    ],
+    "source_prefix_rows": 1030000,
+    "source_sha256": "e204b46dc5ab8c262d8d4037cff9a38cd9ff85b9605071ced67348825ded2887",
+    "base_rows": 1000000,
+    "validation_rows": 10000,
+    "test_rows": 10000,
+    "dimension": 768,
+    "split_seed": 100,
+    "sampling": "random split within downloaded source prefix, not entire source corpus",
+    "normalization": "FP32 L2; exact normalized-byte SHA256 across-split duplicate exclusion",
+    "excluded_query_duplicates": 2,
+    "duplicate_rows_within_base_preserved": 85,
+    "source_ids_disjoint": true,
+    "exact_normalized_vectors_disjoint": true,
+    "file_sha256": {
+      "base.npy": "763201f0fb501474ab3deb43e0861a12b17eb7aa5d6dec3ac9f8b06519e1eb10",
+      "validation.npy": "1a6b80cea55869c8249fd33bf9a76e4c65e3e5a41a9b94a8871ad65ea9a75f3a",
+      "test.npy": "0072b6cf3e381c77e837ecfe0929e8fcb72b0ba5716d8cf3d6e220017ab50097",
+      "source_ids.npz": "60d56b83996f1f22aceb79e72d73452ac917617e0f85a9b7222603bbf8b9cd33"
+    },
+    "source_folder": "/home/lwx/.cache/e2e_final/stage1/COHERE",
+    "query_split": "test",
+    "validation_used_for_frozen_parameters": true,
+    "base_sha256": "3d1462f1b16e9f32f869c5b053422dbdd04e3bf6429219f53d4e87c6c71ea1f5",
+    "query_sha256": "68c99016c268e2ffaef744d1da60ffc031f65b1d34050d40175836b2bc59991d",
+    "gt_sha256": "460d02e67a05ccfc123a369baba27f1a1a035e0248400e334965a4cc22335472"
+  },
+  "partition_file": "/home/lwx/.cache/stpq/fixed_cuvs_partition_ablation/COHERE/partition.npz"
+}
