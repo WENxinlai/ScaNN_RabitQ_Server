@@ -1686,3 +1686,10 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 ### 2026-12-08：实验交付展示偏好
 
 - 用户要求今后每次实验完成后，主动逐张列出本次生成结果图的完整路径（提供可点击链接），并说明每张图的实验结论；不能仅给结果目录或REPORT入口。结论应对应原始CSV，区分时间、误差、常驻量与采样峰值，明确实际异常与比较适用范围。本次纯量化图为LAION/COHERE/GIST各自QUANT_COMPARISON.png。
+
+### 2026-12-09：纯量化结果按指标跨数据集重绘
+
+- 按用户要求，新增`V100/stpq/pure_quant_comparison/presentation/QUANTIZATION_TIME.png`、`QUANTIZATION_MEMORY.png`、`QUANTIZATION_ERROR.png`三图；每图三列LAION/Cohere/GIST，两排分别总准备/编码、常驻索引/NVML构建进程峰值、随机/近邻RMSE。独立绘图入口`draw/draw_pure_quant_comparison_presentation.py`，仅CPU重绘，无新实验、无生产/cuVS代码或旧图修改。
+- 本组主图去掉Full FP16（历史无量化参考数据保留）。横轴直接显示完整分行方法名，不再出现see legend；STPQ蓝色、PQ绿色、cuVS RaBitQ individual/fast采用深浅橙色。柱顶统一两位小数；RMSE使用×10⁻⁵单位防止小值舍入成0.00，仅显示舍入，不改原始数据。
+- 36次正式重复聚合成72根柱，均值和样本SD逐项与冻结SUMMARY核对；199个既有产物hash保持不变。验证、绘图值与来源hash保存在presentation/VALIDATION.json、PLOTTED_VALUES.csv、SOURCES.json。PNG-only，时间/误差每行共享对数轴、显存线性轴；原生fast异常及全部重复保留，非正下误差界截于正轴下限并明确注明。
+- 图结论：STPQ总准备相对individual为2.67/2.46/1.91×，PQ本实现准备最慢；PQ常驻最小，STPQ常驻高于RaBitQ但采样进程峰值更低；STPQ近邻RMSE相对individual低64.42%/34.79%/70.71%。不同码率及fast原生输出异常的适用范围仍见原报告。后续交付继续逐图给出完整路径与结论。
