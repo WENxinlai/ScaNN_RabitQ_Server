@@ -1,0 +1,12 @@
+{"name": "gpu_tests", "started_utc": "2026-12-11T13:21:23.677448+00:00", "command": ["/home/lwx/.conda/envs/TCR/bin/python", "-m", "baseline.stpq.equal_bit_offline.tests", "--device", "cuda"]}
+{"name": "preflight_LAION", "started_utc": "2026-12-11T13:21:28.895113+00:00", "command": ["/home/lwx/.conda/envs/TCR/bin/python", "-m", "baseline.stpq.equal_bit_offline.worker", "preflight", "LAION"]}
+Traceback (most recent call last):
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/lwx/baseline/stpq/equal_bit_offline/queue.py", line 71, in <module>
+    ap=argparse.ArgumentParser();ap.add_argument('--gpu',type=int,default=6);args=ap.parse_args();main(args.gpu)
+  File "/home/lwx/baseline/stpq/equal_bit_offline/queue.py", line 55, in main
+    assert child.returncode==0,f'{name} failed: see logs/{name}.log'
+AssertionError: preflight_LAION failed: see logs/preflight_LAION.log

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/lwx/baseline/stpq/equal_bit_offline/worker.py", line 89, in <module>
+    (preflight if args.mode=='preflight' else run)(args.dataset)
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/lwx/baseline/stpq/equal_bit_offline/worker.py", line 19, in preflight
+    ctx=Context(ds);cfg=frozen(ds)
+  File "/home/lwx/baseline/stpq/equal_bit_offline/evaluate.py", line 66, in __init__
+    for tc in TCS[ds]:assert np.array_equal(self.routes[tc],self.routes[maxc][:,:tc]),'route prefix mismatch'
+AssertionError: route prefix mismatch
