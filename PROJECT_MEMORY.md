@@ -1693,3 +1693,13 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 本组主图去掉Full FP16（历史无量化参考数据保留）。横轴直接显示完整分行方法名，不再出现see legend；STPQ蓝色、PQ绿色、cuVS RaBitQ individual/fast采用深浅橙色。柱顶统一两位小数；RMSE使用×10⁻⁵单位防止小值舍入成0.00，仅显示舍入，不改原始数据。
 - 36次正式重复聚合成72根柱，均值和样本SD逐项与冻结SUMMARY核对；199个既有产物hash保持不变。验证、绘图值与来源hash保存在presentation/VALIDATION.json、PLOTTED_VALUES.csv、SOURCES.json。PNG-only，时间/误差每行共享对数轴、显存线性轴；原生fast异常及全部重复保留，非正下误差界截于正轴下限并明确注明。
 - 图结论：STPQ总准备相对individual为2.67/2.46/1.91×，PQ本实现准备最慢；PQ常驻最小，STPQ常驻高于RaBitQ但采样进程峰值更低；STPQ近邻RMSE相对individual低64.42%/34.79%/70.71%。不同码率及fast原生输出异常的适用范围仍见原报告。后续交付继续逐图给出完整路径与结论。
+
+### 2026-12-11：P0.6b 离线 Stage 1 核查完成，三集获得 P1 数值候选
+
+- 前置 P0.6 已完成并提交 `51fd5ce`：159 主网格、12 消融/β精度记录、3 个最优点召回核查。三集有等常驻存储下近邻 RMSE 更低的点，但当时核查的最优点损失为 LAION 7.876、Cohere 1.345、GIST 0.520 pp，未达 0.20 pp；这不代表其他通过配置也已测召回。原产物 `V100/stpq/equal_bit_p06/` 保持不变。
+- P0.6b 用户明确确认 8 配置/60 点：Cohere/GIST 各最大 head 的两个最低 RMSE 点加旧最优点；LAION 两个 B 点统一前 256D 粗排。LAION/Cohere 的 (R,local_k) 为 (128,32)/(256,32)/(256,64)，GIST 为 (64,16)/(128,16)/(128,32)/(256,16)/(256,64)，各 β_head off/on；top_c 固定32/96/64，全10K/10K/1K查询。仅恢复这8个表示，未重跑159点量化网格，无QPS或CUDA修改。
+- Stage 1 在簇内截断前加入 FP16 β_head=<c,r−r̂_head>，按实际解码后 FP16 head 计算；Stage 2 重算完整 FP32 量化内积，仅加入 FP16 β_total，不携带 β_head。两 β 共4B/非零向量，与P0.6 FP32 β存储完全相同，旧码字/scale/变换/配对哈希逐项复现。完整近邻 RMSE 重新核验，不能宣称 FP16 β 逐位无损。
+- 已完成 GPU6/CPU16–23 独立session后台串行运行（队列2678065）；60点全部完成，40点通过三项门槛（LAION6/12、Cohere9/18、GIST25/30）。CPU/GPU oracle、最大local_k前缀复用、β恒等式与零向量测试通过；旧Cohere/GIST粗排候选哈希精确复现；8配置全量原始SSE、常驻清单和60点CSV逐项审计通过，218次监控无其他GPU进程。结束核查GPU6为0MiB/0%，本实验进程均退出。
+- 按通过点中最小R、最小local_k、最小召回损失推荐：LAION `128D10b+128D8b+256D7b`，β_head on，32/256/32，514.99MiB、Neighbor/native0.78868、Recall0.95833、损失0.181pp；Cohere `H192 FP16+M192 8b+F384 4b`，on，96/128/32，763.43MiB、0.52026、Recall0.96654、损失0.063pp；GIST `H160 FP16+M448 8b+F352 4b`，on，64/64/16，934.00MiB、0.42055、Recall0.91230、损失0.170pp。三集具备本轮P1离线数值条件，未启动P1，未验证在线解码/融合kernel或QPS。
+- β对固定配置的增益与增加head/R/local_k的增益分开报告。GIST近邻RMSE最小点并非最佳召回点；候选改变后推荐点Stage2净损失为0.150/0.097/0.080pp，不沿用P0.6的0.066–0.078pp。Full FP16为近似评分参考，不是精确路由内召回上界，个别负损失保留。P0.6的Stage1占损失比为99.0%/95.1%/86.5%，GIST不满足“95%以上”。
+- 新代码 `baseline/stpq/equal_bit_p06b/`；报告与全部CSV/审计 `V100/stpq/equal_bit_p06b/REPORT.md`、`RECALL_RESULTS.csv`、`P1_CANDIDATES.csv`、`BETA_HEAD_EFFECTS.csv`、`AUDIT.json`。本轮极简核查未新增PNG，历史图不改；禁止将离线通过或推荐排序解读为速度优势。生产、cuVS、现有CUDA及既有实验结果保护哈希不变，其他19项既有tracked改动保留。
