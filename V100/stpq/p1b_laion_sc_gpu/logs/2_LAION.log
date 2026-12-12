@@ -1,0 +1,86 @@
+Using /home/lwx/.cache/stpq/p1b_laion_sc_gpu/extensions as PyTorch extensions root...
+Detected CUDA files, patching ldflags
+Emitting ninja build file /home/lwx/.cache/stpq/p1b_laion_sc_gpu/extensions/stpq_decoupled_sc_v3_p1b/build.ninja...
+Building extension module stpq_decoupled_sc_v3_p1b...
+Using envvar MAX_JOBS (4) as the number of workers...
+ninja: no work to do.
+Loading extension module stpq_decoupled_sc_v3_p1b...
+{"dataset": "LAION", "stage": "segment", "segment": "0_128_bits10_rot1"}
+{"dataset": "LAION", "stage": "segment", "segment": "128_256_bits8_rot1"}
+{"dataset": "LAION", "stage": "segment", "segment": "256_512_bits7_rot1"}
+{"dataset": "LAION", "stage": "correctness", "mode": 0, "mode_name": "FP16 beta_delta", "recall10": 0.95834, "offline_recall10": 0.95833, "delta_vs_offline_pp": 0.001, "within_002pp": true, "stage1_coverage": 0.95983, "candidates_sha256": "7fa5140965ad8e978fe4914cfd796636fdc28b1580d13fedb5718192ad76cc8c", "top10_sha256": "28a89d775f4e3770a459fcd2bb0187bd24bcc11ad3fdcf0458c9a53ec4e29493", "max_abs_score_error": 1.1920928955078125e-07, "score_rmse": 6.232962869606315e-09, "candidate_scores": 2560000}
+{"dataset": "LAION", "stage": "correctness", "mode": 1, "mode_name": "direct FP16 beta_total cancellation", "recall10": 0.95835, "offline_recall10": 0.95833, "delta_vs_offline_pp": 0.002, "within_002pp": true, "stage1_coverage": 0.95983, "candidates_sha256": "7fa5140965ad8e978fe4914cfd796636fdc28b1580d13fedb5718192ad76cc8c", "top10_sha256": "f94ac2ee50541056e9a30e10fd2ce1c444d795518abd365c487206d54315f8c2", "max_abs_score_error": 1.1920928955078125e-07, "score_rmse": 6.225193054350321e-09, "candidate_scores": 2560000}
+{"dataset": "LAION", "stage": "correctness", "mode": 2, "mode_name": "direct cancellation + FP32 query/head-decode correction", "recall10": 0.95833, "offline_recall10": 0.95833, "delta_vs_offline_pp": 0.0, "within_002pp": true, "stage1_coverage": 0.95983, "candidates_sha256": "7fa5140965ad8e978fe4914cfd796636fdc28b1580d13fedb5718192ad76cc8c", "top10_sha256": "a2c3f868a211c96dbc0095c29ba3fdd0e3952a604579689aaa5e02f01fedaea6", "max_abs_score_error": 1.1920928955078125e-07, "score_rmse": 6.222210658724565e-09, "candidate_scores": 2560000}
+{"dataset": "LAION", "stage": "benchmark", "direction": "forward", "top_c": 4, "R": 256, "recall": 0.77678, "qps": 956480.3322391838}
+{"dataset": "LAION", "stage": "benchmark", "direction": "forward", "top_c": 8, "R": 256, "recall": 0.86486, "qps": 684814.258038149}
+{"dataset": "LAION", "stage": "benchmark", "direction": "forward", "top_c": 16, "R": 256, "recall": 0.92356, "qps": 564423.7908493823}
+{"dataset": "LAION", "stage": "benchmark", "direction": "forward", "top_c": 24, "R": 256, "recall": 0.94601, "qps": 486141.9654914979}
+{"dataset": "LAION", "stage": "benchmark", "direction": "forward", "top_c": 32, "R": 256, "recall": 0.95834, "qps": 427711.37393152586}
+{"dataset": "LAION", "stage": "benchmark", "direction": "forward", "top_c": 48, "R": 256, "recall": 0.97195, "qps": 344366.2294986278}
+{"dataset": "LAION", "stage": "benchmark", "direction": "forward", "top_c": 64, "R": 256, "recall": 0.97838, "qps": 289809.52556305693}
+{"dataset": "LAION", "stage": "benchmark", "direction": "forward", "top_c": 96, "R": 256, "recall": 0.98486, "qps": 220104.3766304311}
+{"dataset": "LAION", "stage": "benchmark", "direction": "forward", "top_c": 128, "R": 256, "recall": 0.98786, "qps": 177469.520235204}
+{"dataset": "LAION", "stage": "benchmark", "direction": "forward", "top_c": 256, "R": 256, "recall": 0.99149, "qps": 99847.90539793883}
+{"dataset": "LAION", "stage": "benchmark", "direction": "forward", "top_c": 512, "R": 256, "recall": 0.99265, "qps": 53198.82449760204}
+{"dataset": "LAION", "stage": "benchmark", "direction": "forward", "top_c": 1024, "R": 256, "recall": 0.99288, "qps": 27194.812953791967}
+{"dataset": "LAION", "stage": "benchmark", "direction": "forward", "top_c": 2000, "R": 256, "recall": 0.9929, "qps": 13899.277479872493}
+{"dataset": "LAION", "stage": "benchmark", "direction": "forward", "top_c": 32, "R": 128, "recall": 0.95713, "qps": 512847.9800740425}
+{"dataset": "LAION", "stage": "benchmark", "direction": "reverse", "top_c": 2000, "R": 256, "recall": 0.9929, "qps": 13906.905660347204}
+{"dataset": "LAION", "stage": "benchmark", "direction": "reverse", "top_c": 1024, "R": 256, "recall": 0.99288, "qps": 27197.686333781083}
+{"dataset": "LAION", "stage": "benchmark", "direction": "reverse", "top_c": 512, "R": 256, "recall": 0.99265, "qps": 53380.7913739007}
+{"dataset": "LAION", "stage": "benchmark", "direction": "reverse", "top_c": 256, "R": 256, "recall": 0.99149, "qps": 99977.99045955496}
+{"dataset": "LAION", "stage": "benchmark", "direction": "reverse", "top_c": 128, "R": 256, "recall": 0.98786, "qps": 176973.82897682072}
+{"dataset": "LAION", "stage": "benchmark", "direction": "reverse", "top_c": 96, "R": 256, "recall": 0.98486, "qps": 219500.33710977068}
+{"dataset": "LAION", "stage": "benchmark", "direction": "reverse", "top_c": 64, "R": 256, "recall": 0.97838, "qps": 289271.91968656576}
+{"dataset": "LAION", "stage": "benchmark", "direction": "reverse", "top_c": 48, "R": 256, "recall": 0.97195, "qps": 343649.9300453034}
+{"dataset": "LAION", "stage": "benchmark", "direction": "reverse", "top_c": 32, "R": 256, "recall": 0.95834, "qps": 426430.94412741734}
+{"dataset": "LAION", "stage": "benchmark", "direction": "reverse", "top_c": 24, "R": 256, "recall": 0.94601, "qps": 484706.2625707184}
+{"dataset": "LAION", "stage": "benchmark", "direction": "reverse", "top_c": 16, "R": 256, "recall": 0.92356, "qps": 564552.526651836}
+{"dataset": "LAION", "stage": "benchmark", "direction": "reverse", "top_c": 8, "R": 256, "recall": 0.86486, "qps": 682838.5921879766}
+{"dataset": "LAION", "stage": "benchmark", "direction": "reverse", "top_c": 4, "R": 256, "recall": 0.77678, "qps": 954062.6189718111}
+{"dataset": "LAION", "stage": "benchmark", "direction": "reverse", "top_c": 32, "R": 128, "recall": 0.95713, "qps": 512666.3446055058}
+Using /home/lwx/.cache/stpq/p1b_laion_sc_gpu/extensions as PyTorch extensions root...
+Creating extension directory /home/lwx/.cache/stpq/p1b_laion_sc_gpu/extensions/stpq_tri_tier_v3_p1a...
+Detected CUDA files, patching ldflags
+Emitting ninja build file /home/lwx/.cache/stpq/p1b_laion_sc_gpu/extensions/stpq_tri_tier_v3_p1a/build.ninja...
+Building extension module stpq_tri_tier_v3_p1a...
+Using envvar MAX_JOBS (4) as the number of workers...
+[1/4] c++ -MMD -MF bindings.o.d -DTORCH_EXTENSION_NAME=stpq_tri_tier_v3_p1a -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/TH -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/THC -isystem /home/lwx/.conda/envs/TCR/include -isystem /home/lwx/.conda/envs/TCR/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++17 -O3 -c /home/lwx/baseline/stpq/tri_tier_v3/bindings.cpp -o bindings.o 
+[2/4] /home/lwx/.conda/envs/TCR/bin/nvcc --generate-dependencies-with-compile --dependency-output fused_tri_tier_rerank_v3.cuda.o.d -DTORCH_EXTENSION_NAME=stpq_tri_tier_v3_p1a -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/TH -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/THC -isystem /home/lwx/.conda/envs/TCR/include -isystem /home/lwx/.conda/envs/TCR/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=0 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_70,code=sm_70 --compiler-options '-fPIC' -O3 --fmad=false --ptxas-options=-v -std=c++17 -c /home/lwx/baseline/stpq/tri_tier_v3/fused_tri_tier_rerank_v3.cu -o fused_tri_tier_rerank_v3.cuda.o 
+ptxas info    : 3 bytes gmem, 24 bytes cmem[4]
+ptxas info    : Compiling entry function '_Z10fused_rankPKfPKiPKhS4_S0_S0_S0_PK6__halfS7_S7_S2_iiiiiiiiPiPfS8_S9_S9_' for 'sm_70'
+ptxas info    : Function properties for _Z10fused_rankPKfPKiPKhS4_S0_S0_S0_PK6__halfS7_S7_S2_iiiiiiiiPiPfS8_S9_S9_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, 2048 bytes smem, 512 bytes cmem[0], 8 bytes cmem[2]
+[3/4] /home/lwx/.conda/envs/TCR/bin/nvcc --generate-dependencies-with-compile --dependency-output stage1_beta_v3.cuda.o.d -DTORCH_EXTENSION_NAME=stpq_tri_tier_v3_p1a -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/TH -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/THC -isystem /home/lwx/.conda/envs/TCR/include -isystem /home/lwx/.conda/envs/TCR/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=0 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_70,code=sm_70 --compiler-options '-fPIC' -O3 --fmad=false --ptxas-options=-v -std=c++17 -c /home/lwx/baseline/stpq/tri_tier_v3/stage1_beta_v3.cu -o stage1_beta_v3.cuda.o 
+ptxas info    : 3 bytes gmem, 24 bytes cmem[4]
+ptxas info    : Compiling entry function '_Z9head_scanILi128EEvPK6__halfS2_S2_biPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi' for 'sm_70'
+ptxas info    : Function properties for _Z9head_scanILi128EEvPK6__halfS2_S2_biPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi
+    184 bytes stack frame, 624 bytes spill stores, 444 bytes spill loads
+ptxas info    : Used 255 registers, 184 bytes cumulative stack size, 472 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z9head_scanILi64EEvPK6__halfS2_S2_biPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi' for 'sm_70'
+ptxas info    : Function properties for _Z9head_scanILi64EEvPK6__halfS2_S2_biPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, 472 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z9head_scanILi32EEvPK6__halfS2_S2_biPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi' for 'sm_70'
+ptxas info    : Function properties for _Z9head_scanILi32EEvPK6__halfS2_S2_biPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 124 registers, 472 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z9head_scanILi16EEvPK6__halfS2_S2_biPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi' for 'sm_70'
+ptxas info    : Function properties for _Z9head_scanILi16EEvPK6__halfS2_S2_biPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 79 registers, 472 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z9head_scanILi12EEvPK6__halfS2_S2_biPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi' for 'sm_70'
+ptxas info    : Function properties for _Z9head_scanILi12EEvPK6__halfS2_S2_biPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 79 registers, 472 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z10score_keysPKfPKiS2_Pli' for 'sm_70'
+ptxas info    : Function properties for _Z10score_keysPKfPKiS2_Pli
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 12 registers, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z12expand_tilesPKiS0_PiS1_i' for 'sm_70'
+ptxas info    : Function properties for _Z12expand_tilesPKiS0_PiS1_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 16 registers, 388 bytes cmem[0]
+[4/4] c++ bindings.o stage1_beta_v3.cuda.o fused_tri_tier_rerank_v3.cuda.o -shared -L/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/home/lwx/.conda/envs/TCR/lib -lcudart -o stpq_tri_tier_v3_p1a.so
+Loading extension module stpq_tri_tier_v3_p1a...
