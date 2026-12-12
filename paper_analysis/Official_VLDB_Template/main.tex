@@ -1,4 +1,4 @@
-% Working Method draft. The supplied example is preserved in template_example.tex.
+% Working paper draft. The supplied example is preserved in template_example.tex.
 \documentclass[sigconf,nonacm]{acmart}
 
 %%% do not modify the following VLDB block %%
@@ -9,15 +9,23 @@
 \usepackage{amsmath}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
+\usepackage{xspace}
+% Temporary system name: replace this macro to rename the system throughout.
+\newcommand{\sys}{\textsc{SphereDedup}\xspace}
 \renewcommand\vldbdoi{XX.XX/XXX.XX}
 \renewcommand\vldbpages{XXX-XXX}
 \renewcommand\vldbavailabilityurl{}
 \newcommand{\gpuscann}{ScaNN-GPU}
 
 \begin{document}
-\title{ScaNN-GPU: Method Draft}
+\title{SphereDedup: Spectrum-Aware Tensor-Core-Fused GPU Batch Retrieval for Large-Scale Semantic Deduplication}
 \author{Anonymous Authors}
 \renewcommand{\shortauthors}{Anonymous Authors}
+\begin{abstract}
+% TODO: Replace this placeholder with the final abstract and validated results.
+This working draft introduces \sys, a GPU batch retrieval engine for
+large-scale semantic deduplication.
+\end{abstract}
 \maketitle
 
 %%% do not modify the following VLDB block %%
@@ -25,10 +33,22 @@
 \vldbtopmatter
 %%% VLDB block end %%%
 
-% Standalone preview of Section 4 in the developing manuscript.
-\setcounter{section}{3}
-\section{Method}
-\input{gpu_scann_method}
+\input{intro}
+
+\section{Background and Motivation}\label{sec:background}
+% TODO
+
+\section{Method}\label{sec:method}
+% TODO
+
+\section{Evaluation}\label{sec:eval}
+% TODO
+
+\section{Related Work}\label{sec:related}
+% TODO
+
+\section{Conclusion}\label{sec:conclusion}
+% TODO
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}

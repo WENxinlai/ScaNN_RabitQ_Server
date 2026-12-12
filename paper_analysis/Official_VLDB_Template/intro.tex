@@ -1,0 +1,57 @@
+\section{Introduction}
+\label{sec:intro}
+
+Large-scale semantic deduplication has become a foundational stage in curating training corpora for modern vision, language, and multimodal foundation models~\cite{abbas2023semdedup,tirumala2023d4}.
+By mapping raw documents or images into $L_2$-normalized dense embeddings and removing near-duplicates whose cosine similarity exceeds a high threshold $\tau$ (e.g., $\tau \in [0.85, 0.95]$), semantic deduplication reduces redundant training computation, mitigates memorization, and improves downstream model quality.
+In production data pipelines, deduplication is rarely a one-time offline pass over a static dataset.
+Instead, teams routinely perform \emph{incremental} and \emph{cross-set} semantic deduplication, matching large batches of newly collected samples against an existing multi-million-scale curated corpus or auditing train-test leakage across datasets~\cite{sieveivf2026}.
+Because embedding extraction and model training already run on GPUs, executing this batch similarity search directly on the GPU with high throughput and a compact memory footprint is essential to avoid costly CPU-GPU data transfers and keep data curation co-located with training pipelines.
+
+Existing deduplication tools and approximate nearest neighbor (ANN) engines fall short of these requirements for different reasons.
+Among dedicated deduplication frameworks, CPU-based tools such as SemHash~\cite{semhash} rely on HNSW proximity graphs, which incur long index construction times and limited batch throughput at high recall.
+Conversely, GPU-based deduplication systems such as SemDeDup~\cite{abbas2023semdedup} and NeMo Curator~\cite{nemocurator} perform exact or coarse cluster-level full-precision scans, whose memory consumption and compute cost escalate rapidly with corpus scale and dimensionality.
+Turning to general-purpose GPU ANN libraries offers high parallelism and memory bandwidth, and existing GPU ANN designs broadly follow two paradigms: graph-based indexes (e.g., CAGRA~\cite{cagra2024}) and clustering-based inverted file (IVF) indexes (e.g., Faiss-GPU~\cite{douze2024faiss} and NVIDIA cuVS~\cite{cuvs}).
+While GPU graph indexes deliver strong single-query recall, they require expensive graph construction, consume substantial memory, and exhibit irregular traversal patterns.
+In contrast, clustering-based IVF indexes offer simple structures, fast index building, contiguous memory layouts, and regular dense computation that naturally matches GPU batching.
+For these reasons, this paper focuses on the GPU clustering (IVF) paradigm for large-scale batch semantic deduplication.
+
+Within GPU IVF systems, however, existing quantization and execution strategies still leave a wide efficiency gap.
+IVF-Flat stores full-precision vectors and attains high accuracy, but its resident memory footprint is prohibitive for large high-dimensional corpora and its scanning stage is heavily memory-bandwidth bound.
+IVF-PQ reduces memory traffic via product quantization, yet it requires codebook training and yields loose distance estimates that typically necessitate raw-vector reranking, eroding its memory advantage.
+More recently, GPU IVF-RaBitQ~\cite{cuvs,gao2024rabitq} eliminates codebook training and provides tight error bounds, but it allocates a uniform bit width across all coordinates and ignores the uneven energy distribution of pretrained embeddings.
+On the CPU side, SAQ~\cite{li2026saq} has recently advanced vector quantization beyond uniform schemes by introducing PCA-based dimension segmentation, allocating higher bit widths to high-variance leading segments and fewer bits to trailing segments, together with iterative code adjustment and SIMD-accelerated multi-stage distance estimation.
+This spectrum-aware bit allocation principle aligns closely with the skewed residual structure of high-dimensional semantic embeddings.
+
+However, bringing segmented quantization such as SAQ to GPUs and integrating it into a large-batch semantic deduplication engine is non-trivial and introduces three coupled algorithmic and systems challenges.
+First, there is a fundamental \emph{hardware and execution mismatch} between CPU-oriented segmented quantization and GPU SIMT architectures.
+SAQ employs dynamic programming to produce arbitrary segment lengths and bit widths, refines codes through iterative coordinate descent, and evaluates distances via CPU AVX-512 SIMD bit-level routines.
+Porting irregular segment boundaries and arbitrary bit packing onto a GPU causes severe warp divergence and uncoalesced memory accesses, while scattered bit-level scalar arithmetic cannot exploit FP16 Tensor Cores; yet decompressing vectors wholesale in global memory would forfeit the memory and bandwidth benefits of compression.
+Second, there is a \emph{geometric and high-similarity bias mismatch} when applying general-purpose Euclidean quantizers to unit-sphere semantic deduplication.
+Euclidean coarse clustering misaligns with cosine similarity, and for true near-duplicates satisfying $\cos(q, x) \ge \tau$, queries lie close to their assigned centroids ($\|q - c\|_2 \ll 1$, typically $0.42$ to $0.62$ in our profiling).
+As a result, the cross term between the centroid and the residual quantization error dominates high-similarity scoring bias, particularly during coarse filtering when only leading segments are evaluated.
+Furthermore, residual spectral skew differs sharply across embedding spaces (steeply concentrated on Cohere 768D and GIST 960D, yet relatively flat on LAION 512D), requiring automatic adaptation without manual query-set tuning.
+Third, there is a \emph{batch memory-access and pipeline challenge}.
+CPU multi-stage evaluators and conventional GPU IVF kernels process queries independently (query-major), streaming the same compressed cluster repeatedly from global memory across queries.
+In large-batch semantic deduplication, hot partitions are shared by hundreds of queries simultaneously; naive query-major execution wastes global memory bandwidth, while separating coarse filtering and fine refinement across multiple kernels or CPU-GPU round trips adds substantial intermediate write-backs and launch overhead.
+
+To address these challenges cohesively, we present \sys, an all-GPU batch retrieval engine co-designed around hard\-ware-aligned spectral compression and partition-major Tensor Core execution.
+At the compression layer, we propose Spectrum-Aware Tri-Tier Partitioned Quantization (STPQ) to resolve the hardware and accuracy challenges jointly.
+STPQ replaces arbitrary dynamic-programming segments and iterative code adjustment with three hardware-aligned segments (multiples of 32 dimensions), intra-segment orthogonal rotation, and closed-form scalar quantization, guided by a lightweight base-only eigenvalue allocator that adapts automatically to both steep and flat spectra with zero query leakage.
+To eliminate high-similarity scoring bias on near-duplicates, STPQ introduces offline FP16 dual-stage centroid-residual bias compensation ($\beta_{\text{head}}$ for coarse filtering and $\beta_{\text{total}}$ for final scoring).
+For flat-spectrum embeddings such as LAION where dedicating FP16 to the leading segment is suboptimal, STPQ decouples storage from compute by packing 10/8/7-bit codes in global memory and dequantizing them on the fly in shared memory into FP16 Tensor Core tiles.
+At the partitioning and execution layers, \sys trains coarse clusters directly on the unit hypersphere via GPU Spherical K-Means, and runs an all-GPU, partition-major, two-stage batch engine: each quantized cluster is loaded once into shared memory and reused across a warp-level tile of queries via FP16 Tensor Core matrix multiplication with fused online top-$R$ selection, followed by compact Stage 2 refinement over only $R$ candidates per query without CPU-GPU transfers.
+Our engine is orthogonal to recent threshold-aware inter-partition early-stopping techniques such as SieveIVF~\cite{sieveivf2026}, which can be layered directly on top of \sys.
+
+In summary, this paper makes three main contributions:
+
+\begin{itemize}
+    \item \textbf{GPU-Native Spectrum-Aware Tri-Tier Quantization (STPQ).} We adapt spectrum-aware dimension segmentation to GPU Tensor Core execution via hardware-aligned tri-tier partitioning, base-only eigenvalue auto-allocation, intra-segment orthogonal rotation, dual-stage offline FP16 centroid-residual bias compensation, and storage-compute decoupled shared-memory dequantization.
+    \item \textbf{All-GPU Spherical Partitioning and Partition-Major Two-Stage Batch Engine.} We combine GPU Spherical K-Means with a partition-major two-stage execution pipeline that fuses shared-memory cluster reuse, FP16 Tensor Core coarse scoring, and online top-$R$ filtering, eliminating CPU-GPU transfers and redundant cluster reads in large-batch deduplication.
+    \item \textbf{Comprehensive System Evaluation.} Under a strict equal-or-lower resident GPU memory protocol against cuVS 8-bit IVF-RaBitQ across LAION, Cohere, and GIST, \sys reduces neighbor distance RMSE by $21.1\%$ to $57.9\%$, keeps recall loss within $0.18$ percentage points of full FP16, achieves $4.07\times$ to $8.13\times$ higher batch throughput than cuVS IVF-RaBitQ ($2.41\times$ to $3.23\times$ over a full-FP16 cluster-centric baseline on Cohere and GIST), and substantially outperforms end-to-end deduplication baselines. % TODO(P2-B): insert final end-to-end speedups over NeMo Curator and SemHash at 0.95/0.98 duplicate recall.
+\end{itemize}
+
+The remainder of this paper is organized as follows.
+Section~\ref{sec:background} reviews semantic deduplication workloads, analyzes our empirical observations, and contrasts existing systems.
+Section~\ref{sec:method} presents the architecture and detailed design of \sys, covering GPU Spherical K-Means partitioning, STPQ quantization and automatic allocation, and the two-stage Tensor-Core-fused batch engine.
+Section~\ref{sec:eval} reports experimental results, ablations, and end-to-end deduplication comparisons.
+Section~\ref{sec:related} discusses related work, and Section~\ref{sec:conclusion} concludes the paper.

@@ -1326,3 +1326,10 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 笔记`notes/16_Emeans.md`涵盖动机、EMA和/计数、余弦调度、复活、两类最终修正、拟合参数、GPU/IVF实现、复杂度和实验表；主结果为v1的1.4–2.6 epochs和9.5–45.5×，未混入v2摘要。结论属于原论文，未在本项目复现。
 - 官方Faiss源码通过codeload归档下载，固定PAX提交e1b4bdc2509b9c24e5f1bdd2ce8914eeb9422794，位置related_papers/software/faiss_e_means；当前代码已含v1以外的cost-based revival等行为，差异单列。PDF/第三方源码/归档不上传，SOURCES.json保存指纹。
 - E-means普通L2均值更新没有AVQ二阶系统，不能当作原目标的等价替换；V100不能直接引用H100快路径的时间结论。已只读核对原实验目录12月1日求解工作区报告，区别于用户截图旧时间。本轮未启动性能评测或修改实现、Method正文。
+
+### 18.7 全篇模板接入引言（2026-12-12，paper-writing）
+
+- 主入口从第4节Method预览改为完整论文骨架：根目录intro.tex、Background/Method/Evaluation/Related Work/Conclusion占位节及对应label。临时系统名宏为SphereDedup，加入工作标题与TODO摘要；VLDB标记块、pvldb.sty、template_example.tex与gpu_scann_method.tex不变。
+- 引言采用用户原稿，仅给hardware添加局部可选断词以消除行溢出；本轮仅接入/书目/编译验证，不代表重新核验引言的技术主张和实验数字。
+- references.bib保留原4条并增加8条；依据本地SOURCES/notes及官方网页核对。SAQ保留li2026saq键，按作者机构与原文写PACMMOD 3(6), Article359, 2025，并注明SIGMOD2026/arXiv2509.12086；SieveIVF按arXiv2608.03199列完整9位作者，不补造会议。软件年份为访问年份2026。
+- latexmk完成BibTeX和交叉引用收敛，main.pdf为2页；0 LaTeX error、0 undefined citation/reference、0 overfull box；12个书目键唯一、10个实际引用键与5个章节交叉引用全部解析，原4条书目和保护文件逐字/哈希不变。逐页检查双栏与缩进；仍有空节草稿的underfull/balance及BibTeX可选元数据警告，未改模板参数消除它们。临时编译文件清理，PDF留本地不提交。
