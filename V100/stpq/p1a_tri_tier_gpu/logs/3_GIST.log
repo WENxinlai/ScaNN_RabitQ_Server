@@ -1,0 +1,39 @@
+Using /home/lwx/.cache/stpq/p1a_tri_tier_gpu/extensions as PyTorch extensions root...
+Detected CUDA files, patching ldflags
+Emitting ninja build file /home/lwx/.cache/stpq/p1a_tri_tier_gpu/extensions/stpq_tri_tier_v3_p1a/build.ninja...
+Building extension module stpq_tri_tier_v3_p1a...
+Using envvar MAX_JOBS (4) as the number of workers...
+ninja: no work to do.
+Loading extension module stpq_tri_tier_v3_p1a...
+{"dataset": "GIST", "stage": "segment", "segment": "0_160_bits16_rot0"}
+{"dataset": "GIST", "stage": "segment", "segment": "160_608_bits8_rot1"}
+{"dataset": "GIST", "stage": "segment", "segment": "608_960_bits4_rot1"}
+{"dataset": "GIST", "stage": "correctness", "mode": 0, "mode_name": "FP16 beta_delta", "recall10": 0.9119, "offline_recall10": 0.9123, "delta_vs_offline_pp": -0.04, "within_002pp": false, "stage1_coverage": 0.9131, "candidates_sha256": "0765f0797ce4707b89e03bdd94bb24e33abe9b9dc289b2bddeb22bb09f7af727", "top10_sha256": "bbe204bfe34923ffc7ae556a0c240b43c083d87462b8bc1a1f22c326a92de231", "max_abs_score_error": 1.1920928955078125e-07, "score_rmse": 3.0355973225032336e-09, "candidate_scores": 64000}
+{"dataset": "GIST", "stage": "correctness", "mode": 1, "mode_name": "direct FP16 beta_total cancellation", "recall10": 0.9119, "offline_recall10": 0.9123, "delta_vs_offline_pp": -0.04, "within_002pp": false, "stage1_coverage": 0.9131, "candidates_sha256": "0765f0797ce4707b89e03bdd94bb24e33abe9b9dc289b2bddeb22bb09f7af727", "top10_sha256": "439f8e6b82543d26940872067383b01dcf95f46b53eabb2cfc6634e34de50ecf", "max_abs_score_error": 1.1920928955078125e-07, "score_rmse": 3.017255176799981e-09, "candidate_scores": 64000}
+{"dataset": "GIST", "stage": "correctness", "mode": 2, "mode_name": "direct cancellation + FP32 head-query correction", "recall10": 0.9123, "offline_recall10": 0.9123, "delta_vs_offline_pp": 0.0, "within_002pp": true, "stage1_coverage": 0.9131, "candidates_sha256": "0765f0797ce4707b89e03bdd94bb24e33abe9b9dc289b2bddeb22bb09f7af727", "top10_sha256": "c508ac1585f224dc5a7aca8a0928d1bd92dd3871a9357a9cd8b5032a41834a14", "max_abs_score_error": 5.960464477539063e-08, "score_rmse": 2.8468628487799763e-09, "candidate_scores": 64000}
+{"dataset": "GIST", "stage": "benchmark", "direction": "forward", "top_c": 4, "recall": 0.4134, "qps": 468438.830293699}
+{"dataset": "GIST", "stage": "benchmark", "direction": "forward", "top_c": 8, "recall": 0.5585, "qps": 441221.6961232189}
+{"dataset": "GIST", "stage": "benchmark", "direction": "forward", "top_c": 16, "recall": 0.6949, "qps": 427375.9476889183}
+{"dataset": "GIST", "stage": "benchmark", "direction": "forward", "top_c": 24, "recall": 0.7731, "qps": 414686.02470742934}
+{"dataset": "GIST", "stage": "benchmark", "direction": "forward", "top_c": 32, "recall": 0.821, "qps": 396944.20835043886}
+{"dataset": "GIST", "stage": "benchmark", "direction": "forward", "top_c": 48, "recall": 0.8818, "qps": 361485.0318807818}
+{"dataset": "GIST", "stage": "benchmark", "direction": "forward", "top_c": 64, "recall": 0.9123, "qps": 331530.3337513109}
+{"dataset": "GIST", "stage": "benchmark", "direction": "forward", "top_c": 96, "recall": 0.9498, "qps": 287264.94287363713}
+{"dataset": "GIST", "stage": "benchmark", "direction": "forward", "top_c": 128, "recall": 0.969, "qps": 252661.9197369425}
+{"dataset": "GIST", "stage": "benchmark", "direction": "forward", "top_c": 256, "recall": 0.9904, "qps": 168839.45841078364}
+{"dataset": "GIST", "stage": "benchmark", "direction": "forward", "top_c": 512, "recall": 0.9954, "qps": 103472.6346164332}
+{"dataset": "GIST", "stage": "benchmark", "direction": "forward", "top_c": 1024, "recall": 0.996, "qps": 58969.26292665513}
+{"dataset": "GIST", "stage": "benchmark", "direction": "forward", "top_c": 2000, "recall": 0.9962, "qps": 32971.81352926644}
+{"dataset": "GIST", "stage": "benchmark", "direction": "reverse", "top_c": 2000, "recall": 0.9962, "qps": 32936.32036430644}
+{"dataset": "GIST", "stage": "benchmark", "direction": "reverse", "top_c": 1024, "recall": 0.996, "qps": 58835.98623169904}
+{"dataset": "GIST", "stage": "benchmark", "direction": "reverse", "top_c": 512, "recall": 0.9954, "qps": 103135.63277038059}
+{"dataset": "GIST", "stage": "benchmark", "direction": "reverse", "top_c": 256, "recall": 0.9904, "qps": 168573.33550650897}
+{"dataset": "GIST", "stage": "benchmark", "direction": "reverse", "top_c": 128, "recall": 0.969, "qps": 252069.24086652382}
+{"dataset": "GIST", "stage": "benchmark", "direction": "reverse", "top_c": 96, "recall": 0.9498, "qps": 288027.7774896609}
+{"dataset": "GIST", "stage": "benchmark", "direction": "reverse", "top_c": 64, "recall": 0.9123, "qps": 331710.7629004032}
+{"dataset": "GIST", "stage": "benchmark", "direction": "reverse", "top_c": 48, "recall": 0.8818, "qps": 362763.05555747944}
+{"dataset": "GIST", "stage": "benchmark", "direction": "reverse", "top_c": 32, "recall": 0.821, "qps": 397421.7721796349}
+{"dataset": "GIST", "stage": "benchmark", "direction": "reverse", "top_c": 24, "recall": 0.7731, "qps": 413391.8379371022}
+{"dataset": "GIST", "stage": "benchmark", "direction": "reverse", "top_c": 16, "recall": 0.6949, "qps": 428440.5664782223}
+{"dataset": "GIST", "stage": "benchmark", "direction": "reverse", "top_c": 8, "recall": 0.5585, "qps": 438293.0669162445}
+{"dataset": "GIST", "stage": "benchmark", "direction": "reverse", "top_c": 4, "recall": 0.4134, "qps": 468411.6513641334}

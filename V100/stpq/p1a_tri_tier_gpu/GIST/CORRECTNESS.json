@@ -1,0 +1,68 @@
+{
+  "status": "pass",
+  "selected_mode": 2,
+  "modes": [
+    {
+      "mode": 0,
+      "mode_name": "FP16 beta_delta",
+      "recall10": 0.9119,
+      "offline_recall10": 0.9123,
+      "delta_vs_offline_pp": -0.04,
+      "within_002pp": false,
+      "stage1_coverage": 0.9131,
+      "candidates_sha256": "0765f0797ce4707b89e03bdd94bb24e33abe9b9dc289b2bddeb22bb09f7af727",
+      "top10_sha256": "bbe204bfe34923ffc7ae556a0c240b43c083d87462b8bc1a1f22c326a92de231",
+      "max_abs_score_error": 1.1920928955078125e-07,
+      "score_rmse": 3.0355973225032336e-09,
+      "candidate_scores": 64000
+    },
+    {
+      "mode": 1,
+      "mode_name": "direct FP16 beta_total cancellation",
+      "recall10": 0.9119,
+      "offline_recall10": 0.9123,
+      "delta_vs_offline_pp": -0.04,
+      "within_002pp": false,
+      "stage1_coverage": 0.9131,
+      "candidates_sha256": "0765f0797ce4707b89e03bdd94bb24e33abe9b9dc289b2bddeb22bb09f7af727",
+      "top10_sha256": "439f8e6b82543d26940872067383b01dcf95f46b53eabb2cfc6634e34de50ecf",
+      "max_abs_score_error": 1.1920928955078125e-07,
+      "score_rmse": 3.017255176799981e-09,
+      "candidate_scores": 64000
+    },
+    {
+      "mode": 2,
+      "mode_name": "direct cancellation + FP32 head-query correction",
+      "recall10": 0.9123,
+      "offline_recall10": 0.9123,
+      "delta_vs_offline_pp": 0.0,
+      "within_002pp": true,
+      "stage1_coverage": 0.9131,
+      "candidates_sha256": "0765f0797ce4707b89e03bdd94bb24e33abe9b9dc289b2bddeb22bb09f7af727",
+      "top10_sha256": "c508ac1585f224dc5a7aca8a0928d1bd92dd3871a9357a9cd8b5032a41834a14",
+      "max_abs_score_error": 5.960464477539063e-08,
+      "score_rmse": 2.8468628487799763e-09,
+      "candidate_scores": 64000
+    }
+  ],
+  "beta_cancellation_max_abs_error": 7.092952728271484e-06,
+  "beta_cancellation_rmse": 1.4912689752254424e-07,
+  "delta_vs_direct_changed_query_top10_sets": 0,
+  "selected_mode_reason": "Requested delta failed; user-approved equal-storage head correction applied",
+  "selected_resident_tensor_bytes": {
+    "head": 319996800,
+    "mid": 447995520,
+    "far": 175998240,
+    "scale_mid": 3999960,
+    "scale_far": 3999960,
+    "beta_head": 1999980,
+    "beta_aux": 1999980,
+    "centers": 7680000,
+    "center_norms": 8000,
+    "p": 3686400,
+    "offsets": 8004,
+    "originals": 3999960,
+    "mapping": 7999920,
+    "zeros": 80
+  }
+}
