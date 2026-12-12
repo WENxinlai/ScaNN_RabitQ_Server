@@ -1,0 +1,121 @@
+{"dataset": "LAION", "stage": "segment", "segment": "0_128_bits10_rot1"}
+{"dataset": "LAION", "stage": "segment", "segment": "128_256_bits8_rot1"}
+{"dataset": "LAION", "stage": "segment", "segment": "256_512_bits7_rot1"}
+Using /home/lwx/.cache/stpq/p2a_validation/extensions as PyTorch extensions root...
+Creating extension directory /home/lwx/.cache/stpq/p2a_validation/extensions/stpq_decoupled_sc_v3_p1b...
+Detected CUDA files, patching ldflags
+Emitting ninja build file /home/lwx/.cache/stpq/p2a_validation/extensions/stpq_decoupled_sc_v3_p1b/build.ninja...
+Building extension module stpq_decoupled_sc_v3_p1b...
+Using envvar MAX_JOBS (4) as the number of workers...
+[1/4] c++ -MMD -MF bindings.o.d -DTORCH_EXTENSION_NAME=stpq_decoupled_sc_v3_p1b -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/TH -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/THC -isystem /home/lwx/.conda/envs/TCR/include -isystem /home/lwx/.conda/envs/TCR/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++17 -O3 -c /home/lwx/baseline/stpq/decoupled_sc_v3/bindings.cpp -o bindings.o 
+[2/4] /home/lwx/.conda/envs/TCR/bin/nvcc --generate-dependencies-with-compile --dependency-output fused_sc_rerank_v3.cuda.o.d -DTORCH_EXTENSION_NAME=stpq_decoupled_sc_v3_p1b -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/TH -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/THC -isystem /home/lwx/.conda/envs/TCR/include -isystem /home/lwx/.conda/envs/TCR/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=0 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_70,code=sm_70 --compiler-options '-fPIC' -O3 --fmad=false --ptxas-options=-v -std=c++17 -c /home/lwx/baseline/stpq/decoupled_sc_v3/fused_sc_rerank_v3.cu -o fused_sc_rerank_v3.cuda.o 
+ptxas info    : 3 bytes gmem, 24 bytes cmem[4]
+ptxas info    : Compiling entry function '_Z10fused_rankPKfPKiPKhS4_S4_S0_S0_S0_S0_PK6__halfS7_S2_iiiiiiiiPiPfS8_S9_S9_' for 'sm_70'
+ptxas info    : Function properties for _Z10fused_rankPKfPKiPKhS4_S4_S0_S0_S0_S0_PK6__halfS7_S2_iiiiiiiiPiPfS8_S9_S9_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 42 registers, 4096 bytes smem, 520 bytes cmem[0]
+[3/4] /home/lwx/.conda/envs/TCR/bin/nvcc --generate-dependencies-with-compile --dependency-output stage1_sc_v3.cuda.o.d -DTORCH_EXTENSION_NAME=stpq_decoupled_sc_v3_p1b -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/TH -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/THC -isystem /home/lwx/.conda/envs/TCR/include -isystem /home/lwx/.conda/envs/TCR/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=0 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_70,code=sm_70 --compiler-options '-fPIC' -O3 --fmad=false --ptxas-options=-v -std=c++17 -c /home/lwx/baseline/stpq/decoupled_sc_v3/stage1_sc_v3.cu -o stage1_sc_v3.cuda.o 
+ptxas info    : 3 bytes gmem, 24 bytes cmem[4]
+ptxas info    : Compiling entry function '_Z9head_scanILi128EEvPKhS1_PKfS3_PK6__halfS6_biPKiS8_S8_S8_S3_S8_S8_S8_iiPfPi' for 'sm_70'
+ptxas info    : Function properties for _Z9head_scanILi128EEvPKhS1_PKfS3_PK6__halfS6_biPKiS8_S8_S8_S3_S8_S8_S8_iiPfPi
+    192 bytes stack frame, 604 bytes spill stores, 472 bytes spill loads
+ptxas info    : Used 255 registers, 192 bytes cumulative stack size, 496 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z9head_scanILi64EEvPKhS1_PKfS3_PK6__halfS6_biPKiS8_S8_S8_S3_S8_S8_S8_iiPfPi' for 'sm_70'
+ptxas info    : Function properties for _Z9head_scanILi64EEvPKhS1_PKfS3_PK6__halfS6_biPKiS8_S8_S8_S3_S8_S8_S8_iiPfPi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 168 registers, 496 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z9head_scanILi32EEvPKhS1_PKfS3_PK6__halfS6_biPKiS8_S8_S8_S3_S8_S8_S8_iiPfPi' for 'sm_70'
+ptxas info    : Function properties for _Z9head_scanILi32EEvPKhS1_PKfS3_PK6__halfS6_biPKiS8_S8_S8_S3_S8_S8_S8_iiPfPi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 120 registers, 496 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z9head_scanILi16EEvPKhS1_PKfS3_PK6__halfS6_biPKiS8_S8_S8_S3_S8_S8_S8_iiPfPi' for 'sm_70'
+ptxas info    : Function properties for _Z9head_scanILi16EEvPKhS1_PKfS3_PK6__halfS6_biPKiS8_S8_S8_S3_S8_S8_S8_iiPfPi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 72 registers, 496 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z9head_scanILi12EEvPKhS1_PKfS3_PK6__halfS6_biPKiS8_S8_S8_S3_S8_S8_S8_iiPfPi' for 'sm_70'
+ptxas info    : Function properties for _Z9head_scanILi12EEvPKhS1_PKfS3_PK6__halfS6_biPKiS8_S8_S8_S3_S8_S8_S8_iiPfPi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 75 registers, 496 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z10score_keysPKfPKiS2_Pli' for 'sm_70'
+ptxas info    : Function properties for _Z10score_keysPKfPKiS2_Pli
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 12 registers, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z12expand_tilesPKiS0_PiS1_i' for 'sm_70'
+ptxas info    : Function properties for _Z12expand_tilesPKiS0_PiS1_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 16 registers, 388 bytes cmem[0]
+[4/4] c++ bindings.o stage1_sc_v3.cuda.o fused_sc_rerank_v3.cuda.o -shared -L/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/home/lwx/.conda/envs/TCR/lib -lcudart -o stpq_decoupled_sc_v3_p1b.so
+Loading extension module stpq_decoupled_sc_v3_p1b...
+Using /home/lwx/.cache/stpq/p2a_validation/extensions as PyTorch extensions root...
+Creating extension directory /home/lwx/.cache/stpq/p2a_validation/extensions/stpq_cuda_v2...
+Detected CUDA files, patching ldflags
+Emitting ninja build file /home/lwx/.cache/stpq/p2a_validation/extensions/stpq_cuda_v2/build.ninja...
+Building extension module stpq_cuda_v2...
+Using envvar MAX_JOBS (4) as the number of workers...
+[1/5] c++ -MMD -MF decoupled_v2_bindings.o.d -DTORCH_EXTENSION_NAME=stpq_cuda_v2 -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/TH -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/THC -isystem /home/lwx/.conda/envs/TCR/include -isystem /home/lwx/.conda/envs/TCR/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++17 -O3 -c /home/lwx/baseline/stpq/decoupled_v2_bindings.cpp -o decoupled_v2_bindings.o 
+[2/5] /home/lwx/.conda/envs/TCR/bin/nvcc --generate-dependencies-with-compile --dependency-output fused_merge_rerank.cuda.o.d -DTORCH_EXTENSION_NAME=stpq_cuda_v2 -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/TH -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/THC -isystem /home/lwx/.conda/envs/TCR/include -isystem /home/lwx/.conda/envs/TCR/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=0 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_70,code=sm_70 --compiler-options '-fPIC' -O3 --fmad=false --ptxas-options=-v -std=c++17 -c /home/lwx/baseline/stpq/fused_merge_rerank.cu -o fused_merge_rerank.cuda.o 
+ptxas info    : 3 bytes gmem, 24 bytes cmem[4]
+ptxas info    : Compiling entry function '_Z10fused_rankPKfPKiPKaPK6__halfS7_S2_iiiiiPiPfS8_S9_' for 'sm_70'
+ptxas info    : Function properties for _Z10fused_rankPKfPKiPKaPK6__halfS7_S2_iiiiiPiPfS8_S9_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, 2048 bytes smem, 456 bytes cmem[0]
+[3/5] /home/lwx/.conda/envs/TCR/bin/nvcc --generate-dependencies-with-compile --dependency-output full_fp16_tiled.cuda.o.d -DTORCH_EXTENSION_NAME=stpq_cuda_v2 -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/TH -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/THC -isystem /home/lwx/.conda/envs/TCR/include -isystem /home/lwx/.conda/envs/TCR/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=0 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_70,code=sm_70 --compiler-options '-fPIC' -O3 --fmad=false --ptxas-options=-v -std=c++17 -c /home/lwx/baseline/stpq/full_fp16_tiled.cu -o full_fp16_tiled.cuda.o 
+ptxas info    : 3 bytes gmem, 24 bytes cmem[4]
+ptxas info    : Compiling entry function '_Z9full_scanILi10EEvPK6__halfS2_iPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi' for 'sm_70'
+ptxas info    : Function properties for _Z9full_scanILi10EEvPK6__halfS2_iPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 80 registers, 464 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z17expand_full_tilesPKiS0_PiS1_i' for 'sm_70'
+ptxas info    : Function properties for _Z17expand_full_tilesPKiS0_PiS1_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 16 registers, 388 bytes cmem[0]
+[4/5] /home/lwx/.conda/envs/TCR/bin/nvcc --generate-dependencies-with-compile --dependency-output decoupled_stage1_v2.cuda.o.d -DTORCH_EXTENSION_NAME=stpq_cuda_v2 -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/TH -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/THC -isystem /home/lwx/.conda/envs/TCR/include -isystem /home/lwx/.conda/envs/TCR/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=0 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_70,code=sm_70 --compiler-options '-fPIC' -O3 --fmad=false --ptxas-options=-v -std=c++17 -c /home/lwx/baseline/stpq/decoupled_stage1_v2.cu -o decoupled_stage1_v2.cuda.o 
+ptxas info    : 3 bytes gmem, 24 bytes cmem[4]
+ptxas info    : Compiling entry function '_Z9head_scanILi128EEvPK6__halfS2_iPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi' for 'sm_70'
+ptxas info    : Function properties for _Z9head_scanILi128EEvPK6__halfS2_iPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi
+    192 bytes stack frame, 416 bytes spill stores, 336 bytes spill loads
+ptxas info    : Used 255 registers, 192 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z9head_scanILi64EEvPK6__halfS2_iPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi' for 'sm_70'
+ptxas info    : Function properties for _Z9head_scanILi64EEvPK6__halfS2_iPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, 464 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z9head_scanILi32EEvPK6__halfS2_iPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi' for 'sm_70'
+ptxas info    : Function properties for _Z9head_scanILi32EEvPK6__halfS2_iPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 124 registers, 464 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z9head_scanILi16EEvPK6__halfS2_iPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi' for 'sm_70'
+ptxas info    : Function properties for _Z9head_scanILi16EEvPK6__halfS2_iPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 93 registers, 464 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z9head_scanILi12EEvPK6__halfS2_iPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi' for 'sm_70'
+ptxas info    : Function properties for _Z9head_scanILi12EEvPK6__halfS2_iPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 80 registers, 464 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z10score_keysPKfPKiS2_Pli' for 'sm_70'
+ptxas info    : Function properties for _Z10score_keysPKfPKiS2_Pli
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 12 registers, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z12expand_tilesPKiS0_PiS1_i' for 'sm_70'
+ptxas info    : Function properties for _Z12expand_tilesPKiS0_PiS1_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 16 registers, 388 bytes cmem[0]
+[5/5] c++ decoupled_v2_bindings.o decoupled_stage1_v2.cuda.o fused_merge_rerank.cuda.o full_fp16_tiled.cuda.o -shared -L/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/home/lwx/.conda/envs/TCR/lib -lcudart -o stpq_cuda_v2.so
+Loading extension module stpq_cuda_v2...
+{"dataset": "LAION", "method": "v3", "round": 0, "slot": 0, "direction": "forward", "group": 0, "started_utc": "2026-12-12T07:50:26.446661+00:00", "pid": 3712192, "batch": 10000, "top_c": 32, "R": 256, "local_k": 32, "warmups": 2, "calls": 3, "seconds": 0.026829606232543785, "recall": 0.95834, "resident_bytes": 540002500, "top10_sha256": "28a89d775f4e3770a459fcd2bb0187bd24bcc11ad3fdcf0458c9a53ec4e29493", "mode": 0}
+{"dataset": "LAION", "method": "rabitq_individual", "round": 0, "slot": 1, "direction": "forward", "group": 0, "started_utc": "2026-12-12T07:50:26.671135+00:00", "pid": 3712192, "batch": 10000, "top_c": 32, "R": "", "local_k": "", "warmups": 2, "calls": 3, "seconds": 0.06215862138196826, "recall": 0.96002, "resident_bytes": 544012288, "top10_sha256": "eac0cf415c89162ad15582a1632193d879cbde8fae2a2d9076ce4460d1fb8bee", "mode": ""}
+{"dataset": "LAION", "method": "fp16", "round": 0, "slot": 2, "direction": "forward", "group": 0, "started_utc": "2026-12-12T07:50:26.901949+00:00", "pid": 3712192, "batch": 10000, "top_c": 32, "R": "", "local_k": "", "warmups": 2, "calls": 3, "seconds": 0.018534375975529354, "recall": 0.96014, "resident_bytes": 1030216132, "top10_sha256": "fa05b8553ecc1bac446660a50e71bebd4e34acc155eb644e96d124ea58129488", "mode": ""}
+{"dataset": "LAION", "method": "fp16", "round": 0, "slot": 3, "direction": "reverse", "group": 0, "started_utc": "2026-12-12T07:50:27.001346+00:00", "pid": 3712192, "batch": 10000, "top_c": 32, "R": "", "local_k": "", "warmups": 2, "calls": 3, "seconds": 0.018565164568523567, "recall": 0.96014, "resident_bytes": 1030216132, "top10_sha256": "fa05b8553ecc1bac446660a50e71bebd4e34acc155eb644e96d124ea58129488", "mode": ""}
+{"dataset": "LAION", "method": "rabitq_individual", "round": 0, "slot": 4, "direction": "reverse", "group": 0, "started_utc": "2026-12-12T07:50:27.183949+00:00", "pid": 3712192, "batch": 10000, "top_c": 32, "R": "", "local_k": "", "warmups": 2, "calls": 3, "seconds": 0.14650140594070157, "recall": 0.95994, "resident_bytes": 544012288, "top10_sha256": "b1be20c4457a7e8b9307b5cc9b9ed6947c7701dbba12d938b56e6b7d5bde4c20", "mode": ""}
+{"dataset": "LAION", "method": "v3", "round": 0, "slot": 5, "direction": "reverse", "group": 0, "started_utc": "2026-12-12T07:50:27.677629+00:00", "pid": 3712192, "batch": 10000, "top_c": 32, "R": 256, "local_k": 32, "warmups": 2, "calls": 3, "seconds": 0.02339694167797764, "recall": 0.95834, "resident_bytes": 540002500, "top10_sha256": "28a89d775f4e3770a459fcd2bb0187bd24bcc11ad3fdcf0458c9a53ec4e29493", "mode": 0}
+{"dataset": "LAION", "method": "v3", "round": 1, "slot": 0, "direction": "forward", "group": 1, "started_utc": "2026-12-12T07:50:27.801447+00:00", "pid": 3712192, "batch": 10000, "top_c": 32, "R": 256, "local_k": 32, "warmups": 2, "calls": 3, "seconds": 0.02339010452851653, "recall": 0.95834, "resident_bytes": 540002500, "top10_sha256": "28a89d775f4e3770a459fcd2bb0187bd24bcc11ad3fdcf0458c9a53ec4e29493", "mode": 0}
+{"dataset": "LAION", "method": "rabitq_individual", "round": 1, "slot": 1, "direction": "forward", "group": 1, "started_utc": "2026-12-12T07:50:27.998432+00:00", "pid": 3712192, "batch": 10000, "top_c": 32, "R": "", "local_k": "", "warmups": 2, "calls": 3, "seconds": 0.05991734595348438, "recall": 0.96001, "resident_bytes": 544012288, "top10_sha256": "d304575295410432c235c509fe601ad55a7dfafc48a156ef2732902e9d54de50", "mode": ""}
+{"dataset": "LAION", "method": "fp16", "round": 1, "slot": 2, "direction": "forward", "group": 1, "started_utc": "2026-12-12T07:50:28.222480+00:00", "pid": 3712192, "batch": 10000, "top_c": 32, "R": "", "local_k": "", "warmups": 2, "calls": 3, "seconds": 0.018543598397324484, "recall": 0.96014, "resident_bytes": 1030216132, "top10_sha256": "fa05b8553ecc1bac446660a50e71bebd4e34acc155eb644e96d124ea58129488", "mode": ""}
+{"dataset": "LAION", "method": "fp16", "round": 1, "slot": 3, "direction": "reverse", "group": 1, "started_utc": "2026-12-12T07:50:28.321997+00:00", "pid": 3712192, "batch": 10000, "top_c": 32, "R": "", "local_k": "", "warmups": 2, "calls": 3, "seconds": 0.01852838524306814, "recall": 0.96014, "resident_bytes": 1030216132, "top10_sha256": "fa05b8553ecc1bac446660a50e71bebd4e34acc155eb644e96d124ea58129488", "mode": ""}
+{"dataset": "LAION", "method": "rabitq_individual", "round": 1, "slot": 4, "direction": "reverse", "group": 1, "started_utc": "2026-12-12T07:50:28.504965+00:00", "pid": 3712192, "batch": 10000, "top_c": 32, "R": "", "local_k": "", "warmups": 2, "calls": 3, "seconds": 0.1482416878764828, "recall": 0.95994, "resident_bytes": 544012288, "top10_sha256": "7d15958ab7ea5ec172830085507daa6f5e2eab0f45e4be86d9f6f9ef9f9335de", "mode": ""}
+{"dataset": "LAION", "method": "v3", "round": 1, "slot": 5, "direction": "reverse", "group": 1, "started_utc": "2026-12-12T07:50:29.003604+00:00", "pid": 3712192, "batch": 10000, "top_c": 32, "R": 256, "local_k": 32, "warmups": 2, "calls": 3, "seconds": 0.023368379411598045, "recall": 0.95834, "resident_bytes": 540002500, "top10_sha256": "28a89d775f4e3770a459fcd2bb0187bd24bcc11ad3fdcf0458c9a53ec4e29493", "mode": 0}
+{"dataset": "LAION", "method": "v3", "round": 2, "slot": 0, "direction": "forward", "group": 2, "started_utc": "2026-12-12T07:50:29.128004+00:00", "pid": 3712192, "batch": 10000, "top_c": 32, "R": 256, "local_k": 32, "warmups": 2, "calls": 3, "seconds": 0.02338141528889537, "recall": 0.95834, "resident_bytes": 540002500, "top10_sha256": "28a89d775f4e3770a459fcd2bb0187bd24bcc11ad3fdcf0458c9a53ec4e29493", "mode": 0}
+{"dataset": "LAION", "method": "rabitq_individual", "round": 2, "slot": 1, "direction": "forward", "group": 2, "started_utc": "2026-12-12T07:50:29.325388+00:00", "pid": 3712192, "batch": 10000, "top_c": 32, "R": "", "local_k": "", "warmups": 2, "calls": 3, "seconds": 0.059898660673449435, "recall": 0.95999, "resident_bytes": 544012288, "top10_sha256": "1f41222c30b7aef86e7e12e8eff0cac91a4c09739af8dab207f7146ca33668f6", "mode": ""}
+{"dataset": "LAION", "method": "fp16", "round": 2, "slot": 2, "direction": "forward", "group": 2, "started_utc": "2026-12-12T07:50:29.549371+00:00", "pid": 3712192, "batch": 10000, "top_c": 32, "R": "", "local_k": "", "warmups": 2, "calls": 3, "seconds": 0.018504584673792124, "recall": 0.96014, "resident_bytes": 1030216132, "top10_sha256": "fa05b8553ecc1bac446660a50e71bebd4e34acc155eb644e96d124ea58129488", "mode": ""}
+{"dataset": "LAION", "method": "fp16", "round": 2, "slot": 3, "direction": "reverse", "group": 2, "started_utc": "2026-12-12T07:50:29.648676+00:00", "pid": 3712192, "batch": 10000, "top_c": 32, "R": "", "local_k": "", "warmups": 2, "calls": 3, "seconds": 0.018523123270521562, "recall": 0.96014, "resident_bytes": 1030216132, "top10_sha256": "fa05b8553ecc1bac446660a50e71bebd4e34acc155eb644e96d124ea58129488", "mode": ""}
+{"dataset": "LAION", "method": "rabitq_individual", "round": 2, "slot": 4, "direction": "reverse", "group": 2, "started_utc": "2026-12-12T07:50:29.831016+00:00", "pid": 3712192, "batch": 10000, "top_c": 32, "R": "", "local_k": "", "warmups": 2, "calls": 3, "seconds": 0.12809147934118906, "recall": 0.95999, "resident_bytes": 544012288, "top10_sha256": "474b80b39ff1006c70462b16b427e16387e835d044a6346bbcc45c88e4100871", "mode": ""}
+{"dataset": "LAION", "method": "v3", "round": 2, "slot": 5, "direction": "reverse", "group": 2, "started_utc": "2026-12-12T07:50:30.269152+00:00", "pid": 3712192, "batch": 10000, "top_c": 32, "R": 256, "local_k": 32, "warmups": 2, "calls": 3, "seconds": 0.023395224784811337, "recall": 0.95834, "resident_bytes": 540002500, "top10_sha256": "28a89d775f4e3770a459fcd2bb0187bd24bcc11ad3fdcf0458c9a53ec4e29493", "mode": 0}
