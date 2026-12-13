@@ -1,0 +1,29 @@
+{
+  "primary": {
+    "dataset": "COHERE",
+    "batch": 10000,
+    "tau": 0.925,
+    "duplicate_queries": 2148,
+    "duplicate_rate": 0.2148,
+    "duplicate_pairs": 6940
+  },
+  "strict": {
+    "dataset": "COHERE",
+    "batch": 10000,
+    "tau": 0.95,
+    "duplicate_queries": 470,
+    "duplicate_rate": 0.047,
+    "duplicate_pairs": 733
+  },
+  "taus": [
+    0.925,
+    0.95
+  ],
+  "rule": "Among tau>=0.70, closest query duplicate rate to archived LAION Q10K tau0.90 (0.2238); then higher tau closest to archived GIST tau0.95 (0.055). No method results used.",
+  "reference_rates": {
+    "LAION_Q1000": 0.24,
+    "LAION_Q10000": 0.2238,
+    "GIST_tau090": 0.744,
+    "GIST_tau095": 0.055
+  }
+}

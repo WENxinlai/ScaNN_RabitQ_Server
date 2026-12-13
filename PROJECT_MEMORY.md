@@ -1735,3 +1735,20 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 尤其LAION native六组59.899–148.242ms，正序中位59.917ms/反序146.501ms；对应方向内加速2.562×/6.262×，合并中位比4.066×。GIST native也保留24.529–110.063ms范围和Recall.9107–.9115波动。未删离群值、未择优方向、未修改核心；方向统计与历史差异完整保存，未定位机制，不将全部偏差归因于跨时间漂移。
 - GPU1/CPU16–23后台队列3709355；3个离线worker和3个benchmark worker全部结束，54原始组/162正式调用完成，同一Asia/Taipei日期2026-12-12，417次GPU监控无外来进程。结束GPU1=0MiB/0%。分配器确定性复核、完整显存模型、原始SSE/RMSE、交错顺序/时间中位数/方向范围、输入/源码/既有结果hash审计pass。原生产/cuVS/P1代码/历史结果及他人19项tracked修改保留；仅完成后补报告和CPU审计，测量时源hash另存。
 - 交付 `REPORT.md`、`AUTO_ALLOCATOR_RESULTS.csv`、`INTERLEAVED_MAIN_BENCH.csv`、`AUDIT.json`、`DELIVERY_CHECKS.json`；allocator/保存选型锁与访问审计，offline/保存三点验证及SSE，interleaved/保存54组原始数据与索引库存。本轮为表格验证，未新增PNG，旧图不变。
+
+### 2026-12-13：P2-B 大批量语义去重与分区消融完成
+
+- 独立代码 baseline/e2e_dedup_v3，结果 V100/e2e_dedup_v3；GPU1独占后台串行，主存query→主存flags/retained/witness，含FP64余弦复核。每方向2warm+5formal，10次中位数/IQR；仅Q1000/10000，GIST仅1000。P1等存储v3搭配GPU球面K2000，R/top_c网格见PROTOCOL.md。
+- Cohere全库100亿对FP64扫描后预先锁定tau=.925/.95：10K query重复率21.48%/4.70%，重复对6940/733。阈值独立于方法表现；历史LAION tau.90/GIST tau.90/.95保持原口径。
+- LAION/GIST指定NeMo/SemHash归档点原样复用；Cohere完整新测。旧GIST USearch图未持久化，经用户同意新建保存同一图，在此图上测原64点和扩展9点；严格同图补测收益与归档/新测联合Pareto分开报告。
+- 分区消融仅更换球面与cuVS欧氏分区，保持位宽/量化方法/核/L2路由与搜索预算相同，每分区独立base-only PCA。cuVS使用原生默认公共采样/fit/predict路径，新分区做FP64分配核验并封存哈希，全网格固定。原生重复构建也无法复现旧缓存（已对齐簇编号诊断），故不把新分区称历史分区；未修改cuVS。
+- 索引字节与含原始FP32复核底库的完整GPU去重字节分列；SemHash CPU图/向量、NeMo CPU向量与GPU质心另列，不能把CPU基线零GPU占用称零存储。历史基线跨时间，不声称同日交错消除漂移。
+- 审计通过：10060次正式新调用、1314个归档/新聚合点、152个严格Pareto点；保护文件5874个未改变，GPU已释放。未达标门槛不插值、不外推比值。
+- 图：V100/e2e_dedup_v3/LAION_QPS_RECALL.png、COHERE_QPS_RECALL.png、GIST_QPS_RECALL.png。核心表TARGET_COMPARISON.csv、BUILD_COMPARISON.csv、PARTITION_ABLATION.csv；完整结论见REPORT.md。
+- LAION Q10000 tau0.9 recall>=.95：Ours QPS=634761.0001704483；相对NeMo=185.61674946481259，相对SemHash=71.77315037179913。
+- COHERE Q10000 tau0.925 recall>=.95：Ours QPS=489789.00139689574；相对NeMo=7261.076921874263，相对SemHash=47.413471927532484。
+- COHERE Q10000 tau0.95 recall>=.95：Ours QPS=471363.31853892416；相对NeMo=1675.2060564907833，相对SemHash=41.54312651074054。
+- GIST Q1000 tau0.9 recall>=.95：Ours QPS=245725.6313694986；相对NeMo=2119.1250046985733，相对SemHash=249.8214765379438。
+- GIST Q1000 tau0.95 recall>=.95：Ours QPS=250751.72354444084；相对NeMo=11436.267639306632，相对SemHash=47.40186010737977。
+- 分区消融105点：LAION球面−cuVS召回差−.223至+.134pp，无一致优势；Cohere小预算收益明显（tc4/R32：.94879→.95484），但两集同预算QPS均无一致提升。球面/cuVS分区时间为4.35/1.03秒、6.07/1.45秒，不能将整体流程大倍率归因于球面分区。
+- Cohere NeMo14个K全部完成，无预检跳过；完整流程大倍率包含NeMo保留的S–S计算及SemHash CPU执行差异，不代表纯GPU kernel加速。GIST tau.95新图原64点最高召回.963636，扩展9点后1.0；归档NeMo未达.98，保持N/A。K4000构建被外来GPU进程中断一次（无正式观测），重建后完成；中断与原生分区哈希检查失败证据均保留。

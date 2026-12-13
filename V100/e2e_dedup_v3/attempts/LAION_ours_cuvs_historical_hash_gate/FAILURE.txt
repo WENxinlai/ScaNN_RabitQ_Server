@@ -1,0 +1,23 @@
+Using /home/lwx/.cache/e2e_dedup_v3/extensions as PyTorch extensions root...
+Detected CUDA files, patching ldflags
+Emitting ninja build file /home/lwx/.cache/e2e_dedup_v3/extensions/stpq_decoupled_sc_v3_p1b/build.ninja...
+Building extension module stpq_decoupled_sc_v3_p1b...
+Using envvar MAX_JOBS (2) as the number of workers...
+ninja: no work to do.
+Loading extension module stpq_decoupled_sc_v3_p1b...
+Traceback (most recent call last):
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/lwx/baseline/e2e_dedup_v3/worker.py", line 114, in <module>
+    p=argparse.ArgumentParser();p.add_argument('dataset');p.add_argument('method');p.add_argument('--partition',default='spherical');p.add_argument('--clusters',type=int,default=0);a=p.parse_args();main(a.dataset,a.method,a.partition,a.clusters)
+  File "/home/lwx/baseline/e2e_dedup_v3/worker.py", line 64, in main
+    runner=GPUQuery(x,ds,partition,dest)
+  File "/home/lwx/baseline/e2e_dedup_v3/build.py", line 81, in __init__
+    c,l,pm=native_partition(self.base,ds); partition_s=pm['partition_s']
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/lwx/baseline/e2e_dedup_v3/native_partition.py", line 34, in partition
+    assert hashes['centers_sha256']==ref['centers_sha'] and hashes['labels_sha256']==ref['labels_sha'], 'Public partition must exactly reproduce native cached partition'
+AssertionError: Public partition must exactly reproduce native cached partition

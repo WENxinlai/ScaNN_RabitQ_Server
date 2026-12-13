@@ -1,0 +1,352 @@
+{
+  "status": "pass",
+  "raw_formal_calls": 10060,
+  "aggregated_points": 1314,
+  "strict_pareto_points": 152,
+  "protected_files": 5874,
+  "protected_unchanged": true,
+  "source_sha256": {
+    "baseline/e2e_dedup_v3/partition_bridge.cu": "72cfe0ea9cd062246450a170ddbd55c07afe39047a6d0c1ccbd9b58e4c9bfbeb",
+    "baseline/e2e_dedup_v3/build.py": "c291616875706103541d6bb56d39960f4937dd5a669d0a8ccb49b31d544cc644",
+    "baseline/e2e_dedup_v3/finalize.py": "6143969acf2e0cabb64a1d474f7533eb2d72a2a281c87237360e7147a2bdf8a4",
+    "baseline/e2e_dedup_v3/partition_diagnostic.py": "e04ccc04229d4849f7c1e72654979b21644c47cd4e0a07fa7fdcf2b14c77f5fb",
+    "baseline/e2e_dedup_v3/run.sh": "ee0259ed9865b295d0fb50b4935f9b44a03f52ba6918a314b23d419f3b7526bd",
+    "baseline/e2e_dedup_v3/native_partition.py": "230c3721b470b7a135a3236d8ca5c564146a0ceca5a937cbf01d550bae1ff518",
+    "baseline/e2e_dedup_v3/PROTOCOL.md": "67b641f9940fb9222f89684cf22fbbcf30fc1701839677fb3a81fe17e05d94a1",
+    "baseline/e2e_dedup_v3/worker.py": "11a6cb7fef4ab0fc432a5f999b16deae76836d652bfe982d472051d55e00ef8d",
+    "baseline/e2e_dedup_v3/__init__.py": "183f9d8cd7d7b9f0094c7ae93ebd907e86fd026334bdb59e668ef6f0d77e73b2",
+    "baseline/e2e_dedup_v3/report.py": "3f14173e599ed4975b02fc0f164c078ad4d1a10c97e6c51c31a5e6c1eb134cc6",
+    "baseline/e2e_dedup_v3/common.py": "bf4290686b4eac3e60cbf2bdcba4b8ca41c14aca409fc146931297c14a8cd2c0",
+    "baseline/e2e_dedup_v3/queue.py": "177febd2139f2fbfe8bfc9d8cec533fdadee3b4fc20f633eadd53aaf81701dee",
+    "baseline/e2e_dedup_v3/audit.py": "c0852de9a10414cc966e6d6fa640579cfacd3488967b8a722d29e092aced85c8",
+    "baseline/e2e_dedup_v3/preflight.py": "7ad7ede14e1fc22cdb19d088ff3441bc7dd73d5fb85e4accb3a17d966d27ca71",
+    "baseline/e2e_dedup_v3/watch.py": "e83a2a3886ebb3d102523acd362e0143e8b755dd54c769f74dd3fedd1ba5a1a4",
+    "baseline/e2e_dedup_v3/archive_audit.py": "2e4a6695812e04fb6f4587cf1f367cb3cfdd5dd588ba45ba3d2d5945aae1c783"
+  },
+  "raw_sha256": {
+    "V100/e2e_dedup_v3/runs/LAION_ours_spherical/RAW.csv": "30c3d0a376096afb6f8ac5343934a1d13b3241d56d4928a8ad7956cf0c8bd0b2",
+    "V100/e2e_dedup_v3/runs/COHERE_ours_spherical/RAW.csv": "fd9f214df9dc134bbd8117f0d0dd86c0bf73e03ed79a79ebe113ef4b3e0f7632",
+    "V100/e2e_dedup_v3/runs/GIST_ours_spherical/RAW.csv": "778bc1708aa112dbc7831a094a0cbb85283a09e0a18149c3a7de8eb2741382a4",
+    "V100/e2e_dedup_v3/runs/LAION_ours_cuvs/RAW.csv": "f75f8f564a2b3a4169f8f2667d8de899408f96ecb19171f5d3064b2b6b877953",
+    "V100/e2e_dedup_v3/runs/COHERE_ours_cuvs/RAW.csv": "87c877ef2725df209e41fbe2b2d3193b62af0791a11f7e4b9a4247f8a433a7b4",
+    "V100/e2e_dedup_v3/runs/GIST_semhash/RAW.csv": "b063c481c78f2bc3bbe80e084ae0b1ae2180bcf9c37776ab9f5feaf436751b4c",
+    "V100/e2e_dedup_v3/runs/COHERE_semhash/RAW.csv": "cff16bb84e2ec9601debb26ab415dbb98e38a993051ebe2066928cd7a7969e14",
+    "V100/e2e_dedup_v3/runs/COHERE_nemo_k8000/RAW.csv": "681fa83ccfd9b7ba4e0242be69a9ed5ffb3eeae1da6501e7d8b2336ac3f11923",
+    "V100/e2e_dedup_v3/runs/COHERE_nemo_k4000/RAW.csv": "0672f04b41755270f03c045352c36d7d4497f68140191eaa4417afa515b87bba",
+    "V100/e2e_dedup_v3/runs/COHERE_nemo_k2000/RAW.csv": "0c4b0bbb215cce4922488e898f8ae3abcb7ed367ee992e07b2c61aecf45c8633",
+    "V100/e2e_dedup_v3/runs/COHERE_nemo_k1000/RAW.csv": "6b30ed4c0c572ffabd304855196fffc993901253a9e911182b89aaefb7187438",
+    "V100/e2e_dedup_v3/runs/COHERE_nemo_k500/RAW.csv": "639622f1b82c9ced82c9b13d7a51cacc69d31308eb49a8704bdaacc400547371",
+    "V100/e2e_dedup_v3/runs/COHERE_nemo_k250/RAW.csv": "61548019f0c63cdf551bd9cc4f137a2ce470b9c88688e4084018d08005b87759",
+    "V100/e2e_dedup_v3/runs/COHERE_nemo_k125/RAW.csv": "037c9ce14fd7237f63a1f8feadfdf5902b3a43cd7134cf4a38e783620d097066",
+    "V100/e2e_dedup_v3/runs/COHERE_nemo_k64/RAW.csv": "3ccbe65f84b712c9df5cf342e629d1c5b377c296fd963a62253ad36f3bd34728",
+    "V100/e2e_dedup_v3/runs/COHERE_nemo_k32/RAW.csv": "61f947c0c2f80524f811d4c2a5f427c882984ae497beb43337b1056bac566856",
+    "V100/e2e_dedup_v3/runs/COHERE_nemo_k16/RAW.csv": "b825690ab7f27edb471c881954c8b9e69a48d1d1a5c21f0a9f24770a6f4ffe57",
+    "V100/e2e_dedup_v3/runs/COHERE_nemo_k8/RAW.csv": "1e16ed1e064573d1c3fdcacaa7747f9fbc5fd14e7c327ee808b7159231ffd62b",
+    "V100/e2e_dedup_v3/runs/COHERE_nemo_k4/RAW.csv": "e159ebc1c7e99a402261c818bc556ca0fd67650339ac5189cf8e5af342dd1a90",
+    "V100/e2e_dedup_v3/runs/COHERE_nemo_k2/RAW.csv": "11c2cdba939973c802c435dcb70e673cfe4db28084c88d9e6c3e3fd8554db9c5",
+    "V100/e2e_dedup_v3/runs/COHERE_nemo_k1/RAW.csv": "9be66db88de12c52284abc226dc044960d0ad8a93e7ce9d15dbc2e02f031f970"
+  },
+  "no_nan_or_out_of_bounds": true,
+  "strict_pareto_verified": true,
+  "raw_medians_verified": true,
+  "archive_audit": {
+    "status": "pass",
+    "archived_points_verified": 308,
+    "formal_observations_verified": 3080,
+    "median_iqr_qps_and_quality_verified": true,
+    "sources": [
+      {
+        "job": "GIST_nemo_k1000",
+        "original": "V100/e2e_dedup/runs/GIST_nemo_k1000/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/GIST_nemo_k1000_RAW.csv",
+        "sha256": "adbfc75f762c7d735cf5638259416cb1dc1e494b756caad57515ad27425fe0d3",
+        "reused_points": 2,
+        "original_raw_rows": 40
+      },
+      {
+        "job": "GIST_nemo_k125",
+        "original": "V100/e2e_dedup/runs/GIST_nemo_k125/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/GIST_nemo_k125_RAW.csv",
+        "sha256": "016ca16f4b75fd1b7c3f5fa56686c9139d9b3fbc64fb63c42cb38d3a7f23e404",
+        "reused_points": 2,
+        "original_raw_rows": 40
+      },
+      {
+        "job": "GIST_nemo_k16",
+        "original": "V100/e2e_dedup/runs/GIST_nemo_k16/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/GIST_nemo_k16_RAW.csv",
+        "sha256": "f03060fdddc9a8888641fb8ffb80111d1f4f49a5b8d241c5e0a4c90306df3d9e",
+        "reused_points": 2,
+        "original_raw_rows": 40
+      },
+      {
+        "job": "GIST_nemo_k2",
+        "original": "V100/e2e_dedup/runs/GIST_nemo_k2/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/GIST_nemo_k2_RAW.csv",
+        "sha256": "5183593227a550ae0aea84e3ae5705577ae54cef9a88a2eb21b392ded762e4ac",
+        "reused_points": 2,
+        "original_raw_rows": 40
+      },
+      {
+        "job": "GIST_nemo_k2000",
+        "original": "V100/e2e_dedup/runs/GIST_nemo_k2000/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/GIST_nemo_k2000_RAW.csv",
+        "sha256": "c8b39939d705b56b9a4635ebdc0eaa80caa89dac500f4bb7d7f22ba0bf77314b",
+        "reused_points": 2,
+        "original_raw_rows": 40
+      },
+      {
+        "job": "GIST_nemo_k250",
+        "original": "V100/e2e_dedup/runs/GIST_nemo_k250/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/GIST_nemo_k250_RAW.csv",
+        "sha256": "57cd7b5fbcb5412f733221543b34554390db4c88e8644fb6aa59ac43e055e81c",
+        "reused_points": 2,
+        "original_raw_rows": 40
+      },
+      {
+        "job": "GIST_nemo_k32",
+        "original": "V100/e2e_dedup/runs/GIST_nemo_k32/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/GIST_nemo_k32_RAW.csv",
+        "sha256": "7690e15a43d3c544e2041b5f44b6eef673dc00bb7a911099993cbb976e8cb4b6",
+        "reused_points": 2,
+        "original_raw_rows": 40
+      },
+      {
+        "job": "GIST_nemo_k4",
+        "original": "V100/e2e_dedup/runs/GIST_nemo_k4/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/GIST_nemo_k4_RAW.csv",
+        "sha256": "2af44f33a9105102d056301d906c4c6bcd0501cdfc65f9f890f754a26f580745",
+        "reused_points": 2,
+        "original_raw_rows": 40
+      },
+      {
+        "job": "GIST_nemo_k4000",
+        "original": "V100/e2e_dedup/runs/GIST_nemo_k4000/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/GIST_nemo_k4000_RAW.csv",
+        "sha256": "e3bf6c22876a763af460621c6b0d6917b3dae0bf627528c2f3ada3749edc1663",
+        "reused_points": 2,
+        "original_raw_rows": 40
+      },
+      {
+        "job": "GIST_nemo_k500",
+        "original": "V100/e2e_dedup/runs/GIST_nemo_k500/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/GIST_nemo_k500_RAW.csv",
+        "sha256": "75aee22d6269d08a93f0055dd9b911a01d8ae72a1808e6d64cc74ff95aeb42e2",
+        "reused_points": 2,
+        "original_raw_rows": 40
+      },
+      {
+        "job": "GIST_nemo_k8",
+        "original": "V100/e2e_dedup/runs/GIST_nemo_k8/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/GIST_nemo_k8_RAW.csv",
+        "sha256": "afd7d521c58a0d765c88bdd547af9fc57b0a3a6ec894f2da597a6ee41c7467ec",
+        "reused_points": 2,
+        "original_raw_rows": 40
+      },
+      {
+        "job": "GIST_nemo_k8000",
+        "original": "V100/e2e_dedup/runs/GIST_nemo_k8000/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/GIST_nemo_k8000_RAW.csv",
+        "sha256": "23ce1d4d0bed60c596a6ee7e44aa132dad9b112879deffa36b7e2ca0d7d1ae5a",
+        "reused_points": 2,
+        "original_raw_rows": 40
+      },
+      {
+        "job": "GIST_semhash",
+        "original": "V100/e2e_dedup/runs/GIST_semhash/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/GIST_semhash_RAW.csv",
+        "sha256": "8bcf8d0dcbc56c9d712b107cfc8d33ae039c935654bf8c9770f7720093030724",
+        "reused_points": 128,
+        "original_raw_rows": 2560
+      },
+      {
+        "job": "LAION_nemo_k1",
+        "original": "V100/e2e_dedup/runs/LAION_nemo_k1/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/LAION_nemo_k1_RAW.csv",
+        "sha256": "0eeab7dc52e7d8b56daa8c954c4e1843fb2ebdc4e60324eec88fa2eca2c716af",
+        "reused_points": 2,
+        "original_raw_rows": 60
+      },
+      {
+        "job": "LAION_nemo_k1000",
+        "original": "V100/e2e_dedup/runs/LAION_nemo_k1000/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/LAION_nemo_k1000_RAW.csv",
+        "sha256": "a124c16e10f0e67dec3f0e7f2e3f3dc186da2b4110f8da9074eee2b2968c1424",
+        "reused_points": 2,
+        "original_raw_rows": 60
+      },
+      {
+        "job": "LAION_nemo_k125",
+        "original": "V100/e2e_dedup/runs/LAION_nemo_k125/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/LAION_nemo_k125_RAW.csv",
+        "sha256": "327e1b6b36c5a638db3c5d0b634597f78bf30b3dc656f1c5b27f9dbeec5f59f4",
+        "reused_points": 2,
+        "original_raw_rows": 60
+      },
+      {
+        "job": "LAION_nemo_k16",
+        "original": "V100/e2e_dedup/runs/LAION_nemo_k16/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/LAION_nemo_k16_RAW.csv",
+        "sha256": "bffe1f0549206571b081b98ae3553f9bb25b1a1d95aefd06052ad20039020ff3",
+        "reused_points": 2,
+        "original_raw_rows": 60
+      },
+      {
+        "job": "LAION_nemo_k2",
+        "original": "V100/e2e_dedup/runs/LAION_nemo_k2/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/LAION_nemo_k2_RAW.csv",
+        "sha256": "39bf2bee9b93364b945369106fd1a72e87a5143e35281ea16cb6525adeb7629f",
+        "reused_points": 2,
+        "original_raw_rows": 60
+      },
+      {
+        "job": "LAION_nemo_k2000",
+        "original": "V100/e2e_dedup/runs/LAION_nemo_k2000/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/LAION_nemo_k2000_RAW.csv",
+        "sha256": "77eff7b99c9b42821dd2e83edb266a442e08ef1326d1f6592c96a411801cff5d",
+        "reused_points": 2,
+        "original_raw_rows": 60
+      },
+      {
+        "job": "LAION_nemo_k250",
+        "original": "V100/e2e_dedup/runs/LAION_nemo_k250/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/LAION_nemo_k250_RAW.csv",
+        "sha256": "b6fa7c54980eb6b75fa92dcafda43203c18270995d6bbcab1da1088d7a67e6a1",
+        "reused_points": 2,
+        "original_raw_rows": 60
+      },
+      {
+        "job": "LAION_nemo_k32",
+        "original": "V100/e2e_dedup/runs/LAION_nemo_k32/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/LAION_nemo_k32_RAW.csv",
+        "sha256": "ae4b30161116e81c66e48ba97eb2bbcbe622e399cea126e2b0e7bdd3c6de16c0",
+        "reused_points": 2,
+        "original_raw_rows": 60
+      },
+      {
+        "job": "LAION_nemo_k4",
+        "original": "V100/e2e_dedup/runs/LAION_nemo_k4/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/LAION_nemo_k4_RAW.csv",
+        "sha256": "ac85b84a0076aa147ec28611709c3a326efd6a1934c96bec17813eef15392670",
+        "reused_points": 2,
+        "original_raw_rows": 60
+      },
+      {
+        "job": "LAION_nemo_k4000",
+        "original": "V100/e2e_dedup/runs/LAION_nemo_k4000/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/LAION_nemo_k4000_RAW.csv",
+        "sha256": "408fb77704af2ab1ceaae899369533b379d18312232de900a8346464a8441c1b",
+        "reused_points": 2,
+        "original_raw_rows": 60
+      },
+      {
+        "job": "LAION_nemo_k500",
+        "original": "V100/e2e_dedup/runs/LAION_nemo_k500/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/LAION_nemo_k500_RAW.csv",
+        "sha256": "e415b9ced989a57f81618554271391aa60e97aec5510eb2dd197f3a39f2bd22c",
+        "reused_points": 2,
+        "original_raw_rows": 60
+      },
+      {
+        "job": "LAION_nemo_k64",
+        "original": "V100/e2e_dedup/runs/LAION_nemo_k64/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/LAION_nemo_k64_RAW.csv",
+        "sha256": "988c2c2940b8fe997d3ad0e286e2275e0a292d8314fb3a6555565ad6dfd02930",
+        "reused_points": 2,
+        "original_raw_rows": 60
+      },
+      {
+        "job": "LAION_nemo_k8",
+        "original": "V100/e2e_dedup/runs/LAION_nemo_k8/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/LAION_nemo_k8_RAW.csv",
+        "sha256": "1a671399da6f24958d6feeadf24e68061a2cd0a96e0c43c7c28ac798b1dc68b9",
+        "reused_points": 2,
+        "original_raw_rows": 60
+      },
+      {
+        "job": "LAION_nemo_k8000",
+        "original": "V100/e2e_dedup/runs/LAION_nemo_k8000/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/LAION_nemo_k8000_RAW.csv",
+        "sha256": "ce70c1fed671eb71f31809b3f453dbb4274520120fd95199613468fd30c27b9f",
+        "reused_points": 2,
+        "original_raw_rows": 60
+      },
+      {
+        "job": "LAION_semhash",
+        "original": "V100/e2e_dedup/runs/LAION_semhash/RAW.csv",
+        "snapshot": "V100/e2e_dedup_v3/archive/LAION_semhash_RAW.csv",
+        "sha256": "f455215ba87ab8e5636d96f77fc7561537ab738cf40d7967f3cf62ee6d61d416",
+        "reused_points": 128,
+        "original_raw_rows": 3840
+      }
+    ]
+  },
+  "gpu_released": true,
+  "gpu": "GPU-952b1de7-77f8-dae7-f999-e528d88879b8",
+  "gpu_model": "Tesla V100-SXM2-32GB",
+  "gpu_memory_mib": 0,
+  "post_completion_foreign_pids": [],
+  "gpu_monitor_samples": 2423,
+  "cpu_job_monitor_samples": 711,
+  "interrupted_build_monitor_samples": 15,
+  "interrupted_builds": [
+    {
+      "job": "COHERE_nemo_k4000",
+      "worker_pid": 427449,
+      "reason": "foreign_gpu_during_build",
+      "formal_observations": 0,
+      "foreign_pid": 431708,
+      "protocol_unchanged": true,
+      "completed_results_preserved": true
+    },
+    {
+      "job": "LAION_ours_cuvs",
+      "worker_pid": 3767453,
+      "reason": "historical_partition_hash_gate_before_timing",
+      "formal_observations": 0,
+      "approval_file": "setup/PARTITION_POLICY_APPROVAL.json"
+    }
+  ],
+  "skips": [],
+  "protocol_sha256": "67b641f9940fb9222f89684cf22fbbcf30fc1701839677fb3a81fe17e05d94a1",
+  "threshold_audit": {
+    "status": "complete",
+    "input_sha256": {
+      "base": "3d1462f1b16e9f32f869c5b053422dbdd04e3bf6429219f53d4e87c6c71ea1f5",
+      "query": "68c99016c268e2ffaef744d1da60ffc031f65b1d34050d40175836b2bc59991d",
+      "gt": "460d02e67a05ccfc123a369baba27f1a1a035e0248400e334965a4cc22335472"
+    },
+    "pairs_scanned": 10000000000,
+    "arithmetic": "FP64 normalization and blocked full-library dot products; all cross pairs counted, not truncated Top100",
+    "query_counts": [
+      1000,
+      10000
+    ],
+    "tau_grid": [
+      0.5,
+      0.525,
+      0.55,
+      0.575,
+      0.6,
+      0.625,
+      0.65,
+      0.675,
+      0.7,
+      0.725,
+      0.75,
+      0.775,
+      0.8,
+      0.825,
+      0.85,
+      0.875,
+      0.9,
+      0.925,
+      0.95,
+      0.975,
+      0.99
+    ],
+    "scores_sha256": "be4f63351253b568a1c06181784f4e6110af5f8deb64958c105a15afcf06b6c9",
+    "source_sha256": "7ad7ede14e1fc22cdb19d088ff3441bc7dd73d5fb85e4accb3a17d966d27ca71",
+    "gpu": "GPU-952b1de7-77f8-dae7-f999-e528d88879b8"
+  }
+}
