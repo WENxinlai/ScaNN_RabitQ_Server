@@ -1767,3 +1767,17 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - COHERE frac=0.5：v3中位构建 8.1026s，相对FP32 0.373×，最大Recall绝对差 0.009pp，质量通过=True。
 - GIST frac=1.0：v3中位构建 19.2353s，相对FP32 0.367×，最大Recall绝对差 0.150pp，质量通过=False。
 - GIST frac=0.5：v3中位构建 10.1125s，相对FP32 0.369×，最大Recall绝对差 0.100pp，质量通过=False。
+
+### 2026-12-13：P3-B cuBLAS 混合 CUDA 球面分区消融完成
+
+- 独立代码 baseline/spherical_cuda_p3b，结果 V100/spherical_cuda_p3b；用户确认24配置、各2完整预热+3正式构建，另24独立分项；GPU1完成LAION frac1四档；经用户确认其余20配置转GPU6，各组同卡独占后台串行，K2000/seed100/严格20轮、frac1/.5。旧生产/P3-A/partition_opt/历史结果保护hash不变。
+- LAION b2纯底库构建预选B4096/8192后统一锁定B=8192，不读取query/GT。b0保留cuBLAS，b1接8路CUDA中心更新，b2复用分数缓冲并float4 warp argmax原地写回，b3双流双缓冲。源/输入哈希、CSR/有限值、完整b2/b3分区一致、memcheck/synccheck、实际GPU时间线与原始统计审计通过，GPU已释放。
+- 正式GPU FP32输入到最终全量标签/CSR含初始化转换，排除上传JIT质量。GEMM和argmax流内事件和与联合跨度分别报告，重叠不可叠加；正式计时不加细粒度事件。FP32参考复用P3-A同frac/trial；FP32async仅frac1，.5缺失明确标注；Recall有符号差保留，±.05pp仅参考，无删点。
+- 外部Faiss20轮、E-means5epochs、cuVS hierarchical100保留原配置/来源；native default20缺独立CSR，仅列fit/predict不伪造总时间。历史比较不称同日同质量优势。
+- 图：V100/spherical_cuda_p3b/P3B_ABLATION_BREAKDOWN.png、P3B_BUILD_TIME_COMPARISON.png；REPORT/ABLATION/FORMAL_TRIALS/QUALITY_CHECK/STAGE_BREAKDOWN/BASELINE_COMPARISON/AUDIT含所有观察与限制。
+- LAION frac=1.0：b3 0.9904s，相对归档FP32 4.049×，相对同轮b0 1.125×，相对历史E-means 1.552×；Recall差 +0.041至+0.052pp。
+- LAION frac=0.5：b3 0.5534s，相对归档FP32 3.867×，相对同轮b0 1.105×，相对历史E-means 2.777×；Recall差 -0.014至+0.007pp。
+- COHERE frac=1.0：b3 1.3158s，相对归档FP32 4.356×，相对同轮b0 1.167×，相对历史E-means 1.678×；Recall差 -0.033至-0.014pp。
+- COHERE frac=0.5：b3 0.7304s，相对归档FP32 4.139×，相对同轮b0 1.136×，相对历史E-means 3.023×；Recall差 -0.009至+0.001pp。
+- GIST frac=1.0：b3 1.5663s，相对归档FP32 4.507×，相对同轮b0 1.180×，相对历史E-means 1.739×；Recall差 -0.150至-0.070pp。
+- GIST frac=0.5：b3 0.8610s，相对归档FP32 4.332×，相对同轮b0 1.160×，相对历史E-means 3.163×；Recall差 -0.100至+0.020pp。
