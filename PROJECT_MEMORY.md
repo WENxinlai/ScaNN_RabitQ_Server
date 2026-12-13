@@ -1752,3 +1752,18 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - GIST Q1000 tau0.95 recall>=.95：Ours QPS=250751.72354444084；相对NeMo=11436.267639306632，相对SemHash=47.40186010737977。
 - 分区消融105点：LAION球面−cuVS召回差−.223至+.134pp，无一致优势；Cohere小预算收益明显（tc4/R32：.94879→.95484），但两集同预算QPS均无一致提升。球面/cuVS分区时间为4.35/1.03秒、6.07/1.45秒，不能将整体流程大倍率归因于球面分区。
 - Cohere NeMo14个K全部完成，无预检跳过；完整流程大倍率包含NeMo保留的S–S计算及SemHash CPU执行差异，不代表纯GPU kernel加速。GIST tau.95新图原64点最高召回.963636，扩展9点后1.0；归档NeMo未达.98，保持N/A。K4000构建被外来GPU进程中断一次（无正式观测），重建后完成；中断与原生分区哈希检查失败证据均保留。
+
+### 2026-12-13：P3-A CUDA 球面分区消融完成
+
+- 独立代码 baseline/spherical_cuda，结果 V100/spherical_cuda_p3a；用户确认27配置（24主配置+3个frac1 FP32异步诊断）、各2warm+3formal、严格20轮K2000/seed100与frac1/.5。GPU1独占后台串行，81次正式构建及27次独立分项profile完成；原生产/partition_opt/历史结果未修改。
+- cuBLAS使用FP16输入/FP32输出累加；WMMA分配32样本/CTA、128中心tile，分数仅寄存器/共享内存，不落盘[B,K]；中心更新用GPU排序/CSR、8路分段FP32归约与归一化/FP16投影。定长直方图避免bincount动态大小同步。FP32异步档区分去同步/定长计数与混合精度收益。
+- 计时GPU FP32输入→全量最终标签/中心/CSR，含采样初始化转换，不含上传JIT/质量核查；三次中位数及样本SD。分项图为独立instrumented build；CPU float等待含GPU执行，不能重复相加，剩余开销估计不冒充纯同步成本。
+- 审计：原始统计/输入与源码hash/CSR/有限值/独占记录通过，GPU已释放。v3质量门禁为 fail，失败记录 5 条；速度结果不能替代质量验收。共用Full FP16扫描器、L2路由、全量10K/10K/1K query及tc32/96/64，比较同frac同trial基线，目标差≤1e-3、Recall绝对差≤.05pp。
+- 外部归档Faiss20轮、E-means5epochs、cuVS hierarchical100明确分开。原生默认20轮只有P2-B fit/predict时间，没有独立CSR，无法拼造同边界总构建时间；默认项单列、不混称100轮分区。归档跨时间与训练配置差异保留。
+- 图：V100/spherical_cuda_p3a/CUDA_ABLATION_BREAKDOWN.png 与 BUILD_TIME_COMPARISON.png；表STAGE_BREAKDOWN/QUALITY_CHECK/ABLATION/BASELINE_COMPARISON.csv；NVML进程采样峰值和Torch活跃峰值分别报告。
+- LAION frac=1.0：v3中位构建 9.5552s，相对FP32 0.420×，最大Recall绝对差 0.052pp，质量通过=False。
+- LAION frac=0.5：v3中位构建 5.0350s，相对FP32 0.425×，最大Recall绝对差 0.014pp，质量通过=True。
+- COHERE frac=1.0：v3中位构建 15.4128s，相对FP32 0.372×，最大Recall绝对差 0.033pp，质量通过=True。
+- COHERE frac=0.5：v3中位构建 8.1026s，相对FP32 0.373×，最大Recall绝对差 0.009pp，质量通过=True。
+- GIST frac=1.0：v3中位构建 19.2353s，相对FP32 0.367×，最大Recall绝对差 0.150pp，质量通过=False。
+- GIST frac=0.5：v3中位构建 10.1125s，相对FP32 0.369×，最大Recall绝对差 0.100pp，质量通过=False。
