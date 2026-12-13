@@ -1,0 +1,94 @@
+{
+  "status": "complete",
+  "dataset": "GIST",
+  "frac": 1.0,
+  "source": "measured_quality_from_P3B_trial2",
+  "gpu": "GPU-022330b5-aa0d-d332-e9b9-37000c182b19",
+  "pid": 2781338,
+  "input_sha256": {
+    "base": "eabb921edee774a3ef5a99bc6c74196b366573e4b8386976b8977629abe77678",
+    "query": "a2898f4447c9bfec2f0d9b20aae8b40dfe16bcda1250ad39c8dbebf547fa2a4f",
+    "gt": "cf41fe60661124e836dc088cb353931d5267f7785bb0401ab8eb7908da624085"
+  },
+  "partition_sha256": {
+    "centers": "4e934cb953b05a6be44a11bd3c9c95c3b786ac69a7a1b028e65297d578248847",
+    "labels": "90572d7f953537ce5f9e8f3f38272f2f40f4a5ae3375b1f553abcc829ad8ae2e"
+  },
+  "partition_file": "/home/lwx/.cache/spherical_cuda_p3b/partitions/GIST_f1_b3_dual_stream_overlap/trial2.npz",
+  "partition_file_sha256": "ab07670fe35e08b47f39f2d55b0d6d84ab6e9358bb7558b4c9bccf9163b887c9",
+  "partition_trial": 2,
+  "partition_training": {
+    "method": "P3-B b3",
+    "k": 2000,
+    "iterations": 20,
+    "seed": 100,
+    "batch_size": 8192,
+    "frac": 1.0
+  },
+  "points": [
+    {
+      "batch": 1000,
+      "top_c": 32,
+      "candidate_coverage_at10": 0.8508999943733215,
+      "recall_at10": 0.8500999808311462,
+      "mean_scanned_vectors": 20480.611328125,
+      "p95_scanned_vectors": 29141.05078125,
+      "total_candidate_accesses": 20480610,
+      "mean_scanned_vectors_fp64": 20480.61
+    },
+    {
+      "batch": 1000,
+      "top_c": 48,
+      "candidate_coverage_at10": 0.9065999984741211,
+      "recall_at10": 0.9055999517440796,
+      "mean_scanned_vectors": 30967.224609375,
+      "p95_scanned_vectors": 43474.6484375,
+      "total_candidate_accesses": 30967224,
+      "mean_scanned_vectors_fp64": 30967.224000000002
+    },
+    {
+      "batch": 1000,
+      "top_c": 64,
+      "candidate_coverage_at10": 0.9371999502182007,
+      "recall_at10": 0.9361000061035156,
+      "mean_scanned_vectors": 41379.2890625,
+      "p95_scanned_vectors": 57095.296875,
+      "total_candidate_accesses": 41379288,
+      "mean_scanned_vectors_fp64": 41379.288
+    },
+    {
+      "batch": 1000,
+      "top_c": 96,
+      "candidate_coverage_at10": 0.9692999720573425,
+      "recall_at10": 0.9679999947547913,
+      "mean_scanned_vectors": 62291.609375,
+      "p95_scanned_vectors": 83522.25,
+      "total_candidate_accesses": 62291607,
+      "mean_scanned_vectors_fp64": 62291.607
+    }
+  ],
+  "clusters": {
+    "cluster_size_cv": 0.45078375935554504,
+    "max_cluster_size": 1529,
+    "empty_clusters": 0
+  },
+  "sources": {
+    "baseline/spherical_cuda_p3b_refresh/run.sh": "c9ddbd6ea13dbbd07d6e3460226a6066777b35e9b91d0683e73d13ec2c945468",
+    "baseline/spherical_cuda_p3b_refresh/PROTOCOL.md": "3dae920b5aa7bee69338428109118130987e4d2606b92d11a17f8cab7d2bd333",
+    "baseline/spherical_cuda_p3b_refresh/worker.py": "c2dab3dae83b2ae4b9c08b8ac254d0433727e5c430a0491873b9251a6641b7b6",
+    "baseline/spherical_cuda_p3b_refresh/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline/spherical_cuda_p3b_refresh/common.py": "7a3dfcac20b7901a217d0c155bb757ea08a498069c8c37f67dcbb2d754b1a217",
+    "baseline/spherical_cuda_p3b_refresh/queue.py": "5017196813ba0b6375a0dc5c12675baa26e907b5d9fdcbb1c779460230ab172c",
+    "baseline/partition_opt/bench_partition.py": "d97260d9be92f919e09e5ae23ea313b928e871ed4bb7532baa3076fed2de3d9a",
+    "baseline/stpq/baselines_cuda.py": "45d361d8f5a7b183bbaea9d8ac839a606ea84ff76e450098841bc7e6a21747d3",
+    "baseline/stpq/cuda_v2.py": "8ac12a7fe2d59a6f433692ef04c50ed9d6145452188eb151aeda30556344b6bf",
+    "baseline/stpq/full_fp16_tiled.cu": "b1c5731d9c4649cad4a781312ff6faa3fa677c4f9c97368c8463feff17df9f62",
+    "baseline/stpq/decoupled_v2_bindings.cpp": "3292a0b0d8b2d46fce8fded13585c989fab643e3b1ab48724cd4f8ad9eb21992"
+  },
+  "no_retraining": true,
+  "no_qps_benchmark": true,
+  "route": "FP32 inner product, identical to original quality figure",
+  "scanner": "baseline.stpq.cuda_v2.full_search; full-dimensional FP16 K-tiled; no STPQ/PQ/RaBitQ",
+  "mean_scans_definition": "sum over selected unique clusters of their true sizes, averaged over queries; counts repeated accesses by different queries; excludes padding",
+  "zero_vectors": 10
+}

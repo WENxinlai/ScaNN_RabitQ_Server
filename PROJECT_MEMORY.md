@@ -1781,3 +1781,11 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - COHERE frac=0.5：b3 0.7304s，相对归档FP32 4.139×，相对同轮b0 1.136×，相对历史E-means 3.023×；Recall差 -0.009至+0.001pp。
 - GIST frac=1.0：b3 1.5663s，相对归档FP32 4.507×，相对同轮b0 1.180×，相对历史E-means 1.739×；Recall差 -0.150至-0.070pp。
 - GIST frac=0.5：b3 0.8610s，相对归档FP32 4.332×，相对同轮b0 1.160×，相对历史E-means 3.163×；Recall差 -0.100至+0.020pp。
+
+### 2026-12-13：P3-B 分区质量/时间两图更新（LAION / GIST）
+
+- 用户确认不再补 SIFT，质量主图只更新全量 Ours，半采样另表。代码 `baseline/spherical_cuda_p3b_refresh/`，结果 `V100/spherical_cuda_p3b_refresh/`。复用 P3-B b3 第3次正式构建的全量/半采样缓存，中心/标签及 base/query/GT SHA 核验；无重新训练、构建计时或QPS。GPU6独占后台完成24个质量点后释放。
+- 严格沿用旧质量图的 FP32 内积路由、全维 FP16 K-tiled 扫描器（不使用STPQ/PQ/RaBitQ）、精确Top10 GT，LAION Q1K/10K、GIST Q1K，top_c32/48/64/96。区别于P3-B原审计的L2路由，不能移用旧Recall。扫描数为各query选中簇的实际向量数之和再平均；保存整数总数/FP64均值，不含tile填充，不是DRAM计数。
+- 新全量20轮 vs 旧最多100轮，同预算Recall差LAION −.090至+.010pp、GIST −.640至+.140pp；GIST tc32/48/64分别−.640/−.630/−.430pp，tc96+.140pp。不能宣称质量完全不变或将变化单独归因于CUDA。半采样vs新全量LAION −.310至0pp、GIST −.220至−.090pp，单列HALF_QUALITY.csv/md。
+- 时间图沿用均值±样本SD，原始P3-B三次重聚合：LAION全量 .995404±.014675s、半采样 .553128±.002377s；GIST全量1.560164±.011028s、半采样.859299±.008829s。相对历史E-means均值比1.545/2.780/2.219/4.028×；不能混用此前中位数比1.55–3.16×。GIST E-means均值3.461371s、SD1.282103s，统计量差异明显。
+- 主图60个真实点（12新全量+48历史）均为各方法严格Pareto点，12历史时间柱不变，保护hash核验通过，旧图保留。图 `RECALL_SCAN_ALL_BATCHES.png` 与 `PARTITION_TIME.png`；报告明确外部两图配置并非全部成对（Full ScaNN质量 vs CG3时间）、历史跨时间/迭代差异，不称同质量同轮数加速。
