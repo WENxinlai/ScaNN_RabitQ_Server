@@ -1333,3 +1333,10 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 引言采用用户原稿，仅给hardware添加局部可选断词以消除行溢出；本轮仅接入/书目/编译验证，不代表重新核验引言的技术主张和实验数字。
 - references.bib保留原4条并增加8条；依据本地SOURCES/notes及官方网页核对。SAQ保留li2026saq键，按作者机构与原文写PACMMOD 3(6), Article359, 2025，并注明SIGMOD2026/arXiv2509.12086；SieveIVF按arXiv2608.03199列完整9位作者，不补造会议。软件年份为访问年份2026。
 - latexmk完成BibTeX和交叉引用收敛，main.pdf为2页；0 LaTeX error、0 undefined citation/reference、0 overfull box；12个书目键唯一、10个实际引用键与5个章节交叉引用全部解析，原4条书目和保护文件逐字/哈希不变。逐页检查双栏与缩进；仍有空节草稿的underfull/balance及BibTeX可选元数据警告，未改模板参数消除它们。临时编译文件清理，PDF留本地不提交。
+
+### 18.8 接入用户最终版Related Work（2026-12-15，paper-writing）
+
+- 新增relatedwork.tex，逐段采用用户最终稿，三组noindent/textbf段首标题、无subsection；main以input替换Related Work占位标题，sec:related仅定义一次。
+- 按用户提供的已核验BibTeX追加FairDeDup/SoftDedup/SOAR/Extended RaBitQ/GGNN/BANG/Jasper/Hitcher八条，未另行改写或声称重新核验这些元数据。书目共20个唯一键，19个实际引用键及5个章节交叉引用均解析。
+- 完成pdflatex→bibtex→pdflatex→pdflatex，PDF共3页，无LaTeX error、undefined citation/reference或重复label。保留用户引言原有7.24727pt行溢出及非致命balance/书目可选字段警告；模板与参考Method文件哈希不变。
+- 用户此前未提交的intro.tex修改保持原样，不纳入本任务提交；本地PDF基于该最新引言编译。只提交Related Work接入、八条书目及本记忆，不改main分支；编译产物留本地。

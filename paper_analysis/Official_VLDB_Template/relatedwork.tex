@@ -1,0 +1,26 @@
+\section{Related Work}
+\label{sec:related}
+
+\noindent\textbf{Semantic Deduplication Policies and Execution Systems.}
+Semantic deduplication removes near-duplicate embeddings on the unit sphere to reduce redundant training computation and improve downstream model quality.
+On the policy side, SemDeDup~\cite{abbas2023semdedup} and D4~\cite{tirumala2023d4} established spherical $k$-means clustering as the standard backbone for intra-cluster duplicate pruning and diversification, while FairDeDup~\cite{slyman2024fairdedup} and SoftDedup~\cite{he2024softdedup} refined \emph{which} samples to retain or reweight for demographic fairness and faster pretraining.
+While these policy studies govern data selection, they do not address the computational cost of finding near-duplicates at scale.
+On the systems side, NVIDIA NeMo Curator~\cite{nemocurator} scales SemDeDup pipelines across GPUs, SemHash~\cite{semhash} accelerates multimodal deduplication on CPUs with HNSW graphs, and SieveIVF~\cite{sieveivf2026} introduces threshold-aware early termination across inverted lists for IVF-based deduplication.
+Yet each execution framework faces a structural bottleneck: NeMo Curator relies on full-precision cluster scans whose memory footprint and bandwidth demand grow rapidly with corpus scale; SemHash incurs high CPU graph-construction overhead and limited batch throughput at high recall; and SieveIVF operates purely at the inter-cluster scheduling layer without redesigning partitioning, quantized storage, or intra-cluster compute kernels.
+In contrast, \sys targets the lower-level GPU execution stack (spherical partitioning, compact three-tier quantized storage, and Tensor-Core-fused intra-cluster batch kernels), remaining orthogonal to deduplication policies and directly composable beneath SieveIVF's inter-cluster scheduling.
+
+\noindent\textbf{Graph-Based GPU ANNS.}
+Proximity-graph engines on GPUs answer queries through greedy multi-hop walks over neighborhood graphs, delivering strong single-query recall and latency.
+GGNN~\cite{groh2023ggnn} builds GPU graphs via hierarchical merging, while CAGRA~\cite{cagra2024} improves warp-level parallelism with fixed-outdegree graphs.
+BANG~\cite{karthik2024bang} extends single-GPU graph search to billion-scale corpora through host-assisted graph storage, and Jasper~\cite{mccoy2026jasper} combines streaming updatable Vamana indexes with GPU quantization.
+Nevertheless, graph traversal remains inherently query-driven: each query follows a distinct irregular path of random neighbor fetches and visited-node bookkeeping, while graph construction incurs substantial preprocessing cost.
+Under large-batch semantic deduplication, these irregular access patterns prevent cross-query data sharing and dense Tensor-Core matrix execution.
+\sys therefore adopts a clustering-based IVF architecture that eliminates graph construction and visited-node state, recasting batch deduplication into regular contiguous cluster scans with high cross-query shared-memory reuse.
+
+\noindent\textbf{Clustering-Based ANNS and Vector Quantization.}
+Inverted-file (IVF) indexes group vectors into disjoint partitions for rapid index construction and sequential list scanning, pairing naturally with vector quantization to shrink memory footprints and bandwidth traffic.
+On CPUs, ScaNN~\cite{guo2020avq} tailored codebook quantization to inner-product objectives and SOAR~\cite{sun2023soar} strengthened partition routing via orthogonality-amplified residual assignment, though codebook schemes still demand codebook training and raw-vector reranking at high recall.
+To remove codebook training with formal error guarantees, RaBitQ~\cite{gao2024rabitq} and its multi-bit extension~\cite{gao2025erabitq} apply random orthogonal rotation followed by uniform-bit coding; more recently, SAQ~\cite{li2026saq} moved past uniform precision on CPUs via PCA-ordered dimension segmentation, dynamic-programming bit allocation, and SIMD multi-stage estimation.
+On GPUs, Faiss~\cite{douze2024faiss} pioneered multi-GPU IVF-PQ search, NVIDIA cuVS~\cite{cuvs} accelerated IVF-PQ and brought uniform-bit IVF-RaBitQ to GPUs, and Hitcher~\cite{zhou2026hitcher} introduced cluster-centric GPU kernels with hitch-ride query ordering to exploit cross-query locality.
+Despite these advances, existing IVF engines leave a clear structural gap for GPU semantic deduplication: Faiss and cuVS couple Euclidean partitioning with codebook or uniform-bit compression that ignores skewed residual variance; SAQ relies on irregular segment widths and bit-level CPU SIMD routines ill-suited to GPU Tensor Cores; and Hitcher optimizes query ordering over existing IVF layouts without redesigning quantization or high-similarity bias correction.
+In contrast, \sys co-designs all three layers of the GPU IVF stack: hybrid cuBLAS spherical $k$-means partitioning, hardware-aligned three-tier STPQ storage with offline dual-stage centroid bias compensation, and a fused two-stage cluster-centric Tensor-Core engine.
