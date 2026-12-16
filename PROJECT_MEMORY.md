@@ -1805,3 +1805,13 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 用户要求补齐v3量化时间/显存/误差并将既有P1两图连线。独立脚本 `baseline/stpq/v3_quant_comparison/plots.py` 已更新 `V100/stpq/p1a_tri_tier_gpu/P1A_RECALL_QPS.png` 与 `V100/stpq/p1b_laion_sc_gpu/P1B_LAION_RECALL_QPS.png`；原散点图在新结果目录 `V100/stpq/v3_quant_comparison/archived_figures/` 字节不变备份。
 - 新增 `V100/stpq/v3_quant_comparison/QPS_RECALL.png`，三集只比较Ours v3与cuVS individual。原4方法×三集156个严格Pareto点的数值和来源raw SHA保持不变，连接相邻观测点无平滑/合成点；没有将P2-A交错主点混入旧曲线。
 - 新鲜量化补测尚待用户明确确认新协议（每方法1warm+3fresh、固定cuVS分区、每次重学PCA/旋转、只比v3与individual；最终存储表示FP32内积误差另附CUDA舍入诊断）。当前只完成CPU绘图，未启动GPU任务；PROTOCOL.md/README明确pending状态。现有v3恢复缓存入口不能用于fresh quantization计时。
+
+
+### 2026-12-16：冻结 STPQ v3 纯量化四方法新鲜构建对比完成
+
+- 独立代码 `baseline/stpq/pure_quant_comparison_v3/`、结果 `V100/stpq/pure_quant_comparison_v3/`。用户明确授权四方法（冻结v3、cuVS individual、4D/256质心Residual PQ、Full FP16）、三集、每方法1完整warm+3fresh。GPU6同卡独占后台串行12方法进程、36正式构建，完成释放；历史代码/结果保护hash不变，原始输入/分区/pair哈希和36次SSE统计审计通过。
+- 每次新拟合base-only 100K/seed100 FP64二阶矩PCA、QR旋转、41档截断FP32 LS真打包及双beta；无模型缓存恢复。按用户指定部署主点LAION10/8/7(128/128/256)、Cohere16/8/4(192/192/384)、GIST16/8/4(160/448/352)。重新运行P2-A自动分配器并计入耗时，但推荐仍为三集B(32/448/32、224/128/416、224/320/416)，明确冻结配置覆盖自动推荐，不伪称自动产生部署切分。
+- LAION/Cohere存FP16 beta_head+delta；GIST保持P1-A精度修复后的head+total。完整存储表示FP32估计内积、FP64 SSE，另列直接total-beta参考与FP16操作数诊断。三集新Pstar SHA与P1完全相同；常驻540002500/800519300/979372804字节精确一致，GIST10零向量估计严格0。
+- 负结果：v3总准备均值6.727824/6.250762/8.145963s，individual新测.359985/.520175/.678524s；individual/v3=.053507/.083218/.083296×，即v3耗时18.69/12.02/12.01倍。旧v2快速maxabs准备时间不能代表新v3。残差投影+41档选码/打包占94.58/94.00/94.14%，双beta占4.66/4.87/4.65%，当前PyTorch参考编码器需要进一步优化；本结果不能推翻或替代查询QPS结果。
+- v3常驻514.9865/763.4347/934.0027MiB，individual518.8105/771.1099/956.9364MiB。主近邻RMSE8.264945e-5/2.967092e-5/1.586539e-5，为individual的.788820/.520933/.420554；直接total-beta参考复现P0.6b（delta舍入差单列）。三集NVML采样峰值均值6246/9230/11430MiB vs native6842/10099.333/12463.333MiB。峰值含输入/context/pool，10ms采样可能漏瞬态，Torch活跃峰值另列。
+- REPORT/SUMMARY/RESULTS/AUDIT、36次TRIALS及逐块SSE/指针清单/原始NVML采样齐全。图 `LAION/QUANT_COMPARISON_V3.png`、`COHERE/QUANT_COMPARISON_V3.png`、`GIST/QUANT_COMPARISON_V3.png` 和 `QUANT_COMPARISON_V3_ALL.png`，四方法新测均值±样本SD、高对比色、两位标注，仅PNG，无历史数据拼接。
