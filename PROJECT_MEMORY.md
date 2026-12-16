@@ -1799,3 +1799,9 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 10/8/7相对9/8/7实测误差变化LAION+17.44%、Cohere−12.73%、GIST−23.42%；相对12/8/6三集分别低22.16%/39.42%/33.73%。Cohere10/8/6也优于10/8/7，必须保留反例。同h能量约束下全三段相对最佳两段理论降误差5.22%/18.32%/26.71%；hm还放宽粗排结构，不能作为纯增加第三段收益。
 - 理论/实测Spearman .8571/.9833/1，Pearson .9106/.9975/.9952，去重配置；成对排序一致率85.71%/97.22%/100%。只证明代理的有限排序有效性，不等于检索Recall/IP RMSE或GPU效率。样本可能与PCA训练样本重叠，仅一个旋转种子，不称独立泛化/统计显著。
 - 交付RESULTS.json、SUMMARY.csv、REPORT.md、TEMPLATE_OPTIMALITY.png，另有完整FEASIBLE_GRID.csv.gz、THEORY_LOCK、三集EVAL_LOCK、AUDIT和GRID_AUDIT。图同时列理论与实测各自相对Uniform8误差，展示两模板的可量化取舍而非普遍最优。启动缺SciPy/ZIP延迟导入被白名单拦截的日志保留，改用NumPy相关系数并预加载标准库，未放宽数据白名单。
+
+### 2026-12-16：STPQ v3 QPS 曲线连线与量化补测准备
+
+- 用户要求补齐v3量化时间/显存/误差并将既有P1两图连线。独立脚本 `baseline/stpq/v3_quant_comparison/plots.py` 已更新 `V100/stpq/p1a_tri_tier_gpu/P1A_RECALL_QPS.png` 与 `V100/stpq/p1b_laion_sc_gpu/P1B_LAION_RECALL_QPS.png`；原散点图在新结果目录 `V100/stpq/v3_quant_comparison/archived_figures/` 字节不变备份。
+- 新增 `V100/stpq/v3_quant_comparison/QPS_RECALL.png`，三集只比较Ours v3与cuVS individual。原4方法×三集156个严格Pareto点的数值和来源raw SHA保持不变，连接相邻观测点无平滑/合成点；没有将P2-A交错主点混入旧曲线。
+- 新鲜量化补测尚待用户明确确认新协议（每方法1warm+3fresh、固定cuVS分区、每次重学PCA/旋转、只比v3与individual；最终存储表示FP32内积误差另附CUDA舍入诊断）。当前只完成CPU绘图，未启动GPU任务；PROTOCOL.md/README明确pending状态。现有v3恢复缓存入口不能用于fresh quantization计时。
