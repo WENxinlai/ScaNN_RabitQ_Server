@@ -1,0 +1,14 @@
+{
+  "approved": true,
+  "approval": "User confirmed all four asynchronous protocol questions on 2026-12-17",
+  "timing_benchmarks": false,
+  "B840": {"budgets": [8.0, 7.5, 7.0, 6.0], "tail_constraints": ["allow", "keep", "drop"], "eta": 0.7, "stage1": "first_segment"},
+  "A1684": {"LAION_budgets": [8.0, 8.5, 9.0, 9.5], "other_budgets": [8.0], "etas": [0.0, 0.7]},
+  "code_budget_excludes_metadata": true,
+  "selection": "base-only theoretical distortion; lock before query evaluation; zero-bit cost equals discarded spectrum energy",
+  "bias": "FP16 beta_head+beta_delta primary; direct FP16 beta_total diagnostic",
+  "metrics": "inner-product RMSE primary; squared L2 RMSE additional; exact Top100 pairs; Full FP16 reference",
+  "retrieval": {"LAION": [32,256,32], "COHERE": [96,128,32], "GIST": [64,64,16]},
+  "sec3": {"probe_grid": [32,64,96], "GIST_queries": [1000], "other_queries": [1000,10000], "center": "GT Top1 database vector's assigned center; nearest query center separately", "hot_workload": "query_count_per_cluster * actual_cluster_size"},
+  "spectra": {"sample_size": 100000, "seed": 100, "new_partition_k": 2000, "new_partition_iters": 20, "primary_plot": "centered residual covariance", "also_record": "uncentered residual second moment"}
+}
