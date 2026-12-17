@@ -2,7 +2,7 @@
 \label{sec:related}
 
 \noindent\textbf{Semantic Deduplication Policies and Execution Systems.}
-Semantic deduplication removes near-duplicate embeddings on the unit sphere to reduce redundant training computation and improve downstream model quality.
+Semantic deduplication removes near-duplicate embeddings to reduce redundant training computation and improve downstream model quality.
 On the policy side, SemDeDup~\cite{abbas2023semdedup} and D4~\cite{tirumala2023d4} established spherical $k$-means clustering as the standard backbone for intra-cluster duplicate pruning and diversification, while FairDeDup~\cite{slyman2024fairdedup} and SoftDedup~\cite{he2024softdedup} refined \emph{which} samples to retain or reweight for demographic fairness and faster pretraining.
 While these policy studies govern data selection, they do not address the computational cost of finding near-duplicates at scale.
 On the systems side, NVIDIA NeMo Curator~\cite{nemocurator} scales SemDeDup pipelines across GPUs, SemHash~\cite{semhash} accelerates multimodal deduplication on CPUs with HNSW graphs, and SieveIVF~\cite{sieveivf2026} introduces threshold-aware early termination across inverted lists for IVF-based deduplication.
