@@ -1,0 +1,49 @@
+\section{Preliminaries}
+\label{sec:prelim}
+
+This section introduces the batch retrieval formulation for semantic deduplication, inverted-file (IVF) batch search, and residual vector quantization on GPUs.
+
+\subsection{Batch Retrieval for Semantic Deduplication}
+\label{sec:prelim-problem}
+
+Embedding-based semantic deduplication maps raw documents or images into $L_2$-normalized $d$-dimensional dense vectors on the unit hypersphere $\mathbb{S}^{d-1}$, where cosine similarity reduces to the inner product $\mathrm{sim}(q, x) = \langle q, x \rangle$.
+Let $X = \{x_1, \dots, x_N\} \subset \mathbb{S}^{d-1}$ denote an indexed base corpus of $N$ embeddings, and let $Q = \{q_1, \dots, q_{|Q|}\} \subset \mathbb{S}^{d-1}$ denote a large batch of query embeddings, such as newly ingested samples in incremental deduplication or an external split in cross-set auditing.
+Given a similarity threshold $\tau \in (0, 1)$, the ideal duplicate candidate set for each query $q \in Q$ is defined as
+\begin{equation}
+\label{eq:threshold-set}
+R(q, \tau) = \{x \in X \mid \langle q, x \rangle \ge \tau\}.
+\end{equation}
+In practice, vector search engines return at most $K$ nearest neighbors per query, producing a top-$K$ subset of $R(q, \tau)$ or retrieving the top-$K$ candidates for subsequent threshold filtering.
+These candidate pairs are then consumed by downstream duplicate removal policies such as SemDeDup~\cite{abbas2023semdedup}.
+Following recent system-level deduplication work~\cite{sieveivf2026}, \sys treats the embedding model, threshold $\tau$, and downstream retention policy as orthogonal inputs, focusing exclusively on accelerating index construction and high-recall batch candidate retrieval on the GPU.
+
+\subsection{IVF Partitioning and Partition-Major Batch Search}
+\label{sec:prelim-ivf}
+
+Inverted file (IVF) indexes scale similarity search by partitioning the base corpus $X$ into $K_c$ disjoint clusters via clustering algorithms such as $k$-means, where each cluster $j \in \{1, \dots, K_c\}$ is represented by a centroid $c_j$~\cite{douze2024faiss,cuvs}.
+Each base vector $x$ assigned to cluster $j$ is stored relative to its centroid as a residual vector $r = x - c_j$.
+Accordingly, the exact inner product between a query $q$ and a base vector $x$ decomposes into a centroid term and a residual term:
+\begin{equation}
+\label{eq:ivf-decomp}
+\langle q, x \rangle = \langle q, c_j \rangle + \langle q, r \rangle.
+\end{equation}
+To answer a query $q$, an IVF engine first scores $q$ against all $K_c$ centroids, selects the $n_{\text{probe}}$ closest clusters, scans the residual vectors inside those clusters to evaluate Equation~\eqref{eq:ivf-decomp}, and merges the top-$K$ candidates.
+
+Because semantic deduplication processes large query batches in bulk, query-major execution that processes each query independently streams the same cluster lists repeatedly from memory and saturates memory bandwidth.
+Instead, high-throughput batch engines adopt \emph{partition-major}, also known as cluster-centric, batching~\cite{sieveivf2026,zhou2026hitcher}.
+Queries that probe the same cluster are grouped together so that each cluster is loaded once and amortized across all assigned queries.
+Preserving this partition-major locality throughout candidate scoring is critical for sustaining GPU throughput, as breaking a batch into irregular per-query scans forfeits cluster reuse.
+
+\subsection{Residual Vector Quantization and GPU Tensor Cores}
+\label{sec:prelim-quant}
+
+Storing full-precision residual vectors for multi-million-scale high-dimensional corpora quickly exceeds single-GPU memory capacity and bottlenecks cluster scanning on global memory bandwidth.
+Residual vector quantization compresses each residual $r$ into a compact code $\hat{r}$ to reduce both memory footprint and memory traffic.
+Existing quantizers broadly fall into two families.
+Codebook-based methods such as product quantization (PQ)~\cite{douze2024faiss} approximate subspaces using learned codebooks, but distance evaluation relies on random lookup-table accesses.
+Dimension-wise methods such as scalar quantization (SQ) and RaBitQ~\cite{gao2024rabitq,gao2025erabitq,cuvs} encode each coordinate directly without codebooks, exposing regular arithmetic that maps more naturally to parallel hardware.
+When an index resides entirely on the GPU without storing raw vectors for exact reranking, the accuracy of this quantized representation directly bounds search recall.
+
+On modern GPUs, dense compute throughput is heavily concentrated in Tensor Cores, which natively execute low-precision matrix multiply-accumulate operations at much higher throughput than scalar CUDA cores.
+Sustaining high Tensor Core utilization requires contiguous, byte- or nibble-aligned memory layouts and uniform warp-level execution.
+Because partition-major batch search scores a group of queries against a shared cluster as a matrix multiplication, aligning the quantized residual layout with Tensor Core execution is key to achieving high GPU batch throughput.

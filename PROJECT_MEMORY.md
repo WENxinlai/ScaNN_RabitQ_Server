@@ -1340,3 +1340,9 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 按用户提供的已核验BibTeX追加FairDeDup/SoftDedup/SOAR/Extended RaBitQ/GGNN/BANG/Jasper/Hitcher八条，未另行改写或声称重新核验这些元数据。书目共20个唯一键，19个实际引用键及5个章节交叉引用均解析。
 - 完成pdflatex→bibtex→pdflatex→pdflatex，PDF共3页，无LaTeX error、undefined citation/reference或重复label。保留用户引言原有7.24727pt行溢出及非致命balance/书目可选字段警告；模板与参考Method文件哈希不变。
 - 用户此前未提交的intro.tex修改保持原样，不纳入本任务提交；本地PDF基于该最新引言编译。只提交Related Work接入、八条书目及本记忆，不改main分支；编译产物留本地。
+
+### 18.9 接入Preliminaries并更新论文结构（2026-12-17，paper-writing）
+
+- 按用户补发完整稿写入prelim.tex（三小节、两个公式），main接入第2节并新增第3节Problem Analysis and Observations占位；Method/Evaluation/Related Work/Conclusion顺延为4/5/6/7。
+- intro.tex仅替换用户指定的结构说明句，逐字节验证其余内容相对本轮开始时不变。用户明确要求提交当前intro.tex，故本次纳入其此前未提交版本；relatedwork.tex已有修改保持原样且不提交。
+- 完成pdflatex→bibtex→pdflatex→pdflatex：main.pdf共4页，无LaTeX error、undefined citation/reference或重复label，章节2–7及公式1–2编号核对通过。原引言7.24727pt行溢出和非致命balance/书目可选字段警告仍保留；模板、书目及参考Method文件不变。PDF留本地，临时编译文件不提交。
