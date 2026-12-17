@@ -1,0 +1,248 @@
+\section{Method}
+\label{sec:method}
+
+\subsection{System Overview}
+\label{sec:method-overview}
+
+% TODO: Introduce the overall system architecture,
+% offline index construction, online batch retrieval,
+% and GPU memory layout.
+
+\subsection{Index Build on GPU}
+\label{sec:method-build}
+
+\sys builds the IVF index on the GPU in two stages.
+First, we partition the normalized base vectors into
+$K_c$ clusters using spherical $k$-means.
+Second, we compress the residual vectors within each
+cluster using spectrum-aware tri-tier quantization.
+
+\subsubsection{GPU-Accelerated Spherical $k$-Means}
+\label{sec:method-kmeans}
+
+As discussed in Section~\ref{sec:analysis}, standard
+Euclidean $k$-means introduces a mismatch between
+IVF partitioning and cosine similarity.
+Although the input vectors are normalized, the
+centroid of each cluster $C_j$ is computed as the
+arithmetic mean
+$\mu_j = \frac{1}{|C_j|}\sum_{x \in C_j} x$.
+Its norm depends on the angular dispersion of the
+cluster, with more dispersed clusters exhibiting
+smaller centroid norms.
+Consequently, vector assignment depends on both
+the direction and magnitude of the centroids,
+which can separate semantically similar vectors
+into different partitions.
+
+To align IVF partitioning with cosine similarity,
+\sys adopts spherical $k$-means, which maximizes
+the total within-cluster cosine similarity subject
+to unit-norm centroids:
+\begin{equation}
+\label{eq:spherical-obj}
+\max_{\substack{\{C_j,c_j\}_{j=1}^{K_c}\\
+                \|c_j\|_2=1,\;\forall j}}
+\sum_{j=1}^{K_c}
+\sum_{x \in C_j}
+\langle x,c_j\rangle.
+\end{equation}
+
+Each iteration alternates between vector assignment
+and centroid update.
+We assign each vector to the centroid with the
+largest inner product and project each updated
+centroid onto the unit hypersphere:
+\begin{equation}
+\label{eq:spherical-update}
+a(x) = \arg\max_j \langle x,c_j\rangle,
+\qquad
+c_j \leftarrow \frac{\mu_j}{\|\mu_j\|_2}.
+\end{equation}
+
+Scaling spherical $k$-means to large embedding
+collections on GPUs presents three challenges.
+First, centroid assignment requires
+$O(N_{\mathrm{tr}}K_c d)$ arithmetic operations
+per iteration, where $N_{\mathrm{tr}}$ denotes
+the number of training vectors.
+Second, sequential execution of similarity
+computation and argmax reduction limits GPU
+utilization.
+Third, concurrent updates to the same centroid
+incur atomic write contention, particularly
+for large clusters.
+
+We address these challenges through three
+complementary optimizations, as summarized
+in Algorithm~\ref{alg:spherical-kmeans}.
+
+\noindent\textbf{Tensor Core-Accelerated Assignment.}
+Centroid assignment involves dense inner-product
+computation between training vectors and centroids,
+making it well suited to Tensor Core acceleration.
+Let $X_{\mathrm{tr}} \subseteq X$ denote the
+training set and $C \in \mathbb{R}^{K_c \times d}$
+the centroid matrix.
+We convert $X_{\mathrm{tr}}$ to FP16 once before
+training and maintain an FP16 copy of the centroids
+throughout the iterations.
+
+For each tile of $B$ training vectors, we compute
+the similarity matrix
+\begin{equation}
+\label{eq:assignment-gemm}
+S_b = X_{h,b} C_h^\top,
+\end{equation}
+where $X_{h,b}$ and $C_h$ denote the FP16 input
+tile and centroid matrix, respectively.
+We invoke \texttt{cublasGemmEx} to perform matrix
+multiplication on Tensor Cores with FP16 inputs
+and FP32 accumulation.
+This mixed-precision design increases arithmetic
+throughput while limiting numerical errors during
+accumulation.
+A subsequent row-wise argmax identifies the
+centroid with the highest similarity for each
+vector.
+
+\noindent\textbf{Double-Buffered Pipelining.}
+Materializing the full similarity matrix requires
+$O(N_{\mathrm{tr}}K_c)$ memory.
+Tiling reduces this memory requirement, but a
+single-stream implementation serializes matrix
+multiplication and argmax reduction across
+successive tiles.
+
+To overlap these operations, we preallocate two
+$B \times K_c$ FP32 buffers and dedicate separate
+CUDA streams to matrix multiplication and argmax
+reduction.
+The two buffers are reused alternately across
+tiles.
+While the first stream computes similarity scores
+for the current tile, the second stream performs
+argmax reduction on the preceding tile using
+vectorized \texttt{float4} loads.
+CUDA events enforce data dependencies between
+the two streams and prevent a buffer from being
+overwritten before its reduction completes.
+
+This design enables concurrent execution of
+matrix multiplication and argmax reduction across
+adjacent tiles while limiting the similarity
+workspace to $O(BK_c)$ memory.
+
+\noindent\textbf{Cluster-Centric Centroid Update.}
+A sample-centric implementation accumulates each
+vector into its assigned centroid using global
+atomic additions.
+When many vectors belong to the same cluster,
+concurrent writes to the same memory locations
+serialize centroid accumulation.
+
+We organize centroid updates as cluster-centric
+segmented reductions.
+After assignment, we sort the vector indices by
+cluster ID and construct a compressed sparse row
+(CSR) representation.
+The resulting structure consists of a sorted
+index array $I$ and an offset array $O$, where
+$I[O_j:O_{j+1}]$ contains the indices of all
+vectors assigned to cluster $j$.
+
+To expose parallelism within large clusters, we
+divide each cluster into eight disjoint segments.
+Each thread block independently reduces one
+segment into a private FP32 partial sum, avoiding
+atomic additions during vector accumulation.
+
+A fused kernel then merges the partial sums,
+computes the cluster mean, and normalizes it to
+unit length.
+For empty clusters or clusters with zero-norm
+means, we retain the previous centroids.
+The kernel writes both the FP32 centroids and
+their FP16 copies in a single pass, reducing
+global memory traffic and kernel launch overhead.
+
+After training, we assign all base vectors in $X$
+to the learned centroids using the same
+double-buffered assignment pipeline.
+We then construct the final CSR inverted lists,
+which provide the cluster membership and vector
+ordering required for subsequent residual
+quantization.
+
+\begin{algorithm}[t]
+\caption{GPU-Accelerated Spherical $k$-Means}
+\label{alg:spherical-kmeans}
+\begin{algorithmic}[1]
+
+\Require Normalized base vectors $X$, training set
+$X_{\mathrm{tr}} \subseteq X$, number of clusters
+$K_c$, tile size $B$, iterations $T$
+
+\Ensure Centroids $C$, assignments $A$,
+CSR inverted lists $(I,O)$
+
+\State Initialize $C$ with $K_c$ unit vectors from $X$
+\State $X_h \gets \mathrm{FP16}(X_{\mathrm{tr}})$
+\State $C_h \gets \mathrm{FP16}(C)$
+\State Allocate two $B \times K_c$ FP32 buffers
+      $S_0,S_1$
+\State Create GEMM stream $\sigma_g$ and
+      reduction stream $\sigma_r$
+
+\For{$t \gets 1$ to $T$}
+    \State $A \gets \Call{Assign}{X_h,C_h}$
+    \State $(I,O) \gets \Call{BuildCSR}{A,K_c}$
+
+    \ForAll{$j \in \{1,\ldots,K_c\}$ and
+            $s \in \{1,\ldots,8\}$ in parallel}
+        \State $P_{j,s} \gets
+        \Call{SegmentSum}{X_{\mathrm{tr}},I,O,j,s}$
+    \EndFor
+
+    \ForAll{clusters $j$ in parallel}
+        \State $n_j \gets O_{j+1}-O_j$
+        \State $\mu_j \gets
+        \frac{\sum_{s=1}^{8}P_{j,s}}{\max(n_j,1)}$
+        \If{$n_j>0$ and $\|\mu_j\|_2>0$}
+            \State $c_j \gets \mu_j/\|\mu_j\|_2$
+        \EndIf
+        \State $c_{h,j} \gets \mathrm{FP16}(c_j)$
+    \EndFor
+\EndFor
+
+\State $A \gets \Call{Assign}{\mathrm{FP16}(X),C_h}$
+\State $(I,O) \gets \Call{BuildCSR}{A,K_c}$
+\State \Return $C,A,(I,O)$
+
+\Statex
+\Function{Assign}{$Y,C_h$}
+    \For{each tile $Y_b$ of $Y$}
+        \State $p \gets b \bmod 2$
+        \State $\sigma_g$: wait until $S_p$ is reusable
+        \State $\sigma_g$: $S_p \gets
+        \Call{GEMM}{Y_b,C_h^\top}$
+        \State $\sigma_g$: mark $S_p$ as ready
+        \State $\sigma_r$: wait until $S_p$ is ready
+        \State $\sigma_r$: $A_b \gets
+        \Call{RowArgmax}{S_p}$
+        \State $\sigma_r$: mark $S_p$ as reusable
+    \EndFor
+    \State Join both streams
+    \State \Return $A$
+\EndFunction
+
+\end{algorithmic}
+\end{algorithm}
+
+% TODO: Section 4.2.2
+% \subsubsection{Spectrum-Aware Tri-Tier Quantization}
+% \label{sec:method-quant}
+
+% TODO: Section 4.3
+% \subsection{Batch Query Execution on GPU}
+% \label{sec:method-search}
