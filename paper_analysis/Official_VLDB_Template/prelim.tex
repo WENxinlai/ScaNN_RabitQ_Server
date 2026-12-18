@@ -6,16 +6,27 @@ This section introduces the batch retrieval formulation for semantic deduplicati
 \subsection{Batch Retrieval for Semantic Deduplication}
 \label{sec:prelim-problem}
 
-Embedding-based semantic deduplication maps raw documents or images into $L_2$-normalized $d$-dimensional dense vectors on the unit hypersphere $\mathbb{S}^{d-1}$, where cosine similarity reduces to the inner product $\mathrm{sim}(q, x) = \langle q, x \rangle$.
-Let $X = \{x_1, \dots, x_N\} \subset \mathbb{S}^{d-1}$ denote an indexed base corpus of $N$ embeddings, and let $Q = \{q_1, \dots, q_{|Q|}\} \subset \mathbb{S}^{d-1}$ denote a large batch of query embeddings, such as newly ingested samples in incremental deduplication or an external split in cross-set auditing.
-Given a similarity threshold $\tau \in (0, 1)$, the ideal duplicate candidate set for each query $q \in Q$ is defined as
+Let $X=\{x_1,\ldots,x_N\}$ be a fixed reference corpus and $Q$ a batch of incoming samples or samples from another collection.
+We assume that all embeddings are $L_2$-normalized vectors in $\mathbb{R}^d$, so their cosine similarity is $s(q,x)=\langle q,x\rangle$.
+For a threshold $\tau\in(0,1)$, the set of reference samples matching a query $q\in Q$ is
 \begin{equation}
 \label{eq:threshold-set}
-R(q, \tau) = \{x \in X \mid \langle q, x \rangle \ge \tau\}.
+\mathcal{D}_{\tau}(q)=\{x\in X\mid s(q,x)\geq\tau\}.
 \end{equation}
-In practice, vector search engines return at most $K$ nearest neighbors per query, producing a top-$K$ subset of $R(q, \tau)$ or retrieving the top-$K$ candidates for subsequent threshold filtering.
-These candidate pairs are then consumed by downstream duplicate removal policies such as SemDeDup~\cite{abbas2023semdedup}.
-Following recent system-level deduplication work~\cite{sieveivf2026}, \sys treats the embedding model, threshold $\tau$, and downstream retention policy as orthogonal inputs, focusing exclusively on accelerating index construction and high-recall batch candidate retrieval on the GPU.
+Incremental deduplication flags $q$ if $\mathcal{D}_{\tau}(q)$ is nonempty.
+Cross-set audits may also require the identities of matching samples.
+
+\sys retrieves up to $K$ candidates per query.
+Let $\widehat{\mathcal{N}}_K(q)$ denote the returned candidates and $\hat{s}(q,x)$ their estimated similarities.
+Applying the threshold to these scores yields the predicted matches
+$\widehat{\mathcal{D}}_{\tau,K}(q)=
+\{x\in\widehat{\mathcal{N}}_K(q)\mid\hat{s}(q,x)\geq\tau\}$.
+A single qualifying match suffices to flag a query.
+The bounded output can omit matches when more than $K$ samples qualify.
+
+We evaluate candidate retrieval using Recall@$K$ against exact top-$K$ neighbors.
+For duplicate detection, we measure query-level precision and recall by comparing the nonemptiness of $\widehat{\mathcal{D}}_{\tau,K}(q)$ and $\mathcal{D}_{\tau}(q)$.
+A missed neighbor can cause a false negative, and a score that crosses the threshold can change the decision even when the candidate is retrieved.
 
 \subsection{IVF Partitioning and Partition-Major Batch Search}
 \label{sec:prelim-ivf}
@@ -34,16 +45,32 @@ Instead, high-throughput batch engines adopt \emph{partition-major}, also known 
 Queries that probe the same cluster are grouped together so that each cluster is loaded once and amortized across all assigned queries.
 Preserving this partition-major locality throughout candidate scoring is critical for sustaining GPU throughput, as breaking a batch into irregular per-query scans forfeits cluster reuse.
 
-\subsection{Residual Vector Quantization and GPU Tensor Cores}
+\subsection{Residual Quantization on GPUs}
 \label{sec:prelim-quant}
 
-Storing full-precision residual vectors for multi-million-scale high-dimensional corpora quickly exceeds single-GPU memory capacity and bottlenecks cluster scanning on global memory bandwidth.
-Residual vector quantization compresses each residual $r$ into a compact code $\hat{r}$ to reduce both memory footprint and memory traffic.
-Existing quantizers broadly fall into two families.
-Codebook-based methods such as product quantization (PQ)~\cite{douze2024faiss} approximate subspaces using learned codebooks, but distance evaluation relies on random lookup-table accesses.
-Dimension-wise methods such as scalar quantization (SQ) and RaBitQ~\cite{gao2024rabitq,gao2025erabitq,cuvs} encode each coordinate directly without codebooks, exposing regular arithmetic that maps more naturally to parallel hardware.
-When an index resides entirely on the GPU without storing raw vectors for exact reranking, the accuracy of this quantized representation directly bounds search recall.
+\noindent\textbf{Residual spectrum.}
+Let $r_i$ denote the residual of $x_i$ with respect to its assigned centroid.
+We characterize the distribution of residual energy through the eigendecomposition of the second-moment matrix
+\begin{equation}
+\label{eq:residual-spectrum}
+M_r=\frac{1}{N}\sum_{i=1}^{N}r_i r_i^\top
+   =P\operatorname{diag}(\lambda_1,\ldots,\lambda_d)P^\top,
+\end{equation}
+where $P$ is orthogonal and $\lambda_1\geq\cdots\geq\lambda_d\geq 0$.
+In the transformed residual $z=P^\top r$, the first $h$ coordinates capture a fraction
+$E(h)=\sum_{i=1}^{h}\lambda_i/\sum_{i=1}^{d}\lambda_i$
+of the total residual energy.
+A steeper spectrum concentrates more energy in a shorter prefix.
 
-On modern GPUs, dense compute throughput is heavily concentrated in Tensor Cores, which natively execute low-precision matrix multiply-accumulate operations at much higher throughput than scalar CUDA cores.
-Sustaining high Tensor Core utilization requires contiguous, byte- or nibble-aligned memory layouts and uniform warp-level execution.
-Because partition-major batch search scores a group of queries against a shared cluster as a matrix multiplication, aligning the quantized residual layout with Tensor Core execution is key to achieving high GPU batch throughput.
+\noindent\textbf{Quantization error.}
+A quantizer encodes $r$ as a compact code that decodes to $\hat r$.
+The squared reconstruction error is $\|r-\hat r\|_2^2$.
+By Equation~\eqref{eq:ivf-decomp}, substituting $\hat r$ for $r$ while keeping the centroid term exact yields a score error of $\langle q,r-\hat r\rangle$.
+Thus, errors of the same magnitude can affect the score differently depending on their direction relative to $q$.
+When the estimator includes a score correction, we measure $s(q,x)-\hat s(q,x)$ directly.
+
+\noindent\textbf{Tensor Core execution.}
+Scoring a batch of queries against a shared block of residuals reduces to a matrix multiplication.
+On NVIDIA V100 GPUs, Tensor Cores support FP16 inputs with FP32 accumulation.
+Packed low-bit codes must be decoded into compatible operands for this computation.
+Decoding a block on chip allows multiple queries to reuse the resulting operands without writing the expanded block to global memory.

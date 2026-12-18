@@ -15,40 +15,49 @@ While GPU graph indexes deliver strong single-query recall, they require expensi
 In contrast, clustering-based IVF indexes offer simple structures, fast index building, contiguous memory layouts, and regular dense computation that naturally matches GPU batching.
 For these reasons, this paper focuses on the GPU clustering (IVF) paradigm for large-scale batch semantic deduplication.
 
-Within GPU IVF systems, however, existing quantization and execution strategies still leave a wide efficiency gap.
-IVF-Flat stores full-precision vectors and attains high accuracy, but its resident memory footprint is prohibitive for large high-dimensional corpora and its scanning stage is heavily memory-bandwidth bound.
-IVF-PQ reduces memory traffic via product quantization, yet it requires codebook training and yields loose distance estimates that typically necessitate raw-vector reranking, eroding its memory advantage.
-More recently, GPU IVF-RaBitQ~\cite{cuvs,gao2024rabitq} eliminates codebook training and provides tight error bounds, but it allocates a uniform bit width across all coordinates and ignores the uneven variance distribution of pretrained embeddings.
-On the CPU side, SAQ~\cite{li2026saq} has recently advanced vector quantization beyond uniform schemes by introducing PCA-based dimension segmentation, allocating higher bit widths to high-variance leading segments and fewer bits to trailing segments, together with iterative code adjustment and SIMD-accelerated multi-stage distance estimation.
-This variance-aware bit allocation principle aligns closely with the residual structure of high-dimensional semantic embeddings.
+GPU IVF indexes can reduce the cost of scanning long inverted lists by storing compressed vectors.
+GPU IVF-RaBitQ~\cite{shi2026gpuivfrabitq}, for example, supports fused search over compact codes without fetching the original vectors for reranking.
+Projection-based methods offer additional flexibility.
+MRQ~\cite{yang2026mrq} varies the size of the quantized subspace, and SAQ~\cite{li2026saq} allocates different bit widths to segments of projected vectors.
+For a GPU-resident index, the choice of representation also determines how much data each query must read and decode before it can discard a candidate.
 
-However, bringing segmented quantization such as SAQ to GPUs and integrating it into a large-batch semantic deduplication engine is non-trivial and introduces three algorithmic and systems challenges.
-\underline{First}, semantic deduplication faces \emph{cosine partitioning deviation and high-similarity quantization bias}.
-During coarse partitioning, standard Euclidean $k$-means does not normalize cluster centroids during updates, misaligning with cosine-similarity partitioning and introducing larger partitioning errors.
-During quantization, semantic deduplication targets high-similarity near-duplicates whose query vectors lie very close to their assigned centroids; directly applying conventional residual quantization without accounting for centroid-induced scoring offsets introduces systematic bias in the high-similarity regime.
-\underline{Second}, there is an \emph{execution mismatch between CPU segmented quantization and GPU architectures}.
-SAQ employs dynamic programming to produce arbitrary segment lengths and bit widths, refines codes through iterative coordinate descent, and evaluates distances via CPU AVX-512 SIMD bit-level routines.
-Porting irregular segment boundaries and arbitrary bit packing onto a GPU causes severe warp divergence and uncoalesced memory accesses.
-At the same time, intra-cluster scoring in large-batch retrieval is naturally a dense matrix computation that can leverage GPU Tensor Cores for far higher throughput than CPUs, yet scattered low-bit compressed codes cannot feed Tensor Cores directly, and decompressing vectors wholesale in global memory forfeits the memory and bandwidth benefits of compression.
-\underline{Third}, there is a \emph{large-batch cluster-sharing bottleneck and pipeline overhead}.
-In large-batch semantic deduplication, hot clusters are shared by hundreds of queries simultaneously; conventional query-major scanning streams the same compressed cluster repeatedly from global memory and wastes bandwidth, while splitting candidate filtering and fine scoring across separate kernels or CPU scheduling adds substantial intermediate write-backs and launch overhead.
+Our goal is to maximize batch retrieval throughput at a target detection accuracy while keeping the index within a single GPU's memory budget.
+Three challenges arise.
 
-To address these challenges cohesively, we present \sys, an all-GPU batch retrieval engine co-designed around hardware-aligned segmented compression and cluster-centric Tensor Core execution.
-\underline{First}, \sys trains coarse clusters directly on GPUs via Spherical $k$-Means, normalizing centroids during partitioning to align with cosine similarity and accelerate index construction.
-\underline{Second}, we propose Spectrum-Aware Tri-Tier Partitioned Quantization (STPQ), which replaces arbitrary dynamic-programming segments and iterative code adjustment with three hardware-aligned segments (multiples of 32 dimensions), a base-only eigenvalue allocator, offline dual-stage bias compensation, and shared-memory on-the-fly dequantization for flat-variance embeddings.
-\underline{Third}, we build an STPQ-aware, all-GPU cluster-centric two-stage batch engine that loads each compressed cluster once into shared memory for reuse across a tile of queries, executes Tensor Core coarse scoring with fused online top-$R$ selection, and performs compact Stage 2 refinement entirely on the GPU without CPU-GPU transfers.
+\noindent\textbf{Efficient cosine-aligned partitioning.}
+Even when input embeddings have unit norm, Euclidean $k$-means can produce centroids of different lengths.
+These lengths affect assignment decisions under Euclidean distance.
+Spherical $k$-means aligns assignment with cosine similarity, but training at scale requires repeated comparisons against all centroids and efficient aggregation of updates to large clusters.
 
-In summary, this paper makes four main contributions:
+\noindent\textbf{Preserving retrieval quality under compression.}
+A two-stage search first scores a compact representation to select candidates and then refines their scores.
+A short prefix can discard a true neighbor before refinement, while imprecise codes can change the ranking of the survivors.
+The allocation that minimizes reconstruction error need not preserve either the candidate set or its ranking.
+The distribution of residual energy across dimensions affects both the prefix length and the precision needed in each segment.
+
+\noindent\textbf{Reusing compressed data across queries.}
+Queries that probe the same partition can share vector data~\cite{zhou2026hitcher}.
+Exploiting this opportunity on Tensor Cores requires converting packed codes into dense matrix operands.
+Decoding the same data separately for each query duplicates work, while writing expanded vectors or a full score matrix to global memory increases memory traffic.
+
+We present \sys, a GPU batch retrieval engine for incremental and cross-set semantic deduplication.
+Its index layout separates the codes used to screen a probed list from those accessed only during refinement.
+We make three contributions.
 
 \begin{itemize}
-    \item \textbf{GPU Spherical Partitioning for Cosine Deduplication.} We normalize cluster centroids throughout GPU partitioning to eliminate the cosine-partitioning deviation of standard Euclidean $k$-means while accelerating index construction.
-    \item \textbf{GPU-Native Spectrum-Aware Tri-Tier Quantization (STPQ).} We adapt variance-aware dimension segmentation to GPU execution through hardware-aligned tri-tier partitioning, base-only eigenvalue auto-allocation, offline dual-stage bias compensation, and storage-compute decoupled shared-memory dequantization.
-    \item \textbf{STPQ-Aware All-GPU Cluster-Centric Two-Stage Engine.} We bridge compressed codes to GPU Tensor Cores via a cluster-centric batch pipeline that combines shared-memory cluster reuse, fused online top-$R$ filtering, and all-GPU refinement, eliminating redundant cluster reads and CPU-GPU transfers.
-    \item \textbf{Comprehensive System Evaluation.} Under a strict equal-or-lower resident GPU memory protocol against cuVS 8-bit IVF-RaBitQ across LAION, Cohere, and GIST, \sys reduces neighbor distance RMSE by $21.1\%$ to $57.9\%$, keeps recall loss within $0.18$ percentage points of full FP16, achieves $4.07\times$ to $8.13\times$ higher batch throughput than cuVS IVF-RaBitQ ($2.41\times$ to $3.23\times$ over a full-FP16 cluster-centric baseline on Cohere and GIST), and substantially outperforms end-to-end deduplication baselines. % TODO(P2-B): insert final end-to-end speedups over NeMo Curator and SemHash at 0.95/0.98 duplicate recall.
+    \item \textbf{GPU-accelerated spherical partitioning.}
+    We combine Tensor Core assignment, double-buffered execution, and segmented centroid reductions to construct IVF partitions with unit-norm centroids.
+    \item \textbf{Spectrum-aware residual quantization.}
+    We use the re\-sidual spectrum to allocate precision across segments under a memory budget.
+    The resulting codes support prefix scoring and subsequent refinement from the remaining coordinates.
+    \item \textbf{Fused batch retrieval.}
+    We group queries by partition, reuse decoded tiles across queries, and fuse Tensor Core scoring with online candidate selection.
+    The GPU refines the selected candidates without accessing the original base vectors.
 \end{itemize}
 
-The remainder of this paper is organized as follows.
-Section~\ref{sec:prelim} introduces preliminaries on batch semantic deduplication, IVF batch search, and GPU residual quantization. Section~\ref{sec:analysis} presents our problem analysis and empirical observations.
-Section~\ref{sec:method} presents the architecture and detailed design of \sys, covering GPU Spherical $k$-Means partitioning, STPQ quantization and automatic allocation, and the cluster-centric two-stage batch engine.
-Section~\ref{sec:eval} reports experimental results, ablations, and end-to-end deduplication comparisons.
-Section~\ref{sec:related} discusses related work, and Section~\ref{sec:conclusion} concludes the paper.
+% TODO: Add validated full-system results at matched quality and report the resident index footprint.
+
+Section~\ref{sec:prelim} defines the task and introduces the background.
+Sections~\ref{sec:analysis} and~\ref{sec:method} present our observations and system design.
+Section~\ref{sec:eval} evaluates retrieval and duplicate detection.
+Sections~\ref{sec:related} and~\ref{sec:conclusion} discuss related work and conclude the paper.
