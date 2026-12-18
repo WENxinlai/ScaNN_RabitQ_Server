@@ -1,0 +1,16 @@
+ORACLE LAION 128b10_32b8_352b7
+Using /home/lwx/.cache/stpq/p1_method_validation/extensions as PyTorch extensions root...
+Detected CUDA files, patching ldflags
+Emitting ninja build file /home/lwx/.cache/stpq/p1_method_validation/extensions/stpq_p1_method_packed/build.ninja...
+Building extension module stpq_p1_method_packed...
+Using envvar MAX_JOBS (2) as the number of workers...
+ninja: no work to do.
+Loading extension module stpq_p1_method_packed...
+Traceback (most recent call last):
+  File "/home/lwx/baseline/stpq/p1_method_validation/worker.py", line 15, in main
+    (mod.main if kind=='smoke' else mod.run)(*([ds] if ds else []));status='PASS';error=None
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/lwx/baseline/stpq/p1_method_validation/oracle.py", line 20, in run
+    met=metrics(ctx,rep,ctx.q,ctx.pairs);row=dict(**c,**met,mode=mode,recall=float(hh.mean()/10),coverage=float(hit_counts(orig.cpu().numpy(),ctx.gt).mean()/10),fp16_recall=fp16,recall_loss_pp=(fp16-float(hh.mean()/10))*100,neighbor_ratio=met['neighbor_rmse']/native_error,resident_mib=sum(inventory(idx).values())/2**20,quality_pass=float(hh.mean()/10)>=fp16-.002-1e-12 and met['neighbor_rmse']<=native_error and sum(inventory(idx).values())<=cap)
+TypeError: dict() got multiple values for keyword argument 'config_id'

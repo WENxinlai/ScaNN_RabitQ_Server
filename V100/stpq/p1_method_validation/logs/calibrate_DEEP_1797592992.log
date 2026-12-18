@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/lwx/baseline/stpq/p1_method_validation/worker.py", line 15, in main
+    (mod.main if kind=='smoke' else mod.run)(*([ds] if ds else []));status='PASS';error=None
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/lwx/baseline/stpq/p1_method_validation/calibration.py", line 43, in run
+    est,cap,inv=native(ctx);native_build=sync_time()-start
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/lwx/baseline/stpq/p1_method_validation/evaluate.py", line 92, in native
+    est=Estimator(obj,ctx.mapping,ctx.zeros,ctx.c,ctx.labels,ctx.n,ctx.d,'rabitq_individual');obj.close();ctx.meta['cap_bytes']=cap
+  File "/home/lwx/baseline/stpq/pure_quant_comparison/codec.py", line 94, in __init__
+    self.short=cp('short_codes',torch.int32,(nn*d//32,)).long() & 0xffffffff
+  File "/home/lwx/baseline/stpq/pure_quant_comparison/codec.py", line 93, in cp
+    def cp(k,dt,shape):return copy_pointer(inv[k],dt,shape)
+  File "/home/lwx/baseline/stpq/pure_quant_comparison/codec.py", line 78, in copy_pointer
+    assert t.numel()*t.element_size()==row['bytes'],(row,t.shape)
+AssertionError: ({'name': 'short_codes', 'pointer': 140680124956672, 'bytes': 16000000, 'kind': 'index'}, torch.Size([3000000]))

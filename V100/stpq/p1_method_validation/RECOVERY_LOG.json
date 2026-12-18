@@ -1,0 +1,21 @@
+[
+  {
+    "worker": "calibrate_DEEP",
+    "reason": "Native cuVS pads dimension 96 to 128; legacy read-only estimator assumed unpadded dimension.",
+    "fix": "Infer stored dimension from rotation buffer inventory; pad query and center inputs to estimator only.",
+    "historical_files_changed": false,
+    "failed_log": "logs/calibrate_DEEP_1797592992.log"
+  },
+  {
+    "worker": "oracle_LAION",
+    "reason": "Duplicate config_id keyword in result row construction",
+    "fix": "Use config dictionary once; no data or selection changes",
+    "failed_log": "logs/oracle_LAION_1797593048.log"
+  },
+  {
+    "worker": "primary_oracle",
+    "reason": "Initial oracle used generic runtime-width implementation for archived deployed shapes; this omits available specialized production performance.",
+    "fix": "After selection lock, repeat same candidate union with production backend for exact archived shapes. Preserve generic-only measurements under generic_oracle_reference. No selection is recomputed.",
+    "status": "implementation_audit_correction"
+  }
+]

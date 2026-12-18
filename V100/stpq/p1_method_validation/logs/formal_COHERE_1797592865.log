@@ -1,0 +1,103 @@
+COHERE BUILD A1
+Using /home/lwx/.cache/stpq/p1_method_validation/extensions as PyTorch extensions root...
+Creating extension directory /home/lwx/.cache/stpq/p1_method_validation/extensions/stpq_tri_tier_v3_p1a...
+Detected CUDA files, patching ldflags
+Emitting ninja build file /home/lwx/.cache/stpq/p1_method_validation/extensions/stpq_tri_tier_v3_p1a/build.ninja...
+Building extension module stpq_tri_tier_v3_p1a...
+Using envvar MAX_JOBS (2) as the number of workers...
+[1/4] c++ -MMD -MF bindings.o.d -DTORCH_EXTENSION_NAME=stpq_tri_tier_v3_p1a -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/TH -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/THC -isystem /home/lwx/.conda/envs/TCR/include -isystem /home/lwx/.conda/envs/TCR/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++17 -O3 -c /home/lwx/baseline/stpq/tri_tier_v3/bindings.cpp -o bindings.o 
+[2/4] /home/lwx/.conda/envs/TCR/bin/nvcc --generate-dependencies-with-compile --dependency-output stage1_beta_v3.cuda.o.d -DTORCH_EXTENSION_NAME=stpq_tri_tier_v3_p1a -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/TH -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/THC -isystem /home/lwx/.conda/envs/TCR/include -isystem /home/lwx/.conda/envs/TCR/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=0 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_70,code=sm_70 --compiler-options '-fPIC' -O3 --fmad=false --ptxas-options=-v -std=c++17 -c /home/lwx/baseline/stpq/tri_tier_v3/stage1_beta_v3.cu -o stage1_beta_v3.cuda.o 
+ptxas info    : 3 bytes gmem, 24 bytes cmem[4]
+ptxas info    : Compiling entry function '_Z9head_scanILi128EEvPK6__halfS2_S2_biPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi' for 'sm_70'
+ptxas info    : Function properties for _Z9head_scanILi128EEvPK6__halfS2_S2_biPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi
+    184 bytes stack frame, 624 bytes spill stores, 444 bytes spill loads
+ptxas info    : Used 255 registers, 184 bytes cumulative stack size, 472 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z9head_scanILi64EEvPK6__halfS2_S2_biPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi' for 'sm_70'
+ptxas info    : Function properties for _Z9head_scanILi64EEvPK6__halfS2_S2_biPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, 472 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z9head_scanILi32EEvPK6__halfS2_S2_biPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi' for 'sm_70'
+ptxas info    : Function properties for _Z9head_scanILi32EEvPK6__halfS2_S2_biPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 124 registers, 472 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z9head_scanILi16EEvPK6__halfS2_S2_biPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi' for 'sm_70'
+ptxas info    : Function properties for _Z9head_scanILi16EEvPK6__halfS2_S2_biPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 79 registers, 472 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z9head_scanILi12EEvPK6__halfS2_S2_biPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi' for 'sm_70'
+ptxas info    : Function properties for _Z9head_scanILi12EEvPK6__halfS2_S2_biPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 79 registers, 472 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z10score_keysPKfPKiS2_Pli' for 'sm_70'
+ptxas info    : Function properties for _Z10score_keysPKfPKiS2_Pli
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 12 registers, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z12expand_tilesPKiS0_PiS1_i' for 'sm_70'
+ptxas info    : Function properties for _Z12expand_tilesPKiS0_PiS1_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 16 registers, 388 bytes cmem[0]
+[3/4] /home/lwx/.conda/envs/TCR/bin/nvcc --generate-dependencies-with-compile --dependency-output fused_tri_tier_rerank_v3.cuda.o.d -DTORCH_EXTENSION_NAME=stpq_tri_tier_v3_p1a -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/TH -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/THC -isystem /home/lwx/.conda/envs/TCR/include -isystem /home/lwx/.conda/envs/TCR/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=0 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_70,code=sm_70 --compiler-options '-fPIC' -O3 --fmad=false --ptxas-options=-v -std=c++17 -c /home/lwx/baseline/stpq/tri_tier_v3/fused_tri_tier_rerank_v3.cu -o fused_tri_tier_rerank_v3.cuda.o 
+ptxas info    : 3 bytes gmem, 24 bytes cmem[4]
+ptxas info    : Compiling entry function '_Z10fused_rankPKfPKiPKhS4_S0_S0_S0_PK6__halfS7_S7_S2_iiiiiiiiPiPfS8_S9_S9_' for 'sm_70'
+ptxas info    : Function properties for _Z10fused_rankPKfPKiPKhS4_S0_S0_S0_PK6__halfS7_S7_S2_iiiiiiiiPiPfS8_S9_S9_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, 2048 bytes smem, 512 bytes cmem[0], 8 bytes cmem[2]
+[4/4] c++ bindings.o stage1_beta_v3.cuda.o fused_tri_tier_rerank_v3.cuda.o -shared -L/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/home/lwx/.conda/envs/TCR/lib -lcudart -o stpq_tri_tier_v3_p1a.so
+Loading extension module stpq_tri_tier_v3_p1a...
+COHERE A1 0.9665100000000001 0.5209333542369051
+COHERE BUILD A2
+Using /home/lwx/.cache/stpq/p1_method_validation/extensions as PyTorch extensions root...
+Detected CUDA files, patching ldflags
+Emitting ninja build file /home/lwx/.cache/stpq/p1_method_validation/extensions/stpq_p1_method_fp16/build.ninja...
+Building extension module stpq_p1_method_fp16...
+Using envvar MAX_JOBS (2) as the number of workers...
+ninja: no work to do.
+Loading extension module stpq_p1_method_fp16...
+COHERE A2 0.96226 0.4583683898219182
+COHERE BUILD B1
+Using /home/lwx/.cache/stpq/p1_method_validation/extensions as PyTorch extensions root...
+Detected CUDA files, patching ldflags
+Emitting ninja build file /home/lwx/.cache/stpq/p1_method_validation/extensions/stpq_p1_method_packed/build.ninja...
+Building extension module stpq_p1_method_packed...
+Using envvar MAX_JOBS (2) as the number of workers...
+ninja: no work to do.
+Loading extension module stpq_p1_method_packed...
+COHERE B1 0.96817 0.44021604126522296
+COHERE TIMED 4 32
+COHERE TIMED 8 32
+COHERE TIMED 16 32
+COHERE TIMED 24 32
+COHERE TIMED 32 32
+COHERE TIMED 48 32
+COHERE TIMED 64 32
+COHERE TIMED 96 32
+COHERE TIMED 128 32
+COHERE TIMED 256 32
+COHERE TIMED 512 32
+COHERE TIMED 1024 32
+COHERE TIMED 2000 32
+COHERE TIMED 4 64
+COHERE TIMED 8 64
+COHERE TIMED 16 64
+COHERE TIMED 24 64
+COHERE TIMED 32 64
+COHERE TIMED 48 64
+COHERE TIMED 64 64
+COHERE TIMED 96 64
+COHERE TIMED 128 64
+COHERE TIMED 256 64
+COHERE TIMED 512 64
+COHERE TIMED 1024 64
+COHERE TIMED 2000 64
+COHERE TIMED 4 128
+COHERE TIMED 8 128
+COHERE TIMED 16 128
+COHERE TIMED 24 128
+COHERE TIMED 32 128
+COHERE TIMED 48 128
+COHERE TIMED 64 128
+COHERE TIMED 128 128
+COHERE TIMED 256 128
+COHERE TIMED 512 128
+COHERE TIMED 1024 128
+COHERE TIMED 2000 128
