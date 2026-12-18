@@ -21,39 +21,38 @@ Projection-based methods offer additional flexibility.
 MRQ~\cite{yang2026mrq} varies the size of the quantized subspace, and SAQ~\cite{li2026saq} allocates different bit widths to segments of projected vectors.
 For a GPU-resident index, the choice of representation also determines how much data each query must read and decode before it can discard a candidate.
 
-Our goal is to maximize batch retrieval throughput at a target detection accuracy while keeping the index within a single GPU's memory budget.
+How can we jointly design vector compression and GPU batch execution to maximize retrieval throughput under a fixed memory budget while preserving the accuracy required for semantic deduplication?
 Three challenges arise.
 
 \noindent\textbf{Efficient Cosine-Aligned Partitioning.}
-Even for unit vectors, Euclidean $k$-means produces centroids whose norms can vary across clusters.
-These norms affect assignments under Euclidean distance.
-Spherical $k$-means aligns assignments with cosine similarity, but training requires repeated comparisons with all centroids and parallel updates to clusters of uneven sizes.
+Semantic deduplication relies on cosine similarity between normalized embeddings.
+Standard Euclidean $k$-means, however, produces centroids with varying norms, causing cluster assignments to depend on both centroid directions and magnitudes.
+Aligning partitioning with cosine similarity requires maintaining unit-norm centroids throughout training, while efficiently handling large-scale vector assignment and centroid updates on GPUs.
 
 \noindent\textbf{Accuracy-Aware Compression under a Fixed Memory Budget.}
-The index must fit in GPU memory while supporting both candidate filtering and score refinement.
-Scanning too few coordinates can discard true neighbors, while allocating too few bits to the remaining coordinates can distort the ranking of retained candidates.
-Minimizing reconstruction error alone does not capture both effects.
-The challenge is to choose the scan width and bit allocation as the residual spectrum varies across datasets.
+Under a fixed GPU memory budget, allocating precision across residual dimensions must account for both candidate filtering and final similarity estimation.
+An overly narrow representation for filtering can discard true neighbors before refinement, whereas insufficient precision in the remaining dimensions can distort the ranking of retained candidates.
+Minimizing overall reconstruction error alone fails to capture these two sources of retrieval error.
+The challenge is further complicated by the substantial variation in residual spectra across embedding datasets.
 
 \noindent\textbf{Efficient GPU Execution over Compressed Vectors.}
-Queries probing the same IVF partition can share vector data~\cite{zhou2026hitcher}.
-On GPUs, packed codes must be converted into operands suitable for Tensor Core scoring.
-Decoding each tile separately for every query repeats work, while materializing decoded vectors or the full score matrix in global memory increases traffic.
-The challenge is to reuse decoded tiles across queries and select candidates as scores are computed.
+Large query batches expose substantial opportunities for sharing data across queries that probe the same IVF partition~\cite{zhou2026hitcher}.
+Exploiting this locality with compressed vectors, however, requires bridging the gap between compact storage formats and the dense matrix operands consumed by GPU Tensor Cores.
+Repeated decoding, materialization of intermediate scores, and unnecessary access to full-dimensional codes can offset the benefits of compression.
 
 We present \sys, a GPU batch retrieval engine for incremental and cross-set semantic deduplication.
 Its index layout separates the codes used to screen a probed list from those accessed only during refinement.
 We make three contributions.
 
 \begin{itemize}
-    \item \textbf{GPU-accelerated spherical partitioning.}
-    We combine Tensor Core assignment, double-buffered execution, and segmented centroid reductions to construct IVF partitions with unit-norm centroids.
-    \item \textbf{Spectrum-aware residual quantization.}
-    We use the re\-sidual spectrum to allocate precision across segments under a memory budget.
-    The resulting codes support prefix scoring and subsequent refinement from the remaining coordinates.
-    \item \textbf{Fused batch retrieval.}
-    We group queries by partition, reuse decoded tiles across queries, and fuse Tensor Core scoring with online candidate selection.
-    The GPU refines the selected candidates without accessing the original base vectors.
+    \item \textbf{GPU-Accelerated Spherical Partitioning.}
+    We develop a GPU implementation of spherical $k$-means that combines Tensor Core-accelerated assignment, double-buffered execution, and cluster-centric segmented reductions to efficiently construct cosine-aligned IVF partitions.
+    \item \textbf{Spectrum-Aware Residual Quantization.}
+    We develop a segmented quantization scheme that exploits the spectral structure of within-cluster residuals to allocate precision under a fixed memory budget.
+    The design accounts for both candidate retention during filtering and similarity estimation during refinement, while supporting efficient GPU execution.
+    \item \textbf{Tensor-Core-Fused Batch Retrieval.}
+    We design a parti\-tion-major, two-stage GPU retrieval engine that reuses compressed vector tiles across queries, fuses Tensor Core scoring with online candidate selection, and accesses the remaining codes only for refinement.
+    The entire search pipe\-line operates on the GPU without retaining raw vectors for reranking.
 \end{itemize}
 
 % TODO: Add validated full-system results at matched quality and report the resident index footprint.

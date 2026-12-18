@@ -11,9 +11,12 @@ We assume that all embeddings are $L_2$-normalized vectors in $\mathbb{R}^d$, so
 For a threshold $\tau\in(0,1)$, the set of reference samples matching a query $q\in Q$ is
 \begin{equation}
 \label{eq:threshold-set}
-\mathcal{D}_{\tau}(q)=\{x\in X\mid s(q,x)\geq\tau\}.
+\mathcal D_\tau(q)=\{x\in X\mid\langle q,x\rangle\geq\tau\}.
 \end{equation}
 Incremental deduplication flags $q$ if $\mathcal{D}_{\tau}(q)$ is nonempty.
+\[
+y(q)=\mathbb I\left[\max_{x\in X}\langle q,x\rangle\geq\tau\right].
+\]
 Cross-set audits may also require the identities of matching samples.
 
 \sys retrieves up to $K$ candidates per query.
@@ -23,6 +26,11 @@ $\widehat{\mathcal{D}}_{\tau,K}(q)=
 \{x\in\widehat{\mathcal{N}}_K(q)\mid\hat{s}(q,x)\geq\tau\}$.
 A single qualifying match suffices to flag a query.
 The bounded output can omit matches when more than $K$ samples qualify.
+\[
+\hat y(q)=\mathbb I\left[
+\max_{x\in\widehat{\mathcal N}_K(q)}
+\hat{s}(q,x)\geq\tau\right].
+\]
 
 We evaluate candidate retrieval using Recall@$K$ against exact top-$K$ neighbors.
 For duplicate detection, we measure query-level precision and recall by comparing the nonemptiness of $\widehat{\mathcal{D}}_{\tau,K}(q)$ and $\mathcal{D}_{\tau}(q)$.
@@ -53,24 +61,35 @@ Let $r_i$ denote the residual of $x_i$ with respect to its assigned centroid.
 We characterize the distribution of residual energy through the eigendecomposition of the second-moment matrix
 \begin{equation}
 \label{eq:residual-spectrum}
-M_r=\frac{1}{N}\sum_{i=1}^{N}r_i r_i^\top
-   =P\operatorname{diag}(\lambda_1,\ldots,\lambda_d)P^\top,
+M_r=\frac{1}{N}\sum_{i=1}^{N} r_i r_i^\top=P\Lambda P^\top,
 \end{equation}
-where $P$ is orthogonal and $\lambda_1\geq\cdots\geq\lambda_d\geq 0$.
+where $\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_d)$,
+$P$ is orthogonal and $\lambda_1\geq\cdots\geq\lambda_d\geq 0$.
 In the transformed residual $z=P^\top r$, the first $h$ coordinates capture a fraction
-$E(h)=\sum_{i=1}^{h}\lambda_i/\sum_{i=1}^{d}\lambda_i$
+\[
+E(h)=\frac{\sum_{i=1}^h\lambda_i}{\sum_{i=1}^d\lambda_i}
+\]
 of the total residual energy.
 A steeper spectrum concentrates more energy in a shorter prefix.
 
 \noindent\textbf{Quantization error.}
 A quantizer encodes $r$ as a compact code that decodes to $\hat r$.
 The squared reconstruction error is $\|r-\hat r\|_2^2$.
+\[
+\mathcal L_{\mathrm{rec}}=\mathbb E_r[\|r-\hat r\|_2^2].
+\]
 By Equation~\eqref{eq:ivf-decomp}, substituting $\hat r$ for $r$ while keeping the centroid term exact yields a score error of $\langle q,r-\hat r\rangle$.
+\[
+\mathcal L_{\mathrm{IP}}=\mathbb E_{q,r}
+[\langle q,r-\hat r\rangle^2].
+\]
 Thus, errors of the same magnitude can affect the score differently depending on their direction relative to $q$.
 When the estimator includes a score correction, we measure $s(q,x)-\hat s(q,x)$ directly.
+\[
+\mathbb E_{q,x}[(\langle q,x\rangle-\hat s(q,x))^2].
+\]
 
 \noindent\textbf{Tensor Core execution.}
 Scoring a batch of queries against a shared block of residuals reduces to a matrix multiplication.
-On NVIDIA V100 GPUs, Tensor Cores support FP16 inputs with FP32 accumulation.
-Packed low-bit codes must be decoded into compatible operands for this computation.
+Tensor Cores accelerate dense matrix multiply-accumulate operations over supported low-precision operands. On NVIDIA V100 GPUs, FP16 matrix operands can be combined with FP32 accumulation. Quantized vectors stored in packed low-bit formats must therefore be decoded into compatible operands before computation. The cost of this conversion depends on the storage layout, decoding strategy, and opportunities for reuse across queries.
 Decoding a block on chip allows multiple queries to reuse the resulting operands without writing the expanded block to global memory.

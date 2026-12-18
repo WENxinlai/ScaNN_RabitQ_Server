@@ -73,11 +73,18 @@ Third, concurrent updates to the same centroid
 incur atomic write contention, particularly
 for large clusters.
 
-We address these challenges through three
-complementary optimizations, as summarized
-in Algorithm~\ref{alg:spherical-kmeans}.
+Algorithm~\ref{alg:spherical-kmeans} summarizes our
+GPU implementation of spherical $k$-means.
+Each iteration consists of pipelined Tensor Core
+assignment, cluster-based index reordering, and
+segmented reduction followed by a fused centroid
+update.
+We detail the three optimizations below.
 
 \noindent\textbf{Tensor Core-Accelerated Assignment.}
+The \textsc{TensorCoreAssign} routine assigns each
+vector to its maximum-inner-product centroid using
+mixed-precision Tensor Core operations.
 Centroid assignment involves dense inner-product
 computation between training vectors and centroids,
 making it well suited to Tensor Core acceleration.
@@ -107,6 +114,9 @@ centroid with the highest similarity for each
 vector.
 
 \noindent\textbf{Double-Buffered Pipelining.}
+To overlap similarity computation with argmax
+reduction, \textsc{TensorCoreAssign} employs
+a double-buffered execution pipeline.
 Materializing the full similarity matrix requires
 $O(N_{\mathrm{tr}}K_c)$ memory.
 Tiling reduces this memory requirement, but a
@@ -143,9 +153,9 @@ serialize centroid accumulation.
 
 We organize centroid updates as cluster-centric
 segmented reductions.
-After assignment, we sort the vector indices by
-cluster ID and construct a compressed sparse row
-(CSR) representation.
+After assignment, \textsc{BuildCSR} groups training
+vector indices by cluster ID into a contiguous CSR
+layout.
 The resulting structure consists of a sorted
 index array $I$ and an offset array $O$, where
 $I[O_j:O_{j+1}]$ contains the indices of all
@@ -157,11 +167,17 @@ Each thread block independently reduces one
 segment into a private FP32 partial sum, avoiding
 atomic additions during vector accumulation.
 
-A fused kernel then merges the partial sums,
-computes the cluster mean, and normalizes it to
-unit length.
-For empty clusters or clusters with zero-norm
-means, we retain the previous centroids.
+For each cluster, \textsc{SegmentedReduce} computes
+eight independent FP32 partial sums, stored in
+$U$, without atomic additions during vector
+accumulation.
+
+\textsc{FusedCentroidUpdate} then merges the partial
+sums, computes the cluster means, normalizes them
+to unit length, and writes both the FP32 centroids
+$C$ and their FP16 copies $C_h$ in a single kernel.
+Clusters with no assigned vectors or zero-norm means
+retain their previous centroids.
 The kernel writes both the FP32 centroids and
 their FP16 copies in a single pass, reducing
 global memory traffic and kernel launch overhead.
@@ -177,65 +193,26 @@ quantization.
 \begin{algorithm}[t]
 \caption{GPU-Accelerated Spherical $k$-Means}
 \label{alg:spherical-kmeans}
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
 \begin{algorithmic}[1]
-
-\Require Normalized base vectors $X$, training set
-$X_{\mathrm{tr}} \subseteq X$, number of clusters
-$K_c$, tile size $B$, iterations $T$
-
-\Ensure Centroids $C$, assignments $A$,
-CSR inverted lists $(I,O)$
-
-\State Initialize $C$ with $K_c$ unit vectors from $X$
-\State $X_h \gets \mathrm{FP16}(X_{\mathrm{tr}})$
-\State $C_h \gets \mathrm{FP16}(C)$
-\State Allocate two $B \times K_c$ FP32 buffers
-      $S_0,S_1$
-\State Create GEMM stream $\sigma_g$ and
-      reduction stream $\sigma_r$
-
-\For{$t \gets 1$ to $T$}
-    \State $A \gets \Call{Assign}{X_h,C_h}$
-    \State $(I,O) \gets \Call{BuildCSR}{A,K_c}$
-
-    \ForAll{$j \in \{1,\ldots,K_c\}$ and
-            $s \in \{1,\ldots,8\}$ in parallel}
-        \State $P_{j,s} \gets
-        \Call{SegmentSum}{X_{\mathrm{tr}},I,O,j,s}$
-    \EndFor
-
-    \ForAll{clusters $j$ in parallel}
-        \State $n_j \gets O_{j+1}-O_j$
-        \State $\mu_j \gets
-        \frac{\sum_{s=1}^{8}P_{j,s}}{\max(n_j,1)}$
-        \If{$n_j>0$ and $\|\mu_j\|_2>0$}
-            \State $c_j \gets \mu_j/\|\mu_j\|_2$
-        \EndIf
-        \State $c_{h,j} \gets \mathrm{FP16}(c_j)$
-    \EndFor
+\Require Normalized vectors $X$, training set $X_{\mathrm{tr}}\subseteq X$,
+         cluster count $K_c$, iterations $T$
+\Ensure Centroids $C$, assignments $A$, inverted lists $(I,O)$
+\State Initialize $C$ with $K_c$ vectors from $X$
+\State $X_h\gets\mathrm{FP16}(X_{\mathrm{tr}}),\quad C_h\gets\mathrm{FP16}(C)$
+\For{$t\gets 1$ to $T$}
+    \Statex \hspace{\algorithmicindent}\textit{// Pipelined Tensor Core assignment}
+    \State $A_{\mathrm{tr}}\gets\Call{TensorCoreAssign}{X_h,C_h}$
+    \Statex \hspace{\algorithmicindent}\textit{// Cluster-centric centroid update}
+    \State $(I_{\mathrm{tr}},O_{\mathrm{tr}})\gets\Call{BuildCSR}{A_{\mathrm{tr}},K_c}$
+    \State $U\gets\Call{SegmentedReduce}{X_{\mathrm{tr}},I_{\mathrm{tr}},O_{\mathrm{tr}},8}$
+    \State $(C,C_h)\gets\Call{FusedCentroidUpdate}{U,O_{\mathrm{tr}},C}$
 \EndFor
-
-\State $A \gets \Call{Assign}{\mathrm{FP16}(X),C_h}$
-\State $(I,O) \gets \Call{BuildCSR}{A,K_c}$
+\Statex \textit{// Full-corpus assignment and index construction}
+\State $A\gets\Call{TensorCoreAssign}{\mathrm{FP16}(X),C_h}$
+\State $(I,O)\gets\Call{BuildCSR}{A,K_c}$
 \State \Return $C,A,(I,O)$
-
-\Statex
-\Function{Assign}{$Y,C_h$}
-    \For{each tile $Y_b$ of $Y$}
-        \State $p \gets b \bmod 2$
-        \State $\sigma_g$: wait until $S_p$ is reusable
-        \State $\sigma_g$: $S_p \gets
-        \Call{GEMM}{Y_b,C_h^\top}$
-        \State $\sigma_g$: mark $S_p$ as ready
-        \State $\sigma_r$: wait until $S_p$ is ready
-        \State $\sigma_r$: $A_b \gets
-        \Call{RowArgmax}{S_p}$
-        \State $\sigma_r$: mark $S_p$ as reusable
-    \EndFor
-    \State Join both streams
-    \State \Return $A$
-\EndFunction
-
 \end{algorithmic}
 \end{algorithm}
 
