@@ -24,21 +24,22 @@ For a GPU-resident index, the choice of representation also determines how much 
 Our goal is to maximize batch retrieval throughput at a target detection accuracy while keeping the index within a single GPU's memory budget.
 Three challenges arise.
 
-\noindent\textbf{Efficient cosine-aligned partitioning.}
-Even when input embeddings have unit norm, Euclidean $k$-means can produce centroids of different lengths.
-These lengths affect assignment decisions under Euclidean distance.
-Spherical $k$-means aligns assignment with cosine similarity, but training at scale requires repeated comparisons against all centroids and efficient aggregation of updates to large clusters.
+\noindent\textbf{Efficient Cosine-Aligned Partitioning.}
+Even for unit vectors, Euclidean $k$-means produces centroids whose norms can vary across clusters.
+These norms affect assignments under Euclidean distance.
+Spherical $k$-means aligns assignments with cosine similarity, but training requires repeated comparisons with all centroids and parallel updates to clusters of uneven sizes.
 
-\noindent\textbf{Preserving retrieval quality under compression.}
-A two-stage search first scores a compact representation to select candidates and then refines their scores.
-A short prefix can discard a true neighbor before refinement, while imprecise codes can change the ranking of the survivors.
-The allocation that minimizes reconstruction error need not preserve either the candidate set or its ranking.
-The distribution of residual energy across dimensions affects both the prefix length and the precision needed in each segment.
+\noindent\textbf{Accuracy-Aware Compression under a Fixed Memory Budget.}
+The index must fit in GPU memory while supporting both candidate filtering and score refinement.
+Scanning too few coordinates can discard true neighbors, while allocating too few bits to the remaining coordinates can distort the ranking of retained candidates.
+Minimizing reconstruction error alone does not capture both effects.
+The challenge is to choose the scan width and bit allocation as the residual spectrum varies across datasets.
 
-\noindent\textbf{Reusing compressed data across queries.}
-Queries that probe the same partition can share vector data~\cite{zhou2026hitcher}.
-Exploiting this opportunity on Tensor Cores requires converting packed codes into dense matrix operands.
-Decoding the same data separately for each query duplicates work, while writing expanded vectors or a full score matrix to global memory increases memory traffic.
+\noindent\textbf{Efficient GPU Execution over Compressed Vectors.}
+Queries probing the same IVF partition can share vector data~\cite{zhou2026hitcher}.
+On GPUs, packed codes must be converted into operands suitable for Tensor Core scoring.
+Decoding each tile separately for every query repeats work, while materializing decoded vectors or the full score matrix in global memory increases traffic.
+The challenge is to reuse decoded tiles across queries and select candidates as scores are computed.
 
 We present \sys, a GPU batch retrieval engine for incremental and cross-set semantic deduplication.
 Its index layout separates the codes used to screen a probed list from those accessed only during refinement.
