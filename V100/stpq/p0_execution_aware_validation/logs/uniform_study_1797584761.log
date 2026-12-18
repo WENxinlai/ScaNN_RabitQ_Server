@@ -1,0 +1,32 @@
+PREFLIGHT cuda PASS
+uniform B0
+LAION stage1_scan {'cluster': 0, 'beta_head': True, 'k': 32}
+LAION stage1_scan {'cluster': 500, 'beta_head': True, 'k': 32}
+LAION stage1_scan {'cluster': 1000, 'beta_head': True, 'k': 32}
+LAION stage1_scan {'cluster': 1500, 'beta_head': True, 'k': 32}
+Traceback (most recent call last):
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/lwx/baseline/stpq/p0_execution_aware_validation/uniform_study.py", line 48, in <module>
+    if __name__=='__main__':main()
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/lwx/baseline/stpq/p0_execution_aware_validation/uniform_study.py", line 37, in main
+    dump(dest/'RESULT.json',result);rows.append(result);print(cfg['config_id'],rec['final_recall'],result['neighbor_IP_RMSE'],flush=True)
+  File "/home/lwx/baseline/stpq/p0_execution_aware_validation/common.py", line 20, in dump
+    p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);tmp=p.with_suffix(p.suffix+'.tmp');tmp.write_text(json.dumps(j,indent=2,allow_nan=False)+'\n');tmp.replace(p)
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/json/encoder.py", line 201, in encode
+    chunks = list(chunks)
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/json/encoder.py", line 431, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/json/encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/json/encoder.py", line 438, in _iterencode
+    o = _default(o)
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bool is not JSON serializable

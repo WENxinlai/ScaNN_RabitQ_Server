@@ -1,0 +1,69 @@
+{
+  "source_sha256": {
+    "baseline/stpq/tri_tier_v3/api.py": "eaf77e68850db54fd6b1b10d3d916dcf400482e688b734765269ba34e71082b8",
+    "baseline/stpq/tri_tier_v3/build.py": "26381d6d59e3b65b77124c13034d965beadcfb188e15ee4b2a93ebcab8977066",
+    "baseline/stpq/tri_tier_v3/stage1_beta_v3.cu": "a8ebd02c5d923afe20abdf418cad3726838685edf24bc5abd51c2a52b8173bd0",
+    "baseline/stpq/tri_tier_v3/fused_tri_tier_rerank_v3.cu": "959914c61ef9dcfc0b022ce49a601b248044527074fd79514f4ac1ac3aa4396f",
+    "baseline/stpq/decoupled_sc_v3/api.py": "13e0bd3fb5aea67adc0f4455b3349a65185a62806c53a5fc9fe5f3e72df5429c",
+    "baseline/stpq/decoupled_sc_v3/build.py": "08e04db927486d28c6196c8d06b3c2fb207b30bfc24b283c3fd3c91a368bc013",
+    "baseline/stpq/decoupled_sc_v3/stage1_sc_v3.cu": "0b4175a7c186784a54e5cb15ac37c6aa1bb758746e8ad77f22c6fd8b8cf3e574",
+    "baseline/stpq/decoupled_sc_v3/fused_sc_rerank_v3.cu": "acabf9e8d2b07a80f76631ab25c167379b6be02cfe89b4fe84af8f8c29155854"
+  },
+  "Mode_A": {
+    "bits": [
+      16,
+      8,
+      4
+    ],
+    "total_dimension": "sum of positive dimensions",
+    "head": "positive multiple of 16, <=256",
+    "mid_far": "positive multiples of 4; this allocator uses multiples of 32",
+    "packed_strides": "2*head / mid / far/2 bytes",
+    "R": "10..128",
+    "local_k": [
+      12,
+      16,
+      32,
+      64,
+      128
+    ],
+    "top_c": "1..min(K,2000)",
+    "stage1_dynamic_shared_max_bytes": 18432,
+    "stage2_dynamic_shared_max_bytes": 32000,
+    "stage2_static_rows_scores_bytes": 2048
+  },
+  "Mode_B": {
+    "bits": [
+      10,
+      8,
+      7
+    ],
+    "total_dimension": 512,
+    "dims": [
+      128,
+      128,
+      256
+    ],
+    "stage1_dimension": 256,
+    "packed_strides": [
+      160,
+      128,
+      224
+    ],
+    "R": "10..256",
+    "local_k": [
+      12,
+      16,
+      32,
+      64,
+      128
+    ],
+    "top_c": "1..min(K,2000)",
+    "stage1_dynamic_shared_max_bytes": 18432,
+    "stage2_dynamic_shared_max_bytes": 32000,
+    "stage2_static_rows_scores_bytes": 4096
+  },
+  "semantics": "DEPLOYABLE_NOW means static CUDA shape/bit/R compatibility at the frozen dataset budget, not a measured CUDA run or a new built index. Frozen build wrappers still encode their prescribed configs; generic A layouts may need Python plumbing.",
+  "frozen_sources_unchanged": true,
+  "no_new_cuda_compilation": true
+}

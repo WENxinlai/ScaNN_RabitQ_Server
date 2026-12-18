@@ -1,0 +1,12 @@
+item,target,actual,status
+40 formal quality points complete,40,40,PASS
+"S0 reproduction / 4,7,8,10-bit exact calibration",exact,exact,PASS
+S4 expected counts and optima,"{'LAION': {'A': (0, None), 'B': (8, [128, 128, 256])}, 'COHERE': {'A': (18, [160, 288, 320]), 'B': (22, [224, 32, 512])}, 'GIST': {'A': (60, [128, 576, 256]), 'B': (25, [224, 32, 704])}}","[{'dataset': 'LAION', 'mode': 'A', 'count': 0, 'dims': None, 'status': 'PASS'}, {'dataset': 'LAION', 'mode': 'B', 'count': 8, 'dims': [128, 128, 256], 'status': 'PASS'}, {'dataset': 'COHERE', 'mode': 'A', 'count': 18, 'dims': [160, 288, 320], 'status': 'PASS'}, {'dataset': 'COHERE', 'mode': 'B', 'count': 22, 'dims': [224, 32, 512], 'status': 'PASS'}, {'dataset': 'GIST', 'mode': 'A', 'count': 60, 'dims': [128, 576, 256], 'status': 'PASS'}, {'dataset': 'GIST', 'mode': 'B', 'count': 25, 'dims': [224, 32, 704], 'status': 'PASS'}]",PASS
+Frozen historical Recall differences <=0.01pp,0.01,1.1102230246251565e-14,PASS
+All formal packed representations <=8bit and resident cap,True,True,PASS
+Uniform8 B0/B1 Recall and RMSE target,both pass,both fail both criteria,FAIL
+Mixed B2/B3 Recall and RMSE target,both pass,both pass,PASS
+PCA diagnostic LAION <=0.20pp,0.2,0.4129999999999967,FAIL
+STPQ E1 leave-one-dataset-out selects passing widths for all datasets,3,2,FAIL
+Historical files unchanged / own GPU allocations released,True,True,PASS
+Production QPS,out of scope,not measured,NOT_APPLICABLE
