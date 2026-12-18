@@ -1,0 +1,67 @@
+{
+  "events": [
+    {
+      "event": "Result dictionary collisions",
+      "resolution": "Duplicate dictionary keys in calibration/budget/automatic-evaluation serialization were corrected; prior failure statuses/logs retained; no candidate rule changed."
+    },
+    {
+      "event": "GIST zero merge score unit",
+      "resolution": "Native returned distances were converted to inner products for zero-vector merging; initial partition attempt retained and formal worker rerun. No cuVS core changes."
+    },
+    {
+      "event": "LAION spherical empty cluster",
+      "resolution": "Existing native construct_on_gpu rejects empty cluster. Error reference remains unavailable, quality gate cannot pass; all other executable system measurements retained."
+    },
+    {
+      "event": "LODO cost accounting",
+      "resolution": "Training-only tie-break corrected to measured validation cost before any formal oracle worker; prior lock retained in attempts/lodo_cost_unit_*."
+    },
+    {
+      "event": "Foreign process on DEEP GPU",
+      "resolution": "Worker exclusive check stopped our own fallback before saving the affected group; after device became idle it resumed on the original GPU. Foreign process was not terminated."
+    },
+    {
+      "event": "Fallback metadata and query peak",
+      "resolution": "Audit found single-segment metadata inherited from group32 and checkpoint reuse could yield a zero sampled peak. Prior summaries retained in attempts/fallback_metadata_before_audit; corrected metadata and independent untimed per-method memory probes, original timing groups reused unchanged."
+    },
+    {
+      "event": "Per-worker input manifests",
+      "resolution": "Identical shared input hashes were initially written in inputs/DATASET; later workers use inputs/WORKER/DATASET to avoid concurrent timestamp writes. All paths retained."
+    },
+    {
+      "event": "Exited worker GPU reservation",
+      "resolution": "Scheduler reserved a device for a zombie worker. Only our scheduler was restarted; launch now excludes zombie/non-worker PIDs. No running GPU worker was interrupted."
+    },
+    {
+      "event": "Queue dependency race",
+      "resolution": "Initial scheduler exited during LODO lock availability race; existing immutable completed data retained and queue resumed."
+    },
+    {
+      "event": "CPU postprocessing portability and metadata merge",
+      "resolution": "TCR lacks SciPy; Pearson and average-tie Spearman computed with NumPy. Fixed duplicate dataset keys in derived summaries. No raw measurements changed."
+    }
+  ],
+  "evidence_files": [
+    "attempts/budgets_GIST_1797604993137171096.json",
+    "attempts/budgets_COHERE_1797605065180926747.json",
+    "attempts/calibrate_LAION_1797604691817964853.json",
+    "attempts/budgets_LAION_1797604993137517449.json",
+    "attempts/auto_evaluate_COHERE_1797606014604560469.json",
+    "attempts/fallback_exclusive_1797606148190383614.json",
+    "attempts/budgets_DEEP_1797604993137819847.json",
+    "attempts/lodo_cost_unit_1797605177151252737/LODO_LOCK.json",
+    "attempts/lodo_cost_unit_1797605177151252737/REASON.json",
+    "attempts/lodo_cost_unit_1797605177151252737/LODO_LOCK.sha256",
+    "attempts/fallback_metadata_before_audit/RESULTS.csv",
+    "attempts/fallback_metadata_before_audit/RESULTS.json",
+    "attempts/fallback_metadata_before_audit/worker_status.json",
+    "attempts/fallback_metadata_before_audit/COMPLETE.json",
+    "attempts/native_empty_1797605142264905434/REASON.json",
+    "attempts/native_empty_1797605142264905434/partition_LAION.json",
+    "attempts/gist_zero_score_1797605044773022015/REASON.json",
+    "attempts/gist_zero_score_1797605044773022015/partition_GIST.json"
+  ],
+  "parameter_gates_relaxed": false,
+  "foreign_processes_terminated": false,
+  "history_modified": false
+}

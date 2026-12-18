@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/lwx/baseline/stpq/p2_allocation_execution/worker.py", line 15, in main
+    (mod.main if kind=='smoke' else mod.run)(*([ds] if ds else []));status='PASS';error=None
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/lwx/baseline/stpq/p2_allocation_execution/calibrate.py", line 51, in run
+    candidate=dict(**pool,oracle=list(oracle.values()),meta=ctx.meta,locked_at=time.time(),experiment_sha256=sha(OUT/'EXPERIMENT_LOCK.json'))
+TypeError: dict() got multiple values for keyword argument 'oracle'

@@ -1,0 +1,75 @@
+PARTITION LAION cuvs
+Using /home/lwx/V100/stpq/p2_allocation_execution/.cache/extensions as PyTorch extensions root...
+Detected CUDA files, patching ldflags
+Emitting ninja build file /home/lwx/V100/stpq/p2_allocation_execution/.cache/extensions/stpq_decoupled_sc_v3_p1b/build.ninja...
+Building extension module stpq_decoupled_sc_v3_p1b...
+Using envvar MAX_JOBS (2) as the number of workers...
+ninja: no work to do.
+Loading extension module stpq_decoupled_sc_v3_p1b...
+Using /home/lwx/V100/stpq/p2_allocation_execution/.cache/extensions as PyTorch extensions root...
+Detected CUDA files, patching ldflags
+Emitting ninja build file /home/lwx/V100/stpq/p2_allocation_execution/.cache/extensions/stpq_cuda_v2/build.ninja...
+Building extension module stpq_cuda_v2...
+Using envvar MAX_JOBS (2) as the number of workers...
+ninja: no work to do.
+Loading extension module stpq_cuda_v2...
+PARTITION LAION spherical
+Using /home/lwx/V100/stpq/p2_allocation_execution/.cache/extensions as PyTorch extensions root...
+Loading extension module spherical_p3b_sm70_v1...
+Traceback (most recent call last):
+  File "/home/lwx/baseline/stpq/p2_allocation_execution/worker.py", line 15, in main
+    (mod.main if kind=='smoke' else mod.run)(*([ds] if ds else []));status='PASS';error=None
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/lwx/baseline/stpq/p2_allocation_execution/partition.py", line 30, in run
+    times.update(set_partition(ctx,centers,labels,CACHE/'partition'/ds/partition_name));est,cap,inv=native(ctx);nr=native_rmse(ctx,est,ctx.q,ctx.pairs['gt']);del est;clear()
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/lwx/baseline/stpq/p2_allocation_execution/evaluate.py", line 90, in native
+    obj=Native(ctx.x[ctx.mapping],len(ctx.c),False,ctx.c,ctx.lenc.to(torch.uint32));inv=obj.inventory()
+  File "/home/lwx/baseline/stpq/fixed_cuvs_partition/native.py", line 18, in __init__
+    if not self.handle:raise RuntimeError(self.lib.fx_error().decode())
+RuntimeError: CUDA error encountered at: file=/home/lwx/cuvs_rabitq/cpp/src/neighbors/ivf_rabitq/gpu_index/quantizer_gpu.cu line=560: call='cudaPeekAtLastError()', Reason=cudaErrorInvalidConfiguration:invalid configuration argument
+Obtained 41 stack frames
+#1 in /home/lwx/.cache/stpq/fixed_cuvs_partition_ablation/libfixed.so: raft::cuda_error::cuda_error(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) +0x91 [0x7f9b8b8856b1]
+#2 in /home/lwx/.cache/stpq/fixed_cuvs_partition_ablation/libfixed.so(+0x60ef7) [0x7f9b8b860ef7]
+#3 in /home/lwx/.cache/stpq/fixed_cuvs_partition_ablation/libfixed.so: cuvs::neighbors::ivf_rabitq::detail::DataQuantizerGPU::quantize_batch_opt(float const*, float const*, unsigned int const*, unsigned long, cuvs::neighbors::ivf_rabitq::detail::RotatorGPU const&, unsigned int*, float*, unsigned char*, float*, float*) +0x78 [0x7f9b8b966b08]
+#4 in /home/lwx/.cache/stpq/fixed_cuvs_partition_ablation/libfixed.so: cuvs::neighbors::ivf_rabitq::detail::IVFGPU::quantize_cluster(cuvs::neighbors::ivf_rabitq::detail::IVFGPU::GPUClusterMeta&, float const*, float const*, float*) const +0x78 [0x7f9b8b8a4d38]
+#5 in /home/lwx/.cache/stpq/fixed_cuvs_partition_ablation/libfixed.so: cuvs::neighbors::ivf_rabitq::detail::IVFGPU::construct_on_gpu(float const*, float const*, unsigned int const*, bool) +0x827 [0x7f9b8b8b0367]
+#6 in /home/lwx/.cache/stpq/fixed_cuvs_partition_ablation/libfixed.so: fx_build +0x300 [0x7f9b8b879ed0]
+#7 in /home/lwx/.conda/envs/TCR/lib/python3.10/lib-dynload/../../libffi.so.8(+0xa052) [0x7f9c8241b052]
+#8 in /home/lwx/.conda/envs/TCR/lib/python3.10/lib-dynload/../../libffi.so.8(+0x8925) [0x7f9c82419925]
+#9 in /home/lwx/.conda/envs/TCR/lib/python3.10/lib-dynload/../../libffi.so.8: ffi_call +0xde [0x7f9c8241a06e]
+#10 in /home/lwx/.conda/envs/TCR/lib/python3.10/lib-dynload/_ctypes.cpython-310-x86_64-linux-gnu.so(+0x8c7b) [0x7f9c81dc9c7b]
+#11 in /home/lwx/.conda/envs/TCR/lib/python3.10/lib-dynload/_ctypes.cpython-310-x86_64-linux-gnu.so(+0x122f3) [0x7f9c81dd32f3]
+#12 in /home/lwx/.conda/envs/TCR/bin/python: _PyObject_MakeTpCall +0x273 [0x5626fdc09a63]
+#13 in /home/lwx/.conda/envs/TCR/bin/python: _PyEval_EvalFrameDefault +0x519b [0x5626fdc05aeb]
+#14 in /home/lwx/.conda/envs/TCR/bin/python: _PyObject_FastCallDictTstate +0xce [0x5626fdc08e6e]
+#15 in /home/lwx/.conda/envs/TCR/bin/python(+0x1467ae) [0x5626fdc1b7ae]
+#16 in /home/lwx/.conda/envs/TCR/bin/python: _PyObject_MakeTpCall +0x24b [0x5626fdc09a3b]
+#17 in /home/lwx/.conda/envs/TCR/bin/python: _PyEval_EvalFrameDefault +0x4c06 [0x5626fdc05556]
+#18 in /home/lwx/.conda/envs/TCR/bin/python: _PyFunction_Vectorcall +0x6c [0x5626fdc10e7c]
+#19 in /home/lwx/.conda/envs/TCR/bin/python: _PyEval_EvalFrameDefault +0x2d09 [0x5626fdc03659]
+#20 in /home/lwx/.conda/envs/TCR/bin/python: _PyFunction_Vectorcall +0x6c [0x5626fdc10e7c]
+#21 in /home/lwx/.conda/envs/TCR/bin/python: _PyEval_EvalFrameDefault +0x313 [0x5626fdc00c63]
+#22 in /home/lwx/.conda/envs/TCR/bin/python: _PyFunction_Vectorcall +0x6c [0x5626fdc10e7c]
+#23 in /home/lwx/.conda/envs/TCR/bin/python: _PyEval_EvalFrameDefault +0x2d09 [0x5626fdc03659]
+#24 in /home/lwx/.conda/envs/TCR/bin/python: _PyFunction_Vectorcall +0x6c [0x5626fdc10e7c]
+#25 in /home/lwx/.conda/envs/TCR/bin/python: _PyEval_EvalFrameDefault +0x2d09 [0x5626fdc03659]
+#26 in /home/lwx/.conda/envs/TCR/bin/python: _PyFunction_Vectorcall +0x6c [0x5626fdc10e7c]
+#27 in /home/lwx/.conda/envs/TCR/bin/python: _PyEval_EvalFrameDefault +0x313 [0x5626fdc00c63]
+#28 in /home/lwx/.conda/envs/TCR/bin/python(+0x1d268c) [0x5626fdca768c]
+#29 in /home/lwx/.conda/envs/TCR/bin/python: PyEval_EvalCode +0x85 [0x5626fdca75d5]
+#30 in /home/lwx/.conda/envs/TCR/bin/python(+0x1d9879) [0x5626fdcae879]
+#31 in /home/lwx/.conda/envs/TCR/bin/python(+0x13c043) [0x5626fdc11043]
+#32 in /home/lwx/.conda/envs/TCR/bin/python: _PyEval_EvalFrameDefault +0x313 [0x5626fdc00c63]
+#33 in /home/lwx/.conda/envs/TCR/bin/python: _PyFunction_Vectorcall +0x6c [0x5626fdc10e7c]
+#34 in /home/lwx/.conda/envs/TCR/bin/python: _PyEval_EvalFrameDefault +0x313 [0x5626fdc00c63]
+#35 in /home/lwx/.conda/envs/TCR/bin/python: _PyFunction_Vectorcall +0x6c [0x5626fdc10e7c]
+#36 in /home/lwx/.conda/envs/TCR/bin/python(+0x1f6663) [0x5626fdccb663]
+#37 in /home/lwx/.conda/envs/TCR/bin/python: Py_RunMain +0xbf [0x5626fdccaf2f]
+#38 in /home/lwx/.conda/envs/TCR/bin/python: Py_BytesMain +0x37 [0x5626fdc99ec7]
+#39 in /lib/x86_64-linux-gnu/libc.so.6(+0x2724a) [0x7f9c82d9d24a]
+#40 in /lib/x86_64-linux-gnu/libc.so.6: __libc_start_main +0x85 [0x7f9c82d9d305]
+#41 in /home/lwx/.conda/envs/TCR/bin/python: _start +0x2e [0x5626fdc99dde]
+
