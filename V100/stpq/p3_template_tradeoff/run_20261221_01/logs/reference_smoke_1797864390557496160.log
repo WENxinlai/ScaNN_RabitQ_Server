@@ -1,0 +1,21 @@
+Using /home/lwx/V100/stpq/p3_template_tradeoff/run_20261221_01/.cache/extensions as PyTorch extensions root...
+Detected CUDA files, patching ldflags
+Emitting ninja build file /home/lwx/V100/stpq/p3_template_tradeoff/run_20261221_01/.cache/extensions/stpq_p3_tradeoff_fp16/build.ninja...
+Building extension module stpq_p3_tradeoff_fp16...
+Using envvar MAX_JOBS (2) as the number of workers...
+ninja: no work to do.
+Loading extension module stpq_p3_tradeoff_fp16...
+SMOKE {'config_id': 'A600', 'stage1_max_error': 4.470348358154297e-08, 'stage2_max_error': 1.4901161193847656e-08, 'top_R_scores': True, 'final_ids': True, 'independent_top_R_ids': True, 'independent_final_ids': True, 'independent_top_R_max_error': 4.470348358154297e-08, 'packed_bytes': 132352}
+SMOKE {'config_id': 'A700', 'stage1_max_error': 5.587935447692871e-08, 'stage2_max_error': 1.4901161193847656e-08, 'top_R_scores': True, 'final_ids': True, 'independent_top_R_ids': True, 'independent_final_ids': True, 'independent_top_R_max_error': 5.960464477539063e-08, 'packed_bytes': 132352}
+Traceback (most recent call last):
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/lwx/baseline/stpq/p3_template_tradeoff/reference_smoke.py", line 71, in <module>
+    if __name__=='__main__':main()
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/lwx/baseline/stpq/p3_template_tradeoff/reference_smoke.py", line 59, in main
+    assert torch.equal(ref_rows,ci),(c['config_id'],'Independent exhaustive Top-R IDs')
+AssertionError: ('A750', 'Independent exhaustive Top-R IDs')

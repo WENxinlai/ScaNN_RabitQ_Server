@@ -1,0 +1,24 @@
+config_id,bits,dims,stage1_dim,implementation,head_decode,resident_expanded_head,no_tail_path,bias_mode
+A600,"[16, 8, 4]","[64, 64, 384]",64,isolated FP16-head R256 extension,none,FP16 is the actual stored head,False,FP16 head + FP16 delta; mode0
+A700,"[16, 8, 4]","[96, 96, 320]",96,isolated FP16-head R256 extension,none,FP16 is the actual stored head,False,FP16 head + FP16 delta; mode0
+A750,"[16, 8, 4]","[128, 64, 320]",128,isolated FP16-head R256 extension,none,FP16 is the actual stored head,False,FP16 head + FP16 delta; mode0
+A775,"[16, 8, 4]","[128, 96, 288]",128,isolated FP16-head R256 extension,none,FP16 is the actual stored head,False,FP16 head + FP16 delta; mode0
+A800-H128,"[16, 8, 4]","[128, 128, 256]",128,isolated FP16-head R256 extension,none,FP16 is the actual stored head,False,FP16 head + FP16 delta; mode0
+A800,"[16, 8, 4]","[160, 32, 320]",160,isolated FP16-head R256 extension,none,FP16 is the actual stored head,False,FP16 head + FP16 delta; mode0
+A850,"[16, 8, 4]","[160, 96, 256]",160,isolated FP16-head R256 extension,none,FP16 is the actual stored head,False,FP16 head + FP16 delta; mode0
+A900,"[16, 8, 4]","[192, 64, 256]",192,isolated FP16-head R256 extension,none,FP16 is the actual stored head,False,FP16 head + FP16 delta; mode0
+A950,"[16, 8, 4]","[224, 32, 256]",224,isolated FP16-head R256 extension,none,FP16 is the actual stored head,False,FP16 head + FP16 delta; mode0
+A1000,"[16, 8, 4]","[224, 96, 192]",224,isolated FP16-head R256 extension,none,FP16 is the actual stored head,False,FP16 head + FP16 delta; mode0
+A1050,"[16, 8, 4]","[224, 160, 128]",224,isolated FP16-head R256 extension,none,FP16 is the actual stored head,False,FP16 head + FP16 delta; mode0
+A1100,"[16, 8, 4]","[256, 128, 128]",256,isolated FP16-head R256 extension,none,FP16 is the actual stored head,False,FP16 head + FP16 delta; mode0
+A1150,"[16, 8, 4]","[256, 192, 64]",256,isolated FP16-head R256 extension,none,FP16 is the actual stored head,False,FP16 head + FP16 delta; mode0
+A1175,"[16, 8, 4]","[256, 224, 32]",256,isolated FP16-head R256 extension,none,FP16 is the actual stored head,False,FP16 head + FP16 delta; mode0
+A1200,"[16, 8, 4]","[256, 256, 0]",256,isolated FP16-head R256 extension,none,FP16 is the actual stored head,False,FP16 head + FP16 delta; mode0
+L800,"[8, 4, 0]","[512, 0, 0]",512,experimental generic compact-head kernel,on-chip shared-memory decode,False,True,FP16 head + FP16 delta; mode0
+L750,"[8, 4, 0]","[448, 64, 0]",448,experimental generic compact-head kernel,on-chip shared-memory decode,False,False,FP16 head + FP16 delta; mode0
+L700,"[8, 4, 0]","[384, 128, 0]",384,experimental generic compact-head kernel,on-chip shared-memory decode,False,False,FP16 head + FP16 delta; mode0
+L600,"[8, 4, 0]","[256, 256, 0]",256,experimental generic compact-head kernel,on-chip shared-memory decode,False,False,FP16 head + FP16 delta; mode0
+D750,"[8, 4, 0]","[480, 0, 32]",480,experimental generic compact-head kernel,on-chip shared-memory decode,False,True,FP16 head + FP16 delta; mode0
+D700,"[8, 4, 0]","[416, 64, 32]",416,experimental generic compact-head kernel,on-chip shared-memory decode,False,False,FP16 head + FP16 delta; mode0
+D600,"[8, 4, 0]","[288, 192, 32]",288,experimental generic compact-head kernel,on-chip shared-memory decode,False,False,FP16 head + FP16 delta; mode0
+B3,"[10, 8, 7]","[128, 128, 256]",256,frozen production specialization,on-chip shared-memory decode,False,False,FP16 head + FP16 delta; mode0
