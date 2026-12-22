@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/lwx/baseline/stpq/p5_lite/smoke.py", line 24, in <module>
+    if __name__=='__main__':main()
+  File "/home/lwx/baseline/stpq/p5_lite/smoke.py", line 12, in main
+    qi,ra,ptr,_,cs=prepare(cl,vals,k);ex=(torch.arange(nq,device=device)*3).int();rows=[]
+  File "/home/lwx/baseline/query_kernels/routing.py", line 21, in prepare
+    return extension().route(ids,scores,num_clusters)
+  File "/home/lwx/baseline/query_kernels/routing.py", line 17, in extension
+    return load(name='rabitq_query_routing_v1',sources=[str(ROOT/'routing_bindings.cpp'),str(ROOT/'routing.cu')],
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1380, in load
+    return _jit_compile(
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1798, in _jit_compile
+    _write_ninja_file_and_build_library(
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1895, in _write_ninja_file_and_build_library
+    extra_ldflags = _prepare_ldflags(
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1992, in _prepare_ldflags
+    if (not os.path.exists(_join_cuda_home(extra_lib_dir)) and
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 2525, in _join_cuda_home
+    raise OSError('CUDA_HOME environment variable is not set. '
+OSError: CUDA_HOME environment variable is not set. Please set it to your CUDA install root.

@@ -1,0 +1,9 @@
+{
+  "time": 1797949129.9436502,
+  "policy": {
+    "P4_datasets": "P4 packed FP16 Stage1 + fused FP16 mode0 beta_delta",
+    "COHERE": "P1 production_a mode0 for frozen192/192/384; P1 packed mode2 for other cuts",
+    "GIST": "P1 production_a mode2 for frozen160/448/352; P1 packed mode2 for other cuts"
+  },
+  "reason": "Read-only reuse of each historical family deployment path; no new production query kernel; references and automatic cut share the same shape-based path rule"
+}
