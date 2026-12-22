@@ -1,0 +1,5 @@
+# P3 LAION只读重绘
+
+FIXED_INDEX_CURVES 每条线固定一个编码索引；左图仅在该索引内对R择优，右两图固定R绘全部观测点。CROSS_INDEX_BUDGET_SELECTION按显存上限跨索引择优，不表示同一索引曲线。150%三主目标依次来自A1100/A1050/A1175。
+
+原图曲线读取CURVE_RESULTS，独立复测读取PAIRED_TARGET_COMPARISON，两者不混用。原始LAION是已知图像文件顺序切片，无可核验上游随机/时间排序或编码器元数据，不声称官方划分。

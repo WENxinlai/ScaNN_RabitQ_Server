@@ -1,0 +1,31 @@
+EXTRACTED 13 538468
+EXTRACTED 14 576929
+EXTRACTED 15 615390
+EXTRACTED 16 653851
+EXTRACTED 17 692312
+EXTRACTED 18 730773
+EXTRACTED 19 769234
+EXTRACTED 20 807695
+EXTRACTED 21 846156
+EXTRACTED 22 884617
+EXTRACTED 23 923078
+Traceback (most recent call last):
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/lwx/baseline/stpq/p4_mode_a/source.py", line 42, in <module>
+    if __name__=='__main__':main()
+  File "/home/lwx/baseline/stpq/p4_mode_a/source.py", line 24, in main
+    entry=spec['files'][j];st=sum(r['rows'] for r in done);part=futures.pop(j).result()
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/concurrent/futures/_base.py", line 458, in result
+    return self.__get_result()
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/home/lwx/baseline/stpq/p4_mode_a/source.py", line 18, in fetch
+    subprocess.run(['curl','--http1.1','-L','--fail','--retry','8','--retry-all-errors','--retry-delay','3','--connect-timeout','30','--max-time','1800','-C','-','-o',str(part),url],stdout=f,stderr=f,check=True)
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['curl', '--http1.1', '-L', '--fail', '--retry', '8', '--retry-all-errors', '--retry-delay', '3', '--connect-timeout', '30', '--max-time', '1800', '-C', '-', '-o', '/tmp/lwx_stpq_p4/run_20261222_01/download/train-00024-of-00026.parquet.part', 'https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-1536-1M/resolve/4a9731217921bc476a0f03544f11f22ae4903fa5/data/train-00024-of-00026.parquet']' returned non-zero exit status 35.

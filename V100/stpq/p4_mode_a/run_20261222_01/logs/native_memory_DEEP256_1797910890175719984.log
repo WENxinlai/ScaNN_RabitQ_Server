@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/lwx/baseline/stpq/p4_mode_a/native_memory.py", line 28, in <module>
+    if __name__=='__main__':main()
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/lwx/baseline/stpq/p4_mode_a/native_memory.py", line 11, in main
+    obj=Native(x[mapping],2000,False,c,labels[mapping].to(torch.uint32));del x,c,labels;gc.collect();torch.cuda.empty_cache()
+RuntimeError: "index_cuda" not implemented for 'UInt32'

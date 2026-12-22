@@ -1,0 +1,100 @@
+BUILD A_32_160_64
+Using /tmp/lwx_stpq_p4/run_20261222_01/extensions as PyTorch extensions root...
+Detected CUDA files, patching ldflags
+Emitting ninja build file /tmp/lwx_stpq_p4/run_20261222_01/extensions/stpq_p4_mode_a_fp16/build.ninja...
+Building extension module stpq_p4_mode_a_fp16...
+Using envvar MAX_JOBS (2) as the number of workers...
+ninja: no work to do.
+Loading extension module stpq_p4_mode_a_fp16...
+BUILT A_32_160_64 0.8384
+BUILD A_64_32_160
+BUILT A_64_32_160 0.9632999999999999
+BUILD A_64_64_128
+BUILT A_64_64_128 0.9664999999999999
+BUILD A_96_32_128
+BUILT A_96_32_128 0.9688000000000001
+BUILD A_96_64_96
+BUILT A_96_64_96 0.9712
+BUILD A_128_32_96
+BUILT A_128_32_96 0.9714
+BUILD A_128_64_64
+BUILT A_128_64_64 0.9724
+BUILD B_64_64_128
+Using /tmp/lwx_stpq_p4/run_20261222_01/extensions as PyTorch extensions root...
+Detected CUDA files, patching ldflags
+Emitting ninja build file /tmp/lwx_stpq_p4/run_20261222_01/extensions/stpq_p4_mode_a_packed/build.ninja...
+Building extension module stpq_p4_mode_a_packed...
+Using envvar MAX_JOBS (2) as the number of workers...
+ninja: no work to do.
+Loading extension module stpq_p4_mode_a_packed...
+BUILT B_64_64_128 0.9724
+BUILD B_32_160_64
+BUILT B_32_160_64 0.9712
+Using /tmp/lwx_stpq_p4/run_20261222_01/extensions as PyTorch extensions root...
+Creating extension directory /tmp/lwx_stpq_p4/run_20261222_01/extensions/stpq_cuda_v2...
+Detected CUDA files, patching ldflags
+Emitting ninja build file /tmp/lwx_stpq_p4/run_20261222_01/extensions/stpq_cuda_v2/build.ninja...
+Building extension module stpq_cuda_v2...
+Using envvar MAX_JOBS (2) as the number of workers...
+[1/5] c++ -MMD -MF decoupled_v2_bindings.o.d -DTORCH_EXTENSION_NAME=stpq_cuda_v2 -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/TH -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/THC -isystem /home/lwx/.conda/envs/TCR/include -isystem /home/lwx/.conda/envs/TCR/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++17 -O3 -c /home/lwx/baseline/stpq/decoupled_v2_bindings.cpp -o decoupled_v2_bindings.o 
+[2/5] /home/lwx/.conda/envs/TCR/bin/nvcc --generate-dependencies-with-compile --dependency-output decoupled_stage1_v2.cuda.o.d -DTORCH_EXTENSION_NAME=stpq_cuda_v2 -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/TH -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/THC -isystem /home/lwx/.conda/envs/TCR/include -isystem /home/lwx/.conda/envs/TCR/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=0 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_70,code=sm_70 --compiler-options '-fPIC' -O3 --fmad=false --ptxas-options=-v -std=c++17 -c /home/lwx/baseline/stpq/decoupled_stage1_v2.cu -o decoupled_stage1_v2.cuda.o 
+ptxas info    : 3 bytes gmem, 24 bytes cmem[4]
+ptxas info    : Compiling entry function '_Z9head_scanILi128EEvPK6__halfS2_iPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi' for 'sm_70'
+ptxas info    : Function properties for _Z9head_scanILi128EEvPK6__halfS2_iPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi
+    192 bytes stack frame, 416 bytes spill stores, 336 bytes spill loads
+ptxas info    : Used 255 registers, 192 bytes cumulative stack size, 464 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z9head_scanILi64EEvPK6__halfS2_iPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi' for 'sm_70'
+ptxas info    : Function properties for _Z9head_scanILi64EEvPK6__halfS2_iPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, 464 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z9head_scanILi32EEvPK6__halfS2_iPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi' for 'sm_70'
+ptxas info    : Function properties for _Z9head_scanILi32EEvPK6__halfS2_iPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 124 registers, 464 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z9head_scanILi16EEvPK6__halfS2_iPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi' for 'sm_70'
+ptxas info    : Function properties for _Z9head_scanILi16EEvPK6__halfS2_iPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 93 registers, 464 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z9head_scanILi12EEvPK6__halfS2_iPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi' for 'sm_70'
+ptxas info    : Function properties for _Z9head_scanILi12EEvPK6__halfS2_iPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 80 registers, 464 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z10score_keysPKfPKiS2_Pli' for 'sm_70'
+ptxas info    : Function properties for _Z10score_keysPKfPKiS2_Pli
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 12 registers, 388 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z12expand_tilesPKiS0_PiS1_i' for 'sm_70'
+ptxas info    : Function properties for _Z12expand_tilesPKiS0_PiS1_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 16 registers, 388 bytes cmem[0]
+[3/5] /home/lwx/.conda/envs/TCR/bin/nvcc --generate-dependencies-with-compile --dependency-output fused_merge_rerank.cuda.o.d -DTORCH_EXTENSION_NAME=stpq_cuda_v2 -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/TH -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/THC -isystem /home/lwx/.conda/envs/TCR/include -isystem /home/lwx/.conda/envs/TCR/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=0 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_70,code=sm_70 --compiler-options '-fPIC' -O3 --fmad=false --ptxas-options=-v -std=c++17 -c /home/lwx/baseline/stpq/fused_merge_rerank.cu -o fused_merge_rerank.cuda.o 
+ptxas info    : 3 bytes gmem, 24 bytes cmem[4]
+ptxas info    : Compiling entry function '_Z10fused_rankPKfPKiPKaPK6__halfS7_S2_iiiiiPiPfS8_S9_' for 'sm_70'
+ptxas info    : Function properties for _Z10fused_rankPKfPKiPKaPK6__halfS7_S2_iiiiiPiPfS8_S9_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, 2048 bytes smem, 456 bytes cmem[0]
+[4/5] /home/lwx/.conda/envs/TCR/bin/nvcc --generate-dependencies-with-compile --dependency-output full_fp16_tiled.cuda.o.d -DTORCH_EXTENSION_NAME=stpq_cuda_v2 -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1011\" -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/TH -isystem /home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/include/THC -isystem /home/lwx/.conda/envs/TCR/include -isystem /home/lwx/.conda/envs/TCR/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=0 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_70,code=sm_70 --compiler-options '-fPIC' -O3 --fmad=false --ptxas-options=-v -std=c++17 -c /home/lwx/baseline/stpq/full_fp16_tiled.cu -o full_fp16_tiled.cuda.o 
+ptxas info    : 3 bytes gmem, 24 bytes cmem[4]
+ptxas info    : Compiling entry function '_Z9full_scanILi10EEvPK6__halfS2_iPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi' for 'sm_70'
+ptxas info    : Function properties for _Z9full_scanILi10EEvPK6__halfS2_iPKiS4_S4_S4_PKfS4_S4_S4_iiPfPi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 80 registers, 464 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z17expand_full_tilesPKiS0_PiS1_i' for 'sm_70'
+ptxas info    : Function properties for _Z17expand_full_tilesPKiS0_PiS1_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 16 registers, 388 bytes cmem[0]
+[5/5] c++ decoupled_v2_bindings.o decoupled_stage1_v2.cuda.o fused_merge_rerank.cuda.o full_fp16_tiled.cuda.o -shared -L/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/home/lwx/.conda/envs/TCR/lib -lcudart -o stpq_cuda_v2.so
+Loading extension module stpq_cuda_v2...
+CURVE DONE DEEP256 4 29
+CURVE DONE DEEP256 8 67
+CURVE DONE DEEP256 16 105
+CURVE DONE DEEP256 24 143
+CURVE DONE DEEP256 32 181
+CURVE DONE DEEP256 48 219
+CURVE DONE DEEP256 64 257
+CURVE DONE DEEP256 96 295
+CURVE DONE DEEP256 128 333
+CURVE DONE DEEP256 256 371
+CURVE DONE DEEP256 512 409
+CURVE DONE DEEP256 1024 447
+CURVE DONE DEEP256 2000 485
