@@ -1,0 +1,28 @@
+{
+  "created": 1797906739.445628,
+  "start_commit": "ea91b5714b6ba677fe524cfe4ad2def4281bee8f",
+  "scope": "User selected data and spectra only; no Recall/RMSE/QPS, no new quantization",
+  "url": "https://www.cse.cuhk.edu.hk/systems/hash/gqr/dataset/deep1M.tar.gz",
+  "samples": 100000,
+  "seed": 100,
+  "diagnostic_partition": {
+    "method": "spherical kmeans on the same 100K base sample",
+    "k": 2000,
+    "iterations": 20
+  },
+  "spectra": [
+    "raw centered covariance",
+    "L2-normalized centered covariance",
+    "normalized spherical residual centered covariance",
+    "normalized spherical residual uncentered second moment"
+  ],
+  "comparison": [
+    "DEEP256",
+    "DEEP96",
+    "LAION_IMAGE",
+    "LAION_TEXT",
+    "OPENAI_ARXIV"
+  ],
+  "validation": "No query or GT values used in spectra; archive members hashed and shapes inventoried only",
+  "caution": "OpenAI-ArXiv is not the DBpedia OpenAI dataset in SAQ; residual partition differs from frozen native cuVS experiments"
+}
