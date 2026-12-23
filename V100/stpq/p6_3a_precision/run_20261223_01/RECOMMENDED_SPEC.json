@@ -1,0 +1,209 @@
+{
+  "baseline": "G41_G41_P00",
+  "simplest": "M1_CF_P11",
+  "fp32": "M1_CF_P11",
+  "loose": "M1_R2.6_P11",
+  "fallback": "G41_G41_P00",
+  "lock": "ad8129f1606ac4fc19c571061532326270aee3b78b6867e4c82e2ede189c281d",
+  "development_only": true,
+  "needs_independent_validation": true,
+  "layout": "FP16 head, linear uint8 mid, uint4 even low / odd high far, FP32 LS scales, cluster-stable order",
+  "formula": "u=clamp(floor(x/(2*T/2^b))+2^(b-1)), divisor 1 if zero. w=u-(2^b-1)/2. scale=float(dot(x,w)/dot(w,w)).",
+  "bias": "v=c dot r - (c P_head) dot head; bh=half(v); bt=half((v-mid_cross)-far_cross); bd=half(float(bt)-float(bh)). Each cross uses stored scale times dot(c P_segment,w). GIST stores bh,bt with mode 2, others bh,bd with mode 0.",
+  "format": "See EXPERIMENT_LOCK for exact rho/alpha, PROTOCOL for rounding and tie priority.",
+  "regression_sha": "d96ebdffdac1d23e401276951aa155e6e5a6f0584ba74404a260ff61205dee54",
+  "rho": [
+    0.55,
+    0.56125,
+    0.5725,
+    0.58375,
+    0.5950000000000001,
+    0.6062500000000001,
+    0.6175,
+    0.62875,
+    0.64,
+    0.65125,
+    0.6625000000000001,
+    0.6737500000000001,
+    0.685,
+    0.69625,
+    0.7075,
+    0.71875,
+    0.73,
+    0.7412500000000001,
+    0.7525000000000001,
+    0.76375,
+    0.775,
+    0.7862500000000001,
+    0.7975000000000001,
+    0.8087500000000001,
+    0.8200000000000001,
+    0.83125,
+    0.8425,
+    0.85375,
+    0.865,
+    0.8762500000000001,
+    0.8875000000000001,
+    0.89875,
+    0.91,
+    0.92125,
+    0.9325000000000001,
+    0.9437500000000001,
+    0.9550000000000001,
+    0.96625,
+    0.9775,
+    0.98875,
+    1.0
+  ],
+  "grid_indices": {
+    "G41": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "M1": [
+      40
+    ],
+    "G5": [
+      0,
+      10,
+      20,
+      30,
+      40
+    ],
+    "G3": [
+      0,
+      20,
+      40
+    ],
+    "CF": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40
+    ]
+  },
+  "rms": {
+    "R4.0": [
+      4.0
+    ],
+    "R2.6": [
+      2.6
+    ],
+    "R2.8": [
+      2.8
+    ],
+    "R3.0": [
+      3.0
+    ],
+    "R3set": [
+      2.6,
+      2.8,
+      3.0
+    ]
+  },
+  "CF": "First grid[CF], then original coarse winner plus offsets -2,-1,+1,+2 where valid. Compare jointly, lower global index wins ties.",
+  "P11": "FP32 statistics, selection, LS and bias, no TF32, stored FP16 biases. FP16 input head / FP32 accumulation.",
+  "fallback_precision": "FP32 max and candidate generation, FP64 score, LS and bias accumulation. Stored FP32 scale and FP16 biases.",
+  "validation": "All absolute targets and strict point estimates required. Pointwise CI support separate.",
+  "primary_points": {
+    "DBPEDIA": [
+      [
+        128,
+        128,
+        0.95
+      ],
+      [
+        256,
+        128,
+        0.97
+      ]
+    ],
+    "GIST": [
+      [
+        64,
+        64,
+        0.912
+      ]
+    ],
+    "DEEP256": [
+      [
+        48,
+        128,
+        0.95
+      ],
+      [
+        96,
+        64,
+        0.97
+      ]
+    ],
+    "COHERE": [
+      [
+        96,
+        128,
+        0.96517
+      ]
+    ],
+    "LAION_S100": [
+      [
+        48,
+        128,
+        0.95
+      ],
+      [
+        64,
+        128,
+        0.95814
+      ],
+      [
+        96,
+        256,
+        0.97
+      ]
+    ]
+  }
+}
