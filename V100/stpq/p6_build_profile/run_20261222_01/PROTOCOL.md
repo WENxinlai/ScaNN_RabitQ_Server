@@ -1,0 +1,17 @@
+# P6 build profiling protocol
+
+User-approved fixed Mode A, five datasets, A/B/C x two methods x one warmup and five paired repetitions. Independent normalized GPU FP32 input; no file I/O, upload, JIT, query or extra audit inside formal timing. No automatic calibration. Existing production assertions and transform hashes retained in B/C. Empty CUDA cache and Python GC between builds outside timing, same Torch/RMM policies for both methods; synchronize device before/after. Inputs reused read-only; C never reads partition/PCA/ordering caches.
+
+## Windows
+A: parameters and mapping/IVF metadata prepared outside timing. Read original vectors, generate all codes/scales/biases/required factors. STPQ residual/projection/encoding/bias; no final reordering. cuVS existing prepare_quantization_on_gpu then quantize_on_gpu_only: gathering, residual/rotation, individual quantization and writes directly into inverted code storage are fused. This fused write is retained and disclosed. Native output allocation is performed by prepare API; STPQ output allocation remains in its encoder. Report this implementation asymmetry; do not subtract estimated allocation time.
+B: GPU base plus common frozen centers/labels only. Recreate zero maps, order/offsets, PCA, transformations, encode, all query layout/initialization. STPQ historical checks preserved. Native construct_on_gpu and required short-code transpose preserved.
+C: same GPU normalized base only. Fresh zero mapping, native-protocol clustering and labels, transforms, codes and final query index. STPQ calls preparation-only clustering, never constructs/discards a native quantizer. Native calls original complete native build. No cached PCA, labels, sort or codes. Independent synchronized wall clock; never a stage sum.
+
+A/B/C overlap and must not be added. A's logical code-generation boundary and inseparable layout/allocation differences are reported. B/C have the same query-ready endpoint. C independently constructed partitions may differ despite identical parameters; record hashes and assignment checks, never silently replace results with cached partitions.
+
+## Correctness and profiling
+Compare isolated STPQ encoder with unchanged historical materialize/index on identical transforms and partition; exact codes, scales, biases plus query outputs. Native split API is checked against unchanged construct_on_gpu after inverse-ID alignment. Query smoke: first32 archived queries at locked dataset budget, IDs in range and zero handling; different algorithms need not return identical IDs. Checks outside formal timers. Preserve failures.
+
+Separate B/C instrumentation per dataset/method uses non-overlapping leaf CUDA event intervals and CPU submission intervals without per-operation synchronization. Native internals remain opaque to leaf instrumentation and are analyzed through Nsight kernel/API trace. PCA projection and segment rotation are already merged in Pstar: report fused projection, not fabricated separate full-data GEMMs. NVTX and Nsight are independent from formal timing. NVML10ms plus Torch active peaks; native allocations outside Torch coverage. No performance counter or system settings changes. Keep short trace summaries; no large trace in Git. Amdahl estimates are predictions, not measured speedups.
+
+No production/history/paper changes. Only new P6 directories and independent cache. Results include all failures; no speed threshold. Formal ratios require successful correctness and compatible boundaries.

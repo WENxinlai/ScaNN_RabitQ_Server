@@ -1,0 +1,199 @@
+{
+  "seconds": 6.897030569147319,
+  "stages": [
+    {
+      "stage": "zero_mapping_sort_offsets",
+      "gpu_event_s": 0.01753718376159668,
+      "cpu_submission_s": 0.01743649085983634,
+      "calls": 1
+    },
+    {
+      "stage": "pca_sample_residual",
+      "gpu_event_s": 0.011684032440185546,
+      "cpu_submission_s": 0.007572669070214033,
+      "calls": 1
+    },
+    {
+      "stage": "pca_second_moment",
+      "gpu_event_s": 0.015602239608764648,
+      "cpu_submission_s": 0.0002414518967270851,
+      "calls": 1
+    },
+    {
+      "stage": "pca_eigendecomposition",
+      "gpu_event_s": 0.010226112365722656,
+      "cpu_submission_s": 0.029349995777010918,
+      "calls": 1
+    },
+    {
+      "stage": "rotation_matrix_generation",
+      "gpu_event_s": 0.00899491212517023,
+      "cpu_submission_s": 0.007547127548605204,
+      "calls": 3
+    },
+    {
+      "stage": "bias_original_cross_term",
+      "gpu_event_s": 0.09196332550048827,
+      "cpu_submission_s": 0.011749649420380592,
+      "calls": 1
+    },
+    {
+      "stage": "projection_output_allocation",
+      "gpu_event_s": 5.072000157088041e-05,
+      "cpu_submission_s": 5.509285256266594e-05,
+      "calls": 3
+    },
+    {
+      "stage": "full_residual",
+      "gpu_event_s": 0.0943468802794814,
+      "cpu_submission_s": 0.054749701637774706,
+      "calls": 186
+    },
+    {
+      "stage": "fused_pca_rotation_projection",
+      "gpu_event_s": 0.10662348799034953,
+      "cpu_submission_s": 0.03724436741322279,
+      "calls": 186
+    },
+    {
+      "stage": "fp16_head_write",
+      "gpu_event_s": 0.0014215999841690064,
+      "cpu_submission_s": 0.0004595560021698475,
+      "calls": 1
+    },
+    {
+      "stage": "code_output_allocation",
+      "gpu_event_s": 1.363199995830655e-05,
+      "cpu_submission_s": 0.00010892422869801521,
+      "calls": 2
+    },
+    {
+      "stage": "search_8bit",
+      "gpu_event_s": 2.2419858427047736,
+      "cpu_submission_s": 2.280553275719285,
+      "calls": 123
+    },
+    {
+      "stage": "scale_8bit",
+      "gpu_event_s": 0.03371094387769698,
+      "cpu_submission_s": 0.02242583828046918,
+      "calls": 123
+    },
+    {
+      "stage": "pack_8bit",
+      "gpu_event_s": 0.2709311358928681,
+      "cpu_submission_s": 0.29024118976667523,
+      "calls": 123
+    },
+    {
+      "stage": "code_scale_histogram_write",
+      "gpu_event_s": 0.05640598396956924,
+      "cpu_submission_s": 0.04799238312989473,
+      "calls": 246
+    },
+    {
+      "stage": "encoder_checks_and_histogram_cpu",
+      "gpu_event_s": 0.0007433280199766159,
+      "cpu_submission_s": 0.0006770500913262367,
+      "calls": 2
+    },
+    {
+      "stage": "search_4bit",
+      "gpu_event_s": 3.3712650032043463,
+      "cpu_submission_s": 2.2734882133081555,
+      "calls": 123
+    },
+    {
+      "stage": "scale_4bit",
+      "gpu_event_s": 0.05518371205031872,
+      "cpu_submission_s": 0.022339763585478067,
+      "calls": 123
+    },
+    {
+      "stage": "pack_4bit",
+      "gpu_event_s": 0.23881456041336063,
+      "cpu_submission_s": 1.4098774599842727,
+      "calls": 123
+    },
+    {
+      "stage": "transform_assembly",
+      "gpu_event_s": 8.75839963555336e-05,
+      "cpu_submission_s": 6.391899660229683e-05,
+      "calls": 1
+    },
+    {
+      "stage": "aux_orthogonality_check",
+      "gpu_event_s": 0.00043279999494552613,
+      "cpu_submission_s": 0.0003993031568825245,
+      "calls": 1
+    },
+    {
+      "stage": "head_operand_copy",
+      "gpu_event_s": 0.004688864231109619,
+      "cpu_submission_s": 0.0037658889777958393,
+      "calls": 1
+    },
+    {
+      "stage": "bias_center_projection",
+      "gpu_event_s": 0.0007469440102577209,
+      "cpu_submission_s": 0.0003942921757698059,
+      "calls": 1
+    },
+    {
+      "stage": "bias_compensation",
+      "gpu_event_s": 0.20862969577312473,
+      "cpu_submission_s": 0.19690456939861178,
+      "calls": 123
+    },
+    {
+      "stage": "beta_delta",
+      "gpu_event_s": 4.774399846792221e-05,
+      "cpu_submission_s": 8.488679304718971e-05,
+      "calls": 1
+    },
+    {
+      "stage": "aux_transform_hash",
+      "gpu_event_s": 0.007200255870819092,
+      "cpu_submission_s": 0.010222865268588066,
+      "calls": 1
+    },
+    {
+      "stage": "final_layout_and_initialization",
+      "gpu_event_s": 0.0067073597908020016,
+      "cpu_submission_s": 0.0003758305683732033,
+      "calls": 1
+    }
+  ],
+  "gpu_uuid": "GPU-925d525d-609d-54da-4905-cedf509e1759",
+  "time": 1797993458.198518,
+  "method": "STPQ",
+  "dataset": "COHERE",
+  "scope": "Independent instrumented B; excluded from formal ratios",
+  "audit": {
+    "status": "PASS",
+    "resident_bytes": 800519300,
+    "inventory": {
+      "centers": 6144000,
+      "center_norms": 8000,
+      "p": 2359296,
+      "offsets": 8004,
+      "originals": 4000000,
+      "mapping": 8000000,
+      "zeros": 0,
+      "beta_head": 2000000,
+      "beta_aux": 2000000,
+      "head": 384000000,
+      "mid": 192000000,
+      "scale_mid": 4000000,
+      "far": 192000000,
+      "scale_far": 4000000
+    },
+    "ids_sha256": "7bba7504a2334bfe64b59411f76ff957bba2840f700a0ac74027dbffe18dc372",
+    "equivalent_unchanged_path": null,
+    "centers_sha": "a90bfa0772846d47eb396bf9e29216e6dba5e64b2fa65f422d9aac8e17855869",
+    "labels_sha": "2cc93fe2fdb3bd637a76a7f071f48d3bddf71ad67c6c7c50f10d204a59e916fb",
+    "pca_sha": "6b70def8525ee3f8b489236eae45ba55c7939ac5055a65965984b0c2a3e387d7",
+    "zero_rows": 0,
+    "original_id_range": true
+  }
+}
