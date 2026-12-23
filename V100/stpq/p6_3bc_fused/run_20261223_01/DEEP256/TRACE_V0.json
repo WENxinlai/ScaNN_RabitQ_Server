@@ -1,0 +1,1454 @@
+{
+  "summary": [
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "wall_s": 5.555853664,
+      "busy_union_s": 1.95859816,
+      "overlap_s": 0.0,
+      "streams": 1,
+      "gaps_s": 3.597255504,
+      "max_gap_ms": 7.008548,
+      "gaps_over_10us": 179032,
+      "kernels": 254892,
+      "kernel_s": 1.951397997,
+      "sync_calls": 755,
+      "sync_host_s": 0.014235061,
+      "allocator_calls": 4,
+      "allocator_host_s": 0.001488464,
+      "copy_bytes": 2085493010,
+      "copy_s": 0.0068468850000000005,
+      "trace_sha256": "f97d8c72ad1b089165dba4ac497b3158eca3f6eed0a5a7474718bce157b7a612"
+    }
+  ],
+  "kernels": [
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BinaryFunctor<double, double, double, at::native::binary_internal::MulFunctor<double>>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+      "calls": 11132,
+      "total_s": 0.319249539,
+      "mean_us": 28.678542849443044
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<double, at::native::func_wrapper_t<double, at::native::sum_functor<double, double, double>::operator ()(at::TensorIterator &)::[lambda(double, double) (instance 1)]>, unsigned int, double, (int)4>>(T3)",
+      "calls": 21218,
+      "total_s": 0.259375296,
+      "mean_us": 12.224304646997833
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, void at::native::<unnamed>::pow_tensor_scalar_kernel_impl<double, double>(at::TensorIteratorBase &, T2)::[lambda(double) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 20418,
+      "total_s": 0.241751428,
+      "mean_us": 11.840113037515918
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctorOnSelf_add<double>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 10332,
+      "total_s": 0.21339123,
+      "mean_us": 20.653429152148664
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 6)]::operator ()() const::[lambda(double) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "calls": 11450,
+      "total_s": 0.126602593,
+      "mean_us": 11.056995021834062
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::<unnamed>::where_kernel_impl(at::TensorIterator &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 5)]::operator ()() const::[lambda(bool, short, short) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 10086,
+      "total_s": 0.111190469,
+      "mean_us": 11.024238449335714
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::DivFunctor<float>>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 10086,
+      "total_s": 0.102307003,
+      "mean_us": 10.143466488201467
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 5)]::operator ()() const::[lambda(short) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "calls": 10332,
+      "total_s": 0.065673246,
+      "mean_us": 6.3562955865272945
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::floor_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 2)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 10086,
+      "total_s": 0.059911023,
+      "mean_us": 5.940018143961927
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::<unnamed>::launch_clamp_scalar(at::TensorIteratorBase &, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 7)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 10086,
+      "total_s": 0.055771561,
+      "mean_us": 5.529601526868927
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctorOnSelf_add<float>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 10332,
+      "total_s": 0.053698297,
+      "mean_us": 5.197280003871468
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)4>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &)::[lambda(int) (instance 1)]>(long, T3)",
+      "calls": 1238,
+      "total_s": 0.035141273,
+      "mean_us": 28.385519386106623
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::<unnamed>::where_kernel_impl(at::TensorIterator &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 4)]::operator ()() const::[lambda(bool, long, long) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 10086,
+      "total_s": 0.025488035,
+      "mean_us": 2.527070692048384
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::<unnamed>::CompareFunctor<double>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+      "calls": 10086,
+      "total_s": 0.020212021,
+      "mean_us": 2.003967975411461
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BinaryFunctor<double, double, double, at::native::maximum_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 2)]::operator ()() const::[lambda() (instance 1)]::operator ()() const::[lambda(double, double) (instance 1)]>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+      "calls": 10086,
+      "total_s": 0.019736063,
+      "mean_us": 1.9567780091215545
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BinaryFunctor<double, double, double, at::native::binary_internal::DivFunctor<double>>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+      "calls": 10332,
+      "total_s": 0.019722711,
+      "mean_us": 1.9088957607433217
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<int, int, int, at::native::BitwiseOrFunctor<int>>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 4797,
+      "total_s": 0.019481942,
+      "mean_us": 4.061276214300604
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::AUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float>>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 10086,
+      "total_s": 0.016342878,
+      "mean_us": 1.620352766210589
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, void at::native::compare_scalar_kernel<float>(at::TensorIteratorBase &, at::native::<unnamed>::OpType, T1)::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 10087,
+      "total_s": 0.016214291,
+      "mean_us": 1.6074443342916624
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctor_add<float>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+      "calls": 250,
+      "total_s": 0.016105729,
+      "mean_us": 64.422916
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::<unnamed>::where_kernel_impl(at::TensorIterator &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 7)]::operator ()() const::[lambda(bool, float, float) (instance 1)], std::array<char *, (unsigned long)4>>(int, T2, T3)",
+      "calls": 10086,
+      "total_s": 0.014346975,
+      "mean_us": 1.4224643069601428
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<long>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "calls": 10582,
+      "total_s": 0.012536649,
+      "mean_us": 1.184714515214515
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::BUnaryFunctor<int, int, int, at::native::lshift_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 3)]::operator ()() const::[lambda(int, int) (instance 1)]>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 1968,
+      "total_s": 0.011827372,
+      "mean_us": 6.00984349593496
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<float>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "calls": 10091,
+      "total_s": 0.011404527,
+      "mean_us": 1.1301681696561292
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)8>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &)::[lambda(int) (instance 1)]>(long, T3)",
+      "calls": 743,
+      "total_s": 0.008996294,
+      "mean_us": 12.10806729475101
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BUnaryFunctor<int, int, int, at::native::rshift_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 3)]::operator ()() const::[lambda(int, int) (instance 1)]>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 4797,
+      "total_s": 0.008061919,
+      "mean_us": 1.6806168438607463
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::AUnaryFunctor<int, int, int, at::native::BitwiseAndFunctor<int>>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 4797,
+      "total_s": 0.008007774,
+      "mean_us": 1.6693295809881177
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "volta_sgemm_128x32_nn",
+      "calls": 61,
+      "total_s": 0.005926088,
+      "mean_us": 97.14898360655738
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BinaryFunctor<int, int, int, at::native::BitwiseOrFunctor<int>>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+      "calls": 492,
+      "total_s": 0.005501925,
+      "mean_us": 11.182774390243903
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::AUnaryFunctor<long, long, long, at::native::BitwiseAndFunctor<long>>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 246,
+      "total_s": 0.005092879,
+      "mean_us": 20.702760162601624
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 7)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "calls": 559,
+      "total_s": 0.004408977,
+      "mean_us": 7.887257602862254
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "volta_sgemm_32x128_tn",
+      "calls": 61,
+      "total_s": 0.003947663,
+      "mean_us": 64.7157868852459
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "volta_sgemm_32x128_nn",
+      "calls": 61,
+      "total_s": 0.003863249,
+      "mean_us": 63.33195081967213
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl<at::native::BinaryFunctor<long, long, long, at::native::rshift_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 4)]::operator ()() const::[lambda(long, long) (instance 1)]>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 246,
+      "total_s": 0.003787056,
+      "mean_us": 15.394536585365854
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::cuda::kernelHistogram1D<long, long, long, (int)1, (int)2, (int)-1, (at::cuda::CUDAHistogramMemoryType)0, bool at::cuda::CUDA_tensor_histogram<long, long, (bool)0>(at::Tensor, at::Tensor, at::Tensor, long, at::AccumulateType<T2, (bool)1>::type, at::AccumulateType<T2, (bool)1>::type, at::cuda::TensorArgType, at::cuda::TensorArgType, at::cuda::TensorArgType)::[lambda(long) (instance 2)]>(at::cuda::detail::TensorInfo<T1, T3>, at::cuda::detail::TensorInfo<T1, T3>, at::cuda::detail::TensorInfo<const T2, T3>, long, at::AccumulateType<T2, (bool)1>::type, at::AccumulateType<T2, (bool)1>::type, T3, T8)",
+      "calls": 247,
+      "total_s": 0.003453334,
+      "mean_us": 13.98110931174089
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 3)]::operator ()() const::[lambda(int) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "calls": 494,
+      "total_s": 0.003224182,
+      "mean_us": 6.526684210526316
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, void at::native::<unnamed>::pow_tensor_scalar_kernel_impl<float, float>(at::TensorIteratorBase &, T2)::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 2,
+      "total_s": 0.00249791,
+      "mean_us": 1248.955
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BUnaryFunctor<int, int, int, at::native::lshift_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 3)]::operator ()() const::[lambda(int, int) (instance 1)]>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 492,
+      "total_s": 0.002493654,
+      "mean_us": 5.06840243902439
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::AbsFunctor<float>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 248,
+      "total_s": 0.002236342,
+      "mean_us": 9.017508064516129
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::MaxNanFunctor<float>>, unsigned int, float, (int)4>>(T3)",
+      "calls": 246,
+      "total_s": 0.002183799,
+      "mean_us": 8.877231707317073
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<bool, at::native::func_wrapper_t<bool, at::native::and_kernel_cuda(at::TensorIterator &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 12)]::operator ()() const::[lambda(bool, bool) (instance 1)]>, unsigned int, bool, (int)4>>(T3)",
+      "calls": 248,
+      "total_s": 0.002057783,
+      "mean_us": 8.297512096774193
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "volta_dgemm_128x64_nt",
+      "calls": 2,
+      "total_s": 0.001797785,
+      "mean_us": 898.8925
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<long, at::native::func_wrapper_t<long, at::native::MinNanFunctor<long>>, unsigned int, long, (int)4>>(T3)",
+      "calls": 247,
+      "total_s": 0.001752983,
+      "mean_us": 7.0970971659919035
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, void at::native::compare_scalar_kernel<short>(at::TensorIteratorBase &, at::native::<unnamed>::OpType, T1)::[lambda(short) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 492,
+      "total_s": 0.001699287,
+      "mean_us": 3.4538353658536582
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<long, at::native::func_wrapper_t<long, at::native::MaxNanFunctor<long>>, unsigned int, long, (int)4>>(T3)",
+      "calls": 247,
+      "total_s": 0.001579095,
+      "mean_us": 6.393097165991903
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 1)]::operator ()() const::[lambda(unsigned char) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 246,
+      "total_s": 0.001511998,
+      "mean_us": 6.146333333333333
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)1>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &)::[lambda(int) (instance 1)]>(long, T3)",
+      "calls": 2,
+      "total_s": 0.00144777,
+      "mean_us": 723.885
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 1)]::operator ()() const::[lambda(unsigned char) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "calls": 246,
+      "total_s": 0.001346462,
+      "mean_us": 5.473422764227642
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator ()(at::TensorIterator &)::[lambda(float, float) (instance 1)]>, unsigned int, float, (int)4>>(T3)",
+      "calls": 2,
+      "total_s": 0.001232476,
+      "mean_us": 616.238
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 10)]::operator ()() const::[lambda(c10::Half) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "calls": 246,
+      "total_s": 0.001159738,
+      "mean_us": 4.714382113821138
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctor_add<double>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+      "calls": 492,
+      "total_s": 0.001064956,
+      "mean_us": 2.164544715447154
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctorOnSelf_add<long>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 492,
+      "total_s": 0.000976671,
+      "mean_us": 1.9851036585365853
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void sytrd4_gpu<sytrd_params<double, (int)32, (int)8, (int)512, (int)32, (int)16, (int)1, (int)2>>(int, T1::data_type *, int, int, T1::pod_type *, T1::data_type *, int, int, int, int, T1::data_type *, unsigned int *, T1::data_type *, T1::data_type *, int, int, int)",
+      "calls": 4,
+      "total_s": 0.000906012,
+      "mean_us": 226.503
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)2>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &)::[lambda(int) (instance 1)]>(long, T3)",
+      "calls": 3,
+      "total_s": 0.000870236,
+      "mean_us": 290.07866666666666
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "calls": 251,
+      "total_s": 0.000814719,
+      "mean_us": 3.2458924302788845
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BinaryFunctor<bool, bool, bool, at::native::BitwiseAndFunctor<bool>>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+      "calls": 246,
+      "total_s": 0.000797784,
+      "mean_us": 3.243024390243902
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::float16_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 64,
+      "total_s": 0.000770942,
+      "mean_us": 12.04596875
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BUnaryFunctor<long, long, long, at::native::binary_internal::div_floor_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 4)]::operator ()() const::[lambda(long, long) (instance 1)]>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 246,
+      "total_s": 0.000770492,
+      "mean_us": 3.132081300813008
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<short>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "calls": 246,
+      "total_s": 0.000746399,
+      "mean_us": 3.034142276422764
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BUnaryFunctor<long, long, long, at::native::remainder_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 4)]::operator ()() const::[lambda(long, long) (instance 1)]>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 246,
+      "total_s": 0.000716157,
+      "mean_us": 2.9112073170731705
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void sytrd4_cta<sytrd_params<double, (int)16, (int)32, (int)128, (int)32, (int)0, (int)1, (int)2>, (int)1>(int, T1::data_type *, int, T1::pod_type *, T1::pod_type *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 0.000695741,
+      "mean_us": 695.741
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctor_add<long>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+      "calls": 246,
+      "total_s": 0.00051577,
+      "mean_us": 2.0966260162601627
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<unsigned char>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "calls": 246,
+      "total_s": 0.000479133,
+      "mean_us": 1.9476951219512195
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::AUnaryFunctor<long, long, long, at::native::binary_internal::MulFunctor<long>>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 246,
+      "total_s": 0.000477499,
+      "mean_us": 1.9410528455284553
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at_cuda_detail::cub::DeviceRadixSortOnesweepKernel<at_cuda_detail::cub::DeviceRadixSortPolicy<long, at::cuda::cub::detail::OpaqueType<(int)8>, unsigned long long>::Policy900, (bool)0, long, at::cuda::cub::detail::OpaqueType<(int)8>, unsigned long long, int, int, at_cuda_detail::cub::detail::identity_decomposer_t>(T7 *, T7 *, T5 *, const T5 *, T3 *, const T3 *, T4 *, const T4 *, T6, int, int, T8)",
+      "calls": 8,
+      "total_s": 0.000445566,
+      "mean_us": 55.69575
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<double>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "calls": 246,
+      "total_s": 0.000444927,
+      "mean_us": 1.8086463414634146
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "volta_dgemm_64x64_tn",
+      "calls": 25,
+      "total_s": 0.000353118,
+      "mean_us": 14.12472
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void <unnamed>::elementwise_kernel_with_index<int, at::native::arange_cuda_out(const c10::Scalar &, const c10::Scalar &, const c10::Scalar &, at::Tensor &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 4)]::operator ()() const::[lambda(long) (instance 1)]>(T1, T2, function_traits<T2>::result_type *)",
+      "calls": 246,
+      "total_s": 0.000347359,
+      "mean_us": 1.4120284552845528
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "volta_dgemm_64x64_nn",
+      "calls": 18,
+      "total_s": 0.000274751,
+      "mean_us": 15.263944444444446
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void geqr2_smem<double, double, (int)8, (int)7, (int)3>(int, int, T1 *, unsigned long, T1 *, int)",
+      "calls": 8,
+      "total_s": 0.000206879,
+      "mean_us": 25.859875
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void geqr2_smem<double, double, (int)8, (int)6, (int)4>(int, int, T1 *, unsigned long, T1 *, int)",
+      "calls": 4,
+      "total_s": 0.000194367,
+      "mean_us": 48.59175
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void geqr2_smem<double, double, (int)8, (int)5, (int)5>(int, int, T1 *, unsigned long, T1 *, int)",
+      "calls": 2,
+      "total_s": 0.000177119,
+      "mean_us": 88.5595
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void laed2_par<stedc_params_<double, (int)8, (int)256>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int *, int *, int *, int *, int *, T1::data_type *, int *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 0.000104319,
+      "mean_us": 104.319
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "volta_dgemm_64x64_lower_nt",
+      "calls": 8,
+      "total_s": 9.3376e-05,
+      "mean_us": 11.672
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "volta_dgemm_128x64_nn",
+      "calls": 5,
+      "total_s": 7.9264e-05,
+      "mean_us": 15.852799999999998
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void laed2_par<stedc_params_<double, (int)8, (int)128>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int *, int *, int *, int *, int *, T1::data_type *, int *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 6.0224e-05,
+      "mean_us": 60.224
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void larft_T_64_batch<double>(int, T1 *, int, const T1 *)",
+      "calls": 3,
+      "total_s": 5.3087e-05,
+      "mean_us": 17.695666666666668
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void larft_T_32<double, (int)256>(int, T1 *, int, const T1 *)",
+      "calls": 12,
+      "total_s": 5.2512e-05,
+      "mean_us": 4.376
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void dgemm_largek<(bool)1, (bool)0, (int)4, (int)4, (int)4, (int)3, (int)3, (int)18>(double *, const double *, const double *, int, int, int, int, int, int, const double *, const double *, double, double, int, int, int *, int *)",
+      "calls": 6,
+      "total_s": 4.8383e-05,
+      "mean_us": 8.063833333333333
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void laed4_par<stedc_params_<double, (int)8, (int)128>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int, int *)",
+      "calls": 1,
+      "total_s": 4.8256e-05,
+      "mean_us": 48.256
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void steqr_ker<stedc_params_<double, (int)8, (int)16>, double, (int)0>(long, T1::data_type *, T1::data_type *, T2 *, long, int *, int *, long, long, T1::data_type, T1::data_type, int *)",
+      "calls": 1,
+      "total_s": 4.5312e-05,
+      "mean_us": 45.312
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void laed4_par<stedc_params_<double, (int)8, (int)256>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int, int *)",
+      "calls": 1,
+      "total_s": 4.4928e-05,
+      "mean_us": 44.928
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void laed4_par<stedc_params_<double, (int)8, (int)64>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int, int *)",
+      "calls": 1,
+      "total_s": 4.3072e-05,
+      "mean_us": 43.072
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void laed4_par<stedc_params_<double, (int)8, (int)32>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int, int *)",
+      "calls": 1,
+      "total_s": 3.8784e-05,
+      "mean_us": 38.784
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void laed4_par<stedc_params_<double, (int)8, (int)16>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int, int *)",
+      "calls": 1,
+      "total_s": 3.8272e-05,
+      "mean_us": 38.272
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void laed2_par<stedc_params_<double, (int)8, (int)64>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int *, int *, int *, int *, int *, T1::data_type *, int *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 3.3759e-05,
+      "mean_us": 33.759
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at_cuda_detail::cub::DeviceRadixSortHistogramKernel<at_cuda_detail::cub::DeviceRadixSortPolicy<long, at::cuda::cub::detail::OpaqueType<(int)8>, unsigned long long>::Policy900, (bool)0, long, unsigned long long, at_cuda_detail::cub::detail::identity_decomposer_t>(T4 *, const T3 *, T4, int, int, T5)",
+      "calls": 1,
+      "total_s": 2.9056e-05,
+      "mean_us": 29.056
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void laed3_epi1<stedc_params_<double, (int)8, (int)256>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, int *, int *, T1::data_type *, T1::data_type *, T1::data_type *, int *, int)",
+      "calls": 1,
+      "total_s": 2.8032e-05,
+      "mean_us": 28.032
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at_cuda_detail::cub::DeviceSelectSweepKernel<at_cuda_detail::cub::detail::device_select_policy_hub<long, bool, int, (bool)0, (bool)0>::Policy900, at_cuda_detail::cub::CountingInputIterator<long, long>, at_cuda_detail::cub::TransformInputIterator<bool, at::native::<unnamed>::NonZeroOp<bool>, const bool *, long>, long *, int *, at_cuda_detail::cub::ScanTileState<int, (bool)1>, at_cuda_detail::cub::NullType, at_cuda_detail::cub::NullType, int, (bool)0>(T2, T3, T4, T5, T6, T7, T8, T9, int)",
+      "calls": 2,
+      "total_s": 2.6048e-05,
+      "mean_us": 13.024
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void trmm_right_kernel_core<int, double, (int)256, (int)4, (int)128, (bool)0, (bool)0, (bool)0, (bool)0, (bool)0>(cublasTrmmParams<T1, T2>, T2, int)",
+      "calls": 1,
+      "total_s": 2.5056e-05,
+      "mean_us": 25.056
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void trmm_right_kernel_core<int, double, (int)256, (int)4, (int)128, (bool)0, (bool)0, (bool)0, (bool)1, (bool)1>(cublasTrmmParams<T1, T2>, T2, int)",
+      "calls": 1,
+      "total_s": 2.4768e-05,
+      "mean_us": 24.768
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void trmm_right_kernel_core<int, double, (int)256, (int)4, (int)128, (bool)0, (bool)0, (bool)0, (bool)1, (bool)0>(cublasTrmmParams<T1, T2>, T2, int)",
+      "calls": 1,
+      "total_s": 2.4768e-05,
+      "mean_us": 24.768
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void laed3_epi2<stedc_params_<double, (int)8, (int)256>>(int, int, int, int *, T1::data_type *, int, int *, T1::data_type *, int *, T1::data_type *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 2.4384e-05,
+      "mean_us": 24.384
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void trmm_right_kernel_core<int, double, (int)256, (int)4, (int)128, (bool)0, (bool)1, (bool)0, (bool)1, (bool)0>(cublasTrmmParams<T1, T2>, T2, int)",
+      "calls": 1,
+      "total_s": 2.3968e-05,
+      "mean_us": 23.968
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void trmm_right_kernel_core<int, double, (int)256, (int)4, (int)128, (bool)0, (bool)1, (bool)0, (bool)0, (bool)0>(cublasTrmmParams<T1, T2>, T2, int)",
+      "calls": 1,
+      "total_s": 2.3648e-05,
+      "mean_us": 23.648
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void trmm_right_kernel_core<int, double, (int)256, (int)4, (int)128, (bool)0, (bool)1, (bool)0, (bool)1, (bool)1>(cublasTrmmParams<T1, T2>, T2, int)",
+      "calls": 1,
+      "total_s": 2.3232e-05,
+      "mean_us": 23.232
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void larft_vtv_32<double, (int)128>(long, long, const T1 *, unsigned long, T1 *, unsigned long)",
+      "calls": 12,
+      "total_s": 2.2496e-05,
+      "mean_us": 1.8746666666666667
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BinaryFunctor<float, float, bool, at::native::<unnamed>::CompareEqFunctor<float>>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+      "calls": 2,
+      "total_s": 1.9296e-05,
+      "mean_us": 9.648
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl<at::native::BinaryFunctor<double, double, double, at::native::binary_internal::MulFunctor<double>>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 2,
+      "total_s": 1.8752e-05,
+      "mean_us": 9.376
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void laed2_par<stedc_params_<double, (int)8, (int)32>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int *, int *, int *, int *, int *, T1::data_type *, int *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 1.8496e-05,
+      "mean_us": 18.496
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void laed3_epi1<stedc_params_<double, (int)8, (int)128>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, int *, int *, T1::data_type *, T1::data_type *, T1::data_type *, int *, int)",
+      "calls": 1,
+      "total_s": 1.84e-05,
+      "mean_us": 18.4
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void larft_T_64<double>(int, T1 *, int, const T1 *)",
+      "calls": 1,
+      "total_s": 1.8176e-05,
+      "mean_us": 18.176
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void dgemm_largek<(bool)0, (bool)0, (int)5, (int)5, (int)4, (int)4, (int)4, (int)32>(double *, const double *, const double *, int, int, int, int, int, int, const double *, const double *, double, double, int, int, int *, int *)",
+      "calls": 2,
+      "total_s": 1.7664e-05,
+      "mean_us": 8.832
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "volta_sgemm_32x32_sliced1x4_tt",
+      "calls": 2,
+      "total_s": 1.7408e-05,
+      "mean_us": 8.704
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void larfb_set_v1_R_kernel<double, (int)16>(long, T1 *, long, T1 *, long)",
+      "calls": 12,
+      "total_s": 1.6192e-05,
+      "mean_us": 1.3493333333333333
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void larfb_restore_v1_R_kernel<double, (int)16>(long, T1 *, long, T1 *, long)",
+      "calls": 12,
+      "total_s": 1.6192e-05,
+      "mean_us": 1.3493333333333333
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<double, at::native::func_wrapper_t<double, at::native::MaxNanFunctor<double>>, unsigned int, double, (int)4>>(T3)",
+      "calls": 1,
+      "total_s": 1.568e-05,
+      "mean_us": 15.68
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "volta_sgemm_32x32_sliced1x4_nn",
+      "calls": 1,
+      "total_s": 1.5104e-05,
+      "mean_us": 15.104
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void cublasLt::splitKreduce_kernel<(int)32, (int)16, int, double, double, double, double, (bool)1, (bool)0, (bool)0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T5 *, T5 *, const T6 *, const T6 *, const T7 *, const T4 *, T7 *, void *, long, T6 *, int *)",
+      "calls": 2,
+      "total_s": 1.456e-05,
+      "mean_us": 7.28
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void laed3_epi2<stedc_params_<double, (int)8, (int)128>>(int, int, int, int *, T1::data_type *, int, int *, T1::data_type *, int *, T1::data_type *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 1.4144e-05,
+      "mean_us": 14.144
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void laed2_par<stedc_params_<double, (int)8, (int)16>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int *, int *, int *, int *, int *, T1::data_type *, int *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 1.2736e-05,
+      "mean_us": 12.736
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 6)]::operator ()() const::[lambda(double) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 5,
+      "total_s": 1.232e-05,
+      "mean_us": 2.464
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "volta_sgemm_32x32_sliced1x4_tn",
+      "calls": 1,
+      "total_s": 1.1456e-05,
+      "mean_us": 11.456
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "volta_sgemm_64x32_sliced1x4_nn",
+      "calls": 1,
+      "total_s": 1.1136e-05,
+      "mean_us": 11.136
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::CUDAFunctor_add<double>, std::array<char *, (unsigned long)3>, (int)4, TrivialOffsetCalculator<(int)2, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)2>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "calls": 1,
+      "total_s": 1.104e-05,
+      "mean_us": 11.04
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "at::native::<unnamed>::fill_reverse_indices_kernel(long *, int, at::cuda::detail::IntDivider<unsigned int>)",
+      "calls": 1,
+      "total_s": 1.104e-05,
+      "mean_us": 11.04
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void dgemm_largek<(bool)0, (bool)1, (int)5, (int)5, (int)4, (int)4, (int)4, (int)32>(double *, const double *, const double *, int, int, int, int, int, int, const double *, const double *, double, double, int, int, int *, int *)",
+      "calls": 1,
+      "total_s": 1.1008e-05,
+      "mean_us": 11.008
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "copy_info_kernel(int, int *)",
+      "calls": 9,
+      "total_s": 1.0816e-05,
+      "mean_us": 1.2017777777777778
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BinaryFunctor<bool, bool, bool, at::native::binary_internal::MulFunctor<bool>>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+      "calls": 2,
+      "total_s": 1.072e-05,
+      "mean_us": 5.36
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void laed2_copy<double, (int)128>(int, int, T1 *, int, int *, int *, T1 *, int)",
+      "calls": 5,
+      "total_s": 1.0656e-05,
+      "mean_us": 2.1311999999999998
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void laed3_epi1<stedc_params_<double, (int)8, (int)64>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, int *, int *, T1::data_type *, T1::data_type *, T1::data_type *, int *, int)",
+      "calls": 1,
+      "total_s": 1.0336e-05,
+      "mean_us": 10.336
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::AUnaryFunctor<float, float, bool, at::native::<unnamed>::CompareEqFunctor<float>>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 2,
+      "total_s": 9.568e-06,
+      "mean_us": 4.784
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 6)]::operator ()() const::[lambda(double) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 1,
+      "total_s": 9.536e-06,
+      "mean_us": 9.536
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void laed3_epi2<stedc_params_<double, (int)8, (int)64>>(int, int, int, int *, T1::data_type *, int, int *, T1::data_type *, int *, T1::data_type *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 9.024e-06,
+      "mean_us": 9.024
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void cublasLt::splitKreduce_kernel<(int)32, (int)16, int, float, float, float, float, (bool)1, (bool)0, (bool)0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T5 *, T5 *, const T6 *, const T6 *, const T7 *, const T4 *, T7 *, void *, long, T6 *, int *)",
+      "calls": 3,
+      "total_s": 8.416e-06,
+      "mean_us": 2.8053333333333335
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void scal_kernel<double, double, (int)1, (bool)1, (int)6, (int)4, (int)4, (int)4>(cublasTransposeParams<T2>, const T1 *, T1 *, const T2 *)",
+      "calls": 6,
+      "total_s": 7.968e-06,
+      "mean_us": 1.328
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void scale_max<double, (int)32, (int)32, (int)1>(long, long, T1 *, T1 *, T1 *, int *)",
+      "calls": 1,
+      "total_s": 7.392e-06,
+      "mean_us": 7.392
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at_cuda_detail::cub::DeviceReduceKernel<at_cuda_detail::cub::DeviceReducePolicy<int, unsigned long long, cuda::std::__4::plus<void>>::Policy600, at_cuda_detail::cub::TransformInputIterator<bool, at::native::<unnamed>::NonZeroOp<bool>, const bool *, long>, unsigned long long, cuda::std::__4::plus<void>, int>(T2, T5 *, T3, at_cuda_detail::cub::GridEvenShare<T3>, T4)",
+      "calls": 2,
+      "total_s": 6.4e-06,
+      "mean_us": 3.2
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::triu_tril_kernel<double, int, (bool)1, (int)1, (bool)0>(at::cuda::detail::TensorInfo<T1, T2>, at::cuda::detail::TensorInfo<const T1, T2>, long, long, T2)",
+      "calls": 2,
+      "total_s": 6.368e-06,
+      "mean_us": 3.184
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void geam_kernel<int, double, (bool)0, (bool)1, (bool)0, (bool)1, (int)6, (int)4, (int)4, (bool)1>(cublasGeamParams<T1, T2>, const T2 *, const T2 *, T2 *, const T2 *, const T2 *)",
+      "calls": 2,
+      "total_s": 6.048e-06,
+      "mean_us": 3.024
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void scal_kernel<double, double, (int)1, (bool)0, (int)6, (int)4, (int)4, (int)4>(cublasTransposeParams<T2>, const T1 *, T1 *, const T2 *)",
+      "calls": 3,
+      "total_s": 5.92e-06,
+      "mean_us": 1.9733333333333332
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void transpose<sytrd_params<double, (int)32, (int)8, (int)512, (int)32, (int)16, (int)1, (int)2>, (int)128, (int)1, (int)1>(int, int, T1::data_type *, T1::data_type *, int, int)",
+      "calls": 3,
+      "total_s": 5.856e-06,
+      "mean_us": 1.952
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void laed3_epi2<stedc_params_<double, (int)8, (int)32>>(int, int, int, int *, T1::data_type *, int, int *, T1::data_type *, int *, T1::data_type *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 5.76e-06,
+      "mean_us": 5.76
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at_cuda_detail::cub::DeviceScanKernel<at_cuda_detail::cub::DeviceScanPolicy<long, std::plus<long>>::Policy900, const long *, long *, at_cuda_detail::cub::ScanTileState<long, (bool)1>, std::plus<long>, at_cuda_detail::cub::NullType, int, long>(T2, T3, T4, int, T5, T6, T7)",
+      "calls": 1,
+      "total_s": 5.408e-06,
+      "mean_us": 5.408
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void transpose_readWrite_alignment_kernel<double, double, (int)1, (bool)1, (int)6, (int)4, (int)4>(cublasTransposeParams<T2>, const T1 *, T1 *, const T2 *)",
+      "calls": 2,
+      "total_s": 5.376e-06,
+      "mean_us": 2.688
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::bitwise_not_kernel_cuda(at::TensorIteratorBase &)::[lambda(bool) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 1,
+      "total_s": 5.344e-06,
+      "mean_us": 5.344
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::flip_kernel_impl<at::native::OpaqueType<(int)8>>(at::TensorIterator &)::[lambda(int) (instance 1)]>(long, T3)",
+      "calls": 1,
+      "total_s": 5.248e-06,
+      "mean_us": 5.248
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void lacpy_kernel<double, double, (int)5, (int)3>(long, long, const T1 *, long, T2 *, long, int, int)",
+      "calls": 3,
+      "total_s": 5.184e-06,
+      "mean_us": 1.728
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void laed3_epi2<stedc_params_<double, (int)8, (int)16>>(int, int, int, int *, T1::data_type *, int, int *, T1::data_type *, int *, T1::data_type *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 4.704e-06,
+      "mean_us": 4.704
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at_cuda_detail::cub::DeviceReduceSingleTileKernel<at_cuda_detail::cub::DeviceReducePolicy<int, unsigned long long, cuda::std::__4::plus<void>>::Policy600, int *, int *, int, cuda::std::__4::plus<void>, int, int>(T2, T3, T4, T5, T6)",
+      "calls": 2,
+      "total_s": 4.703e-06,
+      "mean_us": 2.3515
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, void at::native::compare_scalar_kernel<double>(at::TensorIteratorBase &, at::native::<unnamed>::OpType, T1)::[lambda(double) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 2,
+      "total_s": 4.544e-06,
+      "mean_us": 2.272
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::<unnamed>::where_kernel_impl(at::TensorIterator &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 7)]::operator ()() const::[lambda(bool, float, float) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 2,
+      "total_s": 4.416e-06,
+      "mean_us": 2.208
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void gemmcn_skinny_kernel<double, (int)2, (int)4>(int, int, int, const T1 *, unsigned long, const T1 *, unsigned long, T1 *, unsigned long)",
+      "calls": 1,
+      "total_s": 3.936e-06,
+      "mean_us": 3.936
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void transpose<sytrd_params<double, (int)32, (int)8, (int)512, (int)32, (int)16, (int)1, (int)2>, (int)128, (int)0, (int)1>(int, int, T1::data_type *, T1::data_type *, int, int)",
+      "calls": 1,
+      "total_s": 3.872e-06,
+      "mean_us": 3.872
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::<unnamed>::CatArrayBatchedCopy<at::native::<unnamed>::OpaqueType<(unsigned int)4>, unsigned int, (int)2, (int)64, (int)64>(T1 *, at::native::<unnamed>::CatArrInputTensorMetadata<T1, T2, T4, T5>, at::native::<unnamed>::TensorSizeStride<T2, (unsigned int)4>, int, T2)",
+      "calls": 1,
+      "total_s": 3.776e-06,
+      "mean_us": 3.776
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void batch_eye_kernel<double, (int)5, (int)3>(long, long, T1 *, unsigned long, long long, int)",
+      "calls": 2,
+      "total_s": 3.552e-06,
+      "mean_us": 1.776
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void laed3_epi1<stedc_params_<double, (int)8, (int)32>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, int *, int *, T1::data_type *, T1::data_type *, T1::data_type *, int *, int)",
+      "calls": 1,
+      "total_s": 3.488e-06,
+      "mean_us": 3.488
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void setup_vhat_l_kernel<double, (int)16>(long, long, const T1 *, long, T1 *, long)",
+      "calls": 2,
+      "total_s": 3.296e-06,
+      "mean_us": 1.648
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void lansy_M_stage2<double, (int)8>(long, T1 *)",
+      "calls": 1,
+      "total_s": 3.232e-06,
+      "mean_us": 3.232
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void laed3_epi1<stedc_params_<double, (int)8, (int)16>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, int *, int *, T1::data_type *, T1::data_type *, T1::data_type *, int *, int)",
+      "calls": 1,
+      "total_s": 3.168e-06,
+      "mean_us": 3.168
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void lansy_M_stage1<double, double, (int)8>(long, const T1 *, unsigned long, T2 *, int)",
+      "calls": 1,
+      "total_s": 3.136e-06,
+      "mean_us": 3.136
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BUnaryFunctor<double, double, double, at::native::binary_internal::MulFunctor<double>>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 1,
+      "total_s": 3.136e-06,
+      "mean_us": 3.136
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void merge_ker<double, double, (int)128, (int)0, (int)0, (int)1>(long, long, T2 *, T2 *, long, int *, T2 *, T2 *, long, int)",
+      "calls": 1,
+      "total_s": 2.912e-06,
+      "mean_us": 2.912
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 11)]::operator ()() const::[lambda(bool) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "calls": 1,
+      "total_s": 2.88e-06,
+      "mean_us": 2.88
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void epilogue<sytrd_params<double, (int)32, (int)8, (int)512, (int)32, (int)16, (int)1, (int)2>, (int)128, (int)0, (int)1>(int, int, T1::data_type *, int, T1::pod_type *, T1::pod_type *, T1::data_type *, T1::data_type *, int, int)",
+      "calls": 1,
+      "total_s": 2.752e-06,
+      "mean_us": 2.752
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void orgqr_step1_kernel<double, (int)5, (int)3>(int, int, int, T1 *, int)",
+      "calls": 2,
+      "total_s": 2.688e-06,
+      "mean_us": 1.344
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::FillFunctor<float>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 1,
+      "total_s": 2.592e-06,
+      "mean_us": 2.592
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void merge_ker<double, double, (int)128, (int)1, (int)0, (int)1>(long, long, T2 *, T2 *, long, int *, T2 *, T2 *, long, int)",
+      "calls": 1,
+      "total_s": 2.528e-06,
+      "mean_us": 2.528
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::<unnamed>::CatArrayBatchedCopy_aligned16_contig<at::native::<unnamed>::OpaqueType<(unsigned int)8>, unsigned int, (int)1, (int)128, (int)1>(T1 *, at::native::<unnamed>::CatArrInputTensorMetadata<T1, T2, T4, T5>, at::native::<unnamed>::TensorSizeStride<T2, (unsigned int)4>, int, T2)",
+      "calls": 1,
+      "total_s": 2.528e-06,
+      "mean_us": 2.528
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at_cuda_detail::cub::DeviceCompactInitKernel<at_cuda_detail::cub::ScanTileState<int, (bool)1>, int *>(T1, int, T2)",
+      "calls": 2,
+      "total_s": 2.464e-06,
+      "mean_us": 1.232
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::AbsFunctor<double>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 1,
+      "total_s": 2.432e-06,
+      "mean_us": 2.432
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at_cuda_detail::cub::DeviceRadixSortExclusiveSumKernel<at_cuda_detail::cub::DeviceRadixSortPolicy<long, at::cuda::cub::detail::OpaqueType<(int)8>, unsigned long long>::Policy900, unsigned long long>(T2 *)",
+      "calls": 1,
+      "total_s": 2.176e-06,
+      "mean_us": 2.176
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void scale_max<double, (int)32, (int)128, (int)0>(long, long, T1 *, T1 *, T1 *, int *)",
+      "calls": 1,
+      "total_s": 1.76e-06,
+      "mean_us": 1.76
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "void at_cuda_detail::cub::DeviceScanInitKernel<at_cuda_detail::cub::ScanTileState<long, (bool)1>>(T1, int)",
+      "calls": 1,
+      "total_s": 1.632e-06,
+      "mean_us": 1.632
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "xx_set_info_ker(int, int *)",
+      "calls": 1,
+      "total_s": 1.376e-06,
+      "mean_us": 1.376
+    }
+  ],
+  "apis": [
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "cudaLaunchKernel_v7000",
+      "calls": 254892,
+      "total_s": 1.476662859,
+      "mean_us": 5.793288369191658
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "cudaMemcpyAsync_v3020",
+      "calls": 2175,
+      "total_s": 0.027898811,
+      "mean_us": 12.827039540229885
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "cudaEventRecord_v3020",
+      "calls": 3013,
+      "total_s": 0.016582098,
+      "mean_us": 5.50351742449386
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "cudaStreamSynchronize_v3020",
+      "calls": 753,
+      "total_s": 0.012116843,
+      "mean_us": 16.09142496679947
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "cudaEventCreateWithFlags_v3020",
+      "calls": 3004,
+      "total_s": 0.006502757,
+      "mean_us": 2.1646994007989346
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "cudaDeviceSynchronize_v3020",
+      "calls": 2,
+      "total_s": 0.002118218,
+      "mean_us": 1059.109
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "cudaMemsetAsync_v3020",
+      "calls": 276,
+      "total_s": 0.002065716,
+      "mean_us": 7.484478260869565
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "cudaMalloc_v3020",
+      "calls": 4,
+      "total_s": 0.001488464,
+      "mean_us": 372.116
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "cudaStreamGetCaptureInfo_v2_v11030",
+      "calls": 45,
+      "total_s": 2.4049e-05,
+      "mean_us": 0.5344222222222222
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "name": "cudaStreamIsCapturing_v10000",
+      "calls": 4,
+      "total_s": 1.0047e-05,
+      "mean_us": 2.51175
+    }
+  ],
+  "copies": [
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "kind": "Host-to-Device",
+      "calls": 3,
+      "bytes": 963840,
+      "total_s": 0.000140191
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "kind": "Device-to-Host",
+      "calls": 750,
+      "bytes": 267025,
+      "total_s": 0.001141723
+    },
+    {
+      "dataset": "DEEP256",
+      "method": "V0",
+      "kind": "Device-to-Device",
+      "calls": 1422,
+      "bytes": 2084262145,
+      "total_s": 0.005564971
+    }
+  ]
+}

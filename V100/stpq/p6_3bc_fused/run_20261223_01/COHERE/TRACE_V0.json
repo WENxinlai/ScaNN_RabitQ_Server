@@ -1,0 +1,1494 @@
+{
+  "summary": [
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "wall_s": 6.858962207,
+      "busy_union_s": 5.836281494,
+      "overlap_s": 0.0,
+      "streams": 1,
+      "gaps_s": 1.022680713,
+      "max_gap_ms": 6.966538,
+      "gaps_over_10us": 35709,
+      "kernels": 255002,
+      "kernel_s": 5.816725152000003,
+      "sync_calls": 756,
+      "sync_host_s": 1.245095622,
+      "allocator_calls": 4,
+      "allocator_host_s": 0.003914382,
+      "copy_bytes": 6186998054,
+      "copy_s": 0.018938902,
+      "trace_sha256": "001a452a72f59d7309f1e9e56a95f475106bbceadab1dde1c934d57517ae2004"
+    }
+  ],
+  "kernels": [
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BinaryFunctor<double, double, double, at::native::binary_internal::MulFunctor<double>>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+      "calls": 11132,
+      "total_s": 0.972599805,
+      "mean_us": 87.3697273625584
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<double, at::native::func_wrapper_t<double, at::native::sum_functor<double, double, double>::operator ()(at::TensorIterator &)::[lambda(double, double) (instance 1)]>, unsigned int, double, (int)4>>(T3)",
+      "calls": 21218,
+      "total_s": 0.726248713,
+      "mean_us": 34.2279532943727
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctorOnSelf_add<double>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 10332,
+      "total_s": 0.712031813,
+      "mean_us": 68.91519676732482
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, void at::native::<unnamed>::pow_tensor_scalar_kernel_impl<double, double>(at::TensorIteratorBase &, T2)::[lambda(double) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 20418,
+      "total_s": 0.701949187,
+      "mean_us": 34.378939514154176
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 6)]::operator ()() const::[lambda(double) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "calls": 11450,
+      "total_s": 0.422135008,
+      "mean_us": 36.86768628820961
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::DivFunctor<float>>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 10086,
+      "total_s": 0.259254561,
+      "mean_us": 25.704398274836407
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 5)]::operator ()() const::[lambda(short) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "calls": 10332,
+      "total_s": 0.253872454,
+      "mean_us": 24.571472512582268
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctorOnSelf_add<float>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 10332,
+      "total_s": 0.250591848,
+      "mean_us": 24.253953542392566
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::<unnamed>::where_kernel_impl(at::TensorIterator &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 5)]::operator ()() const::[lambda(bool, short, short) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 10086,
+      "total_s": 0.250390624,
+      "mean_us": 24.825562561967082
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::floor_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 2)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 10086,
+      "total_s": 0.246265766,
+      "mean_us": 24.416593892524293
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::<unnamed>::launch_clamp_scalar(at::TensorIteratorBase &, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 7)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 10086,
+      "total_s": 0.245568153,
+      "mean_us": 24.34742742415229
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)4>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &)::[lambda(int) (instance 1)]>(long, T3)",
+      "calls": 1238,
+      "total_s": 0.102056155,
+      "mean_us": 82.4363126009693
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<int, int, int, at::native::BitwiseOrFunctor<int>>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 4797,
+      "total_s": 0.094753486,
+      "mean_us": 19.752654992703775
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "volta_sgemm_32x128_nn",
+      "calls": 123,
+      "total_s": 0.07231431,
+      "mean_us": 587.9212195121951
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctor_add<float>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+      "calls": 250,
+      "total_s": 0.046625948,
+      "mean_us": 186.50379199999998
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::BUnaryFunctor<int, int, int, at::native::lshift_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 3)]::operator ()() const::[lambda(int, int) (instance 1)]>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 1968,
+      "total_s": 0.038284756,
+      "mean_us": 19.453636178861785
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::<unnamed>::where_kernel_impl(at::TensorIterator &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 4)]::operator ()() const::[lambda(bool, long, long) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 10086,
+      "total_s": 0.02928612,
+      "mean_us": 2.9036406900654375
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "volta_sgemm_32x128_tn",
+      "calls": 62,
+      "total_s": 0.025530637,
+      "mean_us": 411.78446774193543
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BinaryFunctor<double, double, double, at::native::binary_internal::DivFunctor<double>>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+      "calls": 10332,
+      "total_s": 0.023031674,
+      "mean_us": 2.229159310878823
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BinaryFunctor<double, double, double, at::native::maximum_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 2)]::operator ()() const::[lambda() (instance 1)]::operator ()() const::[lambda(double, double) (instance 1)]>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+      "calls": 10086,
+      "total_s": 0.022427144,
+      "mean_us": 2.2235915129883006
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BUnaryFunctor<int, int, int, at::native::rshift_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 3)]::operator ()() const::[lambda(int, int) (instance 1)]>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 4797,
+      "total_s": 0.018787604,
+      "mean_us": 3.9165319991661454
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)8>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &)::[lambda(int) (instance 1)]>(long, T3)",
+      "calls": 743,
+      "total_s": 0.018715325,
+      "mean_us": 25.18886271870794
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::<unnamed>::CompareFunctor<double>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+      "calls": 10086,
+      "total_s": 0.018610939,
+      "mean_us": 1.8452249652984336
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<long>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "calls": 10582,
+      "total_s": 0.018531036,
+      "mean_us": 1.751184653184653
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BinaryFunctor<int, int, int, at::native::BitwiseOrFunctor<int>>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+      "calls": 492,
+      "total_s": 0.018426431,
+      "mean_us": 37.45209552845528
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::AUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float>>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 10086,
+      "total_s": 0.018111636,
+      "mean_us": 1.7957204045211184
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, void at::native::compare_scalar_kernel<float>(at::TensorIteratorBase &, at::native::<unnamed>::OpType, T1)::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 10087,
+      "total_s": 0.01795164,
+      "mean_us": 1.7796807772380292
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::AUnaryFunctor<long, long, long, at::native::BitwiseAndFunctor<long>>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 246,
+      "total_s": 0.017048888,
+      "mean_us": 69.30442276422764
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::<unnamed>::where_kernel_impl(at::TensorIterator &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 7)]::operator ()() const::[lambda(bool, float, float) (instance 1)], std::array<char *, (unsigned long)4>>(int, T2, T3)",
+      "calls": 10086,
+      "total_s": 0.016251092,
+      "mean_us": 1.611252429109657
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "volta_dgemm_64x64_nt",
+      "calls": 1,
+      "total_s": 0.015578235,
+      "mean_us": 15578.235
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<float>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "calls": 10091,
+      "total_s": 0.013904151,
+      "mean_us": 1.3778764245367159
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::AUnaryFunctor<int, int, int, at::native::BitwiseAndFunctor<int>>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 4797,
+      "total_s": 0.012585043,
+      "mean_us": 2.6235236606212213
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BUnaryFunctor<int, int, int, at::native::lshift_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 3)]::operator ()() const::[lambda(int, int) (instance 1)]>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 492,
+      "total_s": 0.011990356,
+      "mean_us": 24.370642276422764
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl<at::native::BinaryFunctor<long, long, long, at::native::rshift_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 4)]::operator ()() const::[lambda(long, long) (instance 1)]>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 246,
+      "total_s": 0.010589329,
+      "mean_us": 43.04605284552846
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 7)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "calls": 559,
+      "total_s": 0.008875723,
+      "mean_us": 15.877858676207513
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, void at::native::<unnamed>::pow_tensor_scalar_kernel_impl<float, float>(at::TensorIteratorBase &, T2)::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 3,
+      "total_s": 0.007488493,
+      "mean_us": 2496.1643333333336
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 3)]::operator ()() const::[lambda(int) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "calls": 494,
+      "total_s": 0.007093674,
+      "mean_us": 14.359663967611336
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::AbsFunctor<float>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 248,
+      "total_s": 0.006093831,
+      "mean_us": 24.571899193548386
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::MaxNanFunctor<float>>, unsigned int, float, (int)4>>(T3)",
+      "calls": 246,
+      "total_s": 0.005008963,
+      "mean_us": 20.36163821138211
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, void at::native::compare_scalar_kernel<short>(at::TensorIteratorBase &, at::native::<unnamed>::OpType, T1)::[lambda(short) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 492,
+      "total_s": 0.004362085,
+      "mean_us": 8.866026422764227
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)1>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &)::[lambda(int) (instance 1)]>(long, T3)",
+      "calls": 2,
+      "total_s": 0.004143302,
+      "mean_us": 2071.651
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator ()(at::TensorIterator &)::[lambda(float, float) (instance 1)]>, unsigned int, float, (int)4>>(T3)",
+      "calls": 3,
+      "total_s": 0.003586854,
+      "mean_us": 1195.618
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::cuda::kernelHistogram1D<long, long, long, (int)1, (int)2, (int)-1, (at::cuda::CUDAHistogramMemoryType)0, bool at::cuda::CUDA_tensor_histogram<long, long, (bool)0>(at::Tensor, at::Tensor, at::Tensor, long, at::AccumulateType<T2, (bool)1>::type, at::AccumulateType<T2, (bool)1>::type, at::cuda::TensorArgType, at::cuda::TensorArgType, at::cuda::TensorArgType)::[lambda(long) (instance 2)]>(at::cuda::detail::TensorInfo<T1, T3>, at::cuda::detail::TensorInfo<T1, T3>, at::cuda::detail::TensorInfo<const T2, T3>, long, at::AccumulateType<T2, (bool)1>::type, at::AccumulateType<T2, (bool)1>::type, T3, T8)",
+      "calls": 247,
+      "total_s": 0.00331559,
+      "mean_us": 13.42344129554656
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::float16_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 64,
+      "total_s": 0.003032773,
+      "mean_us": 47.387078125
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void sytrd4_gpu<sytrd_params<double, (int)32, (int)8, (int)512, (int)32, (int)16, (int)1, (int)2>>(int, T1::data_type *, int, int, T1::pod_type *, T1::data_type *, int, int, int, int, T1::data_type *, unsigned int *, T1::data_type *, T1::data_type *, int, int, int)",
+      "calls": 12,
+      "total_s": 0.002874341,
+      "mean_us": 239.52841666666666
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 1)]::operator ()() const::[lambda(unsigned char) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "calls": 246,
+      "total_s": 0.002828932,
+      "mean_us": 11.499723577235773
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 1)]::operator ()() const::[lambda(unsigned char) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 246,
+      "total_s": 0.002646247,
+      "mean_us": 10.75710162601626
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<bool, at::native::func_wrapper_t<bool, at::native::and_kernel_cuda(at::TensorIterator &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 12)]::operator ()() const::[lambda(bool, bool) (instance 1)]>, unsigned int, bool, (int)4>>(T3)",
+      "calls": 248,
+      "total_s": 0.002521667,
+      "mean_us": 10.168012096774193
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void sytrd4_gpu<sytrd_params<double, (int)32, (int)8, (int)1024, (int)32, (int)16, (int)1, (int)2>>(int, T1::data_type *, int, int, T1::pod_type *, T1::data_type *, int, int, int, int, T1::data_type *, unsigned int *, T1::data_type *, T1::data_type *, int, int, int)",
+      "calls": 8,
+      "total_s": 0.002387396,
+      "mean_us": 298.4245
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)2>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &)::[lambda(int) (instance 1)]>(long, T3)",
+      "calls": 3,
+      "total_s": 0.002356132,
+      "mean_us": 785.3773333333334
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void geqr2_smem_domino_fast<double, double, (int)8, (int)512>(int, int, T1 *, int, T1 *, int *, int *)",
+      "calls": 4,
+      "total_s": 0.002212995,
+      "mean_us": 553.24875
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "calls": 251,
+      "total_s": 0.002120449,
+      "mean_us": 8.448003984063746
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BinaryFunctor<bool, bool, bool, at::native::BitwiseAndFunctor<bool>>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+      "calls": 246,
+      "total_s": 0.002005857,
+      "mean_us": 8.153890243902438
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<long, at::native::func_wrapper_t<long, at::native::MinNanFunctor<long>>, unsigned int, long, (int)4>>(T3)",
+      "calls": 247,
+      "total_s": 0.001784996,
+      "mean_us": 7.226704453441295
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<short>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "calls": 246,
+      "total_s": 0.00161325,
+      "mean_us": 6.557926829268292
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<long, at::native::func_wrapper_t<long, at::native::MaxNanFunctor<long>>, unsigned int, long, (int)4>>(T3)",
+      "calls": 247,
+      "total_s": 0.001544068,
+      "mean_us": 6.251287449392713
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 10)]::operator ()() const::[lambda(c10::Half) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "calls": 246,
+      "total_s": 0.001227298,
+      "mean_us": 4.989016260162602
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctorOnSelf_add<long>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 492,
+      "total_s": 0.001118368,
+      "mean_us": 2.2731056910569105
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctor_add<double>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+      "calls": 492,
+      "total_s": 0.001087169,
+      "mean_us": 2.2096930894308944
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BUnaryFunctor<long, long, long, at::native::remainder_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 4)]::operator ()() const::[lambda(long, long) (instance 1)]>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 246,
+      "total_s": 0.000804768,
+      "mean_us": 3.2714146341463417
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<unsigned char>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "calls": 246,
+      "total_s": 0.000765761,
+      "mean_us": 3.1128495934959353
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BUnaryFunctor<long, long, long, at::native::binary_internal::div_floor_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 4)]::operator ()() const::[lambda(long, long) (instance 1)]>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 246,
+      "total_s": 0.000754881,
+      "mean_us": 3.068621951219512
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void sytrd4_cta<sytrd_params<double, (int)16, (int)32, (int)128, (int)32, (int)0, (int)1, (int)2>, (int)1>(int, T1::data_type *, int, T1::pod_type *, T1::pod_type *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 0.000695041,
+      "mean_us": 695.041
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "volta_dgemm_64x64_nn",
+      "calls": 25,
+      "total_s": 0.000630497,
+      "mean_us": 25.21988
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::AUnaryFunctor<long, long, long, at::native::binary_internal::MulFunctor<long>>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 246,
+      "total_s": 0.000536546,
+      "mean_us": 2.181081300813008
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctor_add<long>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+      "calls": 246,
+      "total_s": 0.000533697,
+      "mean_us": 2.1695
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "volta_dgemm_64x64_lower_nt",
+      "calls": 40,
+      "total_s": 0.000514081,
+      "mean_us": 12.852025
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<double>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "calls": 246,
+      "total_s": 0.000500448,
+      "mean_us": 2.034341463414634
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at_cuda_detail::cub::DeviceRadixSortOnesweepKernel<at_cuda_detail::cub::DeviceRadixSortPolicy<long, at::cuda::cub::detail::OpaqueType<(int)8>, unsigned long long>::Policy900, (bool)0, long, at::cuda::cub::detail::OpaqueType<(int)8>, unsigned long long, int, int, at_cuda_detail::cub::detail::identity_decomposer_t>(T7 *, T7 *, T5 *, const T5 *, T3 *, const T3 *, T4 *, const T4 *, T6, int, int, T8)",
+      "calls": 8,
+      "total_s": 0.000452257,
+      "mean_us": 56.532125
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void <unnamed>::elementwise_kernel_with_index<int, at::native::arange_cuda_out(const c10::Scalar &, const c10::Scalar &, const c10::Scalar &, at::Tensor &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 4)]::operator ()() const::[lambda(long) (instance 1)]>(T1, T2, function_traits<T2>::result_type *)",
+      "calls": 246,
+      "total_s": 0.000396064,
+      "mean_us": 1.6100162601626016
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void laed2_par<stedc_params_<double, (int)8, (int)1024>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int *, int *, int *, int *, int *, T1::data_type *, int *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 0.000307745,
+      "mean_us": 307.745
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "volta_dgemm_128x64_nn",
+      "calls": 3,
+      "total_s": 0.000256929,
+      "mean_us": 85.643
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "volta_dgemm_128x64_tn",
+      "calls": 8,
+      "total_s": 0.000255201,
+      "mean_us": 31.900125
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "volta_dgemm_128x64_nt",
+      "calls": 4,
+      "total_s": 0.000247233,
+      "mean_us": 61.80825
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "volta_dgemm_64x64_tn",
+      "calls": 5,
+      "total_s": 0.000228064,
+      "mean_us": 45.6128
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void laed2_par<stedc_params_<double, (int)8, (int)512>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int *, int *, int *, int *, int *, T1::data_type *, int *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 0.000213472,
+      "mean_us": 213.472
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void larft_T_64_batch<double>(int, T1 *, int, const T1 *)",
+      "calls": 10,
+      "total_s": 0.000177152,
+      "mean_us": 17.7152
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void dgemm_largek<(bool)1, (bool)0, (int)4, (int)4, (int)4, (int)3, (int)3, (int)18>(double *, const double *, const double *, int, int, int, int, int, int, const double *, const double *, double, double, int, int, int *, int *)",
+      "calls": 14,
+      "total_s": 0.000155488,
+      "mean_us": 11.106285714285713
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void trmm_right_kernel_core<int, double, (int)256, (int)4, (int)128, (bool)0, (bool)1, (bool)0, (bool)1, (bool)1>(cublasTrmmParams<T1, T2>, T2, int)",
+      "calls": 5,
+      "total_s": 0.00014,
+      "mean_us": 28.0
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void trmm_right_kernel_core<int, double, (int)256, (int)4, (int)128, (bool)0, (bool)1, (bool)0, (bool)1, (bool)0>(cublasTrmmParams<T1, T2>, T2, int)",
+      "calls": 5,
+      "total_s": 0.000132,
+      "mean_us": 26.4
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void trmm_right_kernel_core<int, double, (int)256, (int)4, (int)128, (bool)0, (bool)1, (bool)0, (bool)0, (bool)0>(cublasTrmmParams<T1, T2>, T2, int)",
+      "calls": 5,
+      "total_s": 0.000127008,
+      "mean_us": 25.4016
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "volta_sgemm_128x32_nn",
+      "calls": 1,
+      "total_s": 0.000121344,
+      "mean_us": 121.344
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void dgemm_largek<(bool)0, (bool)0, (int)5, (int)5, (int)4, (int)4, (int)4, (int)32>(double *, const double *, const double *, int, int, int, int, int, int, const double *, const double *, double, double, int, int, int *, int *)",
+      "calls": 12,
+      "total_s": 0.000118496,
+      "mean_us": 9.874666666666666
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void laed4_par<stedc_params_<double, (int)8, (int)512>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int, int *)",
+      "calls": 2,
+      "total_s": 0.000117536,
+      "mean_us": 58.768
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void laed3_epi2<stedc_params_<double, (int)8, (int)512>>(int, int, int, int *, T1::data_type *, int, int *, T1::data_type *, int *, T1::data_type *, T1::data_type *, int)",
+      "calls": 2,
+      "total_s": 0.000115776,
+      "mean_us": 57.888
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void laed2_par<stedc_params_<double, (int)8, (int)256>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int *, int *, int *, int *, int *, T1::data_type *, int *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 0.00011472,
+      "mean_us": 114.72
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void laed3_epi1<stedc_params_<double, (int)8, (int)512>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, int *, int *, T1::data_type *, T1::data_type *, T1::data_type *, int *, int)",
+      "calls": 2,
+      "total_s": 9.0912e-05,
+      "mean_us": 45.456
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void transpose<sytrd_params<double, (int)32, (int)8, (int)512, (int)32, (int)16, (int)1, (int)2>, (int)128, (int)1, (int)1>(int, int, T1::data_type *, T1::data_type *, int, int)",
+      "calls": 19,
+      "total_s": 7.8624e-05,
+      "mean_us": 4.138105263157895
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void laed4_par<stedc_params_<double, (int)8, (int)256>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int, int *)",
+      "calls": 1,
+      "total_s": 6.4513e-05,
+      "mean_us": 64.513
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void laed2_par<stedc_params_<double, (int)8, (int)128>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int *, int *, int *, int *, int *, T1::data_type *, int *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 6.0864e-05,
+      "mean_us": 60.864
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void laed4_par<stedc_params_<double, (int)8, (int)128>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int, int *)",
+      "calls": 1,
+      "total_s": 5.6608e-05,
+      "mean_us": 56.608
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void larft_T_64<double>(int, T1 *, int, const T1 *)",
+      "calls": 3,
+      "total_s": 5.3184e-05,
+      "mean_us": 17.728
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void steqr_ker<stedc_params_<double, (int)8, (int)16>, double, (int)0>(long, T1::data_type *, T1::data_type *, T2 *, long, int *, int *, long, long, T1::data_type, T1::data_type, int *)",
+      "calls": 1,
+      "total_s": 4.7393e-05,
+      "mean_us": 47.393
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void laed3_epi2<stedc_params_<double, (int)8, (int)256>>(int, int, int, int *, T1::data_type *, int, int *, T1::data_type *, int *, T1::data_type *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 4.5824e-05,
+      "mean_us": 45.824
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void laed4_par<stedc_params_<double, (int)8, (int)64>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int, int *)",
+      "calls": 1,
+      "total_s": 4.4192e-05,
+      "mean_us": 44.192
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void laed4_par<stedc_params_<double, (int)8, (int)32>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int, int *)",
+      "calls": 1,
+      "total_s": 4e-05,
+      "mean_us": 40.0
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "volta_sgemm_32x128_tt",
+      "calls": 1,
+      "total_s": 3.8272e-05,
+      "mean_us": 38.272
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void dgemm_largek<(bool)0, (bool)1, (int)5, (int)5, (int)4, (int)4, (int)4, (int)32>(double *, const double *, const double *, int, int, int, int, int, int, const double *, const double *, double, double, int, int, int *, int *)",
+      "calls": 2,
+      "total_s": 3.7056e-05,
+      "mean_us": 18.528
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void cublasLt::splitKreduce_kernel<(int)32, (int)16, int, double, double, double, double, (bool)1, (bool)0, (bool)0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T5 *, T5 *, const T6 *, const T6 *, const T7 *, const T4 *, T7 *, void *, long, T6 *, int *)",
+      "calls": 8,
+      "total_s": 3.6736e-05,
+      "mean_us": 4.592
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void laed4_par<stedc_params_<double, (int)8, (int)16>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int, int *)",
+      "calls": 1,
+      "total_s": 3.6416e-05,
+      "mean_us": 36.416
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void laed2_copy<double, (int)128>(int, int, T1 *, int, int *, int *, T1 *, int)",
+      "calls": 7,
+      "total_s": 3.5008e-05,
+      "mean_us": 5.001142857142857
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void laed3_epi1<stedc_params_<double, (int)8, (int)256>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, int *, int *, T1::data_type *, T1::data_type *, T1::data_type *, int *, int)",
+      "calls": 1,
+      "total_s": 3.4336e-05,
+      "mean_us": 34.336
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void laed2_par<stedc_params_<double, (int)8, (int)64>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int *, int *, int *, int *, int *, T1::data_type *, int *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 3.376e-05,
+      "mean_us": 33.76
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void scal_kernel<double, double, (int)1, (bool)1, (int)6, (int)4, (int)4, (int)4>(cublasTransposeParams<T2>, const T1 *, T1 *, const T2 *)",
+      "calls": 22,
+      "total_s": 3.0496e-05,
+      "mean_us": 1.3861818181818182
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 6)]::operator ()() const::[lambda(double) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 5,
+      "total_s": 2.9888e-05,
+      "mean_us": 5.977600000000001
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at_cuda_detail::cub::DeviceRadixSortHistogramKernel<at_cuda_detail::cub::DeviceRadixSortPolicy<long, at::cuda::cub::detail::OpaqueType<(int)8>, unsigned long long>::Policy900, (bool)0, long, unsigned long long, at_cuda_detail::cub::detail::identity_decomposer_t>(T4 *, const T3 *, T4, int, int, T5)",
+      "calls": 1,
+      "total_s": 2.816e-05,
+      "mean_us": 28.16
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void trmm_right_kernel_core<int, double, (int)256, (int)4, (int)128, (bool)0, (bool)0, (bool)0, (bool)1, (bool)1>(cublasTrmmParams<T1, T2>, T2, int)",
+      "calls": 1,
+      "total_s": 2.7648e-05,
+      "mean_us": 27.648
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void laed3_epi2<stedc_params_<double, (int)8, (int)128>>(int, int, int, int *, T1::data_type *, int, int *, T1::data_type *, int *, T1::data_type *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 2.6976e-05,
+      "mean_us": 26.976
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void trmm_right_kernel_core<int, double, (int)256, (int)4, (int)128, (bool)0, (bool)0, (bool)0, (bool)0, (bool)0>(cublasTrmmParams<T1, T2>, T2, int)",
+      "calls": 1,
+      "total_s": 2.6496e-05,
+      "mean_us": 26.496
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at_cuda_detail::cub::DeviceSelectSweepKernel<at_cuda_detail::cub::detail::device_select_policy_hub<long, bool, int, (bool)0, (bool)0>::Policy900, at_cuda_detail::cub::CountingInputIterator<long, long>, at_cuda_detail::cub::TransformInputIterator<bool, at::native::<unnamed>::NonZeroOp<bool>, const bool *, long>, long *, int *, at_cuda_detail::cub::ScanTileState<int, (bool)1>, at_cuda_detail::cub::NullType, at_cuda_detail::cub::NullType, int, (bool)0>(T2, T3, T4, T5, T6, T7, T8, T9, int)",
+      "calls": 2,
+      "total_s": 2.6433e-05,
+      "mean_us": 13.2165
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void transpose_readWrite_alignment_kernel<double, double, (int)1, (bool)1, (int)6, (int)4, (int)4>(cublasTransposeParams<T2>, const T1 *, T1 *, const T2 *)",
+      "calls": 6,
+      "total_s": 2.64e-05,
+      "mean_us": 4.4
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void trmm_right_kernel_core<int, double, (int)256, (int)4, (int)128, (bool)0, (bool)0, (bool)0, (bool)1, (bool)0>(cublasTrmmParams<T1, T2>, T2, int)",
+      "calls": 1,
+      "total_s": 2.5984e-05,
+      "mean_us": 25.984
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl<at::native::BinaryFunctor<double, double, double, at::native::binary_internal::MulFunctor<double>>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 2,
+      "total_s": 2.3808e-05,
+      "mean_us": 11.904
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void scal_kernel<double, double, (int)1, (bool)0, (int)6, (int)4, (int)4, (int)4>(cublasTransposeParams<T2>, const T1 *, T1 *, const T2 *)",
+      "calls": 10,
+      "total_s": 2.2048e-05,
+      "mean_us": 2.2048
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void geam_kernel<int, double, (bool)0, (bool)1, (bool)0, (bool)1, (int)6, (int)4, (int)4, (bool)1>(cublasGeamParams<T1, T2>, const T2 *, const T2 *, T2 *, const T2 *, const T2 *)",
+      "calls": 6,
+      "total_s": 2.1664e-05,
+      "mean_us": 3.6106666666666665
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::CUDAFunctor_add<double>, std::array<char *, (unsigned long)3>, (int)4, TrivialOffsetCalculator<(int)2, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)2>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "calls": 1,
+      "total_s": 2.1024e-05,
+      "mean_us": 21.024
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BinaryFunctor<float, float, bool, at::native::<unnamed>::CompareEqFunctor<float>>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+      "calls": 2,
+      "total_s": 1.9328e-05,
+      "mean_us": 9.664
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void laed3_epi1<stedc_params_<double, (int)8, (int)128>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, int *, int *, T1::data_type *, T1::data_type *, T1::data_type *, int *, int)",
+      "calls": 1,
+      "total_s": 1.9136e-05,
+      "mean_us": 19.136
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void transpose<sytrd_params<double, (int)32, (int)8, (int)512, (int)32, (int)16, (int)1, (int)2>, (int)128, (int)0, (int)1>(int, int, T1::data_type *, T1::data_type *, int, int)",
+      "calls": 1,
+      "total_s": 1.9008e-05,
+      "mean_us": 19.008
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void lacpy_kernel<double, double, (int)5, (int)3>(long, long, const T1 *, long, T2 *, long, int, int)",
+      "calls": 6,
+      "total_s": 1.9008e-05,
+      "mean_us": 3.168
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void laed2_par<stedc_params_<double, (int)8, (int)32>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int *, int *, int *, int *, int *, T1::data_type *, int *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 1.8816e-05,
+      "mean_us": 18.816
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void dgemm_largek<(bool)0, (bool)0, (int)6, (int)3, (int)4, (int)5, (int)2, (int)64>(double *, const double *, const double *, int, int, int, int, int, int, const double *, const double *, double, double, int, int, int *, int *)",
+      "calls": 2,
+      "total_s": 1.776e-05,
+      "mean_us": 8.88
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void setup_vhat_l_kernel<double, (int)16>(long, long, const T1 *, long, T1 *, long)",
+      "calls": 6,
+      "total_s": 1.7056e-05,
+      "mean_us": 2.8426666666666667
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void gemmcn_skinny_kernel<double, (int)2, (int)4>(int, int, int, const T1 *, unsigned long, const T1 *, unsigned long, T1 *, unsigned long)",
+      "calls": 3,
+      "total_s": 1.5232e-05,
+      "mean_us": 5.077333333333333
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::triu_tril_kernel<double, int, (bool)1, (int)1, (bool)0>(at::cuda::detail::TensorInfo<T1, T2>, at::cuda::detail::TensorInfo<const T1, T2>, long, long, T2)",
+      "calls": 2,
+      "total_s": 1.4976e-05,
+      "mean_us": 7.488
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void dgemm_largek<(bool)0, (bool)0, (int)4, (int)4, (int)4, (int)3, (int)3, (int)16>(double *, const double *, const double *, int, int, int, int, int, int, const double *, const double *, double, double, int, int, int *, int *)",
+      "calls": 1,
+      "total_s": 1.4528e-05,
+      "mean_us": 14.528
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void merge_ker<double, double, (int)128, (int)0, (int)0, (int)1>(long, long, T2 *, T2 *, long, int *, T2 *, T2 *, long, int)",
+      "calls": 1,
+      "total_s": 1.4304e-05,
+      "mean_us": 14.304
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "volta_sgemm_64x32_sliced1x4_tt",
+      "calls": 1,
+      "total_s": 1.3984e-05,
+      "mean_us": 13.984
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void scale_max<double, (int)32, (int)32, (int)1>(long, long, T1 *, T1 *, T1 *, int *)",
+      "calls": 1,
+      "total_s": 1.392e-05,
+      "mean_us": 13.92
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void cublasLt::splitKreduce_kernel<(int)32, (int)16, int, float, float, float, float, (bool)1, (bool)0, (bool)0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T5 *, T5 *, const T6 *, const T6 *, const T7 *, const T4 *, T7 *, void *, long, T6 *, int *)",
+      "calls": 2,
+      "total_s": 1.3472e-05,
+      "mean_us": 6.736
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::flip_kernel_impl<at::native::OpaqueType<(int)8>>(at::TensorIterator &)::[lambda(int) (instance 1)]>(long, T3)",
+      "calls": 1,
+      "total_s": 1.3472e-05,
+      "mean_us": 13.472
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void laed2_par<stedc_params_<double, (int)8, (int)16>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int *, int *, int *, int *, int *, T1::data_type *, int *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 1.2992e-05,
+      "mean_us": 12.992
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void laed3_epi2<stedc_params_<double, (int)8, (int)64>>(int, int, int, int *, T1::data_type *, int, int *, T1::data_type *, int *, T1::data_type *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 1.2864e-05,
+      "mean_us": 12.864
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "copy_info_kernel(int, int *)",
+      "calls": 9,
+      "total_s": 1.2256e-05,
+      "mean_us": 1.3617777777777778
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BUnaryFunctor<double, double, double, at::native::binary_internal::MulFunctor<double>>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 1,
+      "total_s": 1.2224e-05,
+      "mean_us": 12.224
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 6)]::operator ()() const::[lambda(double) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 1,
+      "total_s": 1.1968e-05,
+      "mean_us": 11.968
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void merge_ker<double, double, (int)128, (int)1, (int)0, (int)1>(long, long, T2 *, T2 *, long, int *, T2 *, T2 *, long, int)",
+      "calls": 1,
+      "total_s": 1.1936e-05,
+      "mean_us": 11.936
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "at::native::<unnamed>::fill_reverse_indices_kernel(long *, int, at::cuda::detail::IntDivider<unsigned int>)",
+      "calls": 1,
+      "total_s": 1.1424e-05,
+      "mean_us": 11.424
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::AbsFunctor<double>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 1,
+      "total_s": 1.0944e-05,
+      "mean_us": 10.944
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::<unnamed>::CatArrayBatchedCopy<at::native::<unnamed>::OpaqueType<(unsigned int)4>, unsigned int, (int)2, (int)64, (int)64>(T1 *, at::native::<unnamed>::CatArrInputTensorMetadata<T1, T2, T4, T5>, at::native::<unnamed>::TensorSizeStride<T2, (unsigned int)4>, int, T2)",
+      "calls": 1,
+      "total_s": 1.072e-05,
+      "mean_us": 10.72
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void dgemm_largek<(bool)1, (bool)0, (int)6, (int)3, (int)4, (int)5, (int)2, (int)66>(double *, const double *, const double *, int, int, int, int, int, int, const double *, const double *, double, double, int, int, int *, int *)",
+      "calls": 1,
+      "total_s": 1.0496e-05,
+      "mean_us": 10.496
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BinaryFunctor<bool, bool, bool, at::native::binary_internal::MulFunctor<bool>>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+      "calls": 2,
+      "total_s": 1.04e-05,
+      "mean_us": 5.2
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void laed3_epi1<stedc_params_<double, (int)8, (int)64>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, int *, int *, T1::data_type *, T1::data_type *, T1::data_type *, int *, int)",
+      "calls": 1,
+      "total_s": 1.0304e-05,
+      "mean_us": 10.304
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::AUnaryFunctor<float, float, bool, at::native::<unnamed>::CompareEqFunctor<float>>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 2,
+      "total_s": 9.664e-06,
+      "mean_us": 4.832
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<double, at::native::func_wrapper_t<double, at::native::MaxNanFunctor<double>>, unsigned int, double, (int)4>>(T3)",
+      "calls": 1,
+      "total_s": 9.408e-06,
+      "mean_us": 9.408
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void batch_eye_kernel<double, (int)5, (int)3>(long, long, T1 *, unsigned long, long long, int)",
+      "calls": 5,
+      "total_s": 8.736e-06,
+      "mean_us": 1.7472
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void lansy_M_stage1<double, double, (int)8>(long, const T1 *, unsigned long, T2 *, int)",
+      "calls": 1,
+      "total_s": 7.456e-06,
+      "mean_us": 7.456
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void laed3_epi2<stedc_params_<double, (int)8, (int)32>>(int, int, int, int *, T1::data_type *, int, int *, T1::data_type *, int *, T1::data_type *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 6.88e-06,
+      "mean_us": 6.88
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void epilogue<sytrd_params<double, (int)32, (int)8, (int)512, (int)32, (int)16, (int)1, (int)2>, (int)128, (int)0, (int)1>(int, int, T1::data_type *, int, T1::pod_type *, T1::pod_type *, T1::data_type *, T1::data_type *, int, int)",
+      "calls": 1,
+      "total_s": 6.688e-06,
+      "mean_us": 6.688
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at_cuda_detail::cub::DeviceReduceKernel<at_cuda_detail::cub::DeviceReducePolicy<int, unsigned long long, cuda::std::__4::plus<void>>::Policy600, at_cuda_detail::cub::TransformInputIterator<bool, at::native::<unnamed>::NonZeroOp<bool>, const bool *, long>, unsigned long long, cuda::std::__4::plus<void>, int>(T2, T5 *, T3, at_cuda_detail::cub::GridEvenShare<T3>, T4)",
+      "calls": 2,
+      "total_s": 6.368e-06,
+      "mean_us": 3.184
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::<unnamed>::where_kernel_impl(at::TensorIterator &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 7)]::operator ()() const::[lambda(bool, float, float) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 2,
+      "total_s": 6.048e-06,
+      "mean_us": 3.024
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void laed3_epi2<stedc_params_<double, (int)8, (int)16>>(int, int, int, int *, T1::data_type *, int, int *, T1::data_type *, int *, T1::data_type *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 5.888e-06,
+      "mean_us": 5.888
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, void at::native::compare_scalar_kernel<double>(at::TensorIteratorBase &, at::native::<unnamed>::OpType, T1)::[lambda(double) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 2,
+      "total_s": 5.44e-06,
+      "mean_us": 2.72
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at_cuda_detail::cub::DeviceScanKernel<at_cuda_detail::cub::DeviceScanPolicy<long, std::plus<long>>::Policy900, const long *, long *, at_cuda_detail::cub::ScanTileState<long, (bool)1>, std::plus<long>, at_cuda_detail::cub::NullType, int, long>(T2, T3, T4, int, T5, T6, T7)",
+      "calls": 1,
+      "total_s": 5.408e-06,
+      "mean_us": 5.408
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::bitwise_not_kernel_cuda(at::TensorIteratorBase &)::[lambda(bool) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 1,
+      "total_s": 4.896e-06,
+      "mean_us": 4.896
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at_cuda_detail::cub::DeviceReduceSingleTileKernel<at_cuda_detail::cub::DeviceReducePolicy<int, unsigned long long, cuda::std::__4::plus<void>>::Policy600, int *, int *, int, cuda::std::__4::plus<void>, int, int>(T2, T3, T4, T5, T6)",
+      "calls": 2,
+      "total_s": 4.672e-06,
+      "mean_us": 2.336
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void laed3_epi1<stedc_params_<double, (int)8, (int)32>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, int *, int *, T1::data_type *, T1::data_type *, T1::data_type *, int *, int)",
+      "calls": 1,
+      "total_s": 4.448e-06,
+      "mean_us": 4.448
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void laed3_epi1<stedc_params_<double, (int)8, (int)16>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, int *, int *, T1::data_type *, T1::data_type *, T1::data_type *, int *, int)",
+      "calls": 1,
+      "total_s": 4.416e-06,
+      "mean_us": 4.416
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void orgqr_step1_kernel<double, (int)5, (int)3>(int, int, int, T1 *, int)",
+      "calls": 2,
+      "total_s": 3.84e-06,
+      "mean_us": 1.92
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void lansy_M_stage2<double, (int)8>(long, T1 *)",
+      "calls": 1,
+      "total_s": 3.616e-06,
+      "mean_us": 3.616
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void larfb_restore_v1_R_kernel<double, (int)16>(long, T1 *, long, T1 *, long)",
+      "calls": 2,
+      "total_s": 3.488e-06,
+      "mean_us": 1.744
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 11)]::operator ()() const::[lambda(bool) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "calls": 1,
+      "total_s": 3.392e-06,
+      "mean_us": 3.392
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void larfb_set_v1_R_kernel<double, (int)16>(long, T1 *, long, T1 *, long)",
+      "calls": 2,
+      "total_s": 2.976e-06,
+      "mean_us": 1.488
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::FillFunctor<float>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 1,
+      "total_s": 2.752e-06,
+      "mean_us": 2.752
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at_cuda_detail::cub::DeviceRadixSortExclusiveSumKernel<at_cuda_detail::cub::DeviceRadixSortPolicy<long, at::cuda::cub::detail::OpaqueType<(int)8>, unsigned long long>::Policy900, unsigned long long>(T2 *)",
+      "calls": 1,
+      "total_s": 2.688e-06,
+      "mean_us": 2.688
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at_cuda_detail::cub::DeviceCompactInitKernel<at_cuda_detail::cub::ScanTileState<int, (bool)1>, int *>(T1, int, T2)",
+      "calls": 2,
+      "total_s": 2.496e-06,
+      "mean_us": 1.248
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at::native::<unnamed>::CatArrayBatchedCopy_aligned16_contig<at::native::<unnamed>::OpaqueType<(unsigned int)8>, unsigned int, (int)1, (int)128, (int)1>(T1 *, at::native::<unnamed>::CatArrInputTensorMetadata<T1, T2, T4, T5>, at::native::<unnamed>::TensorSizeStride<T2, (unsigned int)4>, int, T2)",
+      "calls": 1,
+      "total_s": 2.4e-06,
+      "mean_us": 2.4
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void scale_max<double, (int)32, (int)128, (int)0>(long, long, T1 *, T1 *, T1 *, int *)",
+      "calls": 1,
+      "total_s": 2.336e-06,
+      "mean_us": 2.336
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "void at_cuda_detail::cub::DeviceScanInitKernel<at_cuda_detail::cub::ScanTileState<long, (bool)1>>(T1, int)",
+      "calls": 1,
+      "total_s": 1.632e-06,
+      "mean_us": 1.632
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "xx_set_info_ker(int, int *)",
+      "calls": 1,
+      "total_s": 1.344e-06,
+      "mean_us": 1.344
+    }
+  ],
+  "apis": [
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "cudaLaunchKernel_v7000",
+      "calls": 255002,
+      "total_s": 1.564523267,
+      "mean_us": 6.135337240492231
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "cudaStreamSynchronize_v3020",
+      "calls": 754,
+      "total_s": 1.238789812,
+      "mean_us": 1642.9573103448276
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "cudaMemcpyAsync_v3020",
+      "calls": 2177,
+      "total_s": 0.067922287,
+      "mean_us": 31.199948093706936
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "cudaEventRecord_v3020",
+      "calls": 3045,
+      "total_s": 0.058168205,
+      "mean_us": 19.102858784893268
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "cudaMemsetAsync_v3020",
+      "calls": 446,
+      "total_s": 0.010454604,
+      "mean_us": 23.44081614349776
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "cudaDeviceSynchronize_v3020",
+      "calls": 2,
+      "total_s": 0.00630581,
+      "mean_us": 3152.905
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "cudaEventCreateWithFlags_v3020",
+      "calls": 3004,
+      "total_s": 0.005751561,
+      "mean_us": 1.914634154460719
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "cudaMalloc_v3020",
+      "calls": 4,
+      "total_s": 0.003914382,
+      "mean_us": 978.5955
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "cudaStreamGetCaptureInfo_v2_v11030",
+      "calls": 213,
+      "total_s": 6.5238e-05,
+      "mean_us": 0.30628169014084505
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "name": "cudaStreamIsCapturing_v10000",
+      "calls": 4,
+      "total_s": 1.0051e-05,
+      "mean_us": 2.51275
+    }
+  ],
+  "copies": [
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "kind": "Host-to-Device",
+      "calls": 3,
+      "bytes": 2274560,
+      "total_s": 0.00031453
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "kind": "Device-to-Host",
+      "calls": 752,
+      "bytes": 2364197,
+      "total_s": 0.001789506
+    },
+    {
+      "dataset": "COHERE",
+      "method": "V0",
+      "kind": "Device-to-Device",
+      "calls": 1422,
+      "bytes": 6182359297,
+      "total_s": 0.016834866
+    }
+  ]
+}

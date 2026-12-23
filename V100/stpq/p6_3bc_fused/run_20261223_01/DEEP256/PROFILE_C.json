@@ -1,0 +1,849 @@
+[
+  {
+    "dataset": "DEEP256",
+    "version": "V0",
+    "window": "C",
+    "seconds": 5.476780683733523,
+    "mem": {
+      "nvml_peak_mib": 4358.0,
+      "nvml_before_mib": 2396.0,
+      "nvml_extra_peak_mib": 1962.0,
+      "torch_peak_mib": 2978.1181640625,
+      "torch_before_mib": 996.3369140625,
+      "samples": 508,
+      "interval_ms": 10,
+      "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+    },
+    "stages": [
+      {
+        "stage": "partition_zero_mapping",
+        "gpu_event_s": 0.008137056350708008,
+        "cpu_submission_s": 0.004835847765207291,
+        "calls": 1
+      },
+      {
+        "stage": "native_partition",
+        "gpu_event_s": 0.5232630004882812,
+        "cpu_submission_s": 0.526384525001049,
+        "calls": 1
+      },
+      {
+        "stage": "zero_mapping_sort_offsets",
+        "gpu_event_s": 0.005691391944885254,
+        "cpu_submission_s": 0.0056449598632752895,
+        "calls": 1
+      },
+      {
+        "stage": "pca_sample_residual",
+        "gpu_event_s": 0.005945343971252442,
+        "cpu_submission_s": 0.004531787242740393,
+        "calls": 1
+      },
+      {
+        "stage": "pca_second_moment",
+        "gpu_event_s": 0.0020787200927734374,
+        "cpu_submission_s": 0.0001612938940525055,
+        "calls": 1
+      },
+      {
+        "stage": "pca_eigendecomposition",
+        "gpu_event_s": 0.0034058239459991454,
+        "cpu_submission_s": 0.006563446018844843,
+        "calls": 1
+      },
+      {
+        "stage": "rotation_matrix_generation",
+        "gpu_event_s": 0.0027269120141863823,
+        "cpu_submission_s": 0.0024220990017056465,
+        "calls": 3
+      },
+      {
+        "stage": "bias_original_cross_term",
+        "gpu_event_s": 0.032418815612792966,
+        "cpu_submission_s": 0.010448822751641273,
+        "calls": 1
+      },
+      {
+        "stage": "projection_output_allocation",
+        "gpu_event_s": 4.5792000833898785e-05,
+        "cpu_submission_s": 5.827238783240318e-05,
+        "calls": 3
+      },
+      {
+        "stage": "full_residual",
+        "gpu_event_s": 0.03321151955984535,
+        "cpu_submission_s": 0.01740401377901435,
+        "calls": 186
+      },
+      {
+        "stage": "fused_pca_rotation_projection",
+        "gpu_event_s": 0.017257471822202206,
+        "cpu_submission_s": 0.011859338264912367,
+        "calls": 186
+      },
+      {
+        "stage": "fp16_head_write",
+        "gpu_event_s": 0.00047411200404167173,
+        "cpu_submission_s": 3.191269934177399e-05,
+        "calls": 1
+      },
+      {
+        "stage": "code_output_allocation",
+        "gpu_event_s": 9.215999860316516e-06,
+        "cpu_submission_s": 9.561050683259964e-05,
+        "calls": 2
+      },
+      {
+        "stage": "search_8bit",
+        "gpu_event_s": 1.987041294097901,
+        "cpu_submission_s": 1.998228119686246,
+        "calls": 123
+      },
+      {
+        "stage": "scale_8bit",
+        "gpu_event_s": 0.021709824286401242,
+        "cpu_submission_s": 0.018922809045761824,
+        "calls": 123
+      },
+      {
+        "stage": "pack_8bit",
+        "gpu_event_s": 0.28155596709251407,
+        "cpu_submission_s": 0.284853205550462,
+        "calls": 123
+      },
+      {
+        "stage": "code_scale_histogram_write",
+        "gpu_event_s": 0.04596428766846659,
+        "cpu_submission_s": 0.03961790166795254,
+        "calls": 246
+      },
+      {
+        "stage": "encoder_checks_and_histogram_cpu",
+        "gpu_event_s": 0.00046028800308704374,
+        "cpu_submission_s": 0.0004090028814971447,
+        "calls": 2
+      },
+      {
+        "stage": "search_4bit",
+        "gpu_event_s": 1.9962521581649786,
+        "cpu_submission_s": 1.9945555059239268,
+        "calls": 123
+      },
+      {
+        "stage": "scale_4bit",
+        "gpu_event_s": 0.023527424126863476,
+        "cpu_submission_s": 0.018751324620097876,
+        "calls": 123
+      },
+      {
+        "stage": "pack_4bit",
+        "gpu_event_s": 0.2508513278961183,
+        "cpu_submission_s": 0.24681295454502106,
+        "calls": 123
+      },
+      {
+        "stage": "transform_assembly",
+        "gpu_event_s": 8.086399734020233e-05,
+        "cpu_submission_s": 6.127823144197464e-05,
+        "calls": 1
+      },
+      {
+        "stage": "aux_orthogonality_check",
+        "gpu_event_s": 0.00040169599652290346,
+        "cpu_submission_s": 0.0003731050528585911,
+        "calls": 1
+      },
+      {
+        "stage": "head_operand_copy",
+        "gpu_event_s": 0.003504767894744873,
+        "cpu_submission_s": 0.003479728940874338,
+        "calls": 1
+      },
+      {
+        "stage": "bias_center_projection",
+        "gpu_event_s": 0.00037785598635673524,
+        "cpu_submission_s": 0.00035005994141101837,
+        "calls": 1
+      },
+      {
+        "stage": "bias_compensation",
+        "gpu_event_s": 0.18146713507175452,
+        "cpu_submission_s": 0.17724379058927298,
+        "calls": 123
+      },
+      {
+        "stage": "beta_delta",
+        "gpu_event_s": 0.00010035199671983719,
+        "cpu_submission_s": 7.947487756609917e-05,
+        "calls": 1
+      },
+      {
+        "stage": "aux_transform_hash",
+        "gpu_event_s": 0.0010857280492782592,
+        "cpu_submission_s": 0.0010540951043367386,
+        "calls": 1
+      },
+      {
+        "stage": "final_layout_and_initialization",
+        "gpu_event_s": 0.002515903949737549,
+        "cpu_submission_s": 0.00036030588671565056,
+        "calls": 1
+      }
+    ],
+    "partition_times": {
+      "train_gpu_s": 0.4253306884765625,
+      "assign_gpu_s": 0.09327616119384766
+    },
+    "resident_bytes": 282326148,
+    "ids_sha256": "1c9d5b21f83bc7f54df6c90aac84c47c97e818c97c5678b918a81957ad593240",
+    "labels_sha": "f0165db9d9501a6efef65aabd32206c93ea835c4844f299ceca3403a51d825e5",
+    "zero_rows": 0,
+    "inventory": {
+      "centers": 2048000,
+      "center_norms": 8000,
+      "p": 262144,
+      "offsets": 8004,
+      "originals": 4000000,
+      "mapping": 8000000,
+      "zeros": 0,
+      "beta_head": 2000000,
+      "beta_aux": 2000000,
+      "head": 128000000,
+      "mid": 64000000,
+      "scale_mid": 4000000,
+      "far": 64000000,
+      "scale_far": 4000000
+    }
+  },
+  {
+    "dataset": "DEEP256",
+    "version": "V1",
+    "window": "C",
+    "seconds": 2.7383337300270796,
+    "mem": {
+      "nvml_peak_mib": 4356.0,
+      "nvml_before_mib": 2396.0,
+      "nvml_extra_peak_mib": 1960.0,
+      "torch_peak_mib": 2978.1181640625,
+      "torch_before_mib": 996.3369140625,
+      "samples": 256,
+      "interval_ms": 10,
+      "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+    },
+    "stages": [
+      {
+        "stage": "partition_zero_mapping",
+        "gpu_event_s": 0.008366463661193847,
+        "cpu_submission_s": 0.005068453960120678,
+        "calls": 1
+      },
+      {
+        "stage": "native_partition",
+        "gpu_event_s": 0.5067970581054687,
+        "cpu_submission_s": 0.5099289263598621,
+        "calls": 1
+      },
+      {
+        "stage": "zero_mapping_sort_offsets",
+        "gpu_event_s": 0.005673984050750733,
+        "cpu_submission_s": 0.00562106491997838,
+        "calls": 1
+      },
+      {
+        "stage": "pca_sample_residual",
+        "gpu_event_s": 0.006128640174865723,
+        "cpu_submission_s": 0.004704547114670277,
+        "calls": 1
+      },
+      {
+        "stage": "pca_second_moment",
+        "gpu_event_s": 0.002069504022598267,
+        "cpu_submission_s": 0.00015583401545882225,
+        "calls": 1
+      },
+      {
+        "stage": "pca_eigendecomposition",
+        "gpu_event_s": 0.0033904640674591066,
+        "cpu_submission_s": 0.006534582935273647,
+        "calls": 1
+      },
+      {
+        "stage": "rotation_matrix_generation",
+        "gpu_event_s": 0.002762752041220665,
+        "cpu_submission_s": 0.0023704259656369686,
+        "calls": 3
+      },
+      {
+        "stage": "allocation",
+        "gpu_event_s": 5.119999870657921e-06,
+        "cpu_submission_s": 0.00012037018314003944,
+        "calls": 1
+      },
+      {
+        "stage": "bias_original_cross_term",
+        "gpu_event_s": 0.016671743392944336,
+        "cpu_submission_s": 0.007249406073242426,
+        "calls": 1
+      },
+      {
+        "stage": "projection_head",
+        "gpu_event_s": 0.016130048751831053,
+        "cpu_submission_s": 0.009740570094436407,
+        "calls": 1
+      },
+      {
+        "stage": "head_fp16",
+        "gpu_event_s": 0.0004710400104522705,
+        "cpu_submission_s": 2.491101622581482e-05,
+        "calls": 1
+      },
+      {
+        "stage": "projection_mid",
+        "gpu_event_s": 0.016099327087402342,
+        "cpu_submission_s": 0.007919348310679197,
+        "calls": 1
+      },
+      {
+        "stage": "search_8bit",
+        "gpu_event_s": 0.1422489599585534,
+        "cpu_submission_s": 0.13943980587646365,
+        "calls": 123
+      },
+      {
+        "stage": "legacy_pack",
+        "gpu_event_s": 0.5318072309494016,
+        "cpu_submission_s": 0.5460891765542328,
+        "calls": 246
+      },
+      {
+        "stage": "projection_far",
+        "gpu_event_s": 0.018556512832641602,
+        "cpu_submission_s": 0.008027282077819109,
+        "calls": 1
+      },
+      {
+        "stage": "search_4bit",
+        "gpu_event_s": 1.2915036163330083,
+        "cpu_submission_s": 1.29737070761621,
+        "calls": 123
+      },
+      {
+        "stage": "transform_assembly",
+        "gpu_event_s": 7.32479989528656e-05,
+        "cpu_submission_s": 5.217408761382103e-05,
+        "calls": 1
+      },
+      {
+        "stage": "aux_orthogonality_check",
+        "gpu_event_s": 0.0003516159951686859,
+        "cpu_submission_s": 0.00032190512865781784,
+        "calls": 1
+      },
+      {
+        "stage": "legacy_beta",
+        "gpu_event_s": 0.14434693908691407,
+        "cpu_submission_s": 0.14430984808132052,
+        "calls": 1
+      },
+      {
+        "stage": "check_flag",
+        "gpu_event_s": 4.4128000736236574e-05,
+        "cpu_submission_s": 2.491706982254982e-05,
+        "calls": 1
+      },
+      {
+        "stage": "aux_transform_hash",
+        "gpu_event_s": 0.0012984639406204224,
+        "cpu_submission_s": 0.001263665035367012,
+        "calls": 1
+      },
+      {
+        "stage": "final_layout_and_initialization",
+        "gpu_event_s": 0.0025969600677490236,
+        "cpu_submission_s": 0.00037012435495853424,
+        "calls": 1
+      }
+    ],
+    "partition_times": {
+      "train_gpu_s": 0.40825958251953126,
+      "assign_gpu_s": 0.09401856231689452
+    },
+    "resident_bytes": 282326148,
+    "ids_sha256": "2250ff0c6a58c4d1e49e979b8267cebd8a9972d4528517fd33e5a7b8ca763056",
+    "labels_sha": "c6f9bdcb37777bbcc2ad15761d940ed94fabb773033d8f11be9b9c52464ca682",
+    "zero_rows": 0,
+    "inventory": {
+      "centers": 2048000,
+      "center_norms": 8000,
+      "p": 262144,
+      "offsets": 8004,
+      "originals": 4000000,
+      "mapping": 8000000,
+      "zeros": 0,
+      "beta_head": 2000000,
+      "beta_aux": 2000000,
+      "head": 128000000,
+      "mid": 64000000,
+      "scale_mid": 4000000,
+      "far": 64000000,
+      "scale_far": 4000000
+    }
+  },
+  {
+    "dataset": "DEEP256",
+    "version": "V5S",
+    "window": "C",
+    "seconds": 0.6435795603320003,
+    "mem": {
+      "nvml_peak_mib": 4356.0,
+      "nvml_before_mib": 2396.0,
+      "nvml_extra_peak_mib": 1960.0,
+      "torch_peak_mib": 2978.1181640625,
+      "torch_before_mib": 996.3369140625,
+      "samples": 60,
+      "interval_ms": 10,
+      "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+    },
+    "stages": [
+      {
+        "stage": "partition_zero_mapping",
+        "gpu_event_s": 0.008869248390197754,
+        "cpu_submission_s": 0.005515699274837971,
+        "calls": 1
+      },
+      {
+        "stage": "native_partition",
+        "gpu_event_s": 0.5366712036132812,
+        "cpu_submission_s": 0.5398347480222583,
+        "calls": 1
+      },
+      {
+        "stage": "zero_mapping_sort_offsets",
+        "gpu_event_s": 0.0060928001403808595,
+        "cpu_submission_s": 0.00584748201072216,
+        "calls": 1
+      },
+      {
+        "stage": "pca_sample_residual",
+        "gpu_event_s": 0.007208960056304932,
+        "cpu_submission_s": 0.005932720378041267,
+        "calls": 1
+      },
+      {
+        "stage": "pca_second_moment",
+        "gpu_event_s": 0.0020756480693817137,
+        "cpu_submission_s": 0.00017236126586794853,
+        "calls": 1
+      },
+      {
+        "stage": "pca_eigendecomposition",
+        "gpu_event_s": 0.0033423359394073484,
+        "cpu_submission_s": 0.006491831969469786,
+        "calls": 1
+      },
+      {
+        "stage": "rotation_matrix_generation",
+        "gpu_event_s": 0.0027791360542178158,
+        "cpu_submission_s": 0.00238322326913476,
+        "calls": 3
+      },
+      {
+        "stage": "allocation",
+        "gpu_event_s": 4.0959999896585945e-06,
+        "cpu_submission_s": 0.00013534026220440865,
+        "calls": 1
+      },
+      {
+        "stage": "bias_original_cross_term",
+        "gpu_event_s": 0.016784383773803712,
+        "cpu_submission_s": 0.007161527872085571,
+        "calls": 1
+      },
+      {
+        "stage": "projection_head",
+        "gpu_event_s": 0.01565286445617676,
+        "cpu_submission_s": 0.007819936145097017,
+        "calls": 1
+      },
+      {
+        "stage": "center_projection",
+        "gpu_event_s": 6.860799901187419e-05,
+        "cpu_submission_s": 0.00010352581739425659,
+        "calls": 3
+      },
+      {
+        "stage": "fused_head",
+        "gpu_event_s": 0.0006031360030174255,
+        "cpu_submission_s": 0.000105277169495821,
+        "calls": 1
+      },
+      {
+        "stage": "projection_mid",
+        "gpu_event_s": 0.015656959533691405,
+        "cpu_submission_s": 0.00838174344971776,
+        "calls": 1
+      },
+      {
+        "stage": "fused_mid",
+        "gpu_event_s": 0.000894976019859314,
+        "cpu_submission_s": 6.253784522414207e-05,
+        "calls": 1
+      },
+      {
+        "stage": "projection_far",
+        "gpu_event_s": 0.018588672637939452,
+        "cpu_submission_s": 0.008018090855330229,
+        "calls": 1
+      },
+      {
+        "stage": "fused_far",
+        "gpu_event_s": 0.006569983959197998,
+        "cpu_submission_s": 5.9703830629587173e-05,
+        "calls": 1
+      },
+      {
+        "stage": "transform_assembly",
+        "gpu_event_s": 7.168000098317862e-06,
+        "cpu_submission_s": 3.845198079943657e-05,
+        "calls": 1
+      },
+      {
+        "stage": "aux_orthogonality_check",
+        "gpu_event_s": 0.00013542400300502777,
+        "cpu_submission_s": 0.04264558805152774,
+        "calls": 1
+      },
+      {
+        "stage": "finish_beta",
+        "gpu_event_s": 0.00011548800021409989,
+        "cpu_submission_s": 5.229096859693527e-05,
+        "calls": 1
+      },
+      {
+        "stage": "check_flag",
+        "gpu_event_s": 2.9600000008940698e-05,
+        "cpu_submission_s": 3.686407580971718e-05,
+        "calls": 1
+      },
+      {
+        "stage": "aux_transform_hash",
+        "gpu_event_s": 0.0008504959940910339,
+        "cpu_submission_s": 0.0008232058025896549,
+        "calls": 1
+      },
+      {
+        "stage": "final_layout_and_initialization",
+        "gpu_event_s": 0.00011363200098276138,
+        "cpu_submission_s": 9.315693750977516e-05,
+        "calls": 1
+      }
+    ],
+    "partition_times": {
+      "train_gpu_s": 0.4287191162109375,
+      "assign_gpu_s": 0.09647718048095703
+    },
+    "resident_bytes": 282326148,
+    "ids_sha256": "24fb433aa6c1359435a56d80a931579b4aab7da6fdec4ae12331b4661772ad85",
+    "labels_sha": "f9d97fe3390d7cb92dcc5c3c512ff4ba6fa5f1a6b9c0131c71ea674aed03926e",
+    "zero_rows": 0,
+    "inventory": {
+      "centers": 2048000,
+      "center_norms": 8000,
+      "offsets": 8004,
+      "originals": 4000000,
+      "mapping": 8000000,
+      "zeros": 0,
+      "beta_head": 2000000,
+      "beta_aux": 2000000,
+      "head": 128000000,
+      "mid": 64000000,
+      "far": 64000000,
+      "scale_mid": 4000000,
+      "scale_far": 4000000,
+      "p": 262144
+    }
+  },
+  {
+    "dataset": "DEEP256",
+    "version": "V5G",
+    "window": "C",
+    "seconds": 0.6553407572209835,
+    "mem": {
+      "nvml_peak_mib": 4356.0,
+      "nvml_before_mib": 2396.0,
+      "nvml_extra_peak_mib": 1960.0,
+      "torch_peak_mib": 2978.1181640625,
+      "torch_before_mib": 996.3369140625,
+      "samples": 60,
+      "interval_ms": 10,
+      "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+    },
+    "stages": [
+      {
+        "stage": "partition_zero_mapping",
+        "gpu_event_s": 0.008402655601501465,
+        "cpu_submission_s": 0.005061354022473097,
+        "calls": 1
+      },
+      {
+        "stage": "native_partition",
+        "gpu_event_s": 0.5470259399414062,
+        "cpu_submission_s": 0.5501135387457907,
+        "calls": 1
+      },
+      {
+        "stage": "zero_mapping_sort_offsets",
+        "gpu_event_s": 0.005750783920288086,
+        "cpu_submission_s": 0.005702457390725613,
+        "calls": 1
+      },
+      {
+        "stage": "pca_sample_residual",
+        "gpu_event_s": 0.006379519939422608,
+        "cpu_submission_s": 0.004974957089871168,
+        "calls": 1
+      },
+      {
+        "stage": "pca_second_moment",
+        "gpu_event_s": 0.0020746240615844725,
+        "cpu_submission_s": 0.00017715804278850555,
+        "calls": 1
+      },
+      {
+        "stage": "pca_eigendecomposition",
+        "gpu_event_s": 0.0033658881187438967,
+        "cpu_submission_s": 0.006461374927312136,
+        "calls": 1
+      },
+      {
+        "stage": "rotation_matrix_generation",
+        "gpu_event_s": 0.0026746880412101747,
+        "cpu_submission_s": 0.0022110911086201668,
+        "calls": 3
+      },
+      {
+        "stage": "allocation",
+        "gpu_event_s": 4.0959999896585945e-06,
+        "cpu_submission_s": 0.00014112796634435654,
+        "calls": 1
+      },
+      {
+        "stage": "bias_original_cross_term",
+        "gpu_event_s": 0.01680486488342285,
+        "cpu_submission_s": 0.0071477461606264114,
+        "calls": 1
+      },
+      {
+        "stage": "projection_head",
+        "gpu_event_s": 0.016264192581176756,
+        "cpu_submission_s": 0.007811150047928095,
+        "calls": 1
+      },
+      {
+        "stage": "center_projection",
+        "gpu_event_s": 7.475199922919273e-05,
+        "cpu_submission_s": 0.00010252976790070534,
+        "calls": 3
+      },
+      {
+        "stage": "fused_head",
+        "gpu_event_s": 0.000936959981918335,
+        "cpu_submission_s": 9.665684774518013e-05,
+        "calls": 1
+      },
+      {
+        "stage": "projection_mid",
+        "gpu_event_s": 0.016236543655395508,
+        "cpu_submission_s": 0.008146220352500677,
+        "calls": 1
+      },
+      {
+        "stage": "fused_mid",
+        "gpu_event_s": 0.0010864640474319458,
+        "cpu_submission_s": 6.139790639281273e-05,
+        "calls": 1
+      },
+      {
+        "stage": "projection_far",
+        "gpu_event_s": 0.019343360900878907,
+        "cpu_submission_s": 0.007923036813735962,
+        "calls": 1
+      },
+      {
+        "stage": "fused_far",
+        "gpu_event_s": 0.007121920108795166,
+        "cpu_submission_s": 5.224999040365219e-05,
+        "calls": 1
+      },
+      {
+        "stage": "transform_assembly",
+        "gpu_event_s": 7.168000098317862e-06,
+        "cpu_submission_s": 3.806594759225845e-05,
+        "calls": 1
+      },
+      {
+        "stage": "aux_orthogonality_check",
+        "gpu_event_s": 0.0001403519958257675,
+        "cpu_submission_s": 0.04609689023345709,
+        "calls": 1
+      },
+      {
+        "stage": "finish_beta",
+        "gpu_event_s": 0.00011110399663448334,
+        "cpu_submission_s": 5.142437294125557e-05,
+        "calls": 1
+      },
+      {
+        "stage": "check_flag",
+        "gpu_event_s": 3.103999979794026e-05,
+        "cpu_submission_s": 3.623170778155327e-05,
+        "calls": 1
+      },
+      {
+        "stage": "aux_transform_hash",
+        "gpu_event_s": 0.0008557760119438172,
+        "cpu_submission_s": 0.0008283131755888462,
+        "calls": 1
+      },
+      {
+        "stage": "final_layout_and_initialization",
+        "gpu_event_s": 0.00011673600226640701,
+        "cpu_submission_s": 9.58605669438839e-05,
+        "calls": 1
+      }
+    ],
+    "partition_times": {
+      "train_gpu_s": 0.43152078247070313,
+      "assign_gpu_s": 0.10659225463867188
+    },
+    "resident_bytes": 282326148,
+    "ids_sha256": "75815a7addb7322b4e428372df4a8c6425fbde865eb531336d2f313f1e313774",
+    "labels_sha": "fc878aae8829eaace3201471469cefa65adfa4e15f755925539fb02a26bdbeb9",
+    "zero_rows": 0,
+    "inventory": {
+      "centers": 2048000,
+      "center_norms": 8000,
+      "offsets": 8004,
+      "originals": 4000000,
+      "mapping": 8000000,
+      "zeros": 0,
+      "beta_head": 2000000,
+      "beta_aux": 2000000,
+      "head": 128000000,
+      "mid": 64000000,
+      "far": 64000000,
+      "scale_mid": 4000000,
+      "scale_far": 4000000,
+      "p": 262144
+    }
+  },
+  {
+    "dataset": "DEEP256",
+    "version": "cuVS",
+    "window": "C",
+    "seconds": 0.7614303212612867,
+    "mem": {
+      "nvml_peak_mib": 3906.0,
+      "nvml_before_mib": 2396.0,
+      "nvml_extra_peak_mib": 1510.0,
+      "torch_peak_mib": 1980.52880859375,
+      "torch_before_mib": 996.3369140625,
+      "samples": 71,
+      "interval_ms": 10,
+      "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+    },
+    "stages": [
+      {
+        "stage": "zero_mapping_compaction",
+        "gpu_event_s": 0.00841215991973877,
+        "cpu_submission_s": 0.00505275372415781,
+        "calls": 1
+      },
+      {
+        "stage": "native_full_build",
+        "gpu_event_s": 0.7526707153320312,
+        "cpu_submission_s": 0.7556668911129236,
+        "calls": 1
+      }
+    ],
+    "partition_times": null,
+    "resident_bytes": 290374144,
+    "ids_sha256": "a043f284c726d1f19ca877d5b052dc2298f436ad0705e3cf77876c30c7cbaf2b",
+    "labels_sha": "5b35b5235a857e68d1c36b88ddd55ba10de684a0c92b9d95b8ad2431beb1b298",
+    "zero_rows": 0,
+    "inventory": [
+      {
+        "name": "short_codes",
+        "pointer": 140485133860864,
+        "bytes": 32000000,
+        "kind": "index"
+      },
+      {
+        "name": "long_codes",
+        "pointer": 140485179998208,
+        "bytes": 224000000,
+        "kind": "index"
+      },
+      {
+        "name": "extra_factors",
+        "pointer": 140485404393472,
+        "bytes": 8000000,
+        "kind": "index"
+      },
+      {
+        "name": "ids",
+        "pointer": 140485412782080,
+        "bytes": 4000000,
+        "kind": "index"
+      },
+      {
+        "name": "cluster_metadata",
+        "pointer": 140489816151040,
+        "bytes": 64000,
+        "kind": "index"
+      },
+      {
+        "name": "short_factors",
+        "pointer": 140485167415296,
+        "bytes": 12000000,
+        "kind": "index"
+      },
+      {
+        "name": "rotated_centers",
+        "pointer": 140485626691584,
+        "bytes": 2048000,
+        "kind": "index"
+      },
+      {
+        "name": "rotation",
+        "pointer": 140489815364608,
+        "bytes": 262144,
+        "kind": "index"
+      },
+      {
+        "name": "workspace_normalized",
+        "pointer": 140485416976384,
+        "bytes": 1598464,
+        "kind": "retained_build_workspace"
+      },
+      {
+        "name": "workspace_binary",
+        "pointer": 140485419073536,
+        "bytes": 1598464,
+        "kind": "retained_build_workspace"
+      },
+      {
+        "name": "workspace_rotated",
+        "pointer": 140485421170688,
+        "bytes": 1599488,
+        "kind": "retained_build_workspace"
+      },
+      {
+        "name": "workspace_padded",
+        "pointer": 140485423267840,
+        "bytes": 1599488,
+        "kind": "retained_build_workspace"
+      }
+    ]
+  }
+]

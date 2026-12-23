@@ -1,0 +1,1094 @@
+{
+  "summary": [
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "wall_s": 0.19999074,
+      "busy_union_s": 0.181547262,
+      "overlap_s": 0.0,
+      "streams": 1,
+      "gaps_s": 0.018443478,
+      "max_gap_ms": 6.255655,
+      "gaps_over_10us": 73,
+      "kernels": 1506,
+      "kernel_s": 0.1758914190000001,
+      "sync_calls": 14,
+      "sync_host_s": 0.121861421,
+      "allocator_calls": 4,
+      "allocator_host_s": 0.0027186,
+      "copy_bytes": 2043752558,
+      "copy_s": 0.005582659,
+      "trace_sha256": "041e307888353ba2d7cd5f662775c8fad119b28ce9d86850b65097f1ceb7303f"
+    }
+  ],
+  "kernels": [
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)4>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &)::[lambda(int) (instance 1)]>(long, T3)",
+      "calls": 490,
+      "total_s": 0.051755929,
+      "mean_us": 105.62434489795918
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctor_add<float>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+      "calls": 245,
+      "total_s": 0.031079745,
+      "mean_us": 126.85610204081632
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "volta_sgemm_128x32_nn",
+      "calls": 61,
+      "total_s": 0.020168309,
+      "mean_us": 330.62801639344264
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "volta_sgemm_32x128_tn",
+      "calls": 62,
+      "total_s": 0.019176787,
+      "mean_us": 309.30301612903224
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void segment<(int)256, (int)4, (int)1, (int)0>(Args)",
+      "calls": 1,
+      "total_s": 0.010226634,
+      "mean_us": 10226.634
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float>>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+      "calls": 61,
+      "total_s": 0.007600327,
+      "mean_us": 124.59552459016393
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "volta_dgemm_128x64_nt",
+      "calls": 2,
+      "total_s": 0.006826855,
+      "mean_us": 3413.4275
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator ()(at::TensorIterator &)::[lambda(float, float) (instance 1)]>, unsigned int, float, (int)4>>(T3)",
+      "calls": 63,
+      "total_s": 0.005449285,
+      "mean_us": 86.49658730158731
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "volta_sgemm_32x32_sliced1x4_nn",
+      "calls": 62,
+      "total_s": 0.005146084,
+      "mean_us": 83.00135483870969
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, void at::native::<unnamed>::pow_tensor_scalar_kernel_impl<float, float>(at::TensorIteratorBase &, T2)::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 2,
+      "total_s": 0.004943461,
+      "mean_us": 2471.7305
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void sytrd4_gpu<sytrd_params<double, (int)32, (int)8, (int)512, (int)32, (int)16, (int)1, (int)2>>(int, T1::data_type *, int, int, T1::pod_type *, T1::data_type *, int, int, int, int, T1::data_type *, unsigned int *, T1::data_type *, T1::data_type *, int, int, int)",
+      "calls": 12,
+      "total_s": 0.002900034,
+      "mean_us": 241.6695
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void head<(int)224>(Args)",
+      "calls": 1,
+      "total_s": 0.002365251,
+      "mean_us": 2365.251
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)8>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &)::[lambda(int) (instance 1)]>(long, T3)",
+      "calls": 186,
+      "total_s": 0.001440451,
+      "mean_us": 7.744360215053764
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void geqr2_smem_domino_fast<double, double, (int)8, (int)512>(int, int, T1 *, int, T1 *, int *, int *)",
+      "calls": 1,
+      "total_s": 0.000979169,
+      "mean_us": 979.169
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 6)]::operator ()() const::[lambda(double) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "calls": 2,
+      "total_s": 0.000829441,
+      "mean_us": 414.7205
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void segment<(int)32, (int)8, (int)1, (int)0>(Args)",
+      "calls": 1,
+      "total_s": 0.000709857,
+      "mean_us": 709.857
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void sytrd4_cta<sytrd_params<double, (int)16, (int)32, (int)128, (int)32, (int)0, (int)1, (int)2>, (int)1>(int, T1::data_type *, int, T1::pod_type *, T1::pod_type *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 0.000698208,
+      "mean_us": 698.208
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at_cuda_detail::cub::DeviceRadixSortOnesweepKernel<at_cuda_detail::cub::DeviceRadixSortPolicy<long, at::cuda::cub::detail::OpaqueType<(int)8>, unsigned long long>::Policy900, (bool)0, long, at::cuda::cub::detail::OpaqueType<(int)8>, unsigned long long, int, int, at_cuda_detail::cub::detail::identity_decomposer_t>(T7 *, T7 *, T5 *, const T5 *, T3 *, const T3 *, T4 *, const T4 *, T6, int, int, T8)",
+      "calls": 8,
+      "total_s": 0.000445793,
+      "mean_us": 55.724125
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "volta_dgemm_64x64_lower_nt",
+      "calls": 24,
+      "total_s": 0.000264769,
+      "mean_us": 11.032041666666666
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "volta_dgemm_64x64_nn",
+      "calls": 14,
+      "total_s": 0.000229537,
+      "mean_us": 16.3955
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void laed2_par<stedc_params_<double, (int)8, (int)512>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int *, int *, int *, int *, int *, T1::data_type *, int *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 0.00020992,
+      "mean_us": 209.92
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "volta_sgemm_128x64_nn",
+      "calls": 1,
+      "total_s": 0.000143361,
+      "mean_us": 143.361
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void laed2_par<stedc_params_<double, (int)8, (int)256>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int *, int *, int *, int *, int *, T1::data_type *, int *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 0.000113344,
+      "mean_us": 113.344
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void larft_T_64_batch<double>(int, T1 *, int, const T1 *)",
+      "calls": 6,
+      "total_s": 0.000106816,
+      "mean_us": 17.802666666666667
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void dgemm_largek<(bool)1, (bool)0, (int)4, (int)4, (int)4, (int)3, (int)3, (int)18>(double *, const double *, const double *, int, int, int, int, int, int, const double *, const double *, double, double, int, int, int *, int *)",
+      "calls": 9,
+      "total_s": 0.000105856,
+      "mean_us": 11.761777777777777
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void geqr2_smem<double, double, (int)8, (int)5, (int)5>(int, int, T1 *, unsigned long, T1 *, int)",
+      "calls": 1,
+      "total_s": 9.1072e-05,
+      "mean_us": 91.072
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void laed3_epi2<stedc_params_<double, (int)8, (int)512>>(int, int, int, int *, T1::data_type *, int, int *, T1::data_type *, int *, T1::data_type *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 8.8384e-05,
+      "mean_us": 88.384
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void trmm_right_kernel_core<int, double, (int)256, (int)4, (int)128, (bool)0, (bool)1, (bool)0, (bool)1, (bool)0>(cublasTrmmParams<T1, T2>, T2, int)",
+      "calls": 3,
+      "total_s": 7.7248e-05,
+      "mean_us": 25.749333333333333
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void trmm_right_kernel_core<int, double, (int)256, (int)4, (int)128, (bool)0, (bool)1, (bool)0, (bool)1, (bool)1>(cublasTrmmParams<T1, T2>, T2, int)",
+      "calls": 3,
+      "total_s": 7.6032e-05,
+      "mean_us": 25.344
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void trmm_right_kernel_core<int, double, (int)256, (int)4, (int)128, (bool)0, (bool)1, (bool)0, (bool)0, (bool)0>(cublasTrmmParams<T1, T2>, T2, int)",
+      "calls": 3,
+      "total_s": 7.1744e-05,
+      "mean_us": 23.91466666666667
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void laed2_par<stedc_params_<double, (int)8, (int)128>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int *, int *, int *, int *, int *, T1::data_type *, int *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 6.1312e-05,
+      "mean_us": 61.312
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "finish(int, const long *, const float *, const float *, const float *, const float *, __half *, __half *, __half *, int *)",
+      "calls": 1,
+      "total_s": 5.984e-05,
+      "mean_us": 59.84
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void laed4_par<stedc_params_<double, (int)8, (int)512>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int, int *)",
+      "calls": 1,
+      "total_s": 5.7984e-05,
+      "mean_us": 57.984
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "volta_dgemm_64x64_tn",
+      "calls": 2,
+      "total_s": 5.6289e-05,
+      "mean_us": 28.1445
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void laed4_par<stedc_params_<double, (int)8, (int)256>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int, int *)",
+      "calls": 1,
+      "total_s": 5.44e-05,
+      "mean_us": 54.4
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void dgemm_largek<(bool)0, (bool)0, (int)5, (int)5, (int)4, (int)4, (int)4, (int)32>(double *, const double *, const double *, int, int, int, int, int, int, const double *, const double *, double, double, int, int, int *, int *)",
+      "calls": 6,
+      "total_s": 5.0913e-05,
+      "mean_us": 8.4855
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void laed3_epi1<stedc_params_<double, (int)8, (int)512>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, int *, int *, T1::data_type *, T1::data_type *, T1::data_type *, int *, int)",
+      "calls": 1,
+      "total_s": 5.0144e-05,
+      "mean_us": 50.144
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void laed4_par<stedc_params_<double, (int)8, (int)128>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int, int *)",
+      "calls": 1,
+      "total_s": 4.8928e-05,
+      "mean_us": 48.928
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void steqr_ker<stedc_params_<double, (int)8, (int)16>, double, (int)0>(long, T1::data_type *, T1::data_type *, T2 *, long, int *, int *, long, long, T1::data_type, T1::data_type, int *)",
+      "calls": 1,
+      "total_s": 4.6976e-05,
+      "mean_us": 46.976
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void laed4_par<stedc_params_<double, (int)8, (int)64>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int, int *)",
+      "calls": 1,
+      "total_s": 4.2592e-05,
+      "mean_us": 42.592
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "volta_dgemm_128x64_tn",
+      "calls": 2,
+      "total_s": 4.1792e-05,
+      "mean_us": 20.896
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void dgemm_largek<(bool)0, (bool)1, (int)5, (int)5, (int)4, (int)4, (int)4, (int)32>(double *, const double *, const double *, int, int, int, int, int, int, const double *, const double *, double, double, int, int, int *, int *)",
+      "calls": 2,
+      "total_s": 3.968e-05,
+      "mean_us": 19.84
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void laed4_par<stedc_params_<double, (int)8, (int)32>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int, int *)",
+      "calls": 1,
+      "total_s": 3.7057e-05,
+      "mean_us": 37.057
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void laed3_epi2<stedc_params_<double, (int)8, (int)256>>(int, int, int, int *, T1::data_type *, int, int *, T1::data_type *, int *, T1::data_type *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 3.6512e-05,
+      "mean_us": 36.512
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void laed4_par<stedc_params_<double, (int)8, (int)16>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int, int *)",
+      "calls": 1,
+      "total_s": 3.6128e-05,
+      "mean_us": 36.128
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void laed2_par<stedc_params_<double, (int)8, (int)64>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int *, int *, int *, int *, int *, T1::data_type *, int *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 3.3856e-05,
+      "mean_us": 33.856
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void laed3_epi1<stedc_params_<double, (int)8, (int)256>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, int *, int *, T1::data_type *, T1::data_type *, T1::data_type *, int *, int)",
+      "calls": 1,
+      "total_s": 3.2448e-05,
+      "mean_us": 32.448
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::cuda::kernelHistogram1D<long, long, long, (int)1, (int)2, (int)-1, (at::cuda::CUDAHistogramMemoryType)0, bool at::cuda::CUDA_tensor_histogram<long, long, (bool)0>(at::Tensor, at::Tensor, at::Tensor, long, at::AccumulateType<T2, (bool)1>::type, at::AccumulateType<T2, (bool)1>::type, at::cuda::TensorArgType, at::cuda::TensorArgType, at::cuda::TensorArgType)::[lambda(long) (instance 2)]>(at::cuda::detail::TensorInfo<T1, T3>, at::cuda::detail::TensorInfo<T1, T3>, at::cuda::detail::TensorInfo<const T2, T3>, long, at::AccumulateType<T2, (bool)1>::type, at::AccumulateType<T2, (bool)1>::type, T3, T8)",
+      "calls": 1,
+      "total_s": 3.1776e-05,
+      "mean_us": 31.776
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void transpose<sytrd_params<double, (int)32, (int)8, (int)512, (int)32, (int)16, (int)1, (int)2>, (int)128, (int)1, (int)1>(int, int, T1::data_type *, T1::data_type *, int, int)",
+      "calls": 11,
+      "total_s": 3.0912e-05,
+      "mean_us": 2.810181818181818
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at_cuda_detail::cub::DeviceRadixSortHistogramKernel<at_cuda_detail::cub::DeviceRadixSortPolicy<long, at::cuda::cub::detail::OpaqueType<(int)8>, unsigned long long>::Policy900, (bool)0, long, unsigned long long, at_cuda_detail::cub::detail::identity_decomposer_t>(T4 *, const T3 *, T4, int, int, T5)",
+      "calls": 1,
+      "total_s": 2.9152e-05,
+      "mean_us": 29.152
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void trmm_right_kernel_core<int, double, (int)256, (int)4, (int)128, (bool)0, (bool)0, (bool)0, (bool)1, (bool)1>(cublasTrmmParams<T1, T2>, T2, int)",
+      "calls": 1,
+      "total_s": 2.7168e-05,
+      "mean_us": 27.168
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at_cuda_detail::cub::DeviceSelectSweepKernel<at_cuda_detail::cub::detail::device_select_policy_hub<long, bool, int, (bool)0, (bool)0>::Policy900, at_cuda_detail::cub::CountingInputIterator<long, long>, at_cuda_detail::cub::TransformInputIterator<bool, at::native::<unnamed>::NonZeroOp<bool>, const bool *, long>, long *, int *, at_cuda_detail::cub::ScanTileState<int, (bool)1>, at_cuda_detail::cub::NullType, at_cuda_detail::cub::NullType, int, (bool)0>(T2, T3, T4, T5, T6, T7, T8, T9, int)",
+      "calls": 2,
+      "total_s": 2.5728e-05,
+      "mean_us": 12.864
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void trmm_right_kernel_core<int, double, (int)256, (int)4, (int)128, (bool)0, (bool)0, (bool)0, (bool)0, (bool)0>(cublasTrmmParams<T1, T2>, T2, int)",
+      "calls": 1,
+      "total_s": 2.5632e-05,
+      "mean_us": 25.632
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void trmm_right_kernel_core<int, double, (int)256, (int)4, (int)128, (bool)0, (bool)0, (bool)0, (bool)1, (bool)0>(cublasTrmmParams<T1, T2>, T2, int)",
+      "calls": 1,
+      "total_s": 2.5376e-05,
+      "mean_us": 25.376
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 3)]::operator ()() const::[lambda(int) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "calls": 2,
+      "total_s": 2.2976e-05,
+      "mean_us": 11.488
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<long, at::native::func_wrapper_t<long, at::native::MinNanFunctor<long>>, unsigned int, long, (int)4>>(T3)",
+      "calls": 1,
+      "total_s": 2.1856e-05,
+      "mean_us": 21.856
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl<at::native::BinaryFunctor<double, double, double, at::native::binary_internal::MulFunctor<double>>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 2,
+      "total_s": 1.9392e-05,
+      "mean_us": 9.696
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void laed2_par<stedc_params_<double, (int)8, (int)32>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int *, int *, int *, int *, int *, T1::data_type *, int *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 1.9072e-05,
+      "mean_us": 19.072
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void laed3_epi1<stedc_params_<double, (int)8, (int)128>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, int *, int *, T1::data_type *, T1::data_type *, T1::data_type *, int *, int)",
+      "calls": 1,
+      "total_s": 1.8912e-05,
+      "mean_us": 18.912
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void scal_kernel<double, double, (int)1, (bool)0, (int)6, (int)4, (int)4, (int)4>(cublasTransposeParams<T2>, const T1 *, T1 *, const T2 *)",
+      "calls": 8,
+      "total_s": 1.824e-05,
+      "mean_us": 2.28
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 6)]::operator ()() const::[lambda(double) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 5,
+      "total_s": 1.8144e-05,
+      "mean_us": 3.6288
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void laed3_epi2<stedc_params_<double, (int)8, (int)128>>(int, int, int, int *, T1::data_type *, int, int *, T1::data_type *, int *, T1::data_type *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 1.808e-05,
+      "mean_us": 18.08
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<long, at::native::func_wrapper_t<long, at::native::MaxNanFunctor<long>>, unsigned int, long, (int)4>>(T3)",
+      "calls": 1,
+      "total_s": 1.7856e-05,
+      "mean_us": 17.856
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void laed2_copy<double, (int)128>(int, int, T1 *, int, int *, int *, T1 *, int)",
+      "calls": 6,
+      "total_s": 1.68e-05,
+      "mean_us": 2.8
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void larft_T_32<double, (int)256>(int, T1 *, int, const T1 *)",
+      "calls": 1,
+      "total_s": 1.6096e-05,
+      "mean_us": 16.096
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 7)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "calls": 3,
+      "total_s": 1.5712e-05,
+      "mean_us": 5.237333333333333
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "volta_sgemm_64x32_sliced1x4_tt",
+      "calls": 1,
+      "total_s": 1.552e-05,
+      "mean_us": 15.52
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void dgemm_largek<(bool)0, (bool)1, (int)4, (int)4, (int)4, (int)3, (int)3, (int)16>(double *, const double *, const double *, int, int, int, int, int, int, const double *, const double *, double, double, int, int, int *, int *)",
+      "calls": 1,
+      "total_s": 1.456e-05,
+      "mean_us": 14.56
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void scal_kernel<double, double, (int)1, (bool)1, (int)6, (int)4, (int)4, (int)4>(cublasTransposeParams<T2>, const T1 *, T1 *, const T2 *)",
+      "calls": 10,
+      "total_s": 1.3792e-05,
+      "mean_us": 1.3792
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void laed2_par<stedc_params_<double, (int)8, (int)16>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int *, int *, int *, int *, int *, T1::data_type *, int *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 1.3248e-05,
+      "mean_us": 13.248
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::CUDAFunctor_add<double>, std::array<char *, (unsigned long)3>, (int)4, TrivialOffsetCalculator<(int)2, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)2>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "calls": 1,
+      "total_s": 1.2672e-05,
+      "mean_us": 12.672
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void geam_kernel<int, double, (bool)0, (bool)1, (bool)0, (bool)1, (int)6, (int)4, (int)4, (bool)1>(cublasGeamParams<T1, T2>, const T2 *, const T2 *, T2 *, const T2 *, const T2 *)",
+      "calls": 4,
+      "total_s": 1.2448e-05,
+      "mean_us": 3.112
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void transpose_readWrite_alignment_kernel<double, double, (int)1, (bool)1, (int)6, (int)4, (int)4>(cublasTransposeParams<T2>, const T1 *, T1 *, const T2 *)",
+      "calls": 4,
+      "total_s": 1.1968e-05,
+      "mean_us": 2.992
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void cublasLt::splitKreduce_kernel<(int)32, (int)16, int, double, double, double, double, (bool)1, (bool)0, (bool)0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T5 *, T5 *, const T6 *, const T6 *, const T7 *, const T4 *, T7 *, void *, long, T6 *, int *)",
+      "calls": 2,
+      "total_s": 1.1872e-05,
+      "mean_us": 5.936
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "at::native::<unnamed>::fill_reverse_indices_kernel(long *, int, at::cuda::detail::IntDivider<unsigned int>)",
+      "calls": 1,
+      "total_s": 1.0976e-05,
+      "mean_us": 10.976
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "copy_info_kernel(int, int *)",
+      "calls": 9,
+      "total_s": 1.0816e-05,
+      "mean_us": 1.2017777777777778
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void laed3_epi1<stedc_params_<double, (int)8, (int)64>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, int *, int *, T1::data_type *, T1::data_type *, T1::data_type *, int *, int)",
+      "calls": 1,
+      "total_s": 1.0656e-05,
+      "mean_us": 10.656
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void scale_max<double, (int)32, (int)32, (int)1>(long, long, T1 *, T1 *, T1 *, int *)",
+      "calls": 1,
+      "total_s": 1.056e-05,
+      "mean_us": 10.56
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void laed3_epi2<stedc_params_<double, (int)8, (int)64>>(int, int, int, int *, T1::data_type *, int, int *, T1::data_type *, int *, T1::data_type *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 1.0048e-05,
+      "mean_us": 10.048
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void transpose<sytrd_params<double, (int)32, (int)8, (int)512, (int)32, (int)16, (int)1, (int)2>, (int)128, (int)0, (int)1>(int, int, T1::data_type *, T1::data_type *, int, int)",
+      "calls": 1,
+      "total_s": 9.472e-06,
+      "mean_us": 9.472
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void setup_vhat_l_kernel<double, (int)16>(long, long, const T1 *, long, T1 *, long)",
+      "calls": 4,
+      "total_s": 9.344e-06,
+      "mean_us": 2.336
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<double, at::native::func_wrapper_t<double, at::native::MaxNanFunctor<double>>, unsigned int, double, (int)4>>(T3)",
+      "calls": 1,
+      "total_s": 9.088e-06,
+      "mean_us": 9.088
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "volta_sgemm_128x32_tt",
+      "calls": 1,
+      "total_s": 8.672e-06,
+      "mean_us": 8.672
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::triu_tril_kernel<double, int, (bool)1, (int)1, (bool)0>(at::cuda::detail::TensorInfo<T1, T2>, at::cuda::detail::TensorInfo<const T1, T2>, long, long, T2)",
+      "calls": 2,
+      "total_s": 8.672e-06,
+      "mean_us": 4.336
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void lacpy_kernel<double, double, (int)5, (int)3>(long, long, const T1 *, long, T2 *, long, int, int)",
+      "calls": 4,
+      "total_s": 8.096e-06,
+      "mean_us": 2.024
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at_cuda_detail::cub::DeviceReduceKernel<at_cuda_detail::cub::DeviceReducePolicy<int, unsigned long long, cuda::std::__4::plus<void>>::Policy600, at_cuda_detail::cub::TransformInputIterator<bool, at::native::<unnamed>::NonZeroOp<bool>, const bool *, long>, unsigned long long, cuda::std::__4::plus<void>, int>(T2, T5 *, T3, at_cuda_detail::cub::GridEvenShare<T3>, T4)",
+      "calls": 2,
+      "total_s": 7.968e-06,
+      "mean_us": 3.984
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "calls": 6,
+      "total_s": 7.744e-06,
+      "mean_us": 1.2906666666666669
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, void at::native::compare_scalar_kernel<float>(at::TensorIteratorBase &, at::native::<unnamed>::OpType, T1)::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 1,
+      "total_s": 7.713e-06,
+      "mean_us": 7.713
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<float>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "calls": 5,
+      "total_s": 7.008e-06,
+      "mean_us": 1.4016
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::<unnamed>::CatArrayBatchedCopy<at::native::<unnamed>::OpaqueType<(unsigned int)4>, unsigned int, (int)2, (int)64, (int)64>(T1 *, at::native::<unnamed>::CatArrInputTensorMetadata<T1, T2, T4, T5>, at::native::<unnamed>::TensorSizeStride<T2, (unsigned int)4>, int, T2)",
+      "calls": 1,
+      "total_s": 6.688e-06,
+      "mean_us": 6.688
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void laed3_epi2<stedc_params_<double, (int)8, (int)32>>(int, int, int, int *, T1::data_type *, int, int *, T1::data_type *, int *, T1::data_type *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 6.272e-06,
+      "mean_us": 6.272
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::flip_kernel_impl<at::native::OpaqueType<(int)8>>(at::TensorIterator &)::[lambda(int) (instance 1)]>(long, T3)",
+      "calls": 1,
+      "total_s": 6.208e-06,
+      "mean_us": 6.208
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void merge_ker<double, double, (int)128, (int)0, (int)0, (int)1>(long, long, T2 *, T2 *, long, int *, T2 *, T2 *, long, int)",
+      "calls": 1,
+      "total_s": 5.472e-06,
+      "mean_us": 5.472
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BUnaryFunctor<double, double, double, at::native::binary_internal::MulFunctor<double>>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 1,
+      "total_s": 5.44e-06,
+      "mean_us": 5.44
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at_cuda_detail::cub::DeviceScanKernel<at_cuda_detail::cub::DeviceScanPolicy<long, std::plus<long>>::Policy900, const long *, long *, at_cuda_detail::cub::ScanTileState<long, (bool)1>, std::plus<long>, at_cuda_detail::cub::NullType, int, long>(T2, T3, T4, int, T5, T6, T7)",
+      "calls": 1,
+      "total_s": 5.344e-06,
+      "mean_us": 5.344
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void laed3_epi2<stedc_params_<double, (int)8, (int)16>>(int, int, int, int *, T1::data_type *, int, int *, T1::data_type *, int *, T1::data_type *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 5.312e-06,
+      "mean_us": 5.312
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::bitwise_not_kernel_cuda(at::TensorIteratorBase &)::[lambda(bool) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 1,
+      "total_s": 5.216e-06,
+      "mean_us": 5.216
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void batch_eye_kernel<double, (int)5, (int)3>(long, long, T1 *, unsigned long, long long, int)",
+      "calls": 3,
+      "total_s": 4.928e-06,
+      "mean_us": 1.6426666666666667
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at_cuda_detail::cub::DeviceReduceSingleTileKernel<at_cuda_detail::cub::DeviceReducePolicy<int, unsigned long long, cuda::std::__4::plus<void>>::Policy600, int *, int *, int, cuda::std::__4::plus<void>, int, int>(T2, T3, T4, T5, T6)",
+      "calls": 2,
+      "total_s": 4.832e-06,
+      "mean_us": 2.416
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::<unnamed>::where_kernel_impl(at::TensorIterator &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 7)]::operator ()() const::[lambda(bool, float, float) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 2,
+      "total_s": 4.832e-06,
+      "mean_us": 2.416
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::AbsFunctor<double>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 1,
+      "total_s": 4.768e-06,
+      "mean_us": 4.768
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void merge_ker<double, double, (int)128, (int)1, (int)0, (int)1>(long, long, T2 *, T2 *, long, int *, T2 *, T2 *, long, int)",
+      "calls": 1,
+      "total_s": 4.736e-06,
+      "mean_us": 4.736
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, void at::native::compare_scalar_kernel<double>(at::TensorIteratorBase &, at::native::<unnamed>::OpType, T1)::[lambda(double) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 2,
+      "total_s": 4.416e-06,
+      "mean_us": 2.208
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void lansy_M_stage1<double, double, (int)8>(long, const T1 *, unsigned long, T2 *, int)",
+      "calls": 1,
+      "total_s": 4.224e-06,
+      "mean_us": 4.224
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void epilogue<sytrd_params<double, (int)32, (int)8, (int)512, (int)32, (int)16, (int)1, (int)2>, (int)128, (int)0, (int)1>(int, int, T1::data_type *, int, T1::pod_type *, T1::pod_type *, T1::data_type *, T1::data_type *, int, int)",
+      "calls": 1,
+      "total_s": 3.904e-06,
+      "mean_us": 3.904
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<long>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "calls": 2,
+      "total_s": 3.744e-06,
+      "mean_us": 1.872
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void laed3_epi1<stedc_params_<double, (int)8, (int)16>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, int *, int *, T1::data_type *, T1::data_type *, T1::data_type *, int *, int)",
+      "calls": 1,
+      "total_s": 3.616e-06,
+      "mean_us": 3.616
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void laed3_epi1<stedc_params_<double, (int)8, (int)32>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, int *, int *, T1::data_type *, T1::data_type *, T1::data_type *, int *, int)",
+      "calls": 1,
+      "total_s": 3.552e-06,
+      "mean_us": 3.552
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void lansy_M_stage2<double, (int)8>(long, T1 *)",
+      "calls": 1,
+      "total_s": 3.456e-06,
+      "mean_us": 3.456
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void larft_vtv_32<double, (int)128>(long, long, const T1 *, unsigned long, T1 *, unsigned long)",
+      "calls": 1,
+      "total_s": 3.168e-06,
+      "mean_us": 3.168
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void orgqr_step1_kernel<double, (int)5, (int)3>(int, int, int, T1 *, int)",
+      "calls": 2,
+      "total_s": 2.912e-06,
+      "mean_us": 1.456
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void cublasLt::splitKreduce_kernel<(int)32, (int)16, int, float, float, float, float, (bool)1, (bool)0, (bool)0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T5 *, T5 *, const T6 *, const T6 *, const T7 *, const T4 *, T7 *, void *, long, T6 *, int *)",
+      "calls": 1,
+      "total_s": 2.848e-06,
+      "mean_us": 2.848
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 11)]::operator ()() const::[lambda(bool) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "calls": 1,
+      "total_s": 2.784e-06,
+      "mean_us": 2.784
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::FillFunctor<float>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 1,
+      "total_s": 2.56e-06,
+      "mean_us": 2.56
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at_cuda_detail::cub::DeviceCompactInitKernel<at_cuda_detail::cub::ScanTileState<int, (bool)1>, int *>(T1, int, T2)",
+      "calls": 2,
+      "total_s": 2.464e-06,
+      "mean_us": 1.232
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at::native::<unnamed>::CatArrayBatchedCopy_aligned16_contig<at::native::<unnamed>::OpaqueType<(unsigned int)8>, unsigned int, (int)1, (int)128, (int)1>(T1 *, at::native::<unnamed>::CatArrInputTensorMetadata<T1, T2, T4, T5>, at::native::<unnamed>::TensorSizeStride<T2, (unsigned int)4>, int, T2)",
+      "calls": 1,
+      "total_s": 2.4e-06,
+      "mean_us": 2.4
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at_cuda_detail::cub::DeviceRadixSortExclusiveSumKernel<at_cuda_detail::cub::DeviceRadixSortPolicy<long, at::cuda::cub::detail::OpaqueType<(int)8>, unsigned long long>::Policy900, unsigned long long>(T2 *)",
+      "calls": 1,
+      "total_s": 2.24e-06,
+      "mean_us": 2.24
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void scale_max<double, (int)32, (int)128, (int)0>(long, long, T1 *, T1 *, T1 *, int *)",
+      "calls": 1,
+      "total_s": 1.728e-06,
+      "mean_us": 1.728
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "void at_cuda_detail::cub::DeviceScanInitKernel<at_cuda_detail::cub::ScanTileState<long, (bool)1>>(T1, int)",
+      "calls": 1,
+      "total_s": 1.632e-06,
+      "mean_us": 1.632
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "xx_set_info_ker(int, int *)",
+      "calls": 1,
+      "total_s": 1.376e-06,
+      "mean_us": 1.376
+    }
+  ],
+  "apis": [
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "cudaStreamSynchronize_v3020",
+      "calls": 12,
+      "total_s": 0.121824252,
+      "mean_us": 10152.021
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "cudaLaunchKernel_v7000",
+      "calls": 1506,
+      "total_s": 0.019938065,
+      "mean_us": 13.239086985391767
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "cudaMemcpyAsync_v3020",
+      "calls": 261,
+      "total_s": 0.011998933,
+      "mean_us": 45.972923371647504
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "cudaMalloc_v3020",
+      "calls": 4,
+      "total_s": 0.0027186,
+      "mean_us": 679.65
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "cudaEventRecord_v3020",
+      "calls": 68,
+      "total_s": 0.00174002,
+      "mean_us": 25.588529411764707
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "cudaMemsetAsync_v3020",
+      "calls": 49,
+      "total_s": 0.000364743,
+      "mean_us": 7.443734693877551
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "cudaEventCreateWithFlags_v3020",
+      "calls": 48,
+      "total_s": 0.000108276,
+      "mean_us": 2.25575
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "cudaDeviceSynchronize_v3020",
+      "calls": 2,
+      "total_s": 3.7169e-05,
+      "mean_us": 18.5845
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "cudaStreamGetCaptureInfo_v2_v11030",
+      "calls": 102,
+      "total_s": 3.599e-05,
+      "mean_us": 0.3528431372549019
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "name": "cudaStreamIsCapturing_v10000",
+      "calls": 4,
+      "total_s": 9.545e-06,
+      "mean_us": 2.38625
+    }
+  ],
+  "copies": [
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "kind": "Host-to-Device",
+      "calls": 3,
+      "bytes": 1332480,
+      "total_s": 0.000182272
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "kind": "Device-to-Host",
+      "calls": 9,
+      "bytes": 1048621,
+      "total_s": 0.000132768
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "V5G",
+      "kind": "Device-to-Device",
+      "calls": 249,
+      "bytes": 2041371457,
+      "total_s": 0.005267619
+    }
+  ]
+}

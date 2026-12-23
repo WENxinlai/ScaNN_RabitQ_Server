@@ -1,0 +1,167 @@
+{
+  "seconds": 12.928070596884936,
+  "stages": [
+    {
+      "stage": "zero_mapping_sort_offsets",
+      "gpu_event_s": 0.028866912841796873,
+      "cpu_submission_s": 0.028758696746081114,
+      "calls": 1
+    },
+    {
+      "stage": "pca_sample_residual",
+      "gpu_event_s": 0.01378012752532959,
+      "cpu_submission_s": 0.005277830176055431,
+      "calls": 1
+    },
+    {
+      "stage": "pca_second_moment",
+      "gpu_event_s": 0.06284812927246093,
+      "cpu_submission_s": 0.00017837760969996452,
+      "calls": 1
+    },
+    {
+      "stage": "pca_eigendecomposition",
+      "gpu_event_s": 0.036170238494873046,
+      "cpu_submission_s": 0.10709803318604827,
+      "calls": 1
+    },
+    {
+      "stage": "rotation_matrix_generation",
+      "gpu_event_s": 0.0355513604208827,
+      "cpu_submission_s": 0.03152672154828906,
+      "calls": 3
+    },
+    {
+      "stage": "bias_original_cross_term",
+      "gpu_event_s": 0.18138723754882813,
+      "cpu_submission_s": 0.011397075839340687,
+      "calls": 1
+    },
+    {
+      "stage": "projection_output_allocation",
+      "gpu_event_s": 5.478399945423007e-05,
+      "cpu_submission_s": 6.028125062584877e-05,
+      "calls": 3
+    },
+    {
+      "stage": "full_residual",
+      "gpu_event_s": 0.1900160958766938,
+      "cpu_submission_s": 0.061646899208426476,
+      "calls": 183
+    },
+    {
+      "stage": "fused_pca_rotation_projection",
+      "gpu_event_s": 0.3843969925045967,
+      "cpu_submission_s": 0.034632263239473104,
+      "calls": 183
+    },
+    {
+      "stage": "fp16_head_write",
+      "gpu_event_s": 0.0014205440282821656,
+      "cpu_submission_s": 0.0003417646512389183,
+      "calls": 1
+    },
+    {
+      "stage": "code_output_allocation",
+      "gpu_event_s": 1.5039999969303609e-05,
+      "cpu_submission_s": 0.00011015450581908226,
+      "calls": 2
+    },
+    {
+      "stage": "search_8bit",
+      "gpu_event_s": 4.70755150985718,
+      "cpu_submission_s": 2.400832316838205,
+      "calls": 122
+    },
+    {
+      "stage": "scale_8bit",
+      "gpu_event_s": 0.07632748776674274,
+      "cpu_submission_s": 0.023959501646459103,
+      "calls": 122
+    },
+    {
+      "stage": "pack_8bit",
+      "gpu_event_s": 0.27944575953483564,
+      "cpu_submission_s": 2.833329141139984,
+      "calls": 122
+    },
+    {
+      "stage": "code_scale_histogram_write",
+      "gpu_event_s": 0.051827071905136135,
+      "cpu_submission_s": 0.047207546420395374,
+      "calls": 244
+    },
+    {
+      "stage": "encoder_checks_and_histogram_cpu",
+      "gpu_event_s": 0.0009765120297670364,
+      "cpu_submission_s": 0.0009085121564567089,
+      "calls": 2
+    },
+    {
+      "stage": "search_4bit",
+      "gpu_event_s": 6.061116924285889,
+      "cpu_submission_s": 2.4006380890496075,
+      "calls": 122
+    },
+    {
+      "stage": "scale_4bit",
+      "gpu_event_s": 0.0993389121890068,
+      "cpu_submission_s": 0.02382360491901636,
+      "calls": 122
+    },
+    {
+      "stage": "pack_4bit",
+      "gpu_event_s": 0.2469349751472474,
+      "cpu_submission_s": 4.189752127043903,
+      "calls": 122
+    },
+    {
+      "stage": "transform_assembly",
+      "gpu_event_s": 9.689600020647049e-05,
+      "cpu_submission_s": 6.846524775028229e-05,
+      "calls": 1
+    },
+    {
+      "stage": "aux_orthogonality_check",
+      "gpu_event_s": 0.0014596159458160401,
+      "cpu_submission_s": 0.0014246907085180283,
+      "calls": 1
+    },
+    {
+      "stage": "head_operand_copy",
+      "gpu_event_s": 0.004680736064910889,
+      "cpu_submission_s": 0.0036861225962638855,
+      "calls": 1
+    },
+    {
+      "stage": "bias_center_projection",
+      "gpu_event_s": 0.0019992959499359132,
+      "cpu_submission_s": 0.0003865049220621586,
+      "calls": 1
+    },
+    {
+      "stage": "bias_compensation",
+      "gpu_event_s": 0.39504278278350835,
+      "cpu_submission_s": 0.324603911023587,
+      "calls": 122
+    },
+    {
+      "stage": "beta_delta",
+      "gpu_event_s": 4.691199958324432e-05,
+      "cpu_submission_s": 0.00033691897988319397,
+      "calls": 1
+    },
+    {
+      "stage": "aux_transform_hash",
+      "gpu_event_s": 0.02802694320678711,
+      "cpu_submission_s": 0.07170715415850282,
+      "calls": 1
+    },
+    {
+      "stage": "final_layout_and_initialization",
+      "gpu_event_s": 0.012524959564208984,
+      "cpu_submission_s": 0.000381499994546175,
+      "calls": 1
+    }
+  ]
+}

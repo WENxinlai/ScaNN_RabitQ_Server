@@ -1,0 +1,1150 @@
+{
+  "summary": [
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "wall_s": 0.916691315,
+      "busy_union_s": 0.856047745,
+      "overlap_s": 0.0,
+      "streams": 1,
+      "gaps_s": 0.06064357,
+      "max_gap_ms": 23.938831,
+      "gaps_over_10us": 61,
+      "kernels": 2019,
+      "kernel_s": 0.8374405689999996,
+      "sync_calls": 16,
+      "sync_host_s": 0.603672246,
+      "allocator_calls": 2,
+      "allocator_host_s": 0.005163368,
+      "copy_bytes": 6176891254,
+      "copy_s": 0.018375594000000002,
+      "trace_sha256": "f4f93e17bb556fb5abb9a2f2f9eb88179de769fc4d5e60406f8800065669a7ff"
+    }
+  ],
+  "kernels": [
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "volta_sgemm_128x32_nn",
+      "calls": 60,
+      "total_s": 0.176330931,
+      "mean_us": 2938.8488500000003
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)4>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &)::[lambda(int) (instance 1)]>(long, T3)",
+      "calls": 490,
+      "total_s": 0.16364221,
+      "mean_us": 333.963693877551
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "volta_sgemm_32x128_nn",
+      "calls": 63,
+      "total_s": 0.139730161,
+      "mean_us": 2217.9390634920633
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctor_add<float>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+      "calls": 245,
+      "total_s": 0.091704281,
+      "mean_us": 374.30318775510204
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "volta_dgemm_64x64_nt",
+      "calls": 5,
+      "total_s": 0.062889476,
+      "mean_us": 12577.895199999999
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "volta_sgemm_32x128_tn",
+      "calls": 62,
+      "total_s": 0.051317514,
+      "mean_us": 827.7018387096774
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void segment<(int)768, (int)4, (int)1, (int)0>(Args)",
+      "calls": 1,
+      "total_s": 0.036765442,
+      "mean_us": 36765.442
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float>>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+      "calls": 61,
+      "total_s": 0.022386488,
+      "mean_us": 366.99160655737705
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator ()(at::TensorIterator &)::[lambda(float, float) (instance 1)]>, unsigned int, float, (int)4>>(T3)",
+      "calls": 66,
+      "total_s": 0.015005158,
+      "mean_us": 227.3508787878788
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, void at::native::<unnamed>::pow_tensor_scalar_kernel_impl<float, float>(at::TensorIteratorBase &, T2)::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 5,
+      "total_s": 0.01488855,
+      "mean_us": 2977.71
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void sytrd4_gpu<sytrd_params<double, (int)32, (int)8, (int)2048, (int)32, (int)16, (int)1, (int)2>>(int, T1::data_type *, int, int, T1::pod_type *, T1::data_type *, int, int, int, int, T1::data_type *, unsigned int *, T1::data_type *, T1::data_type *, int, int, int)",
+      "calls": 16,
+      "total_s": 0.014430953,
+      "mean_us": 901.9345625
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void segment<(int)576, (int)8, (int)1, (int)0>(Args)",
+      "calls": 1,
+      "total_s": 0.007146228,
+      "mean_us": 7146.228
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void sytrd4_gpu<sytrd_params<double, (int)32, (int)8, (int)1024, (int)32, (int)16, (int)1, (int)2>>(int, T1::data_type *, int, int, T1::pod_type *, T1::data_type *, int, int, int, int, T1::data_type *, unsigned int *, T1::data_type *, T1::data_type *, int, int, int)",
+      "calls": 16,
+      "total_s": 0.005765149,
+      "mean_us": 360.3218125
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void geqr2_smem_domino_fast<double, double, (int)8, (int)512>(int, int, T1 *, int, T1 *, int *, int *)",
+      "calls": 10,
+      "total_s": 0.004347717,
+      "mean_us": 434.7717
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void sytrd4_gpu<sytrd_params<double, (int)32, (int)8, (int)512, (int)32, (int)16, (int)1, (int)2>>(int, T1::data_type *, int, int, T1::pod_type *, T1::data_type *, int, int, int, int, T1::data_type *, unsigned int *, T1::data_type *, T1::data_type *, int, int, int)",
+      "calls": 12,
+      "total_s": 0.003088973,
+      "mean_us": 257.4144166666667
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "volta_sgemm_128x128_nn",
+      "calls": 1,
+      "total_s": 0.002921838,
+      "mean_us": 2921.838
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 6)]::operator ()() const::[lambda(double) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "calls": 2,
+      "total_s": 0.002504304,
+      "mean_us": 1252.152
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void head<(int)192>(Args)",
+      "calls": 1,
+      "total_s": 0.001983156,
+      "mean_us": 1983.156
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "volta_dgemm_64x64_lower_nt",
+      "calls": 88,
+      "total_s": 0.001913654,
+      "mean_us": 21.74606818181818
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "volta_dgemm_128x64_nt",
+      "calls": 8,
+      "total_s": 0.001659094,
+      "mean_us": 207.38675
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void geqr2_smem_domino_fast<double, double, (int)8, (int)1024>(int, int, T1 *, int, T1 *, int *, int *)",
+      "calls": 5,
+      "total_s": 0.001581206,
+      "mean_us": 316.2412
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)8>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &)::[lambda(int) (instance 1)]>(long, T3)",
+      "calls": 186,
+      "total_s": 0.001471929,
+      "mean_us": 7.9135967741935485
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "volta_dgemm_128x64_tn",
+      "calls": 32,
+      "total_s": 0.001395706,
+      "mean_us": 43.6158125
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void laed2_par<stedc_params_<double, (int)8, (int)1024>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int *, int *, int *, int *, int *, T1::data_type *, int *, T1::data_type *, int)",
+      "calls": 2,
+      "total_s": 0.001251064,
+      "mean_us": 625.532
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "volta_dgemm_64x64_nn",
+      "calls": 56,
+      "total_s": 0.00103913,
+      "mean_us": 18.555892857142858
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void sytrd4_cta<sytrd_params<double, (int)16, (int)32, (int)128, (int)32, (int)0, (int)1, (int)2>, (int)1>(int, T1::data_type *, int, T1::pod_type *, T1::pod_type *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 0.000749915,
+      "mean_us": 749.915
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "volta_dgemm_128x64_nn",
+      "calls": 11,
+      "total_s": 0.000616126,
+      "mean_us": 56.01145454545454
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void transpose<sytrd_params<double, (int)32, (int)8, (int)512, (int)32, (int)16, (int)1, (int)2>, (int)128, (int)1, (int)1>(int, int, T1::data_type *, T1::data_type *, int, int)",
+      "calls": 43,
+      "total_s": 0.000561147,
+      "mean_us": 13.04993023255814
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void laed3_epi2<stedc_params_<double, (int)8, (int)512>>(int, int, int, int *, T1::data_type *, int, int *, T1::data_type *, int *, T1::data_type *, T1::data_type *, int)",
+      "calls": 3,
+      "total_s": 0.00050179,
+      "mean_us": 167.26333333333335
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "volta_dgemm_64x64_tn",
+      "calls": 24,
+      "total_s": 0.00050003,
+      "mean_us": 20.83458333333333
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at_cuda_detail::cub::DeviceRadixSortOnesweepKernel<at_cuda_detail::cub::DeviceRadixSortPolicy<long, at::cuda::cub::detail::OpaqueType<(int)8>, unsigned long long>::Policy900, (bool)0, long, at::cuda::cub::detail::OpaqueType<(int)8>, unsigned long long, int, int, at_cuda_detail::cub::detail::identity_decomposer_t>(T7 *, T7 *, T5 *, const T5 *, T3 *, const T3 *, T4 *, const T4 *, T6, int, int, T8)",
+      "calls": 8,
+      "total_s": 0.00045347,
+      "mean_us": 56.68375
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void trmm_right_kernel_core<int, double, (int)256, (int)4, (int)128, (bool)0, (bool)1, (bool)0, (bool)1, (bool)0>(cublasTrmmParams<T1, T2>, T2, int)",
+      "calls": 11,
+      "total_s": 0.000427676,
+      "mean_us": 38.87963636363636
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void laed4_par<stedc_params_<double, (int)8, (int)512>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int, int *)",
+      "calls": 3,
+      "total_s": 0.000424766,
+      "mean_us": 141.58866666666665
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void larft_T_64_batch<double>(int, T1 *, int, const T1 *)",
+      "calls": 22,
+      "total_s": 0.000417886,
+      "mean_us": 18.99481818181818
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void trmm_right_kernel_core<int, double, (int)256, (int)4, (int)128, (bool)0, (bool)1, (bool)0, (bool)0, (bool)0>(cublasTrmmParams<T1, T2>, T2, int)",
+      "calls": 11,
+      "total_s": 0.000405086,
+      "mean_us": 36.826
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void trmm_right_kernel_core<int, double, (int)256, (int)4, (int)128, (bool)0, (bool)1, (bool)0, (bool)1, (bool)1>(cublasTrmmParams<T1, T2>, T2, int)",
+      "calls": 11,
+      "total_s": 0.000397212,
+      "mean_us": 36.110181818181815
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void laed3_epi1<stedc_params_<double, (int)8, (int)512>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, int *, int *, T1::data_type *, T1::data_type *, T1::data_type *, int *, int)",
+      "calls": 3,
+      "total_s": 0.000330238,
+      "mean_us": 110.07933333333332
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void dgemm_largek<(bool)1, (bool)0, (int)4, (int)4, (int)4, (int)3, (int)3, (int)18>(double *, const double *, const double *, int, int, int, int, int, int, const double *, const double *, double, double, int, int, int *, int *)",
+      "calls": 22,
+      "total_s": 0.00030547,
+      "mean_us": 13.885
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void larft_T_64<double>(int, T1 *, int, const T1 *)",
+      "calls": 14,
+      "total_s": 0.000260159,
+      "mean_us": 18.582785714285713
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void dgemm_largek<(bool)0, (bool)0, (int)5, (int)5, (int)4, (int)4, (int)4, (int)32>(double *, const double *, const double *, int, int, int, int, int, int, const double *, const double *, double, double, int, int, int *, int *)",
+      "calls": 25,
+      "total_s": 0.000250301,
+      "mean_us": 10.01204
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void laed2_par<stedc_params_<double, (int)8, (int)512>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int *, int *, int *, int *, int *, T1::data_type *, int *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 0.00023747,
+      "mean_us": 237.47
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void cublasLt::splitKreduce_kernel<(int)32, (int)16, int, double, double, double, double, (bool)1, (bool)0, (bool)0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T5 *, T5 *, const T6 *, const T6 *, const T7 *, const T4 *, T7 *, void *, long, T6 *, int *)",
+      "calls": 33,
+      "total_s": 0.000176672,
+      "mean_us": 5.35369696969697
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "volta_sgemm_128x64_tt",
+      "calls": 1,
+      "total_s": 0.000160671,
+      "mean_us": 160.671
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void laed2_par<stedc_params_<double, (int)8, (int)256>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int *, int *, int *, int *, int *, T1::data_type *, int *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 0.000125055,
+      "mean_us": 125.055
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void laed2_copy<double, (int)128>(int, int, T1 *, int, int *, int *, T1 *, int)",
+      "calls": 8,
+      "total_s": 0.000118687,
+      "mean_us": 14.835875
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void laed4_par<stedc_params_<double, (int)8, (int)256>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int, int *)",
+      "calls": 1,
+      "total_s": 0.000110047,
+      "mean_us": 110.047
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 6)]::operator ()() const::[lambda(double) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 5,
+      "total_s": 0.000108095,
+      "mean_us": 21.619
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void gemmcn_skinny_kernel<double, (int)2, (int)4>(int, int, int, const T1 *, unsigned long, const T1 *, unsigned long, T1 *, unsigned long)",
+      "calls": 14,
+      "total_s": 0.000107648,
+      "mean_us": 7.689142857142857
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void laed3_epi2<stedc_params_<double, (int)8, (int)256>>(int, int, int, int *, T1::data_type *, int, int *, T1::data_type *, int *, T1::data_type *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 0.000106176,
+      "mean_us": 106.176
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void laed4_par<stedc_params_<double, (int)8, (int)128>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int, int *)",
+      "calls": 1,
+      "total_s": 9.7023e-05,
+      "mean_us": 97.023
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void dgemm_largek<(bool)0, (bool)0, (int)4, (int)4, (int)4, (int)3, (int)3, (int)16>(double *, const double *, const double *, int, int, int, int, int, int, const double *, const double *, double, double, int, int, int *, int *)",
+      "calls": 7,
+      "total_s": 9.2063e-05,
+      "mean_us": 13.151857142857143
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "volta_sgemm_32x128_tt",
+      "calls": 1,
+      "total_s": 8.9791e-05,
+      "mean_us": 89.791
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void transpose_readWrite_alignment_kernel<double, double, (int)1, (bool)1, (int)6, (int)4, (int)4>(cublasTransposeParams<T2>, const T1 *, T1 *, const T2 *)",
+      "calls": 12,
+      "total_s": 8.5983e-05,
+      "mean_us": 7.16525
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void geam_kernel<int, double, (bool)0, (bool)1, (bool)0, (bool)1, (int)6, (int)4, (int)4, (bool)1>(cublasGeamParams<T1, T2>, const T2 *, const T2 *, T2 *, const T2 *, const T2 *)",
+      "calls": 12,
+      "total_s": 7.584e-05,
+      "mean_us": 6.32
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void transpose<sytrd_params<double, (int)32, (int)8, (int)512, (int)32, (int)16, (int)1, (int)2>, (int)128, (int)0, (int)1>(int, int, T1::data_type *, T1::data_type *, int, int)",
+      "calls": 1,
+      "total_s": 7.2479e-05,
+      "mean_us": 72.479
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::CUDAFunctor_add<double>, std::array<char *, (unsigned long)3>, (int)4, TrivialOffsetCalculator<(int)2, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)2>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "calls": 1,
+      "total_s": 7.136e-05,
+      "mean_us": 71.36
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void lacpy_kernel<double, double, (int)5, (int)3>(long, long, const T1 *, long, T2 *, long, int, int)",
+      "calls": 12,
+      "total_s": 6.9696e-05,
+      "mean_us": 5.808
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::AbsFunctor<double>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 1,
+      "total_s": 6.784e-05,
+      "mean_us": 67.84
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void laed2_par<stedc_params_<double, (int)8, (int)128>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int *, int *, int *, int *, int *, T1::data_type *, int *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 6.6592e-05,
+      "mean_us": 66.592
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::BUnaryFunctor<double, double, double, at::native::binary_internal::MulFunctor<double>>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 1,
+      "total_s": 6.5312e-05,
+      "mean_us": 65.312
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void laed4_par<stedc_params_<double, (int)8, (int)64>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int, int *)",
+      "calls": 1,
+      "total_s": 6.2464e-05,
+      "mean_us": 62.464
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void scal_kernel<double, double, (int)1, (bool)1, (int)6, (int)4, (int)4, (int)4>(cublasTransposeParams<T2>, const T1 *, T1 *, const T2 *)",
+      "calls": 42,
+      "total_s": 6.0416e-05,
+      "mean_us": 1.4384761904761905
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 7)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "calls": 3,
+      "total_s": 5.9136e-05,
+      "mean_us": 19.712
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "finish(int, const long *, const float *, const float *, const float *, const float *, __half *, __half *, __half *, int *)",
+      "calls": 1,
+      "total_s": 5.7216e-05,
+      "mean_us": 57.216
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void merge_ker<double, double, (int)128, (int)0, (int)0, (int)1>(long, long, T2 *, T2 *, long, int *, T2 *, T2 *, long, int)",
+      "calls": 1,
+      "total_s": 5.4175e-05,
+      "mean_us": 54.175
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void steqr_ker<stedc_params_<double, (int)8, (int)16>, double, (int)0>(long, T1::data_type *, T1::data_type *, T2 *, long, int *, int *, long, long, T1::data_type, T1::data_type, int *)",
+      "calls": 1,
+      "total_s": 5.392e-05,
+      "mean_us": 53.92
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void merge_ker<double, double, (int)128, (int)1, (int)0, (int)1>(long, long, T2 *, T2 *, long, int *, T2 *, T2 *, long, int)",
+      "calls": 1,
+      "total_s": 5.152e-05,
+      "mean_us": 51.52
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::triu_tril_kernel<double, int, (bool)1, (int)1, (bool)0>(at::cuda::detail::TensorInfo<T1, T2>, at::cuda::detail::TensorInfo<const T1, T2>, long, long, T2)",
+      "calls": 2,
+      "total_s": 5.1423e-05,
+      "mean_us": 25.7115
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::flip_kernel_impl<at::native::OpaqueType<(int)8>>(at::TensorIterator &)::[lambda(int) (instance 1)]>(long, T3)",
+      "calls": 1,
+      "total_s": 5.0623e-05,
+      "mean_us": 50.623
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void setup_vhat_l_kernel<double, (int)16>(long, long, const T1 *, long, T1 *, long)",
+      "calls": 12,
+      "total_s": 4.816e-05,
+      "mean_us": 4.013333333333334
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void laed3_epi2<stedc_params_<double, (int)8, (int)128>>(int, int, int, int *, T1::data_type *, int, int *, T1::data_type *, int *, T1::data_type *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 4.528e-05,
+      "mean_us": 45.28
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void laed3_epi1<stedc_params_<double, (int)8, (int)256>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, int *, int *, T1::data_type *, T1::data_type *, T1::data_type *, int *, int)",
+      "calls": 1,
+      "total_s": 4.3072e-05,
+      "mean_us": 43.072
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void laed4_par<stedc_params_<double, (int)8, (int)16>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int, int *)",
+      "calls": 1,
+      "total_s": 4.2336e-05,
+      "mean_us": 42.336
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void laed4_par<stedc_params_<double, (int)8, (int)32>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int, int *)",
+      "calls": 1,
+      "total_s": 4.2111e-05,
+      "mean_us": 42.111
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<double, at::native::func_wrapper_t<double, at::native::MaxNanFunctor<double>>, unsigned int, double, (int)4>>(T3)",
+      "calls": 1,
+      "total_s": 4.0639e-05,
+      "mean_us": 40.639
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl<at::native::BinaryFunctor<double, double, double, at::native::binary_internal::MulFunctor<double>>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 2,
+      "total_s": 3.8784e-05,
+      "mean_us": 19.392
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void trmm_right_kernel_core<int, double, (int)256, (int)4, (int)128, (bool)0, (bool)0, (bool)0, (bool)0, (bool)0>(cublasTrmmParams<T1, T2>, T2, int)",
+      "calls": 1,
+      "total_s": 3.7664e-05,
+      "mean_us": 37.664
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void trmm_right_kernel_core<int, double, (int)256, (int)4, (int)128, (bool)0, (bool)0, (bool)0, (bool)1, (bool)0>(cublasTrmmParams<T1, T2>, T2, int)",
+      "calls": 1,
+      "total_s": 3.7184e-05,
+      "mean_us": 37.184
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void laed2_par<stedc_params_<double, (int)8, (int)64>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int *, int *, int *, int *, int *, T1::data_type *, int *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 3.6704e-05,
+      "mean_us": 36.704
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void trmm_right_kernel_core<int, double, (int)256, (int)4, (int)128, (bool)0, (bool)0, (bool)0, (bool)1, (bool)1>(cublasTrmmParams<T1, T2>, T2, int)",
+      "calls": 1,
+      "total_s": 3.5616e-05,
+      "mean_us": 35.616
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void scal_kernel<double, double, (int)1, (bool)0, (int)6, (int)4, (int)4, (int)4>(cublasTransposeParams<T2>, const T1 *, T1 *, const T2 *)",
+      "calls": 15,
+      "total_s": 3.3792e-05,
+      "mean_us": 2.2528
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::cuda::kernelHistogram1D<long, long, long, (int)1, (int)2, (int)-1, (at::cuda::CUDAHistogramMemoryType)0, bool at::cuda::CUDA_tensor_histogram<long, long, (bool)0>(at::Tensor, at::Tensor, at::Tensor, long, at::AccumulateType<T2, (bool)1>::type, at::AccumulateType<T2, (bool)1>::type, at::cuda::TensorArgType, at::cuda::TensorArgType, at::cuda::TensorArgType)::[lambda(long) (instance 2)]>(at::cuda::detail::TensorInfo<T1, T3>, at::cuda::detail::TensorInfo<T1, T3>, at::cuda::detail::TensorInfo<const T2, T3>, long, at::AccumulateType<T2, (bool)1>::type, at::AccumulateType<T2, (bool)1>::type, T3, T8)",
+      "calls": 1,
+      "total_s": 3.1711e-05,
+      "mean_us": 31.711
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void epilogue<sytrd_params<double, (int)32, (int)8, (int)512, (int)32, (int)16, (int)1, (int)2>, (int)128, (int)0, (int)1>(int, int, T1::data_type *, int, T1::pod_type *, T1::pod_type *, T1::data_type *, T1::data_type *, int, int)",
+      "calls": 1,
+      "total_s": 3.0336e-05,
+      "mean_us": 30.336
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::<unnamed>::CatArrayBatchedCopy<at::native::<unnamed>::OpaqueType<(unsigned int)4>, unsigned int, (int)2, (int)64, (int)64>(T1 *, at::native::<unnamed>::CatArrInputTensorMetadata<T1, T2, T4, T5>, at::native::<unnamed>::TensorSizeStride<T2, (unsigned int)4>, int, T2)",
+      "calls": 1,
+      "total_s": 3.0144e-05,
+      "mean_us": 30.144
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at_cuda_detail::cub::DeviceRadixSortHistogramKernel<at_cuda_detail::cub::DeviceRadixSortPolicy<long, at::cuda::cub::detail::OpaqueType<(int)8>, unsigned long long>::Policy900, (bool)0, long, unsigned long long, at_cuda_detail::cub::detail::identity_decomposer_t>(T4 *, const T3 *, T4, int, int, T5)",
+      "calls": 1,
+      "total_s": 2.928e-05,
+      "mean_us": 29.28
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void scale_max<double, (int)32, (int)32, (int)1>(long, long, T1 *, T1 *, T1 *, int *)",
+      "calls": 1,
+      "total_s": 2.9119e-05,
+      "mean_us": 29.119
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at_cuda_detail::cub::DeviceSelectSweepKernel<at_cuda_detail::cub::detail::device_select_policy_hub<long, bool, int, (bool)0, (bool)0>::Policy900, at_cuda_detail::cub::CountingInputIterator<long, long>, at_cuda_detail::cub::TransformInputIterator<bool, at::native::<unnamed>::NonZeroOp<bool>, const bool *, long>, long *, int *, at_cuda_detail::cub::ScanTileState<int, (bool)1>, at_cuda_detail::cub::NullType, at_cuda_detail::cub::NullType, int, (bool)0>(T2, T3, T4, T5, T6, T7, T8, T9, int)",
+      "calls": 2,
+      "total_s": 2.6752e-05,
+      "mean_us": 13.376
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void laed3_epi1<stedc_params_<double, (int)8, (int)128>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, int *, int *, T1::data_type *, T1::data_type *, T1::data_type *, int *, int)",
+      "calls": 1,
+      "total_s": 2.2976e-05,
+      "mean_us": 22.976
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void lansy_M_stage1<double, double, (int)8>(long, const T1 *, unsigned long, T2 *, int)",
+      "calls": 1,
+      "total_s": 2.24e-05,
+      "mean_us": 22.4
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 3)]::operator ()() const::[lambda(int) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "calls": 2,
+      "total_s": 2.1632e-05,
+      "mean_us": 10.816
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<long, at::native::func_wrapper_t<long, at::native::MinNanFunctor<long>>, unsigned int, long, (int)4>>(T3)",
+      "calls": 1,
+      "total_s": 2.1183e-05,
+      "mean_us": 21.183
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void larfb_restore_v1_R_kernel<double, (int)16>(long, T1 *, long, T1 *, long)",
+      "calls": 13,
+      "total_s": 2.0512e-05,
+      "mean_us": 1.577846153846154
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void laed2_par<stedc_params_<double, (int)8, (int)32>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int *, int *, int *, int *, int *, T1::data_type *, int *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 1.9936e-05,
+      "mean_us": 19.936
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void batch_eye_kernel<double, (int)5, (int)3>(long, long, T1 *, unsigned long, long long, int)",
+      "calls": 11,
+      "total_s": 1.9616e-05,
+      "mean_us": 1.7832727272727273
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void larfb_set_v1_R_kernel<double, (int)16>(long, T1 *, long, T1 *, long)",
+      "calls": 13,
+      "total_s": 1.9456e-05,
+      "mean_us": 1.4966153846153845
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void dgemm_largek<(bool)0, (bool)0, (int)6, (int)3, (int)4, (int)5, (int)2, (int)64>(double *, const double *, const double *, int, int, int, int, int, int, const double *, const double *, double, double, int, int, int *, int *)",
+      "calls": 2,
+      "total_s": 1.8944e-05,
+      "mean_us": 9.472
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<long, at::native::func_wrapper_t<long, at::native::MaxNanFunctor<long>>, unsigned int, long, (int)4>>(T3)",
+      "calls": 1,
+      "total_s": 1.8752e-05,
+      "mean_us": 18.752
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<float>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "calls": 5,
+      "total_s": 1.7375e-05,
+      "mean_us": 3.475
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void laed3_epi2<stedc_params_<double, (int)8, (int)64>>(int, int, int, int *, T1::data_type *, int, int *, T1::data_type *, int *, T1::data_type *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 1.7184e-05,
+      "mean_us": 17.184
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void laed2_par<stedc_params_<double, (int)8, (int)16>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, T1::data_type *, T1::data_type *, int *, int *, int *, int *, int *, T1::data_type *, int *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 1.4592e-05,
+      "mean_us": 14.592
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "copy_info_kernel(int, int *)",
+      "calls": 9,
+      "total_s": 1.4112e-05,
+      "mean_us": 1.568
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "at::native::<unnamed>::fill_reverse_indices_kernel(long *, int, at::cuda::detail::IntDivider<unsigned int>)",
+      "calls": 1,
+      "total_s": 1.1104e-05,
+      "mean_us": 11.104
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "calls": 6,
+      "total_s": 1.0944e-05,
+      "mean_us": 1.824
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void dgemm_largek<(bool)1, (bool)0, (int)6, (int)3, (int)4, (int)5, (int)2, (int)66>(double *, const double *, const double *, int, int, int, int, int, int, const double *, const double *, double, double, int, int, int *, int *)",
+      "calls": 1,
+      "total_s": 1.0912e-05,
+      "mean_us": 10.912
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void laed3_epi2<stedc_params_<double, (int)8, (int)32>>(int, int, int, int *, T1::data_type *, int, int *, T1::data_type *, int *, T1::data_type *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 8.704e-06,
+      "mean_us": 8.704
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void orgqr_step1_kernel<double, (int)5, (int)3>(int, int, int, T1 *, int)",
+      "calls": 2,
+      "total_s": 8.608e-06,
+      "mean_us": 4.304
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at_cuda_detail::cub::DeviceReduceKernel<at_cuda_detail::cub::DeviceReducePolicy<int, unsigned long long, cuda::std::__4::plus<void>>::Policy600, at_cuda_detail::cub::TransformInputIterator<bool, at::native::<unnamed>::NonZeroOp<bool>, const bool *, long>, unsigned long long, cuda::std::__4::plus<void>, int>(T2, T5 *, T3, at_cuda_detail::cub::GridEvenShare<T3>, T4)",
+      "calls": 2,
+      "total_s": 7.904e-06,
+      "mean_us": 3.952
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void laed3_epi2<stedc_params_<double, (int)8, (int)16>>(int, int, int, int *, T1::data_type *, int, int *, T1::data_type *, int *, T1::data_type *, T1::data_type *, int)",
+      "calls": 1,
+      "total_s": 7.488e-06,
+      "mean_us": 7.488
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, void at::native::compare_scalar_kernel<float>(at::TensorIteratorBase &, at::native::<unnamed>::OpType, T1)::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 1,
+      "total_s": 7.392e-06,
+      "mean_us": 7.392
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void laed3_epi1<stedc_params_<double, (int)8, (int)64>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, int *, int *, T1::data_type *, T1::data_type *, T1::data_type *, int *, int)",
+      "calls": 1,
+      "total_s": 6.687e-06,
+      "mean_us": 6.687
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::<unnamed>::where_kernel_impl(at::TensorIterator &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 7)]::operator ()() const::[lambda(bool, float, float) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 2,
+      "total_s": 6.496e-06,
+      "mean_us": 3.248
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void laed3_epi1<stedc_params_<double, (int)8, (int)16>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, int *, int *, T1::data_type *, T1::data_type *, T1::data_type *, int *, int)",
+      "calls": 1,
+      "total_s": 6.176e-06,
+      "mean_us": 6.176
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void laed3_epi1<stedc_params_<double, (int)8, (int)32>>(int, int, int, int *, T1::data_type *, T1::data_type *, int, T1::data_type *, int *, int *, T1::data_type *, T1::data_type *, T1::data_type *, int *, int)",
+      "calls": 1,
+      "total_s": 5.6e-06,
+      "mean_us": 5.6
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::bitwise_not_kernel_cuda(at::TensorIteratorBase &)::[lambda(bool) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 1,
+      "total_s": 5.536e-06,
+      "mean_us": 5.536
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at_cuda_detail::cub::DeviceScanKernel<at_cuda_detail::cub::DeviceScanPolicy<long, std::plus<long>>::Policy900, const long *, long *, at_cuda_detail::cub::ScanTileState<long, (bool)1>, std::plus<long>, at_cuda_detail::cub::NullType, int, long>(T2, T3, T4, int, T5, T6, T7)",
+      "calls": 1,
+      "total_s": 5.376e-06,
+      "mean_us": 5.376
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, void at::native::compare_scalar_kernel<double>(at::TensorIteratorBase &, at::native::<unnamed>::OpType, T1)::[lambda(double) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+      "calls": 2,
+      "total_s": 5.12e-06,
+      "mean_us": 2.56
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at_cuda_detail::cub::DeviceReduceSingleTileKernel<at_cuda_detail::cub::DeviceReducePolicy<int, unsigned long long, cuda::std::__4::plus<void>>::Policy600, int *, int *, int, cuda::std::__4::plus<void>, int, int>(T2, T3, T4, T5, T6)",
+      "calls": 2,
+      "total_s": 4.672e-06,
+      "mean_us": 2.336
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void lansy_M_stage2<double, (int)8>(long, T1 *)",
+      "calls": 1,
+      "total_s": 4.48e-06,
+      "mean_us": 4.48
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 11)]::operator ()() const::[lambda(bool) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+      "calls": 1,
+      "total_s": 3.68e-06,
+      "mean_us": 3.68
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<long>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+      "calls": 2,
+      "total_s": 3.264e-06,
+      "mean_us": 1.632
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::FillFunctor<float>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+      "calls": 1,
+      "total_s": 3.168e-06,
+      "mean_us": 3.168
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void scale_max<double, (int)32, (int)128, (int)0>(long, long, T1 *, T1 *, T1 *, int *)",
+      "calls": 1,
+      "total_s": 2.592e-06,
+      "mean_us": 2.592
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at::native::<unnamed>::CatArrayBatchedCopy_aligned16_contig<at::native::<unnamed>::OpaqueType<(unsigned int)8>, unsigned int, (int)1, (int)128, (int)1>(T1 *, at::native::<unnamed>::CatArrInputTensorMetadata<T1, T2, T4, T5>, at::native::<unnamed>::TensorSizeStride<T2, (unsigned int)4>, int, T2)",
+      "calls": 1,
+      "total_s": 2.528e-06,
+      "mean_us": 2.528
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at_cuda_detail::cub::DeviceCompactInitKernel<at_cuda_detail::cub::ScanTileState<int, (bool)1>, int *>(T1, int, T2)",
+      "calls": 2,
+      "total_s": 2.464e-06,
+      "mean_us": 1.232
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at_cuda_detail::cub::DeviceRadixSortExclusiveSumKernel<at_cuda_detail::cub::DeviceRadixSortPolicy<long, at::cuda::cub::detail::OpaqueType<(int)8>, unsigned long long>::Policy900, unsigned long long>(T2 *)",
+      "calls": 1,
+      "total_s": 2.271e-06,
+      "mean_us": 2.271
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "void at_cuda_detail::cub::DeviceScanInitKernel<at_cuda_detail::cub::ScanTileState<long, (bool)1>>(T1, int)",
+      "calls": 1,
+      "total_s": 1.632e-06,
+      "mean_us": 1.632
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "xx_set_info_ker(int, int *)",
+      "calls": 1,
+      "total_s": 1.44e-06,
+      "mean_us": 1.44
+    }
+  ],
+  "apis": [
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "cudaStreamSynchronize_v3020",
+      "calls": 14,
+      "total_s": 0.60363374,
+      "mean_us": 43116.69571428571
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "cudaMemcpyAsync_v3020",
+      "calls": 265,
+      "total_s": 0.121639646,
+      "mean_us": 459.0175320754717
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "cudaLaunchKernel_v7000",
+      "calls": 2019,
+      "total_s": 0.092505228,
+      "mean_us": 45.81734918276374
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "cudaEventRecord_v3020",
+      "calls": 149,
+      "total_s": 0.007681904,
+      "mean_us": 51.55640268456376
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "cudaMalloc_v3020",
+      "calls": 2,
+      "total_s": 0.005163368,
+      "mean_us": 2581.684
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "cudaMemsetAsync_v3020",
+      "calls": 147,
+      "total_s": 0.00199873,
+      "mean_us": 13.596802721088435
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "cudaStreamGetCaptureInfo_v2_v11030",
+      "calls": 538,
+      "total_s": 0.000156367,
+      "mean_us": 0.29064498141263945
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "cudaEventCreateWithFlags_v3020",
+      "calls": 48,
+      "total_s": 0.000115071,
+      "mean_us": 2.3973125
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "cudaDeviceSynchronize_v3020",
+      "calls": 2,
+      "total_s": 3.8506e-05,
+      "mean_us": 19.253
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "name": "cudaStreamIsCapturing_v10000",
+      "calls": 2,
+      "total_s": 6.1e-06,
+      "mean_us": 3.05
+    }
+  ],
+  "copies": [
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "kind": "Host-to-Device",
+      "calls": 3,
+      "bytes": 8172800,
+      "total_s": 0.001343031
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "kind": "Device-to-Host",
+      "calls": 13,
+      "bytes": 9437269,
+      "total_s": 0.0018349
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "V5G",
+      "kind": "Device-to-Device",
+      "calls": 249,
+      "bytes": 6159281185,
+      "total_s": 0.015197663
+    }
+  ]
+}

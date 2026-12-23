@@ -1,0 +1,639 @@
+{
+  "approved": true,
+  "start": 1797998020.0584667,
+  "head": "8bf8d9f632dab3bfb02d5910345412a651bf1c65",
+  "tracked": " M V100/e2e_dedup/BUILD_COMPARISON.csv\n M V100/e2e_dedup/LAION_QPS_RECALL.png\n M V100/e2e_dedup/POINTS.csv\n M V100/e2e_dedup/REPORT.md\n M V100/e2e_dedup/SIFT_QPS_RECALL.png\n M V100/e2e_dedup/SOURCES.json\n M V100/e2e_dedup/presentation/GIST_QPS_RECALL.png\n M V100/e2e_dedup/presentation/LAION_QPS_RECALL.png\n M V100/e2e_dedup/presentation/POINTS.csv\n M V100/e2e_dedup/presentation/SIFT_QPS_RECALL.png\n M V100/e2e_dedup/presentation/SOURCES.json\n M V100/similarity_join_analysis/20261029_hitcher_1m/QUEUE.log\n M baseline/INDEX_BUILD_IMPLEMENTATION.md\n M baseline/INDEX_BUILD_OPTIMIZATION_PLAN.md\n M baseline/benchmark_index_build.py\n M baseline/benchmark_similarity_join.py\n M baseline/index_build_kernels/ops.cu\n M baseline/index_build_kernels/optimized.py\n M scann_indexing.py\n",
+  "inputs": {
+    "DBPEDIA": {
+      "base": "/home/lwx/.cache/stpq/p4_mode_a/run_20261222_01/DBPEDIA/source_vectors.npy",
+      "partition": "/home/lwx/.cache/stpq/p4_mode_a/run_20261222_01/DBPEDIA/partition.npz",
+      "pca": "/home/lwx/.cache/stpq/p4_mode_a/run_20261222_01/DBPEDIA/pca.npz",
+      "base_hash": "c580e3d97fd12637b919e8801ef8ea1c87968e5f3b7599f722bbd011f54eb13e",
+      "meta": {
+        "n": 999000,
+        "d": 1536,
+        "nonzero_n": 999000,
+        "nclusters": 2000,
+        "cap_bytes": 1588221184
+      },
+      "base_ids": "/tmp/lwx_stpq_p5/run_20261222_01/DBPEDIA_base_ids.npy",
+      "base_ids_hash": "11f2d444c95f9ab008cd1f2c3a4a2075b58553563597e512063cc32b71b1bf02",
+      "partition_sha256": "3e5fcc322b1fd9e3eca93a60fdaac088f664367536d3a80a55d34c918e553890",
+      "pca_sha256": "809d76a0b3e8c9f1645a09ed283fb339ed8f42358d24482adea1f2189023f8ef",
+      "mode": 0,
+      "backend": "packed",
+      "gt": "/home/lwx/.cache/stpq/p4_mode_a/run_20261222_01/DBPEDIA/gt.npz",
+      "query_hash": "9cd684044b2edf689e13ea169c6f67dccf351862a6ae4e8cd3b68e2562a50a9a",
+      "split": "/home/lwx/.cache/stpq/p4_mode_a/run_20261222_01/DBPEDIA/split_ids.npz",
+      "points": [
+        {
+          "tc": 128,
+          "r": 128,
+          "lk": 32,
+          "target": 0.95,
+          "archive_recall": 0.9548,
+          "source": "/home/lwx/V100/stpq/p4_mode_a/run_20261222_01/DBPEDIA/PAIRED_TARGET_COMPARISON.csv"
+        },
+        {
+          "tc": 256,
+          "r": 128,
+          "lk": 32,
+          "target": 0.97,
+          "archive_recall": 0.9705,
+          "source": "/home/lwx/V100/stpq/p4_mode_a/run_20261222_01/DBPEDIA/PAIRED_TARGET_COMPARISON.csv"
+        },
+        {
+          "tc": 512,
+          "r": 256,
+          "lk": 32,
+          "target": null,
+          "archive_recall": 0.983,
+          "source": "/home/lwx/V100/stpq/p4_mode_a/run_20261222_01/DBPEDIA/CURVE_RESULTS.csv"
+        }
+      ],
+      "resident": 1388373188,
+      "rmse": 0.00025159515208075876,
+      "files": {
+        "/home/lwx/.cache/stpq/p4_mode_a/run_20261222_01/DBPEDIA/gt.npz": "387a83d3e9f9c3818acc2d378d303eddef3e36900a07781872090cf84e2f43f8",
+        "/home/lwx/.cache/stpq/p4_mode_a/run_20261222_01/DBPEDIA/split_ids.npz": "da222f96a246d2a00e6af4eb5c584df258df246a55ab08cc91e7fb4eac07db79",
+        "/home/lwx/.cache/stpq/p4_mode_a/run_20261222_01/DBPEDIA/partition.npz": "3e5fcc322b1fd9e3eca93a60fdaac088f664367536d3a80a55d34c918e553890",
+        "/home/lwx/.cache/stpq/p4_mode_a/run_20261222_01/DBPEDIA/pca.npz": "809d76a0b3e8c9f1645a09ed283fb339ed8f42358d24482adea1f2189023f8ef"
+      }
+    },
+    "GIST": {
+      "base": "/home/lwx/.cache/e2e_final/stage2_local/input/GIST/base.npy",
+      "partition": "/home/lwx/.cache/stpq/fixed_cuvs_partition_ablation/GIST/partition.npz",
+      "pca": "/home/lwx/.cache/stpq/equal_bit_offline/GIST/pca.npz",
+      "base_hash": "eabb921edee774a3ef5a99bc6c74196b366573e4b8386976b8977629abe77678",
+      "centers_hash": "781a93025dd84672e7cb9c3cb05e73f13af71af7204fd7bc3eadd0a708057b05",
+      "labels_hash": "713a81092d86aa95b85a7221394972af3ebf87e089aff07010dfcbce9992369b",
+      "meta": {
+        "n": 1000000,
+        "nonzero_n": 999990,
+        "nclusters": 2000,
+        "cap_bytes": 1003420560,
+        "alignment": 32,
+        "d": 960
+      },
+      "partition_sha256": "733e578b50a701fdc4bc02f718eb54dc16066dac2413c5282adea8619469cddf",
+      "pca_sha256": "f29c17cdf940624ee1582f5d4cf3c7dc2d16bbcaaa59d1c577b1629c63fb2ee8",
+      "mode": 2,
+      "backend": "production_a",
+      "query": "/home/lwx/.cache/e2e_final/stage2_local/input/GIST/query.npy",
+      "gt": "/home/lwx/.cache/e2e_final/stage2_local/input/GIST/gt.npy",
+      "pairs": "/home/lwx/.cache/stpq/pure_quant_comparison/GIST/pairs.npz",
+      "query_hash": "a2898f4447c9bfec2f0d9b20aae8b40dfe16bcda1250ad39c8dbebf547fa2a4f",
+      "gt_hash": "cf41fe60661124e836dc088cb353931d5267f7785bb0401ab8eb7908da624085",
+      "points": [
+        {
+          "tc": 64,
+          "r": 64,
+          "lk": 16,
+          "target": 0.912,
+          "archive_recall": 0.9122999999999999,
+          "source": "/home/lwx/V100/stpq/p2_allocation_execution/p2_2/GIST/final_pair/SUMMARY.csv"
+        },
+        {
+          "tc": 256,
+          "r": 64,
+          "lk": 16,
+          "target": null,
+          "archive_recall": 0.9904,
+          "source": "/home/lwx/V100/stpq/p2_allocation_execution/p2_2/GIST/RESULTS.csv"
+        }
+      ],
+      "resident": 979372804,
+      "rmse": 1.5867112326670096e-05,
+      "files": {
+        "/home/lwx/.cache/e2e_final/stage2_local/input/GIST/query.npy": "5bc6c10379d1b2e5ded5d715f51de7c0b8898a183329e187c9c0989e4daaced4",
+        "/home/lwx/.cache/e2e_final/stage2_local/input/GIST/gt.npy": "8746aa5a5e4bba3aa8edfb1384ff435563092dcfd26cd8e62bd4e16aada023db",
+        "/home/lwx/.cache/stpq/pure_quant_comparison/GIST/pairs.npz": "ad60f9cd24a52249a29af5fcf9cba92b0c4e345d9650b470e402d7c008ccfbfd",
+        "/home/lwx/.cache/stpq/fixed_cuvs_partition_ablation/GIST/partition.npz": "733e578b50a701fdc4bc02f718eb54dc16066dac2413c5282adea8619469cddf",
+        "/home/lwx/.cache/stpq/equal_bit_offline/GIST/pca.npz": "f29c17cdf940624ee1582f5d4cf3c7dc2d16bbcaaa59d1c577b1629c63fb2ee8"
+      }
+    },
+    "DEEP256": {
+      "base": "/tmp/lwx_stpq_p4/run_20261222_01/DEEP256/base.npy",
+      "partition": "/tmp/lwx_stpq_p4/run_20261222_01/DEEP256/partition.npz",
+      "pca": "/tmp/lwx_stpq_p4/run_20261222_01/DEEP256/pca.npz",
+      "base_hash": "ff75009681252e5bc3b844a3d5700326aebe32900f0790bd8abb09f1c5087c9d",
+      "meta": {
+        "n": 1000000,
+        "d": 256,
+        "nonzero_n": 1000000,
+        "nclusters": 2000,
+        "cap_bytes": 290374144
+      },
+      "partition_sha256": "3065e938049a172e885cef28c71afcc6242ccaec5a5842b893f55df66e3eb64b",
+      "pca_sha256": "1c9996454d709f86840e985b2e1d31074d6b993fade5f43b5fb9ef19e7aa27c2",
+      "mode": 0,
+      "backend": "packed",
+      "gt": "/tmp/lwx_stpq_p4/run_20261222_01/DEEP256/gt.npz",
+      "query_hash": "6aecd27460ae6a2f4d36ff21de212f4b4712c7523b153b95ea4e45d58ed9eaa8",
+      "split": "/tmp/lwx_stpq_p4/run_20261222_01/DEEP256/split_ids.npz",
+      "query": "/tmp/lwx_stpq_p4/run_20261222_01/DEEP256/query.npy",
+      "points": [
+        {
+          "tc": 48,
+          "r": 128,
+          "lk": 32,
+          "target": 0.95,
+          "archive_recall": 0.9549,
+          "source": "/home/lwx/V100/stpq/p4_mode_a/run_20261222_01/DEEP256/PAIRED_TARGET_COMPARISON.csv"
+        },
+        {
+          "tc": 96,
+          "r": 64,
+          "lk": 32,
+          "target": 0.97,
+          "archive_recall": 0.9726000000000001,
+          "source": "/home/lwx/V100/stpq/p4_mode_a/run_20261222_01/DEEP256/PAIRED_TARGET_COMPARISON.csv"
+        },
+        {
+          "tc": 256,
+          "r": 256,
+          "lk": 32,
+          "target": null,
+          "archive_recall": 0.9905000000000002,
+          "source": "/home/lwx/V100/stpq/p4_mode_a/run_20261222_01/DEEP256/CURVE_RESULTS.csv"
+        }
+      ],
+      "resident": 282326148,
+      "rmse": 0.00017269785701214805,
+      "files": {
+        "/tmp/lwx_stpq_p4/run_20261222_01/DEEP256/query.npy": "3c9489d7a05d68172c096a1e060182741fa2a97a769e1dfb7f8bcc61d4b6d50a",
+        "/tmp/lwx_stpq_p4/run_20261222_01/DEEP256/gt.npz": "06b08a14bfac36c6a2edfc1572bde00c1609227030cec482e27a1ec705f81430",
+        "/tmp/lwx_stpq_p4/run_20261222_01/DEEP256/split_ids.npz": "c6e946306a8eceea23f72e1886772da932dc97c1e8fc32ba74add350660e5c72",
+        "/tmp/lwx_stpq_p4/run_20261222_01/DEEP256/partition.npz": "3065e938049a172e885cef28c71afcc6242ccaec5a5842b893f55df66e3eb64b",
+        "/tmp/lwx_stpq_p4/run_20261222_01/DEEP256/pca.npz": "1c9996454d709f86840e985b2e1d31074d6b993fade5f43b5fb9ef19e7aa27c2"
+      }
+    },
+    "COHERE": {
+      "base": "/home/lwx/.cache/e2e_final/stage2_text/input/COHERE/base.npy",
+      "partition": "/home/lwx/.cache/stpq/fixed_cuvs_partition_ablation/COHERE/partition.npz",
+      "pca": "/home/lwx/.cache/stpq/equal_bit_offline/COHERE/pca.npz",
+      "base_hash": "3d1462f1b16e9f32f869c5b053422dbdd04e3bf6429219f53d4e87c6c71ea1f5",
+      "centers_hash": "a90bfa0772846d47eb396bf9e29216e6dba5e64b2fa65f422d9aac8e17855869",
+      "labels_hash": "37e91838d2073f5f508779c60bc25b7ac7a797e6e4aae21b7c6c7fb84494a641",
+      "meta": {
+        "n": 1000000,
+        "nonzero_n": 1000000,
+        "nclusters": 2000,
+        "cap_bytes": 808567296,
+        "alignment": 32,
+        "d": 768
+      },
+      "partition_sha256": "b378805b7c0f8c301e6b82e0a4476518c3c33ca916c4f18e775dd3198792d2c9",
+      "pca_sha256": "70cbe129f592225977c1d91925f931c471a9331a918ba96121659a783ebd1d35",
+      "mode": 0,
+      "backend": "production_a",
+      "query": "/home/lwx/.cache/e2e_final/stage2_text/input/COHERE/query.npy",
+      "gt": "/home/lwx/.cache/e2e_final/stage2_text/input/COHERE/gt.npy",
+      "pairs": "/home/lwx/.cache/stpq/pure_quant_comparison/COHERE/pairs.npz",
+      "query_hash": "68c99016c268e2ffaef744d1da60ffc031f65b1d34050d40175836b2bc59991d",
+      "gt_hash": "460d02e67a05ccfc123a369baba27f1a1a035e0248400e334965a4cc22335472",
+      "points": [
+        {
+          "tc": 96,
+          "r": 128,
+          "lk": 32,
+          "target": 0.96517,
+          "archive_recall": 0.9665100000000001,
+          "source": "/home/lwx/V100/stpq/p2_allocation_execution/p2_2/COHERE/final_pair/SUMMARY.csv"
+        },
+        {
+          "tc": 128,
+          "r": 128,
+          "lk": 32,
+          "target": null,
+          "archive_recall": 0.9754099999999999,
+          "source": "/home/lwx/V100/stpq/p2_allocation_execution/p2_2/COHERE/RESULTS.csv"
+        }
+      ],
+      "resident": 800519300,
+      "rmse": 2.9670931841289023e-05,
+      "files": {
+        "/home/lwx/.cache/e2e_final/stage2_text/input/COHERE/query.npy": "0072b6cf3e381c77e837ecfe0929e8fcb72b0ba5716d8cf3d6e220017ab50097",
+        "/home/lwx/.cache/e2e_final/stage2_text/input/COHERE/gt.npy": "deef07b36bfffe28228ebb4bb24dd755308d4662a74afceb72a444197818d5c4",
+        "/home/lwx/.cache/stpq/pure_quant_comparison/COHERE/pairs.npz": "be039e94d7bac67411e6ceec458cd82ad112098b4c6187069c3954ced4d02335",
+        "/home/lwx/.cache/stpq/fixed_cuvs_partition_ablation/COHERE/partition.npz": "b378805b7c0f8c301e6b82e0a4476518c3c33ca916c4f18e775dd3198792d2c9",
+        "/home/lwx/.cache/stpq/equal_bit_offline/COHERE/pca.npz": "70cbe129f592225977c1d91925f931c471a9331a918ba96121659a783ebd1d35"
+      }
+    },
+    "LAION_S100": {
+      "base": "/tmp/lwx_stpq_p4/run_20261222_01/LAION_S100/base.npy",
+      "partition": "/tmp/lwx_stpq_p4/run_20261222_01/LAION_S100/partition.npz",
+      "pca": "/tmp/lwx_stpq_p4/run_20261222_01/LAION_S100/pca.npz",
+      "base_hash": "1885bd2c1e60ed9ae997b5e901e7dd32db011bb3a3c32a25c0abc57233cce5af",
+      "meta": {
+        "n": 990448,
+        "d": 512,
+        "nonzero_n": 990448,
+        "nclusters": 2000,
+        "cap_bytes": 544012288
+      },
+      "partition_sha256": "fd6ff1079834832f5fef8d47c6f811dbf07e07ebde9b86599951177cc078a6ef",
+      "pca_sha256": "885b798578cc92d347f00e3ab2f6f3a533637f2a28c099266e37ee20f44f00f8",
+      "mode": 0,
+      "backend": "packed",
+      "gt": "/tmp/lwx_stpq_p4/run_20261222_01/LAION_S100/gt.npz",
+      "query_hash": "90465a12c3b742c0d48c5c9fb8c37a6dad369b9f991ede5062466631cf5a7693",
+      "split": "/tmp/lwx_stpq_p4/run_20261222_01/LAION_S100/split_ids.npz",
+      "query": "/tmp/lwx_stpq_p4/run_20261222_01/LAION_S100/query.npy",
+      "points": [
+        {
+          "tc": 48,
+          "r": 128,
+          "lk": 32,
+          "target": 0.95,
+          "archive_recall": 0.95763,
+          "source": "/home/lwx/V100/stpq/p4_mode_a/run_20261222_01/LAION_S100/PAIRED_TARGET_COMPARISON.csv"
+        },
+        {
+          "tc": 64,
+          "r": 128,
+          "lk": 32,
+          "target": 0.95814,
+          "archive_recall": 0.96325,
+          "source": "/home/lwx/V100/stpq/p4_mode_a/run_20261222_01/LAION_S100/PAIRED_TARGET_COMPARISON.csv"
+        },
+        {
+          "tc": 96,
+          "r": 256,
+          "lk": 32,
+          "target": 0.97,
+          "archive_recall": 0.9717100000000001,
+          "source": "/home/lwx/V100/stpq/p4_mode_a/run_20261222_01/LAION_S100/PAIRED_TARGET_COMPARISON.csv"
+        },
+        {
+          "tc": 256,
+          "r": 256,
+          "lk": 32,
+          "target": null,
+          "archive_recall": 0.9769799999999998,
+          "source": "/home/lwx/V100/stpq/p4_mode_a/run_20261222_01/LAION_S100/CURVE_RESULTS.csv"
+        }
+      ],
+      "resident": 631123716,
+      "rmse": 0.0005405680989968745,
+      "files": {
+        "/tmp/lwx_stpq_p4/run_20261222_01/LAION_S100/query.npy": "1147884bfdcaed08b59feaab008a0821213271e949ec050be2a23d0181bda0ef",
+        "/tmp/lwx_stpq_p4/run_20261222_01/LAION_S100/gt.npz": "0e43c7bffe943c033e48f190f5f487d86dbfaeb9dd9f84b636f48cfd3c96499e",
+        "/tmp/lwx_stpq_p4/run_20261222_01/LAION_S100/split_ids.npz": "f9a87adf2790c92f376be87c6fea9cf16cffd1e80d5554fd5b2045fd52a1f02d",
+        "/tmp/lwx_stpq_p4/run_20261222_01/LAION_S100/partition.npz": "fd6ff1079834832f5fef8d47c6f811dbf07e07ebde9b86599951177cc078a6ef",
+        "/tmp/lwx_stpq_p4/run_20261222_01/LAION_S100/pca.npz": "885b798578cc92d347f00e3ab2f6f3a533637f2a28c099266e37ee20f44f00f8"
+      }
+    }
+  },
+  "dims": {
+    "DBPEDIA": [
+      192,
+      576,
+      768
+    ],
+    "GIST": [
+      160,
+      448,
+      352
+    ],
+    "DEEP256": [
+      64,
+      64,
+      128
+    ],
+    "COHERE": [
+      192,
+      192,
+      384
+    ],
+    "LAION_S100": [
+      224,
+      32,
+      256
+    ]
+  },
+  "points": {
+    "DBPEDIA": [
+      [
+        128,
+        128,
+        0.95
+      ],
+      [
+        256,
+        128,
+        0.97
+      ],
+      [
+        512,
+        256,
+        null
+      ]
+    ],
+    "GIST": [
+      [
+        64,
+        64,
+        0.912
+      ],
+      [
+        256,
+        64,
+        null
+      ]
+    ],
+    "DEEP256": [
+      [
+        48,
+        128,
+        0.95
+      ],
+      [
+        96,
+        64,
+        0.97
+      ],
+      [
+        256,
+        256,
+        null
+      ]
+    ],
+    "COHERE": [
+      [
+        96,
+        128,
+        0.96517
+      ],
+      [
+        128,
+        128,
+        null
+      ]
+    ],
+    "LAION_S100": [
+      [
+        48,
+        128,
+        0.95
+      ],
+      [
+        64,
+        128,
+        0.95814
+      ],
+      [
+        96,
+        256,
+        0.97
+      ],
+      [
+        256,
+        256,
+        null
+      ]
+    ]
+  },
+  "variants": [
+    "V0",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5S",
+    "V5G",
+    "V41"
+  ],
+  "selection": [
+    "V2",
+    "V3",
+    "V4",
+    "V5S",
+    "V5G"
+  ],
+  "optional": [
+    "R3set",
+    "R2.6"
+  ],
+  "spec": {
+    "baseline": "G41_G41_P00",
+    "simplest": "M1_CF_P11",
+    "fp32": "M1_CF_P11",
+    "loose": "M1_R2.6_P11",
+    "fallback": "G41_G41_P00",
+    "lock": "ad8129f1606ac4fc19c571061532326270aee3b78b6867e4c82e2ede189c281d",
+    "development_only": true,
+    "needs_independent_validation": true,
+    "layout": "FP16 head, linear uint8 mid, uint4 even low / odd high far, FP32 LS scales, cluster-stable order",
+    "formula": "u=clamp(floor(x/(2*T/2^b))+2^(b-1)), divisor 1 if zero. w=u-(2^b-1)/2. scale=float(dot(x,w)/dot(w,w)).",
+    "bias": "v=c dot r - (c P_head) dot head; bh=half(v); bt=half((v-mid_cross)-far_cross); bd=half(float(bt)-float(bh)). Each cross uses stored scale times dot(c P_segment,w). GIST stores bh,bt with mode 2, others bh,bd with mode 0.",
+    "format": "See EXPERIMENT_LOCK for exact rho/alpha, PROTOCOL for rounding and tie priority.",
+    "regression_sha": "d96ebdffdac1d23e401276951aa155e6e5a6f0584ba74404a260ff61205dee54",
+    "rho": [
+      0.55,
+      0.56125,
+      0.5725,
+      0.58375,
+      0.5950000000000001,
+      0.6062500000000001,
+      0.6175,
+      0.62875,
+      0.64,
+      0.65125,
+      0.6625000000000001,
+      0.6737500000000001,
+      0.685,
+      0.69625,
+      0.7075,
+      0.71875,
+      0.73,
+      0.7412500000000001,
+      0.7525000000000001,
+      0.76375,
+      0.775,
+      0.7862500000000001,
+      0.7975000000000001,
+      0.8087500000000001,
+      0.8200000000000001,
+      0.83125,
+      0.8425,
+      0.85375,
+      0.865,
+      0.8762500000000001,
+      0.8875000000000001,
+      0.89875,
+      0.91,
+      0.92125,
+      0.9325000000000001,
+      0.9437500000000001,
+      0.9550000000000001,
+      0.96625,
+      0.9775,
+      0.98875,
+      1.0
+    ],
+    "grid_indices": {
+      "G41": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "M1": [
+        40
+      ],
+      "G5": [
+        0,
+        10,
+        20,
+        30,
+        40
+      ],
+      "G3": [
+        0,
+        20,
+        40
+      ],
+      "CF": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40
+      ]
+    },
+    "rms": {
+      "R4.0": [
+        4.0
+      ],
+      "R2.6": [
+        2.6
+      ],
+      "R2.8": [
+        2.8
+      ],
+      "R3.0": [
+        3.0
+      ],
+      "R3set": [
+        2.6,
+        2.8,
+        3.0
+      ]
+    },
+    "CF": "First grid[CF], then original coarse winner plus offsets -2,-1,+1,+2 where valid. Compare jointly, lower global index wins ties.",
+    "P11": "FP32 statistics, selection, LS and bias, no TF32, stored FP16 biases. FP16 input head / FP32 accumulation.",
+    "fallback_precision": "FP32 max and candidate generation, FP64 score, LS and bias accumulation. Stored FP32 scale and FP16 biases.",
+    "validation": "All absolute targets and strict point estimates required. Pointwise CI support separate.",
+    "primary_points": {
+      "DBPEDIA": [
+        [
+          128,
+          128,
+          0.95
+        ],
+        [
+          256,
+          128,
+          0.97
+        ]
+      ],
+      "GIST": [
+        [
+          64,
+          64,
+          0.912
+        ]
+      ],
+      "DEEP256": [
+        [
+          48,
+          128,
+          0.95
+        ],
+        [
+          96,
+          64,
+          0.97
+        ]
+      ],
+      "COHERE": [
+        [
+          96,
+          128,
+          0.96517
+        ]
+      ],
+      "LAION_S100": [
+        [
+          48,
+          128,
+          0.95
+        ],
+        [
+          64,
+          128,
+          0.95814
+        ],
+        [
+          96,
+          256,
+          0.97
+        ]
+      ]
+    }
+  },
+  "base_audit": "4fe827cc395622359d05f5d13d27e90878fd16eb0923bc237de39bfd02e99a06",
+  "native": "bf2aa46830edd3adb72360b149f47675e46e152c3dd7054c4f28746f81f44d92",
+  "protected": "00b5fbd74927667ffd19fd43492e76d58075cb3857ae25ba6052b7e53ae2c4f7",
+  "protocol": "0ea90cc4d412b9e6fcb3a6b3af1fa16f51a6af7a28d3e8f0bbd9bf82cf1c85a6",
+  "initial_code": {
+    "cuda.py": "35e1ecbbf0c307bfcc31e761006be8a36dbc3dcab49e5fb90f24b72f2180cc91",
+    "encoder.cu": "e750f108f9c71719e5bdbce2df8b98d82c1b0a8855e3240de6d1da6bcfebe8f7",
+    "common.py": "1895625c046324efd334216d618ffcbe224324870d8f06ba1543cd62c7f46bfe",
+    "pilot.py": "83da5227e54291f6e8887140b5980586818fc64af53a73a6b0019bdc5ce7ebb5",
+    "freeze.py": "183d4232bca0a9881aefa948231c47fa4fcfc8ede208ef5ad7335edeec579eee"
+  },
+  "free": 23694983168
+}
