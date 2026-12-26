@@ -1,0 +1,1982 @@
+[
+  {
+    "uuid": "GPU-b784bec4-8a6c-c644-f478-271d959a084f",
+    "budget": 100,
+    "trial": 0,
+    "paths": [
+      {
+        "way": "cuVS",
+        "seconds": 0.7980562667362392,
+        "peak": {
+          "nvml_peak_mib": 2872.0,
+          "nvml_before_mib": 1342.0,
+          "nvml_extra_peak_mib": 1530.0,
+          "torch_peak_mib": 1960.75439453125,
+          "torch_before_mib": 976.5625,
+          "samples": 77,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "labels": "51ad8aa58d02d18c5266c82c61bd84abeead3ae7f8d6e417a619682c7307c820",
+        "resident": 290374144
+      },
+      {
+        "way": "auto",
+        "seconds": 1.0826507406309247,
+        "peak": {
+          "nvml_peak_mib": 4072.0,
+          "nvml_before_mib": 1342.0,
+          "nvml_extra_peak_mib": 2730.0,
+          "torch_peak_mib": 3040.84619140625,
+          "torch_before_mib": 976.5625,
+          "samples": 101,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "calibration": 0.4403716688975692,
+        "decision": {
+          "s": [
+            64,
+            64,
+            128
+          ],
+          "factor": 1.0004546690456084,
+          "bounds": {
+            "0.95": 0.002181137449884011,
+            "0.97": 0.0029194890765841196
+          },
+          "points": [
+            {
+              "target": 0.95,
+              "s": [
+                64,
+                64,
+                128
+              ],
+              "C": 48,
+              "R": 128,
+              "E": 0.00019313690286789604,
+              "cost": 0.002181137449884011,
+              "traffic": 1539752.5,
+              "bytes": 282326148,
+              "pred": 0.9318770687230616,
+              "U": 0.9578125,
+              "A": 0.956640625,
+              "S": 0.95546875,
+              "scans": 24058.6328125,
+              "reuse": 29.915491119027138,
+              "active": null,
+              "F": 0.95234375,
+              "n_encoded": 99222
+            },
+            {
+              "target": 0.97,
+              "s": [
+                64,
+                64,
+                128
+              ],
+              "C": 96,
+              "R": 128,
+              "E": 0.00019313690286789604,
+              "cost": 0.0029208164778962344,
+              "traffic": 3063957.0,
+              "bytes": 282326148,
+              "pred": 0.9615645687230616,
+              "U": 0.9875,
+              "A": 0.986328125,
+              "S": 0.98515625,
+              "scans": 47874.328125,
+              "reuse": 57.39148333668709,
+              "active": null,
+              "F": 0.981640625,
+              "n_encoded": 99222
+            }
+          ]
+        },
+        "s": [
+          64,
+          64,
+          128
+        ],
+        "labels": "01b4f4500cfcf2c9433d3ef779b10ef43872c9037a02f62fa660f1af6ce28d53",
+        "centers": "6c3775feacb35ca038142c2d90b0bfa53c10f654e011e4ff5dd4721c5b87b10b",
+        "pca": "e5d5000630e77d2313f52a7302f94139d7cf126185cc4ef6fcfc6d1d630c268a",
+        "resident": 282326148,
+        "hashes": {
+          "centers": "6c3775feacb35ca038142c2d90b0bfa53c10f654e011e4ff5dd4721c5b87b10b",
+          "center_norms": "d55680a1e60bfa02675a5c34492c683c9c0c71b49c28dfdbc7a241dc1bfa6d25",
+          "offsets": "9aa6a324396dec2df151c91bfca25c61d0f958f2d84044c96f0033c51bc4130e",
+          "originals": "f0eab1d3cc8566bc1bc13ce5280fe50d563ab11e19c5efffffafecb54ec20d5e",
+          "mapping": "6f8f1531c1170336132e3a5cf9fde98aa28840393edd4387ab4d7c7e743586fb",
+          "zeros": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beta_head": "a9d71d82420d063c750c3869a214fe4a2f1d67bf43d285e915f744858068b40d",
+          "beta_aux": "c5893f209710bfedefc65333694e319702f60d13e74b6f2c3020fd2ee46dd8e2",
+          "head": "0db2f597a2297f35d0f80cd94072b18160dbf2ce2de3b0dd0b10e22d6506cd7a",
+          "mid": "ee3bd550f8123c5040cae8260b75f2aed14b5a03d9c083e418e877e6dc840a90",
+          "far": "14d3c456ec6a4d1740f58512f21bdf908f901fce19970ccfefde57a33f369d2b",
+          "scale_mid": "28cd81c541a9e05fdacd86c6ac9da7511dd3acdcefa7d65353a8ebb143de878f",
+          "scale_far": "c587d987e6fd24286d6e07e170fc4c3fb1a7edc81d81c5f0c12ce96ced127543",
+          "p": "3683505fe68d0dc268a9e78b8e3e3b544a5e41bf40502c8ba5469c3506890b0a"
+        }
+      },
+      {
+        "way": "manual",
+        "seconds": 0.6043141111731529,
+        "peak": {
+          "nvml_peak_mib": 4494.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1960.0,
+          "torch_peak_mib": 3039.03955078125,
+          "torch_before_mib": 984.68798828125,
+          "samples": 57,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "s": [
+          64,
+          64,
+          128
+        ],
+        "labels": "8faa3fe5ee237329635e47c4411302b5675ad651a81082eb9e2e374c7b5f1ec1",
+        "centers": "35c4d7be8aadbc6585a449f46bbdf514163b1b31811d67e5d4fa7fd326b86cc3",
+        "pca": "f96924e23bc9568b4bc171af4875dc73024a4bd08e9404f8d5b8c806b44d06b2",
+        "resident": 282326148,
+        "hashes": {
+          "centers": "35c4d7be8aadbc6585a449f46bbdf514163b1b31811d67e5d4fa7fd326b86cc3",
+          "center_norms": "53c0a478eecbd6160a6d5b041d9ada5aa41ae50136675807809499d053b236ac",
+          "offsets": "320c63223eaa09b143230632b3b0e33eb5ff75d744990356d916b63088e37e7c",
+          "originals": "de590e32c0950466d122a1507e8b6be3d083baf735b1f14e5b855d675a875a6e",
+          "mapping": "6f8f1531c1170336132e3a5cf9fde98aa28840393edd4387ab4d7c7e743586fb",
+          "zeros": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beta_head": "c395ffc48f89b417fe8127eedec37fe0409b556cef0c056928fa8d1fba26272a",
+          "beta_aux": "f2fa7156816c642d8fc1ae10aa378807c49c732ccae64c9e3ae2dba09d478146",
+          "head": "cca5effdbcfbd733de81ceacdd6133115902cc7bd154917a49bd471dbad2682b",
+          "mid": "e885750f5bebcfa791c693a345a22bcff241ab37f75a0e95e31d828039702fb7",
+          "far": "996a10f77ecc17144293726b9f1da49f55922ea2d556c01cc810cd48547ed088",
+          "scale_mid": "fff3f07bd4233166d302c22cc0f7ed44481cbe322c86e9d0e20360512d4a253e",
+          "scale_far": "6f5c0911b54042923b73e69b56e60b49bdb9aa77b2afd07c63b15a8bc867038b",
+          "p": "b3efb9e3ffc6da6835f367611f995a4f0c704ace2ba05fc0348fb7168455ce1a"
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "GPU-b784bec4-8a6c-c644-f478-271d959a084f",
+    "budget": 100,
+    "trial": 1,
+    "paths": [
+      {
+        "way": "auto",
+        "seconds": 0.8341018231585622,
+        "peak": {
+          "nvml_peak_mib": 4516.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1982.0,
+          "torch_peak_mib": 3039.03955078125,
+          "torch_before_mib": 984.68798828125,
+          "samples": 79,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "calibration": 0.22923116758465767,
+        "decision": {
+          "s": [
+            64,
+            64,
+            128
+          ],
+          "factor": 1.0004547059665283,
+          "bounds": {
+            "0.95": 0.002183272892314958,
+            "0.97": 0.0029192520218058304
+          },
+          "points": [
+            {
+              "target": 0.95,
+              "s": [
+                64,
+                64,
+                128
+              ],
+              "C": 48,
+              "R": 128,
+              "E": 0.00019317545826910975,
+              "cost": 0.002183272892314958,
+              "traffic": 1543906.0,
+              "bytes": 282326148,
+              "pred": 0.9326569927907326,
+              "U": 0.958984375,
+              "A": 0.958203125,
+              "S": 0.95625,
+              "scans": 24123.53125,
+              "reuse": 29.885610565543175,
+              "active": null,
+              "F": 0.954296875,
+              "n_encoded": 99831
+            },
+            {
+              "target": 0.97,
+              "s": [
+                64,
+                64,
+                128
+              ],
+              "C": 96,
+              "R": 128,
+              "E": 0.00019317545826910975,
+              "cost": 0.002920579423117945,
+              "traffic": 3064023.0,
+              "bytes": 282326148,
+              "pred": 0.9588288677907325,
+              "U": 0.985546875,
+              "A": 0.984765625,
+              "S": 0.982421875,
+              "scans": 47875.359375,
+              "reuse": 57.48208239674568,
+              "active": null,
+              "F": 0.9796875,
+              "n_encoded": 99831
+            }
+          ]
+        },
+        "s": [
+          64,
+          64,
+          128
+        ],
+        "labels": "f992d69905c6a649bbb4605d8b6927c9665956b3864e3ab1329394d8a042235b",
+        "centers": "09da7dafcd3183e2dbb00bc48a9e00d0834046e205bacf0e89b4dbe638b3403a",
+        "pca": "f86238879db5c819acf6667b42acdbc397dbd0655a82ccc266d21d3aa4e22fbc",
+        "resident": 282326148,
+        "hashes": {
+          "centers": "09da7dafcd3183e2dbb00bc48a9e00d0834046e205bacf0e89b4dbe638b3403a",
+          "center_norms": "2904dfbd6ae637c713f25ea86357d496c9b2dcc6fdde9d8089d7144cd3e4e0d8",
+          "offsets": "0f523170f5601b7769ffb006256700de1740361242f5e3f9f64fe075aa12d07b",
+          "originals": "85ba1ba14ce50956c2e5a62baa61a7b0470d95e2ac51464045b40e3ff4ba8627",
+          "mapping": "6f8f1531c1170336132e3a5cf9fde98aa28840393edd4387ab4d7c7e743586fb",
+          "zeros": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beta_head": "f269da27e9c2f18fbec6c6435cc475990d8e0a70eb150b426c363d6e56b09ffc",
+          "beta_aux": "2bbf450bca8535b62655902a694f1b0edb356b798c07eb9ab712eac2529ef7be",
+          "head": "b88e4e4871bc24791b4cd69fb2cf72596e3d17ec47f3add6d5aa1f4cb6c33d0e",
+          "mid": "da8fb95b06dfd633909b987c62736c59c5dfcdb8b529306e52d3c7116cbccccf",
+          "far": "f3c08a9a08cb4ba9bd85fda7dfbb8a8f4aae1cbd16d2d67c81631bf43d33d504",
+          "scale_mid": "a73e5a4cdc4ab009ef7ad7c74b80b7a112033d056731ca2799acbfb5b6fac9e9",
+          "scale_far": "feca2ed6c68d89f8c41354b96a304a1c6728e2992f51cf5b4b73f0c2da5a86bd",
+          "p": "fdfcd5bbe269d041197761d3c9badf849ec1e334beba24181739bab705d515f1"
+        }
+      },
+      {
+        "way": "manual",
+        "seconds": 0.6812643050216138,
+        "peak": {
+          "nvml_peak_mib": 4494.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1960.0,
+          "torch_peak_mib": 3039.03955078125,
+          "torch_before_mib": 984.68798828125,
+          "samples": 61,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "s": [
+          64,
+          64,
+          128
+        ],
+        "labels": "530a991e95f800ec13035c8b29a26f32ec7d738d3bc65c66295f3bb781eee27b",
+        "centers": "e9b21ad0f37574df01f57a94917896636be7f855430bde7cb3b2d17137aaa7fe",
+        "pca": "dc3d503f87aac1458c33c5c76d2d874e1d56fd73dd471f5b1fe91b381384e5ca",
+        "resident": 282326148,
+        "hashes": {
+          "centers": "e9b21ad0f37574df01f57a94917896636be7f855430bde7cb3b2d17137aaa7fe",
+          "center_norms": "b44a97a308eda4af3d08a40112d3b011d36e39d63862da744b88aaccb794e032",
+          "offsets": "bfd2700d11a87e873dad7754074711c07a3b76cb6127a856aac18bec5b93ae7d",
+          "originals": "e157267fdb7356defeea22a9e8796e9038dcd8dd3b992f384bf7a526840ad0f1",
+          "mapping": "6f8f1531c1170336132e3a5cf9fde98aa28840393edd4387ab4d7c7e743586fb",
+          "zeros": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beta_head": "e2dbdc8dec3cc4280ae2a6b4534c6a46effe358ff0c2c7d215a301f925812905",
+          "beta_aux": "ad53a4110813ccc5d6ab3d1e12ed0f113615c6e3ef84e58acee7a9c8ca29813f",
+          "head": "76f5703c5422bb7c40a42939f8352e8ace589ead42580285636e707bf708eb0a",
+          "mid": "d7966897efe5d5a0b0fead1bb45cd46a86805193b3e9d360ac26d3ee832ce122",
+          "far": "f106956fe10d03e7763030b84e174180db953c42d25de45fb20d06fef4b52eda",
+          "scale_mid": "04771d25253a8d0b5589988b85e0aa2ce3210e46e44351619263861c75c64180",
+          "scale_far": "85ccab582bf931be216142efe7af6b9d483b3515258ed759a9be9870b7b02ede",
+          "p": "61ec1363ab94aa6088ed4bba0322eca46d240c5f3846ee67633b8e9f9503ce65"
+        }
+      },
+      {
+        "way": "cuVS",
+        "seconds": 0.7382242609746754,
+        "peak": {
+          "nvml_peak_mib": 4056.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1522.0,
+          "torch_peak_mib": 1968.8798828125,
+          "torch_before_mib": 984.68798828125,
+          "samples": 69,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "labels": "ce3fc0ce4cec1e853610db5e666c48426ada7eb40a051737723bce8ce5e8ccec",
+        "resident": 290374144
+      }
+    ]
+  },
+  {
+    "uuid": "GPU-b784bec4-8a6c-c644-f478-271d959a084f",
+    "budget": 100,
+    "trial": 2,
+    "paths": [
+      {
+        "way": "auto",
+        "seconds": 0.8358514755964279,
+        "peak": {
+          "nvml_peak_mib": 4516.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1982.0,
+          "torch_peak_mib": 3146.3232421875,
+          "torch_before_mib": 984.68798828125,
+          "samples": 80,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "calibration": 0.22861443785950541,
+        "decision": {
+          "s": [
+            64,
+            32,
+            160
+          ],
+          "factor": 1.0,
+          "bounds": {
+            "0.95": 0.002180237189774446,
+            "0.97": 0.002919599676097032
+          },
+          "points": [
+            {
+              "target": 0.95,
+              "s": [
+                64,
+                32,
+                160
+              ],
+              "C": 48,
+              "R": 128,
+              "E": 0.0003704858072370417,
+              "cost": 0.002180237189774446,
+              "traffic": 1541896.75,
+              "bytes": 266326148,
+              "pred": 0.9322534824971602,
+              "U": 0.962109375,
+              "A": 0.9609375,
+              "S": 0.96015625,
+              "scans": 24092.13671875,
+              "reuse": 30.024847015738487,
+              "active": null,
+              "F": 0.951171875,
+              "n_encoded": 99912
+            },
+            {
+              "target": 0.97,
+              "s": [
+                64,
+                32,
+                160
+              ],
+              "C": 96,
+              "R": 128,
+              "E": 0.0003704858072370417,
+              "cost": 0.002919599676097032,
+              "traffic": 3066965.5,
+              "bytes": 266326148,
+              "pred": 0.9553003574971601,
+              "U": 0.985546875,
+              "A": 0.984375,
+              "S": 0.983203125,
+              "scans": 47921.3359375,
+              "reuse": 57.79202654957771,
+              "active": null,
+              "F": 0.97265625,
+              "n_encoded": 99912
+            }
+          ]
+        },
+        "s": [
+          64,
+          32,
+          160
+        ],
+        "labels": "aef93a1200d836f38b61cefc4ca998da9480441356877b6e7f175cf4be167706",
+        "centers": "698735831c4c15406a54d69dfe6708fb485c4204f9bcd4785a03a0465c44508c",
+        "pca": "1ee346d8661685eed490301024fa2b27e2bce0ddf46f610d9405c46e4e5b774e",
+        "resident": 266326148,
+        "hashes": {
+          "centers": "698735831c4c15406a54d69dfe6708fb485c4204f9bcd4785a03a0465c44508c",
+          "center_norms": "65c43d8af4f6e753bba5982caf90c821b353f612590d7101f06ab302e49d78c4",
+          "offsets": "4215314b1d4084b48b2ffbe229bec032a6da44597dfec23f321940708d73992d",
+          "originals": "8e1e5da4c685206fa769c88977634c1f69f776b7a93c1e589afba3dd54409b2b",
+          "mapping": "6f8f1531c1170336132e3a5cf9fde98aa28840393edd4387ab4d7c7e743586fb",
+          "zeros": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beta_head": "0bb117083b175f33ed7244a3a8fc9ce3919778df16d644977b19a1ad6cfa362a",
+          "beta_aux": "8c15469ecb76d147ae60c91fd97ce43139d5f16e150a10e8ee57fd289f718430",
+          "head": "59ffd5624c5c223a1969325e60b43724404f0efd800d39d421604ffbd4d785a2",
+          "mid": "2af67822c99253b2d1bb519bf23ba6b65a485dd95d36deea53ef0036ff36d12d",
+          "far": "7e7a7a2ff5bdc4c8e390d2e2c9cf362b6abaff517c4a8478a8ac1e23aaf45fab",
+          "scale_mid": "71e34d3c7e0848a20f8e782993e3c5e4ec4b345cc6c14fa04cf92dad1acb96e2",
+          "scale_far": "033cbea4b3fbe36ed0e3b01ebb1fe3228013802bcd2e877e1eee63a8c2405ee3",
+          "p": "3ac769ca50a67465c73fb877bf1fcbf386f401a314c02c19ea3989ec8a970549"
+        }
+      },
+      {
+        "way": "cuVS",
+        "seconds": 0.7278854479081929,
+        "peak": {
+          "nvml_peak_mib": 4056.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1522.0,
+          "torch_peak_mib": 1968.8798828125,
+          "torch_before_mib": 984.68798828125,
+          "samples": 69,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "labels": "32c438f3a18f032c71763da7e201d7b0e60dbb77645aa1e83fe2d1e058e81878",
+        "resident": 290374144
+      },
+      {
+        "way": "manual",
+        "seconds": 0.6101291109807789,
+        "peak": {
+          "nvml_peak_mib": 4494.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1960.0,
+          "torch_peak_mib": 3146.3232421875,
+          "torch_before_mib": 984.68798828125,
+          "samples": 58,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "s": [
+          64,
+          32,
+          160
+        ],
+        "labels": "33879a66e6d5cc44bd5ba152b407571413a98337ed5e313ec33ff414a6ed50d1",
+        "centers": "db26d047e69763082929d70a59c25ae23ac5b000c63ff844d706f987ef83ca3d",
+        "pca": "cdc41ce5b7601ae5867c6d6ec46e4f552abedca8fa6089ed3d4af339fb6aacf0",
+        "resident": 266326148,
+        "hashes": {
+          "centers": "db26d047e69763082929d70a59c25ae23ac5b000c63ff844d706f987ef83ca3d",
+          "center_norms": "51c0b6439882d932f9e76e4d28518b6b80a715ea3e5a801f8cef2f7412fa89eb",
+          "offsets": "8c3a1a3af663b8cfadd8c1d521ceb6a08c3ec252e80dd712be165191c63af6a0",
+          "originals": "cfe7ac8a191efd6720cf0f088ea45c6e945902e00f1166138869110239f03d66",
+          "mapping": "6f8f1531c1170336132e3a5cf9fde98aa28840393edd4387ab4d7c7e743586fb",
+          "zeros": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beta_head": "795c53e54e8b621f6979778b6b117d6d22e907fdaafc942bb746e683f2d96093",
+          "beta_aux": "fb1ce2d66e5df8be7275d6e4d49d88b96824e1a6965efc563737889a17c1c242",
+          "head": "a96155630ab458bf033226a7a3c1f79d1ee9fd78773d21867fdfdacf563ea857",
+          "mid": "6ddcf78c1692d52ffb8c64e6e2089e64d7196bbb3f114bbd1883e1b16fad2d1d",
+          "far": "323bf4a57d47b17c343e58f2fe9203c8a995157b5c08b83a1feb40c80f125ff7",
+          "scale_mid": "659bedbd7443b06f04a1a1586ec8c35255b96e21477bc661c9fed5536ec5347e",
+          "scale_far": "82fe383763d69f37c8366df2bfd0bc293f5006629fcab476fd6afab800e88b48",
+          "p": "24fec503f7762a9b4666ca84fa29a2973465320f8460c0a347ca0f32f56d2937"
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "GPU-b784bec4-8a6c-c644-f478-271d959a084f",
+    "budget": 100,
+    "trial": 3,
+    "paths": [
+      {
+        "way": "cuVS",
+        "seconds": 0.7440418712794781,
+        "peak": {
+          "nvml_peak_mib": 4056.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1522.0,
+          "torch_peak_mib": 1968.8798828125,
+          "torch_before_mib": 984.68798828125,
+          "samples": 70,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "labels": "9959bb6d962a1c642e21288d5119afb719ed17a41244a27cdad96f5d5fd59443",
+        "resident": 290374144
+      },
+      {
+        "way": "auto",
+        "seconds": 0.8234505602158606,
+        "peak": {
+          "nvml_peak_mib": 4518.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1984.0,
+          "torch_peak_mib": 3039.03955078125,
+          "torch_before_mib": 984.68798828125,
+          "samples": 77,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "calibration": 0.22395063610747457,
+        "decision": {
+          "s": [
+            64,
+            64,
+            128
+          ],
+          "factor": 1.0,
+          "bounds": {
+            "0.95": 0.0021803698454700687,
+            "0.97": 0.002919023248271474
+          },
+          "points": [
+            {
+              "target": 0.95,
+              "s": [
+                64,
+                64,
+                128
+              ],
+              "C": 48,
+              "R": 128,
+              "E": 0.00019313304542278173,
+              "cost": 0.0021803698454700687,
+              "traffic": 1539487.5,
+              "bytes": 282326148,
+              "pred": 0.9299240763962173,
+              "U": 0.95703125,
+              "A": 0.955078125,
+              "S": 0.953515625,
+              "scans": 24054.4921875,
+              "reuse": 30.03438375890255,
+              "active": null,
+              "F": 0.95,
+              "n_encoded": 98882
+            },
+            {
+              "target": 0.97,
+              "s": [
+                64,
+                64,
+                128
+              ],
+              "C": 96,
+              "R": 128,
+              "E": 0.00019313304542278173,
+              "cost": 0.002919023248271474,
+              "traffic": 3060992.0,
+              "bytes": 282326148,
+              "pred": 0.9541428263962174,
+              "U": 0.981640625,
+              "A": 0.9796875,
+              "S": 0.977734375,
+              "scans": 47828.0,
+              "reuse": 57.57458880543709,
+              "active": null,
+              "F": 0.97265625,
+              "n_encoded": 98882
+            }
+          ]
+        },
+        "s": [
+          64,
+          64,
+          128
+        ],
+        "labels": "6fa833bf9a658f8192f947822cc1237a5072c48b38272b68506cc1891c44e804",
+        "centers": "e0697ec0161db91d75c25d8d13c2bc832706000172196ec6745adb0b5a838792",
+        "pca": "fb0f118f75954f3bfe9e175bb701887c5b3592dde241d4bb5c721aeca7c870f5",
+        "resident": 282326148,
+        "hashes": {
+          "centers": "e0697ec0161db91d75c25d8d13c2bc832706000172196ec6745adb0b5a838792",
+          "center_norms": "929f8154392862620a88c67f3febd9bec0ee8ae3ca6c515aa453b499ae2e3b47",
+          "offsets": "107e0a9af374d597607044ff9ccb22ceb8a98324450b02d8ef1e5ebf92195709",
+          "originals": "dd1b7101f97c52e982f8937b385572b684b13bf85475e17c01dc3117d8589869",
+          "mapping": "6f8f1531c1170336132e3a5cf9fde98aa28840393edd4387ab4d7c7e743586fb",
+          "zeros": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beta_head": "144f91fc7fcfef84e88b48a036eff0fa969eab335f1525bcd36cbfbfcb4788ab",
+          "beta_aux": "6422f823f5570ff77f7d52182a3673568cf223d2421c9ff2d74d80b78ee54f9e",
+          "head": "8a9a7e8dccf8d5f9c3b3609edbd60e2575eed725e027311b4d809cf80381a92b",
+          "mid": "1d9eaab6638ecc221c49bf98ee493f2bdbe34cbe39a39d5002088afb1b865e65",
+          "far": "b162b4cb7bc09365addcd897752d61ded6c3048d02e9b33f2a6c978b74498f49",
+          "scale_mid": "e55f2ba1d30755a0db10d79bd44c7bf35f46e8e32f93127bf90efc06ff67601b",
+          "scale_far": "4786aba9dec2d5c5471de109cbb6fdaaa2fe811b374bb267cf9aaf928429194d",
+          "p": "33d7608a34d2aa578d49fd299e61d7f98098c813ebd1d0d921eed4ff130fa087"
+        }
+      },
+      {
+        "way": "manual",
+        "seconds": 0.6102262437343597,
+        "peak": {
+          "nvml_peak_mib": 4494.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1960.0,
+          "torch_peak_mib": 3039.03955078125,
+          "torch_before_mib": 984.68798828125,
+          "samples": 57,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "s": [
+          64,
+          64,
+          128
+        ],
+        "labels": "8690ff460bf537409cb6fe862b4b85d19547368a4d7c97e306c2db525226b9e9",
+        "centers": "44318f9282e573fe66cad62918f16ad8242ed4c8c77b6d4d804d7e36c5a22bff",
+        "pca": "bdefa1ae03a5fd578867f7c05e01be646c166186eaaa12ad2bcd2fef0b6841eb",
+        "resident": 282326148,
+        "hashes": {
+          "centers": "44318f9282e573fe66cad62918f16ad8242ed4c8c77b6d4d804d7e36c5a22bff",
+          "center_norms": "0668ec5fd4bfa38a931a5d086ecc5c413d66c77e298122a3c57cf9fd44c97dde",
+          "offsets": "f900ffed6604f4971ff68c7669a48938ab3baa8d6b65099dcdf62e3f686cf4e8",
+          "originals": "373bf162a42fd644b59b0ff29bc4f8efade47435631cfcd1b63776993fd42452",
+          "mapping": "6f8f1531c1170336132e3a5cf9fde98aa28840393edd4387ab4d7c7e743586fb",
+          "zeros": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beta_head": "1c255f37daec194a8deb2ae99ea0ba272ca97b93435ab3cf0bc5d4d9d8f990c2",
+          "beta_aux": "91613d9f06a99d70ae0708f0433af6b5217ee8b518a9f745ccec94705907f34d",
+          "head": "f399d025e36855a48fd43cadcd10cf482550678fb4bea6370cc471f812ac26d6",
+          "mid": "fb89d55ca368e5f102e44ed232530740d44ec8809492467a036477d763b3c970",
+          "far": "55a70ab549567386266292a32044c8047f8da476a638570e003bfd664a5f261c",
+          "scale_mid": "4f64dca92732e4f99f911910d774d692a0fac6c17fa567e9610a9353956500a5",
+          "scale_far": "4cc7afb12819834b5c2a5ca509fc4336584343e86e0a8de7c97edcd6e93c7a4b",
+          "p": "440b346c9ace945e545c4ea07f8db104ad91c5ef8d67886f2dfb3b628a1005da"
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "GPU-b784bec4-8a6c-c644-f478-271d959a084f",
+    "budget": 100,
+    "trial": 4,
+    "paths": [
+      {
+        "way": "auto",
+        "seconds": 0.8263851720839739,
+        "peak": {
+          "nvml_peak_mib": 4516.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1982.0,
+          "torch_peak_mib": 3039.03955078125,
+          "torch_before_mib": 984.68798828125,
+          "samples": 79,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "calibration": 0.22458900697529316,
+        "decision": {
+          "s": [
+            64,
+            64,
+            128
+          ],
+          "factor": 1.0002982665434812,
+          "bounds": {
+            "0.95": 0.002225193105169762,
+            "0.97": 0.002694782155890243
+          },
+          "points": [
+            {
+              "target": 0.95,
+              "s": [
+                64,
+                64,
+                128
+              ],
+              "C": 64,
+              "R": 64,
+              "E": 0.0001930920386124649,
+              "cost": 0.0022258568058258193,
+              "traffic": 2051209.5,
+              "bytes": 282326148,
+              "pred": 0.9357848619485343,
+              "U": 0.96953125,
+              "A": 0.967578125,
+              "S": 0.959375,
+              "scans": 32050.1484375,
+              "reuse": 39.07155990600586,
+              "active": null,
+              "F": 0.957421875,
+              "n_encoded": 100034
+            },
+            {
+              "target": 0.97,
+              "s": [
+                64,
+                64,
+                128
+              ],
+              "C": 96,
+              "R": 64,
+              "E": 0.0001930920386124649,
+              "cost": 0.002694782155890243,
+              "traffic": 3067652.0,
+              "bytes": 282326148,
+              "pred": 0.9490661119485343,
+              "U": 0.984375,
+              "A": 0.982421875,
+              "S": 0.97265625,
+              "scans": 47932.0625,
+              "reuse": 57.62322619557381,
+              "active": null,
+              "F": 0.970703125,
+              "n_encoded": 100034
+            }
+          ]
+        },
+        "s": [
+          64,
+          64,
+          128
+        ],
+        "labels": "eed3a1171d29921a6327bb1672e4849cdaa0f31a470ebcb285c2870017b36607",
+        "centers": "a0200ff24b653bb503d6720419c6fb705b287187d082b138c8c244755ee30c09",
+        "pca": "728931ff2ace5343df0222169f0630f5c395d67d704025be91960b9dc7900530",
+        "resident": 282326148,
+        "hashes": {
+          "centers": "a0200ff24b653bb503d6720419c6fb705b287187d082b138c8c244755ee30c09",
+          "center_norms": "ac89b62f1a3b032f1ccda1d3220b9fe85162f247a6e38f5a6e93b6dfc5c340ea",
+          "offsets": "f7c64c640926ba082b18d715d300f0cfce3c2bb6693ff0b520add8ec0e41c18f",
+          "originals": "fa73d04dfe32666e553d7be409cde1b06a1ea791d76d8c59908dde3c400dfe39",
+          "mapping": "6f8f1531c1170336132e3a5cf9fde98aa28840393edd4387ab4d7c7e743586fb",
+          "zeros": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beta_head": "dda370e4576a00c1f4095e5a17cd01ad505ad1ff41a4f10958a8856911f4be1b",
+          "beta_aux": "2d3dc45eac9a0ca804616cb42710b2ec19e54fe1a83deb937b17b5500fec4bfb",
+          "head": "a495f6b53bf22e8fddacdb5bc429ad51e14b02a9c4f397c3da46910a5ec37427",
+          "mid": "4d08e37d9d368e402032459cbc221b86524fbcc6e2e82055f483d60a1822e62c",
+          "far": "cb701b347ec3e844e7f86214094cd35d18ee936ff955d64a947d348058d23fff",
+          "scale_mid": "fbba6ae62ba8b70783b5989c0c3cd45cca78df61589cf4e82c12d21d911d54f6",
+          "scale_far": "d72cf211cdf706f6329b48fd756eae57f4123f73e0274c95aadda42b5a00c415",
+          "p": "fc41d347dda1f0dac412a012f51086c096ef0b14c1cacfba1dbd2ca1f9cb9db5"
+        }
+      },
+      {
+        "way": "manual",
+        "seconds": 0.5931673240847886,
+        "peak": {
+          "nvml_peak_mib": 4494.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1960.0,
+          "torch_peak_mib": 3039.03955078125,
+          "torch_before_mib": 984.68798828125,
+          "samples": 57,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "s": [
+          64,
+          64,
+          128
+        ],
+        "labels": "19c752a5259de75cf168cee91c28f30088879939ab16c68b3ed58ab4d89de200",
+        "centers": "da507abdd5e098a38c0788d2fc935b31ee7d501d4e5684591164fef023226d6f",
+        "pca": "c008e16ce3f825d932241188dafe2fa962cffaacd2b80fce139c527fd9cd05b7",
+        "resident": 282326148,
+        "hashes": {
+          "centers": "da507abdd5e098a38c0788d2fc935b31ee7d501d4e5684591164fef023226d6f",
+          "center_norms": "215b455326491b50eaf1a351e5289f78163abd674c6d695051cd27aa62abc564",
+          "offsets": "da835779ba0291fc45eee2b732583a148838317c9e93cf188897c13a120a40ca",
+          "originals": "ddadfe79eb7fc470e8fb8f759a406481562c113f56bfb8f19948f1e89dbbbc7a",
+          "mapping": "6f8f1531c1170336132e3a5cf9fde98aa28840393edd4387ab4d7c7e743586fb",
+          "zeros": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beta_head": "a08aa00c3e314533fdcff2d438440c9a36b394b63e67ab043f59d374bef104a2",
+          "beta_aux": "a3c98a40aa542ebe531e63229205d576e861fa971c06bfbc536bcd0e5f26f293",
+          "head": "d09c77bf7d3fc71327fe40ba846e20ffe7f3707361ad57e9b3b4c3db05cb0d7e",
+          "mid": "7e253b675363ec14b18079c41edd40b9c27d0fb5d7ff41d1b72cdaf196b917f0",
+          "far": "5a29da919453495602e6c4dda295c91b6038ca857eaf7c97de1136b5c86d9be4",
+          "scale_mid": "30a87ea61a7a96418b0c7a6ed1b6a3deba8152a8101ff5c5ff93a9bbaff3210f",
+          "scale_far": "9eeffdeaf4f68e547bb3eb54279fd1e612f4b228a7451c759f6e52c5cf0ab0b2",
+          "p": "1ac14b238a0029e98b29333efb0e975b5df607b2787626bbf93ce59427cb4674"
+        }
+      },
+      {
+        "way": "cuVS",
+        "seconds": 0.7277709390036762,
+        "peak": {
+          "nvml_peak_mib": 4044.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1510.0,
+          "torch_peak_mib": 1968.8798828125,
+          "torch_before_mib": 984.68798828125,
+          "samples": 67,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "labels": "143709d6f10cd3415f51d845ae9e1621a017548607f1d762652fef7621fb44a2",
+        "resident": 290374144
+      }
+    ]
+  },
+  {
+    "uuid": "GPU-b784bec4-8a6c-c644-f478-271d959a084f",
+    "budget": 100,
+    "trial": 5,
+    "paths": [
+      {
+        "way": "auto",
+        "seconds": 0.8312156586907804,
+        "peak": {
+          "nvml_peak_mib": 4516.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1982.0,
+          "torch_peak_mib": 3146.3232421875,
+          "torch_before_mib": 984.68798828125,
+          "samples": 80,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "calibration": 0.22785615595057607,
+        "decision": {
+          "s": [
+            64,
+            32,
+            160
+          ],
+          "factor": 1.0,
+          "bounds": {
+            "0.95": 0.002181607824950435,
+            "0.97": 0.002921654077004471
+          },
+          "points": [
+            {
+              "target": 0.95,
+              "s": [
+                64,
+                32,
+                160
+              ],
+              "C": 48,
+              "R": 128,
+              "E": 0.00037060600734310155,
+              "cost": 0.002181607824950435,
+              "traffic": 1543690.0,
+              "bytes": 266326148,
+              "pred": 0.9302982353463776,
+              "U": 0.95859375,
+              "A": 0.95859375,
+              "S": 0.958203125,
+              "scans": 24120.15625,
+              "reuse": 29.928842559456825,
+              "active": null,
+              "F": 0.95,
+              "n_encoded": 99397
+            },
+            {
+              "target": 0.97,
+              "s": [
+                64,
+                32,
+                160
+              ],
+              "C": 96,
+              "R": 128,
+              "E": 0.00037060600734310155,
+              "cost": 0.002921654077004471,
+              "traffic": 3071025.5,
+              "bytes": 266326148,
+              "pred": 0.9549076103463775,
+              "U": 0.983984375,
+              "A": 0.983984375,
+              "S": 0.9828125,
+              "scans": 47984.7734375,
+              "reuse": 57.67758563160896,
+              "active": null,
+              "F": 0.97265625,
+              "n_encoded": 99397
+            }
+          ]
+        },
+        "s": [
+          64,
+          32,
+          160
+        ],
+        "labels": "7086f6a65100962761f67887ce4e03b672743948596bac24659e5e6f7c61ac22",
+        "centers": "5c8b57ba7898673c7b21e87d97b1e23e741510021f7dac5b55766f0339431a47",
+        "pca": "3a9c0287f568e81c7812fd1562743aee0daaecaa9eedad27fd413e1c24e3dd6d",
+        "resident": 266326148,
+        "hashes": {
+          "centers": "5c8b57ba7898673c7b21e87d97b1e23e741510021f7dac5b55766f0339431a47",
+          "center_norms": "772c9dd453e326e1668386d246c543a823770581ed452ffea062476065893136",
+          "offsets": "325f1195cca81f95e9463fefd7669ba9142fdb2708d855ab47f6448df1c04b47",
+          "originals": "bb4309327e2886caa60d53ce1eac7669709979cf5ad763308730900aac40416d",
+          "mapping": "6f8f1531c1170336132e3a5cf9fde98aa28840393edd4387ab4d7c7e743586fb",
+          "zeros": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beta_head": "f496c73eac5f23d6e3f01d95940be232b10b2c6fb67e0f8236a5297992e2ea2e",
+          "beta_aux": "7b3799fd8f1b6f0117247b34bee06cd83e34a0f664daa5415e9a67a0c29be6b2",
+          "head": "39a2832d0f0bf016eb0817e796462c5bbea97e10f83a5ce1e8330e4b3107ed05",
+          "mid": "b96e824fe08330994eec6d2dfdeb9323639150dea6fae0af7c3f4322b166c0a8",
+          "far": "16a74862c5d3579884b0e2eb541a30827eda4a2111cea33119a95e137f2ec66b",
+          "scale_mid": "a854c244467571a62f6a877734026ebe02f3a502064b714510687ce827cf6ecb",
+          "scale_far": "d9583cefa19a7d393b3ee0ef477abd426d611764743727b07cb2b8ae19c7f686",
+          "p": "7d92e26389156505c37fe08be59323a43fa8b886199d9149947a94ff78c1699f"
+        }
+      },
+      {
+        "way": "cuVS",
+        "seconds": 0.7268975698389113,
+        "peak": {
+          "nvml_peak_mib": 4056.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1522.0,
+          "torch_peak_mib": 1968.8798828125,
+          "torch_before_mib": 984.68798828125,
+          "samples": 70,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "labels": "b19cb418e6a2db413d979cd42f4ec36ede0c8ade3ba8beee66cf98462c18c95b",
+        "resident": 290374144
+      },
+      {
+        "way": "manual",
+        "seconds": 0.6076851198449731,
+        "peak": {
+          "nvml_peak_mib": 4494.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1960.0,
+          "torch_peak_mib": 3146.3232421875,
+          "torch_before_mib": 984.68798828125,
+          "samples": 58,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "s": [
+          64,
+          32,
+          160
+        ],
+        "labels": "c8b9687972e97d099577e08710a42bfc6e81c39337e02dab39ed43bfb7b5a182",
+        "centers": "c05985731670ba92f7f97f587cfbb54ec2060ae674407b2b69d49fa6757467c1",
+        "pca": "61c207db3ec9a14711a64f82dc4b4e13050e8f815bf0ebb1a5d115041af2f522",
+        "resident": 266326148,
+        "hashes": {
+          "centers": "c05985731670ba92f7f97f587cfbb54ec2060ae674407b2b69d49fa6757467c1",
+          "center_norms": "4393a6659c7783b484d8a2f96e7e87fcf47346da42c9d0b17e350ed4a4253cfd",
+          "offsets": "c99231d1ff026845dff84fd1e97167934f3b822f46364553ec9ac9d0814941fe",
+          "originals": "ee9e0ccf78a8d177f3932ba831df24cfadafe066e29f3e45d62f6cdc463b3660",
+          "mapping": "6f8f1531c1170336132e3a5cf9fde98aa28840393edd4387ab4d7c7e743586fb",
+          "zeros": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beta_head": "258de37805fb9e28f1f222b8ff7829e0754452c4ee003e8eb7068618ba3360d5",
+          "beta_aux": "9a075fbb901c383050d6992d3bfa38cc929a7d067f7d03e0713366f2953519d5",
+          "head": "dad33db0f1dae396e7c01c4660db09f538b17c014526c7f11ca22cc5f0e2c23f",
+          "mid": "72d1a4dc8a121f5821dc668d576931da02119b2e1526c93d2320df53fb6a3dd3",
+          "far": "7ee48f683b0634f1e9926e7c028b11d2cd1f469608de25cac4416ff158445d45",
+          "scale_mid": "a10096e59161b83123ae4b57cd8883129cfc4679d276100d13416ad7088688d4",
+          "scale_far": "885c1a3865174d760099d7e8acd24672023dd879c224797c2490222df5de5e2e",
+          "p": "dd01b87ebaba878e3dca209ececa4d969c2852dddb6f0c8efa578c6c98c5b7f7"
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "GPU-b784bec4-8a6c-c644-f478-271d959a084f",
+    "budget": 120,
+    "trial": 0,
+    "paths": [
+      {
+        "way": "cuVS",
+        "seconds": 0.7309316927567124,
+        "peak": {
+          "nvml_peak_mib": 4044.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1510.0,
+          "torch_peak_mib": 1968.8798828125,
+          "torch_before_mib": 984.68798828125,
+          "samples": 68,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "labels": "5652f5a1f9e629c79415487e1a5db44a8af8d865ad9564dd96a17aac58863f8d",
+        "resident": 290374144
+      },
+      {
+        "way": "auto",
+        "seconds": 0.9113649716600776,
+        "peak": {
+          "nvml_peak_mib": 4510.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1976.0,
+          "torch_peak_mib": 3207.60107421875,
+          "torch_before_mib": 984.68798828125,
+          "samples": 87,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "calibration": 0.31752024637535214,
+        "decision": {
+          "s": [
+            64,
+            160,
+            32
+          ],
+          "factor": 1.0549564906963127,
+          "bounds": {
+            "0.95": 0.0020731878905665257,
+            "0.97": 0.0026953008242631524
+          },
+          "points": [
+            {
+              "target": 0.95,
+              "s": [
+                64,
+                160,
+                32
+              ],
+              "C": 48,
+              "R": 128,
+              "E": 2.0381680404711296e-05,
+              "cost": 0.002187123021586153,
+              "traffic": 1545138.25,
+              "bytes": 330326148,
+              "pred": 0.9460725078604684,
+              "U": 0.95859375,
+              "A": 0.9578125,
+              "S": 0.95625,
+              "scans": 24142.78515625,
+              "reuse": 30.017852783203125,
+              "active": null,
+              "F": 0.9546875,
+              "n_encoded": 99744
+            },
+            {
+              "target": 0.97,
+              "s": [
+                64,
+                160,
+                32
+              ],
+              "C": 96,
+              "R": 64,
+              "E": 2.0381680404711296e-05,
+              "cost": 0.0026953008242631524,
+              "traffic": 3066280.5,
+              "bytes": 330326148,
+              "pred": 0.9620881328604683,
+              "U": 0.985546875,
+              "A": 0.984765625,
+              "S": 0.972265625,
+              "scans": 47910.6328125,
+              "reuse": 57.930946350097656,
+              "active": null,
+              "F": 0.9703125,
+              "n_encoded": 99744
+            }
+          ]
+        },
+        "s": [
+          64,
+          160,
+          32
+        ],
+        "labels": "7557068f7389a31350f1d1e97a1da3249683918e3e65850cb5885b47da13f444",
+        "centers": "1306d5781d1c40bf526dc989c07b830ee30f9140fb434cc663de31ce1c04967c",
+        "pca": "29c1dde610f7feb0eaaf4e82d796cd9dfe00d5f8aa7f63073c3134089dbbc208",
+        "resident": 330326148,
+        "hashes": {
+          "centers": "1306d5781d1c40bf526dc989c07b830ee30f9140fb434cc663de31ce1c04967c",
+          "center_norms": "9ac963e7134bacf9904d1078d05eeed42d7e169ddc17c6e2f04ff0b46ecbf66b",
+          "offsets": "5800c3815b64682af3afc1246d2718e502cb9fad6fd971d2e789e8108a9ea7ba",
+          "originals": "08cb4e7ecb48a7d0d7555e1e84f6475be4e004bae8439385be3f9527e4c470b1",
+          "mapping": "6f8f1531c1170336132e3a5cf9fde98aa28840393edd4387ab4d7c7e743586fb",
+          "zeros": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beta_head": "c601e8ac9567f16d97168c9a63844c9dd182f6372bf33b5d90f5a9c6f7fb1d30",
+          "beta_aux": "4654e913176574a955d0cf6aa12cc40c093aa696fe81f2ed5b47abac6a544373",
+          "head": "8c73f8758a4bf40dd50c56cd558c7ae805e454715669c2ba3760bdf846d95c28",
+          "mid": "54e39f1655e4c78222ce5be2e809408c6fc14daf9eeaa3f305dfc0e91b7ec76d",
+          "far": "7ab8299df5fc25562c9789505bd628296236664b38a908e43948c80fd43aae22",
+          "scale_mid": "064aaf19d28f2545393a4b172c8e432068b39c6ae611180d8fab762dadfc557f",
+          "scale_far": "e574a85b089714915b6f1bf2b286c5e62a7a963494ef4441d334265ba925afca",
+          "p": "3daac403df8f30f6c4ef609b4f4ba6eaca22d4fda8f05ab762059e8e62504a82"
+        }
+      },
+      {
+        "way": "manual",
+        "seconds": 0.6029078331775963,
+        "peak": {
+          "nvml_peak_mib": 4494.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1960.0,
+          "torch_peak_mib": 3207.60107421875,
+          "torch_before_mib": 984.68798828125,
+          "samples": 56,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "s": [
+          64,
+          160,
+          32
+        ],
+        "labels": "84e5e4e719518c1f984c93bba07de168720fd510d9f89d08fab2c882da4da688",
+        "centers": "227a9ba71d6174ed63ca2df302d87343377747788365df54a13df3b44ee167fd",
+        "pca": "5bf25fb8b3cdf129bf28210cc3b794781af1b2dadd2191d9b0e56454592fc59c",
+        "resident": 330326148,
+        "hashes": {
+          "centers": "227a9ba71d6174ed63ca2df302d87343377747788365df54a13df3b44ee167fd",
+          "center_norms": "a9708b5f411efeb02d9a1c2d0a668e3e56346f960361eb8150601bedd9034e52",
+          "offsets": "dc97c691a624f637a45bcb7eea25f6b56d0199d4ea4fae9bf311b45048e882b0",
+          "originals": "7f630748af8c875497373a3894e48477aa82ccea041b4ebf490d24820f104297",
+          "mapping": "6f8f1531c1170336132e3a5cf9fde98aa28840393edd4387ab4d7c7e743586fb",
+          "zeros": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beta_head": "2ba7ac2d6d6b48661a7fb00d2460c04c8d1e94493db670de8087ba345cdb3904",
+          "beta_aux": "7df973007bd3a56cb411bd406a02f26cd8b2d493b74b854c5695ab547dbf4b6c",
+          "head": "6d03d9fd586ddd94d13593c635ef4c2f016af472e509115e12574d5f59308386",
+          "mid": "b6410b531763e4a5b64883c0ea832e084784d4e613f5e66fa21e591f48392969",
+          "far": "40c94bde70477c811c85f762675509018231c18a66f474f253752c734a258b6a",
+          "scale_mid": "f455eeeb853741127a93bbe2b56a548aa54075049c8c338463456858a0e3a361",
+          "scale_far": "a490aeab4e3efa62983cf09475393f1cf882db2d4621c0acb1ba648f5c517191",
+          "p": "9f5c94ac17af3b187a5db8c783c2642c0b1a780a93c49d18bf2de88b0855d56c"
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "GPU-b784bec4-8a6c-c644-f478-271d959a084f",
+    "budget": 120,
+    "trial": 1,
+    "paths": [
+      {
+        "way": "auto",
+        "seconds": 0.9657838707789779,
+        "peak": {
+          "nvml_peak_mib": 4512.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1978.0,
+          "torch_peak_mib": 2978.24853515625,
+          "torch_before_mib": 984.68798828125,
+          "samples": 88,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "calibration": 0.3511350089684129,
+        "decision": {
+          "s": [
+            96,
+            96,
+            64
+          ],
+          "factor": 1.0003206493140924,
+          "bounds": {
+            "0.95": 0.0020698645744366122,
+            "0.97": 0.0024438376341629144
+          },
+          "points": [
+            {
+              "target": 0.95,
+              "s": [
+                96,
+                96,
+                64
+              ],
+              "C": 48,
+              "R": 32,
+              "E": 5.0117725657895936e-05,
+              "cost": 0.0020705282750926694,
+              "traffic": 2307532.5,
+              "bytes": 346326148,
+              "pred": 0.9408971153481945,
+              "U": 0.95703125,
+              "A": 0.95703125,
+              "S": 0.955859375,
+              "scans": 24036.796875,
+              "reuse": 29.928842559456825,
+              "active": null,
+              "F": 0.95546875,
+              "n_encoded": 102094
+            },
+            {
+              "target": 0.97,
+              "s": [
+                96,
+                96,
+                64
+              ],
+              "C": 64,
+              "R": 64,
+              "E": 5.0117725657895936e-05,
+              "cost": 0.0024438376341629144,
+              "traffic": 3068637.0,
+              "bytes": 346326148,
+              "pred": 0.9565221153481945,
+              "U": 0.971484375,
+              "A": 0.971484375,
+              "S": 0.971484375,
+              "scans": 31964.96875,
+              "reuse": 38.97666931152344,
+              "active": null,
+              "F": 0.97109375,
+              "n_encoded": 102094
+            }
+          ]
+        },
+        "s": [
+          96,
+          96,
+          64
+        ],
+        "labels": "ea69c48040ec903c0f601ea7c0933d9a73cf430651c8a01af62ab0fc31c100bd",
+        "centers": "8853b5312796b5a764dad8dc6eaf059c95e2d5b7e818e7ca3e73288397c07d87",
+        "pca": "826083fa949be242343598b03832560aa5a16b8d44903b0985f7292207046788",
+        "resident": 346326148,
+        "hashes": {
+          "centers": "8853b5312796b5a764dad8dc6eaf059c95e2d5b7e818e7ca3e73288397c07d87",
+          "center_norms": "d5109baa2a8e194f36ffd8782356c9c41dc0ac9b2c9d317a5ccbadedda85ac6d",
+          "offsets": "a48248ef488f15571caaba172611138ebf94d8c1a9864d3caac2f6f3c9982cdc",
+          "originals": "95e105a84c4d76e29a3d1338c04a838978bd506b8a3ecbf254f61962234bf2dc",
+          "mapping": "6f8f1531c1170336132e3a5cf9fde98aa28840393edd4387ab4d7c7e743586fb",
+          "zeros": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beta_head": "c6a5fc7c4abda86aa271635a307b8975230c3a9771516acee1fd5750590e7c18",
+          "beta_aux": "907c4f26c9a171347e2c17eec16e9909cfb7ed0d1d5541a219689afc4d09e5bc",
+          "head": "b2892834994eaf35650b72d673c8b41409320a6011753cbca1a7ef02cc88b1cc",
+          "mid": "aa4a13c5fad781e0abd492b5c77ab2f914401a4ab97d6ea81c106dadef032f34",
+          "far": "4a0c618a2eabb76aa8dda88a956524f1b1c3c8296b2a7b3dbd3f14b68323cc66",
+          "scale_mid": "3e15a879e420a868b1399e6c0dea5d3ebee67f09bbf7ca747418e3eae4eb63b0",
+          "scale_far": "0ae99d64391818b76f96fc7977619fe1ed7ddd1cdaa81afd3891912718c08bc6",
+          "p": "5f6c93d9ca818cff7ea10b971f26fa3c9c95b346a436df3123cbbd3aa5ea44cc"
+        }
+      },
+      {
+        "way": "manual",
+        "seconds": 0.5964186689816415,
+        "peak": {
+          "nvml_peak_mib": 4496.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1962.0,
+          "torch_peak_mib": 2978.24853515625,
+          "torch_before_mib": 984.68798828125,
+          "samples": 57,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "s": [
+          96,
+          96,
+          64
+        ],
+        "labels": "0fd7036fb59b1f504e8b333a8cf41aa09abca663a4364c28750e932274431293",
+        "centers": "32e8eb6bb3425b02082797669f7fbedaf4525c88b4c9757a96a5b238f298eacf",
+        "pca": "505aceac7e3e87575df5fad1e60dfc01332ac8b652f9b7895338d3dc120ec3bd",
+        "resident": 346326148,
+        "hashes": {
+          "centers": "32e8eb6bb3425b02082797669f7fbedaf4525c88b4c9757a96a5b238f298eacf",
+          "center_norms": "4ae5beb27415aa118637a4124017a3fd49894ce3ef6828f0d6ceafa37a67f181",
+          "offsets": "4f1403606826b9cd29b563e8b9c456c3a4123cbb932130ee1ae7eb594f2a0085",
+          "originals": "3bf3b1df51dddc8c3fb10cdac73fa87b47528da448e365881ef616b49d0be928",
+          "mapping": "6f8f1531c1170336132e3a5cf9fde98aa28840393edd4387ab4d7c7e743586fb",
+          "zeros": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beta_head": "1e868c2dbca198422f30a9a612f4a11f367fec460931cf682d3f4840904c5abc",
+          "beta_aux": "cbfa699875b42bd98784280fd9785931245b92f2474c19092cbc68083d4ce35b",
+          "head": "005782abfc0ff949e572c795adbf2b03fba782d01797db60a157122eea648898",
+          "mid": "f733a154124951d34b917a2ac2ee5e9626a5883e332fd4a396827c8e9b49525e",
+          "far": "2b1381a4161e2c67aee88a0acaffce7cafa8806c76cc6119a93dacf1426f04e6",
+          "scale_mid": "d0e93672d01f0b8e18621baef88595eaf96f94d597596cae80b5917d7e52bfcc",
+          "scale_far": "b91140820fe3f0830757237aafca4b310e5facf837b209da49cf1e4db69c47cc",
+          "p": "f371074eb8907410ae5f940a5c67387b7be388026ec05224c218b827abe4af58"
+        }
+      },
+      {
+        "way": "cuVS",
+        "seconds": 0.7225363329052925,
+        "peak": {
+          "nvml_peak_mib": 4056.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1522.0,
+          "torch_peak_mib": 1968.8798828125,
+          "torch_before_mib": 984.68798828125,
+          "samples": 69,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "labels": "661d870c7a82bb3d76af71ba1b6fdda7dfe831822d3ec54d6c3aafe6d390169b",
+        "resident": 290374144
+      }
+    ]
+  },
+  {
+    "uuid": "GPU-b784bec4-8a6c-c644-f478-271d959a084f",
+    "budget": 120,
+    "trial": 2,
+    "paths": [
+      {
+        "way": "auto",
+        "seconds": 0.9353024591691792,
+        "peak": {
+          "nvml_peak_mib": 4514.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1980.0,
+          "torch_peak_mib": 3069.31298828125,
+          "torch_before_mib": 984.68798828125,
+          "samples": 87,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "calibration": 0.3351985882036388,
+        "decision": {
+          "s": [
+            96,
+            32,
+            128
+          ],
+          "factor": 1.0,
+          "bounds": {
+            "0.95": 0.0020755036676545565,
+            "0.97": 0.002874024750247713
+          },
+          "points": [
+            {
+              "target": 0.95,
+              "s": [
+                96,
+                32,
+                128
+              ],
+              "C": 48,
+              "R": 32,
+              "E": 0.00019160168559876345,
+              "cost": 0.0020755036676545565,
+              "traffic": 2318606.25,
+              "bytes": 314326148,
+              "pred": 0.934664454193338,
+              "U": 0.95859375,
+              "A": 0.95859375,
+              "S": 0.958203125,
+              "scans": 24152.1484375,
+              "reuse": 29.778162017464638,
+              "active": null,
+              "F": 0.952734375,
+              "n_encoded": 101479
+            },
+            {
+              "target": 0.97,
+              "s": [
+                96,
+                32,
+                128
+              ],
+              "C": 96,
+              "R": 32,
+              "E": 0.00019160168559876345,
+              "cost": 0.002874024750247713,
+              "traffic": 4599404.25,
+              "bytes": 314326148,
+              "pred": 0.9612269541933379,
+              "U": 0.985546875,
+              "A": 0.985546875,
+              "S": 0.984765625,
+              "scans": 47910.4609375,
+              "reuse": 57.514507323503494,
+              "active": null,
+              "F": 0.978125,
+              "n_encoded": 101479
+            }
+          ]
+        },
+        "s": [
+          96,
+          32,
+          128
+        ],
+        "labels": "02c2606a46e23da8faa3ab66722b909840c48381815250cc49f56c413324db7f",
+        "centers": "9655e2faa10e4aa6e5c599f121e6a6646076066c7b110e361bc500826f04ebc7",
+        "pca": "24fe79697b6676227fc889f230d949d13b532ff85302977c4b42e5f052ac9e14",
+        "resident": 314326148,
+        "hashes": {
+          "centers": "9655e2faa10e4aa6e5c599f121e6a6646076066c7b110e361bc500826f04ebc7",
+          "center_norms": "2656cdbd7923539ba6d42894094294636b685974f76030aa2f7fe452ed3dc232",
+          "offsets": "72b3181d3ba51e1b3167d16893cde3db5b1550f94a5feef5e2fe9f17a7af2392",
+          "originals": "d25343aab5b1a418735d4327d118fff695dba98231373540b1c136d221bf786d",
+          "mapping": "6f8f1531c1170336132e3a5cf9fde98aa28840393edd4387ab4d7c7e743586fb",
+          "zeros": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beta_head": "12b209f6171431638f895bf48e9de5485815137d9b2ac570afc1a56492bb0ba1",
+          "beta_aux": "633d8ca5e609274f4e2bf953c2f151d268ac4f3757dfbcce6153716bfaafa975",
+          "head": "ca1e16b4a2ca92b1928e3f77ca20338f8d542a3bf96eefc98b4156051378d70d",
+          "mid": "c7662c44c15f3639fea4419f0945e51978584d3d0bb21ed1b1a0cb3af570f19f",
+          "far": "6f21897d478fb58e167443e273c15a6829da51feabd9a9123daabee47810ac31",
+          "scale_mid": "42def56e32c0f48eeee3ead1ad5b0e822598d7191fcb61472042b4efb7af3cb6",
+          "scale_far": "ab980f3fdb5cba18852ca2e9d887e6bfe208863b9bc9a0c1addb511ce183134c",
+          "p": "f9dc0950c3d7c0e1b86e8f2d03fd305a03bce17ea1fa9ce24cff81785afbb4b0"
+        }
+      },
+      {
+        "way": "cuVS",
+        "seconds": 0.76400694437325,
+        "peak": {
+          "nvml_peak_mib": 4050.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1516.0,
+          "torch_peak_mib": 1968.8798828125,
+          "torch_before_mib": 984.68798828125,
+          "samples": 72,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "labels": "e602810fa2e0cfca22d6282d7e7763ccf2c58c1540c203678015a0da04bedbcf",
+        "resident": 290374144
+      },
+      {
+        "way": "manual",
+        "seconds": 0.6117902267724276,
+        "peak": {
+          "nvml_peak_mib": 4494.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1960.0,
+          "torch_peak_mib": 3069.31298828125,
+          "torch_before_mib": 984.68798828125,
+          "samples": 59,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "s": [
+          96,
+          32,
+          128
+        ],
+        "labels": "fb39b22d054174329f2c65aaeebed99dbd755f6325c4bbc4f025d25991611c65",
+        "centers": "2128a2f1727cb77a0ec57255973d5a4f0e5d26e8c3a3ec5dc78fd7ca3165b200",
+        "pca": "a97207ff4ab243e17929f47ff108126dad23a9a324734e591bf7391aa09b56b7",
+        "resident": 314326148,
+        "hashes": {
+          "centers": "2128a2f1727cb77a0ec57255973d5a4f0e5d26e8c3a3ec5dc78fd7ca3165b200",
+          "center_norms": "9b07c25ce0baa60a6f3541ea8d117c8971a997e3a5877b336f8f1fec9173da15",
+          "offsets": "50590e1879113139415f6ddd7f3ddbf0412034079ecc845d6a541034d54a72d1",
+          "originals": "e0bd2844c6724c21dcfd548be2ffcf39546b8843c6193af4e9f7dd846b254c9c",
+          "mapping": "6f8f1531c1170336132e3a5cf9fde98aa28840393edd4387ab4d7c7e743586fb",
+          "zeros": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beta_head": "d1a263eb1b6b5736d523d75ac1b4dcabd0943f67dab24344b3468e28255ab1d2",
+          "beta_aux": "2e20924bd422905040b98c76afd5cb7beba6d34006898fa103e823acee986c99",
+          "head": "3879e732d87ab1641075aef38f66a7b65ef34adc662feb76f113cff158b4676b",
+          "mid": "3a14234af9da74301af44ad75c74b2f5826c50b0ce2a8fb2225c8225713a3423",
+          "far": "799547c3227b76a452842cf78c64ebe36a7a6cd6cc537657057df7c4c38ae131",
+          "scale_mid": "d8e6ce4a638a7e0bd9c56c30330a34ef63dccc131dd64d4745e1d562a9c570ec",
+          "scale_far": "c0122d00fe0f31da19efb79a0c8e902f3ef3b32357faecc718964667645ebcb4",
+          "p": "062b96998a121bab90082bc16bb380d0621c3a64497559ae744bd34c7ea60a77"
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "GPU-b784bec4-8a6c-c644-f478-271d959a084f",
+    "budget": 120,
+    "trial": 3,
+    "paths": [
+      {
+        "way": "cuVS",
+        "seconds": 0.7329494110308588,
+        "peak": {
+          "nvml_peak_mib": 4056.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1522.0,
+          "torch_peak_mib": 1968.8798828125,
+          "torch_before_mib": 984.68798828125,
+          "samples": 69,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "labels": "efeca8fc1baad0f70e8284506fdc6e41651a1575c73fc2c7fad11fcf9197e883",
+        "resident": 290374144
+      },
+      {
+        "way": "auto",
+        "seconds": 0.9295630818232894,
+        "peak": {
+          "nvml_peak_mib": 4510.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1976.0,
+          "torch_peak_mib": 3069.31298828125,
+          "torch_before_mib": 984.68798828125,
+          "samples": 88,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "calibration": 0.3336134096607566,
+        "decision": {
+          "s": [
+            96,
+            32,
+            128
+          ],
+          "factor": 1.0,
+          "bounds": {
+            "0.95": 0.002074835708127545,
+            "0.97": 0.0028739563636131244
+          },
+          "points": [
+            {
+              "target": 0.95,
+              "s": [
+                96,
+                32,
+                128
+              ],
+              "C": 48,
+              "R": 32,
+              "E": 0.00019157722925317917,
+              "cost": 0.002074835708127545,
+              "traffic": 2314239.75,
+              "bytes": 314326148,
+              "pred": 0.9346653020558574,
+              "U": 0.958203125,
+              "A": 0.958203125,
+              "S": 0.958203125,
+              "scans": 24106.6640625,
+              "reuse": 29.648462310433388,
+              "active": null,
+              "F": 0.95625,
+              "n_encoded": 101969
+            },
+            {
+              "target": 0.97,
+              "s": [
+                96,
+                32,
+                128
+              ],
+              "C": 96,
+              "R": 32,
+              "E": 0.00019157722925317917,
+              "cost": 0.0028739563636131244,
+              "traffic": 4598914.5,
+              "bytes": 314326148,
+              "pred": 0.9604465520558574,
+              "U": 0.983984375,
+              "A": 0.983984375,
+              "S": 0.983984375,
+              "scans": 47905.359375,
+              "reuse": 57.491302490234375,
+              "active": null,
+              "F": 0.980859375,
+              "n_encoded": 101969
+            }
+          ]
+        },
+        "s": [
+          96,
+          32,
+          128
+        ],
+        "labels": "a5f2eaeb02e8561daad812acb2179e556cbcd1d4967b3cfa1d8611603a2384f5",
+        "centers": "d8a95c06f63eaae684ea492d2ae48f2a199483627193935f88c0941ae5a44964",
+        "pca": "f964d6773e6587de6a1e12a63420935392aaaeeafdb5b90e645cfb9c8f880504",
+        "resident": 314326148,
+        "hashes": {
+          "centers": "d8a95c06f63eaae684ea492d2ae48f2a199483627193935f88c0941ae5a44964",
+          "center_norms": "429e4ff09a5844f0c6a185fb39c278ab915dc65dde4603bae4499c60ddddce9e",
+          "offsets": "ff1694753a4fb7439b3cd5e45a52bcb25619968c118fdb18b2e1d0ebf630691c",
+          "originals": "ae93fc0b80c1bc24cd7cf7428bc81e523452d86abb1759d35616a4cfe75f404a",
+          "mapping": "6f8f1531c1170336132e3a5cf9fde98aa28840393edd4387ab4d7c7e743586fb",
+          "zeros": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beta_head": "f2be3a0fc08b65ba0c49c5c2ea31aceda2d9dfe50f9adf657e42b5288f41d178",
+          "beta_aux": "d2220f2114985d6e9d7dbff9c41d0d689f7887a8c3285fb855a5e89ca1c92c94",
+          "head": "deb697ed7ac93e7d1e7902c89bdb8c6289b8faf71d3169115f5788d53b1941ff",
+          "mid": "1abb721b01c00602eabd9558aa19d9ff3f436ebacc84bc23de37df45059d6215",
+          "far": "bdcac0c9976ef148d09fa8a48e9dd935074a4c290b194cf14a81668fbb7cc5ad",
+          "scale_mid": "8b60354c116409e2524bf442ff5dd98b990f4ed61d05e2d9e59f85a24c2a00b0",
+          "scale_far": "961e337ea3b2a81ac2b792c140b955121030657586c50ac3b4d205444e64984b",
+          "p": "7a0c642f55eeb8ec71aa375f4747fb20929ba6d9ba32afc6f23742be494940d7"
+        }
+      },
+      {
+        "way": "manual",
+        "seconds": 0.5959833348169923,
+        "peak": {
+          "nvml_peak_mib": 4494.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1960.0,
+          "torch_peak_mib": 3069.31298828125,
+          "torch_before_mib": 984.68798828125,
+          "samples": 58,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "s": [
+          96,
+          32,
+          128
+        ],
+        "labels": "872cb969b198b353f66c7625958f5580ce99a113ab2f7169bbe1a8a77a7ae914",
+        "centers": "50805586af640116a7884d4c6cdb9eb943ef51a4f552f0d410c9921966d9def5",
+        "pca": "e84da1a0339f97431ca7c8495825f09132d118419e471b34134cdf5ecf2a9fa2",
+        "resident": 314326148,
+        "hashes": {
+          "centers": "50805586af640116a7884d4c6cdb9eb943ef51a4f552f0d410c9921966d9def5",
+          "center_norms": "4f28a961f7a0e74479ade5496283710fc4e24b2d286a02c82bbf92b6207f92ad",
+          "offsets": "ab26b42616fc3a88ecba427be2530db6d325eb6a2613ad1aecb081ed40ed0989",
+          "originals": "c6b6ae3bdf829aadd5d0c1314d6760b9ce16046b1f611fe1301bbf7b601042cd",
+          "mapping": "6f8f1531c1170336132e3a5cf9fde98aa28840393edd4387ab4d7c7e743586fb",
+          "zeros": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beta_head": "3820754fcc067e9c191a8aa138845676c4d08c9ecf10b120d00ddd21c3cd029c",
+          "beta_aux": "9f38db26c762c9d8645e0217e9eb19459cd2223e925b6ba56afc99a8f6b7383b",
+          "head": "74c8ad660829a7af0f2018d4d9ffe4f3a250734b9bbd224e82008649d0f2031b",
+          "mid": "1298028461778298503b0b4cb8dff250f67565942d867e302863f1275e5e02ca",
+          "far": "2df05786e705a34d40f3f3f65a9c49179ee58a84eff45e45c81137f11d1b2d94",
+          "scale_mid": "f08163c218fe473c3c3c0da2172b79908315af2ab2e72513d70fa5c8be370480",
+          "scale_far": "2bdd2ef211b0a8e47663c15d4940cc13ada7e8cc5857fccaca6ec5c6287e51cf",
+          "p": "d65ff4f710e7e1ba301851d6b212541c7bdd3866a3a8efebf721dd697e824ee1"
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "GPU-b784bec4-8a6c-c644-f478-271d959a084f",
+    "budget": 120,
+    "trial": 4,
+    "paths": [
+      {
+        "way": "auto",
+        "seconds": 0.9366710712201893,
+        "peak": {
+          "nvml_peak_mib": 4510.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1976.0,
+          "torch_peak_mib": 3069.31298828125,
+          "torch_before_mib": 984.68798828125,
+          "samples": 89,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "calibration": 0.33433255134150386,
+        "decision": {
+          "s": [
+            96,
+            32,
+            128
+          ],
+          "factor": 1.0,
+          "bounds": {
+            "0.95": 0.00207114906770682,
+            "0.97": 0.002872399727782841
+          },
+          "points": [
+            {
+              "target": 0.95,
+              "s": [
+                96,
+                32,
+                128
+              ],
+              "C": 48,
+              "R": 32,
+              "E": 0.00019170170565474608,
+              "cost": 0.00207114906770682,
+              "traffic": 2312577.0,
+              "bytes": 314326148,
+              "pred": 0.9342703627705095,
+              "U": 0.958984375,
+              "A": 0.958984375,
+              "S": 0.9578125,
+              "scans": 24089.34375,
+              "reuse": 30.017852783203125,
+              "active": null,
+              "F": 0.95390625,
+              "n_encoded": 101906
+            },
+            {
+              "target": 0.97,
+              "s": [
+                96,
+                32,
+                128
+              ],
+              "C": 96,
+              "R": 32,
+              "E": 0.00019170170565474608,
+              "cost": 0.002872399727782841,
+              "traffic": 4596403.5,
+              "bytes": 314326148,
+              "pred": 0.9612234877705095,
+              "U": 0.9859375,
+              "A": 0.9859375,
+              "S": 0.984765625,
+              "scans": 47879.203125,
+              "reuse": 57.64802172780037,
+              "active": null,
+              "F": 0.98046875,
+              "n_encoded": 101906
+            }
+          ]
+        },
+        "s": [
+          96,
+          32,
+          128
+        ],
+        "labels": "34cbce1a6015976465d83d9b99f21535382cd80e4d4b926743bdd7997ec2143f",
+        "centers": "57c8f06fa47855afbffdb200af3d4081de8755d6f93821eea198d75e7453c039",
+        "pca": "db269aff016c670b49a8399e0537a53239cd732e18e358a7e76270ba1d9056bb",
+        "resident": 314326148,
+        "hashes": {
+          "centers": "57c8f06fa47855afbffdb200af3d4081de8755d6f93821eea198d75e7453c039",
+          "center_norms": "999b2b2dfdaa2832a2dd2b81b20d38aa868e6186d9f5850adb88a81a382fadeb",
+          "offsets": "968dd2e68cff5f8fd673af7407860215b4575ef9fee396423acfe795d2c31c7a",
+          "originals": "d737827b11eaf9f7bf21ca19c256377c3d27a780ecfe481b45e41b78ee545651",
+          "mapping": "6f8f1531c1170336132e3a5cf9fde98aa28840393edd4387ab4d7c7e743586fb",
+          "zeros": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beta_head": "bdfa1a995cbd70a04054dbd88ee52ab8bf1b8208523b55f1ec59e403ac032498",
+          "beta_aux": "83c7f0823cd45af0fc7773e04e41bdacb4f5cc4bee89fa5aaca2ac0729962c1a",
+          "head": "5bd69cec36e6dbf1283c7044cb32085378fd4774e639189f646df7ced21602e7",
+          "mid": "6af220a3925cf32d156fb2a8ed9ef38d499f9aeafa612465be1dba17403d06d8",
+          "far": "2672ce2439b1050546c97287ab2f5c5dd4cce411d0f943fcc3a0e7e2dd6d9148",
+          "scale_mid": "a896ea545cbf2c506edc8c53ab46b38af7c7e564bb1b69b54438028367a33907",
+          "scale_far": "9bb3b79fdb651253899dca5a0432c278a82439ff20a1f0d92e891fb9dce52b14",
+          "p": "082ef53358c4a16b57e2ea9b7b9446a0c4f940520c3e15e861fd6b5f55b93e58"
+        }
+      },
+      {
+        "way": "manual",
+        "seconds": 0.6023811586201191,
+        "peak": {
+          "nvml_peak_mib": 4494.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1960.0,
+          "torch_peak_mib": 3069.31298828125,
+          "torch_before_mib": 984.68798828125,
+          "samples": 58,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "s": [
+          96,
+          32,
+          128
+        ],
+        "labels": "e3e7ca9dfabe6b95f7c445d637ca7f6d5036e03ea7fa401d481987fe89a4352a",
+        "centers": "cbac27797bc1d758d41b280b5c0aba04df81f81db535f274e1d3467136cf5cee",
+        "pca": "f7df96f787a4aa1c40db072deae1468fa4d329117772c33128bcd38dfc698830",
+        "resident": 314326148,
+        "hashes": {
+          "centers": "cbac27797bc1d758d41b280b5c0aba04df81f81db535f274e1d3467136cf5cee",
+          "center_norms": "9104005266655ecf97eddee5252eeea6bb588eaf785fe7a5e6c794972df87022",
+          "offsets": "8711e14b1a5da7e3d449469b1cf032ba45fca9e69483b66817e762c3060af92e",
+          "originals": "36fab6342e9bddd1bc14db3107c6c1b9f1608c0151dd9f9c041c90652c50ab84",
+          "mapping": "6f8f1531c1170336132e3a5cf9fde98aa28840393edd4387ab4d7c7e743586fb",
+          "zeros": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beta_head": "5e06a81c874ad0185fc2293e3f052153d43a1c299c08fb90728ebbc15455e029",
+          "beta_aux": "2b88b6bb4574177928405d94bcd7101d9b2455abc844cf82b4a21c3a820b6f38",
+          "head": "9326198d3bf9b7259a171a576a027d4dd75f07084853b4254b93f73eb1b9872f",
+          "mid": "edbd8b8c721b6fb096c727aef63612da2734eb8e0a1cadbe34fcc3c95d02b1c0",
+          "far": "7335fa38e33cdd505c11ff6c9748312ea64e23f1d4dc383f98e08cc824215697",
+          "scale_mid": "d3cdd986efa78a43526b0b2077686667d94799aeec8b430cf606f406f5b10e82",
+          "scale_far": "832acf4250cc9f1b56476054b3651cbd25348b1c8fb8a1c2a71e0b8ba72efcfc",
+          "p": "ef70dbe8b74cfd1efbe5578eb1ca8841770403dcaa269163e59e1c8c3f9742a9"
+        }
+      },
+      {
+        "way": "cuVS",
+        "seconds": 0.738274856004864,
+        "peak": {
+          "nvml_peak_mib": 4056.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1522.0,
+          "torch_peak_mib": 1968.8798828125,
+          "torch_before_mib": 984.68798828125,
+          "samples": 69,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "labels": "584212395509d78740b82e43614ba899510267f0caceabfde753e0d30101e8ed",
+        "resident": 290374144
+      }
+    ]
+  },
+  {
+    "uuid": "GPU-b784bec4-8a6c-c644-f478-271d959a084f",
+    "budget": 120,
+    "trial": 5,
+    "paths": [
+      {
+        "way": "auto",
+        "seconds": 0.9314552461728454,
+        "peak": {
+          "nvml_peak_mib": 4512.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1978.0,
+          "torch_peak_mib": 2978.24853515625,
+          "torch_before_mib": 984.68798828125,
+          "samples": 88,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "calibration": 0.3358733169734478,
+        "decision": {
+          "s": [
+            96,
+            96,
+            64
+          ],
+          "factor": 1.0429658223496345,
+          "bounds": {
+            "0.95": 0.0019843072683333905,
+            "0.97": 0.0024436799105701625
+          },
+          "points": [
+            {
+              "target": 0.95,
+              "s": [
+                96,
+                96,
+                64
+              ],
+              "C": 48,
+              "R": 32,
+              "E": 5.0123362508251676e-05,
+              "cost": 0.0020695646619116916,
+              "traffic": 2306390.625,
+              "bytes": 346326148,
+              "pred": 0.9471464492153866,
+              "U": 0.9625,
+              "A": 0.9625,
+              "S": 0.962109375,
+              "scans": 24024.90234375,
+              "reuse": 29.991785064339638,
+              "active": null,
+              "F": 0.959375,
+              "n_encoded": 101703
+            },
+            {
+              "target": 0.97,
+              "s": [
+                96,
+                96,
+                64
+              ],
+              "C": 64,
+              "R": 64,
+              "E": 5.0123362508251676e-05,
+              "cost": 0.0024436799105701625,
+              "traffic": 3069123.75,
+              "bytes": 346326148,
+              "pred": 0.9580839492153865,
+              "U": 0.973046875,
+              "A": 0.973046875,
+              "S": 0.973046875,
+              "scans": 31970.0390625,
+              "reuse": 39.03007507324219,
+              "active": null,
+              "F": 0.9703125,
+              "n_encoded": 101703
+            }
+          ]
+        },
+        "s": [
+          96,
+          96,
+          64
+        ],
+        "labels": "4b146dcf77fdfd61fc018c8bd068057c4f1d67ac04b0a70a82ca63cb28452788",
+        "centers": "e1907a6c18e5b692cf5fbf99a181d68605eb4babd7cc7e54049142aa17605fb2",
+        "pca": "8b497246bd211f795aea79803a42c8fc3ab325128a4274100d51bc113c9fbb10",
+        "resident": 346326148,
+        "hashes": {
+          "centers": "e1907a6c18e5b692cf5fbf99a181d68605eb4babd7cc7e54049142aa17605fb2",
+          "center_norms": "267683883ded07db353370f859aed52f468fa4d9120293ddb8047b09ab5d09f0",
+          "offsets": "5749b7b24abd504b38876aa04ab3182a874202e7047ed54028d8ef46f427c3a2",
+          "originals": "b35c42a156f4e03a08c7f6fa9c405a3e23e3471662c4b2018a5a2e3baabcee58",
+          "mapping": "6f8f1531c1170336132e3a5cf9fde98aa28840393edd4387ab4d7c7e743586fb",
+          "zeros": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beta_head": "fba18731ffba4f0caa2b2129fe9a314b7077d5f60a687979a6d5750add9d0248",
+          "beta_aux": "0f471297f7fb6731efa6cfc698ba5ce24c01f700ba40c5f3edc2183014576d32",
+          "head": "3011a102e212880df472723c866609d6a9fe227757c1296ca027d1db0558819d",
+          "mid": "4257c00496c6176c9737ea7d4bc402b0686d42171c1d034b50318e9216241633",
+          "far": "281898c8c5685b17baae9c117e3e162f07d5dc744e9024c8803fe201f620973f",
+          "scale_mid": "ece65b1239884982909011a7dc9ce645083f3a09bfbed5b89c0fef568c455dff",
+          "scale_far": "e0b5bd47eed51562091db6937c083af23c164849b8f3d434453f4a9f8c70c034",
+          "p": "2b017379b715cf788db7cf863b39148ca2f3a417e661e997a2499af711b4fc83"
+        }
+      },
+      {
+        "way": "cuVS",
+        "seconds": 0.732060959096998,
+        "peak": {
+          "nvml_peak_mib": 4056.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1522.0,
+          "torch_peak_mib": 1968.8798828125,
+          "torch_before_mib": 984.68798828125,
+          "samples": 69,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "labels": "c01ebb07182f2ab8bcbc3180e09174367169a5f09d015586f8b3e84c1c73fe92",
+        "resident": 290374144
+      },
+      {
+        "way": "manual",
+        "seconds": 0.6008376521058381,
+        "peak": {
+          "nvml_peak_mib": 4496.0,
+          "nvml_before_mib": 2534.0,
+          "nvml_extra_peak_mib": 1962.0,
+          "torch_peak_mib": 2978.24853515625,
+          "torch_before_mib": 984.68798828125,
+          "samples": 58,
+          "interval_ms": 10,
+          "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+        },
+        "ready": true,
+        "s": [
+          96,
+          96,
+          64
+        ],
+        "labels": "4e3f0aa7d6de7723694319e66b8bd704b60c494513aed01befe47ea0ba83f13c",
+        "centers": "2bc7e41ea5c696ecfc1457689e3de30aa4321ba7fbb3076f5f46379cc5a921e7",
+        "pca": "8e074b08946c30e1af1988c53b366225cefccab288318bd316327d7d574d6b99",
+        "resident": 346326148,
+        "hashes": {
+          "centers": "2bc7e41ea5c696ecfc1457689e3de30aa4321ba7fbb3076f5f46379cc5a921e7",
+          "center_norms": "dfb4bed63c8ae0552bfbe1a0de0145bdaa0da896f2bd1a10fa890f4a9acea2a0",
+          "offsets": "08520c13c445adecc40be8a0cd7dc8631a0d70affddbd49f8c8c736d8cd6e144",
+          "originals": "edcfe68a84a1a16de349bdf48a9c08f78bf88c39f1f90770daa33ab5dff51447",
+          "mapping": "6f8f1531c1170336132e3a5cf9fde98aa28840393edd4387ab4d7c7e743586fb",
+          "zeros": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "beta_head": "286831eb1bbf5fc6bd83a70c09c9b754f8895135baf879dea2cfb72d48006036",
+          "beta_aux": "e234309d28482dcaff666188040bd06b1f1f6021fdac2902d7efbaf997e7f941",
+          "head": "3da932d9874b8c7b682987bfefa0a43de5c129277203985382c5f2afb230dd3e",
+          "mid": "c758159faef7ee4b5fc71a6190068bf7355272293025ca534c5c8d59a4aa8654",
+          "far": "38e57926c1f7c3c9674113ae8b7114642e3e2d76d3a3aceee9135b5a9df99297",
+          "scale_mid": "a82c169370a803137f06003a8d2d6c937c527f1d109470b65b67953cb3bb7236",
+          "scale_far": "967b23b4df99840b971e3084c0c9e78cf4fce1e729b61aa6de14af3d5dfd139d",
+          "p": "7ac05d7207ef15798995f54b1596248d6780d8470561c70f26dae8b450f0c751"
+        }
+      }
+    ]
+  }
+]
