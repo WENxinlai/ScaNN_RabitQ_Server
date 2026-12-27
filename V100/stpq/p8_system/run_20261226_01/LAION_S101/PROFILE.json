@@ -1,0 +1,84 @@
+{
+  "uuid": "GPU-022330b5-aa0d-d332-e9b9-37000c182b19",
+  "Q": {
+    "train_gpu_s": 0.6394757080078125,
+    "assign_gpu_s": 0.18823475646972657,
+    "partition_outer_s": 0.854493310675025,
+    "stable_layout_s": 0.009976447559893131,
+    "ntrain": 512000,
+    "pca_s": 0.022565667517483234,
+    "selection_s": 0.4296856913715601,
+    "encoding_with_dispatch_s": 0.16318030282855034,
+    "split": [
+      224,
+      64,
+      224
+    ]
+  },
+  "F": {
+    "total_partition_time": 1.0083485282957554,
+    "train_time": 0.9655554005876184,
+    "final_assign_and_layout_s": 0.04279290232807398,
+    "events": {
+      "fp16_prepare_s": 0.003779583990573883,
+      "assign_gemm_s": 0.7740375039875508,
+      "argmax_event_s": 0.5309224947243929,
+      "assignment_span_s": 0.8397895736694336,
+      "update_and_norm_s": 0.07350067234039306,
+      "iteration_bookkeeping_gpu_s": 0.0031006719917058946,
+      "final_assign_gemm_s": 0.03885772797465324,
+      "final_argmax_event_s": 0.026475520119071005,
+      "final_assignment_span_s": 0.0421130256652832,
+      "final_csr_s": 0.0005949440002441407,
+      "host_sync_wait_s": 0.0,
+      "final_assign_and_layout_s": 0.04279290232807398,
+      "assignment_includes_final": false,
+      "argmax_or_overlap_s": 0.8397895736694336,
+      "argmax_or_overlap_definition": "b3: joint assignment span, overlapping GEMM included; b0-b2: argmax plus label/value copies",
+      "do_not_stack_gemm_with_overlap": true
+    },
+    "partition_outer_s": 1.0512545285746455,
+    "stable_layout_s": 0.009566383436322212,
+    "ntrain": 990448,
+    "pca_s": 0.022001150995492935,
+    "selection_s": 0.4578193323686719,
+    "encoding_with_dispatch_s": 0.16371012572199106,
+    "split": [
+      192,
+      160,
+      160
+    ]
+  },
+  "matched": {
+    "total_partition_time": 0.5772668840363622,
+    "train_time": 0.5296730035915971,
+    "final_assign_and_layout_s": 0.04759358428418636,
+    "events": {
+      "fp16_prepare_s": 0.006052864195778966,
+      "assign_gemm_s": 0.39784140837192533,
+      "argmax_event_s": 0.2712985591180623,
+      "assignment_span_s": 0.4314951686859131,
+      "update_and_norm_s": 0.042722304344177245,
+      "iteration_bookkeeping_gpu_s": 0.0027514879330992697,
+      "final_fp16_s": 0.005486591815948487,
+      "final_assign_gemm_s": 0.03843481603264809,
+      "final_argmax_event_s": 0.026123264089226723,
+      "final_assignment_span_s": 0.04145459365844727,
+      "final_csr_s": 0.0005990399718284607,
+      "host_sync_wait_s": 0.0,
+      "final_assign_and_layout_s": 0.04759358428418636,
+      "assignment_includes_final": false,
+      "argmax_or_overlap_s": 0.4314951686859131,
+      "argmax_or_overlap_definition": "b3: joint assignment span, overlapping GEMM included; b0-b2: argmax plus label/value copies",
+      "do_not_stack_gemm_with_overlap": true
+    },
+    "partition_outer_s": 0.6090414095669985,
+    "stable_layout_s": 0.008824729360640049,
+    "ntrain": 512000
+  },
+  "reads": [
+    "/home/lwx/.cache/stpq/p8_system/run_20261226_01/LAION_S101/N.npz",
+    "/tmp/lwx_stpq_p4/run_20261222_01/LAION_S101/base.npy"
+  ],
+  "end": 1798290604.2919202
+}

@@ -1,0 +1,691 @@
+{
+  "build": {
+    "metric": "inner_product",
+    "n_lists": 2000,
+    "kmeans_n_iters": 20,
+    "add_data_on_build": true,
+    "kmeans_trainset_fraction": 0.5,
+    "pq_bits": 8,
+    "pq_dim": 512,
+    "codebook_kind": "subspace",
+    "force_random_rotation": false
+  },
+  "rows": [
+    {
+      "dataset": "LAION_S100",
+      "method": "pq",
+      "batch": 10000,
+      "parameters": {
+        "n_probes": 4,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.1568242935463786,
+        0.1549729419251283,
+        0.15546567489703497,
+        0.1583828612541159,
+        0.15509282114605108,
+        0.1553541567797462
+      ],
+      "hits": [
+        78732,
+        78730
+      ],
+      "qps": 64096.212719244235,
+      "recall": 0.78731
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "pq",
+      "batch": 10000,
+      "parameters": {
+        "n_probes": 8,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.2765733615184824,
+        0.2772161662578583,
+        0.27638469201823074,
+        0.2788763881350557,
+        0.2769770848875244,
+        0.2767056406786044
+      ],
+      "hits": [
+        86666,
+        86666
+      ],
+      "qps": 36085.16097638765,
+      "recall": 0.86666
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "pq",
+      "batch": 10000,
+      "parameters": {
+        "n_probes": 16,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.4963070371498664,
+        0.49669464615484077,
+        0.49575389083474874,
+        0.4981688850869735,
+        0.4970945871124665,
+        0.5008314360554019
+      ],
+      "hits": [
+        91542,
+        91540
+      ],
+      "qps": 20101.509390135685,
+      "recall": 0.91541
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "pq",
+      "batch": 10000,
+      "parameters": {
+        "n_probes": 24,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.7049018042162061,
+        0.7093500398720304,
+        0.7069355398416519,
+        0.7100421230619153,
+        0.7082060612738132,
+        0.7072627528881034
+      ],
+      "hits": [
+        93378,
+        93376
+      ],
+      "qps": 14128.623100239323,
+      "recall": 0.93377
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "pq",
+      "batch": 10000,
+      "parameters": {
+        "n_probes": 32,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.9109038421884179,
+        0.9121493479857842,
+        0.9121661108608047,
+        0.9157498851418495,
+        0.9129837521662315,
+        0.9130663719649116
+      ],
+      "hits": [
+        94362,
+        94364
+      ],
+      "qps": 10954.863695126522,
+      "recall": 0.94363
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "pq",
+      "batch": 10000,
+      "parameters": {
+        "n_probes": 48,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        1.3103849701583385,
+        1.3109317664057016,
+        1.3137018410488963,
+        1.3175510034585993,
+        1.3173986931021016,
+        1.316528396991392
+      ],
+      "hits": [
+        95442,
+        95444
+      ],
+      "qps": 7607.940826168703,
+      "recall": 0.95443
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "pq",
+      "batch": 10000,
+      "parameters": {
+        "n_probes": 64,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        1.7094479892402887,
+        1.705728551062445,
+        1.7079696158568065,
+        1.7097555110231042,
+        1.7065808738892276,
+        1.7164020317917068
+      ],
+      "hits": [
+        95984,
+        95985
+      ],
+      "qps": 5850.2998521215995,
+      "recall": 0.959845
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "pq",
+      "batch": 10000,
+      "parameters": {
+        "n_probes": 96,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        2.4833881265173354,
+        2.468808194001516,
+        2.473437941633165,
+        2.486116195718447,
+        2.5112948563570776,
+        2.504308094891409
+      ],
+      "hits": [
+        96567,
+        96566
+      ],
+      "qps": 4019.4667035448283,
+      "recall": 0.965665
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "pq",
+      "batch": 10000,
+      "parameters": {
+        "n_probes": 128,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        3.217442645380894,
+        3.2294157507518926,
+        3.227623062208295,
+        3.2369744029516974,
+        3.2249281738574305,
+        3.2182192395751676
+      ],
+      "hits": [
+        96835,
+        96834
+      ],
+      "qps": 3100.0377092901867,
+      "recall": 0.968345
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "pq",
+      "batch": 10000,
+      "parameters": {
+        "n_probes": 256,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        6.107050087302923,
+        6.12073825361828,
+        6.097547687279682,
+        6.106721087979774,
+        6.122078648457925,
+        6.116401246748865
+      ],
+      "hits": [
+        97224,
+        97225
+      ],
+      "qps": 1636.1909284657586,
+      "recall": 0.972245
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "pq",
+      "batch": 10000,
+      "parameters": {
+        "n_probes": 512,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        11.69297268614173,
+        11.73639392045637,
+        11.692431916793188,
+        11.74924319020162,
+        11.713624679483473,
+        11.709089999087155
+      ],
+      "hits": [
+        97367,
+        97367
+      ],
+      "qps": 853.5608719679817,
+      "recall": 0.97367
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "pq",
+      "batch": 10000,
+      "parameters": {
+        "n_probes": 1024,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        22.325858906221885,
+        22.367549849363666,
+        22.428211357134085,
+        22.34369775808106,
+        22.37877155964573,
+        22.39950705723216
+      ],
+      "hits": [
+        97411,
+        97410
+      ],
+      "qps": 446.94869304627906,
+      "recall": 0.974105
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "pq",
+      "batch": 10000,
+      "parameters": {
+        "n_probes": 2000,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        41.720085733259715,
+        41.515021660365164,
+        41.62813881132752,
+        41.69937061828872,
+        41.54203793747971,
+        41.70338139124215
+      ],
+      "hits": [
+        97416,
+        97417
+      ],
+      "qps": 240.18442690731078,
+      "recall": 0.974165
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "pq",
+      "batch": 10000,
+      "parameters": {
+        "n_probes": 4,
+        "lut_dtype": "float16",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.11900499432037275,
+        0.11921070485065381,
+        0.11991935161252816,
+        0.11960818277051051,
+        0.12294848418484132,
+        0.12025317177176476
+      ],
+      "hits": [
+        78712,
+        78712
+      ],
+      "qps": 83224.11445446816,
+      "recall": 0.78712
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "pq",
+      "batch": 10000,
+      "parameters": {
+        "n_probes": 8,
+        "lut_dtype": "float16",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.21221640023092428,
+        0.21049759754290184,
+        0.21092941394696632,
+        0.21308281645178795,
+        0.21153398820509514,
+        0.21457393188029528
+      ],
+      "hits": [
+        86651,
+        86651
+      ],
+      "qps": 47138.89871835803,
+      "recall": 0.86651
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "pq",
+      "batch": 10000,
+      "parameters": {
+        "n_probes": 16,
+        "lut_dtype": "float16",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.38486710594346124,
+        0.3841653099904458,
+        0.38678991608321667,
+        0.38307761028409004,
+        0.38476857480903465,
+        0.384330065920949
+      ],
+      "hits": [
+        91517,
+        91517
+      ],
+      "qps": 25996.54975576256,
+      "recall": 0.91517
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "pq",
+      "batch": 10000,
+      "parameters": {
+        "n_probes": 24,
+        "lut_dtype": "float16",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.5479096788913012,
+        0.5483192692821225,
+        0.5480593595032891,
+        0.5519815596441427,
+        0.5497024015833935,
+        0.5457266156251231
+      ],
+      "hits": [
+        93353,
+        93353
+      ],
+      "qps": 18227.66969420973,
+      "recall": 0.93353
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "pq",
+      "batch": 10000,
+      "parameters": {
+        "n_probes": 32,
+        "lut_dtype": "float16",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.7044484370077649,
+        0.7077948447937766,
+        0.7096932573864857,
+        0.7059822771698236,
+        0.7019852635761102,
+        0.6995823498194417
+      ],
+      "hits": [
+        94337,
+        94338
+      ],
+      "qps": 14186.119519834527,
+      "recall": 0.943375
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "pq",
+      "batch": 10000,
+      "parameters": {
+        "n_probes": 48,
+        "lut_dtype": "float16",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        1.0135899300997455,
+        1.015331715034942,
+        1.0133293423180778,
+        1.0165016359339158,
+        1.0122745720048745,
+        1.0130542116239667
+      ],
+      "hits": [
+        95423,
+        95421
+      ],
+      "qps": 9861.800982941208,
+      "recall": 0.95422
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "pq",
+      "batch": 10000,
+      "parameters": {
+        "n_probes": 64,
+        "lut_dtype": "float16",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        1.3194381138309836,
+        1.3223401761303346,
+        1.3231262775758903,
+        1.3197919263814886,
+        1.3227461399510503,
+        1.3202176187187433
+      ],
+      "hits": [
+        95964,
+        95963
+      ],
+      "qps": 7568.437355827549,
+      "recall": 0.959635
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "pq",
+      "batch": 10000,
+      "parameters": {
+        "n_probes": 96,
+        "lut_dtype": "float16",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        1.9078726721927524,
+        1.9172201740245025,
+        1.9127007598678272,
+        1.9115252221624057,
+        1.917018965817988,
+        1.9146640539790194
+      ],
+      "hits": [
+        96542,
+        96543
+      ],
+      "qps": 5226.024766315974,
+      "recall": 0.965425
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "pq",
+      "batch": 10000,
+      "parameters": {
+        "n_probes": 128,
+        "lut_dtype": "float16",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        2.5121930986642838,
+        2.5203497825811305,
+        2.520165507992109,
+        2.5106574163461723,
+        2.5299158335352936,
+        2.5162196957195797
+      ],
+      "hits": [
+        96809,
+        96811
+      ],
+      "qps": 3971.0112643926673,
+      "recall": 0.9681
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "pq",
+      "batch": 10000,
+      "parameters": {
+        "n_probes": 256,
+        "lut_dtype": "float16",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        4.821538254308204,
+        4.832453151233494,
+        4.82268937304616,
+        4.818899819627404,
+        4.806002886034548,
+        4.809109470807016
+      ],
+      "hits": [
+        97202,
+        97200
+      ],
+      "qps": 2075.356688726663,
+      "recall": 0.97201
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "pq",
+      "batch": 10000,
+      "parameters": {
+        "n_probes": 512,
+        "lut_dtype": "float16",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        9.410976354343196,
+        9.375739480679234,
+        9.392684984952211,
+        9.396614123756686,
+        9.42275764575849,
+        9.363089567050338
+      ],
+      "hits": [
+        97348,
+        97349
+      ],
+      "qps": 1064.5496387850926,
+      "recall": 0.973485
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "pq",
+      "batch": 10000,
+      "parameters": {
+        "n_probes": 1024,
+        "lut_dtype": "float16",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        18.181664903958637,
+        18.10847405313204,
+        18.1416708768035,
+        18.09511931395779,
+        18.104368099632364,
+        18.154683191950124
+      ],
+      "hits": [
+        97388,
+        97396
+      ],
+      "qps": 551.5416578279076,
+      "recall": 0.97392
+    },
+    {
+      "dataset": "LAION_S100",
+      "method": "pq",
+      "batch": 10000,
+      "parameters": {
+        "n_probes": 2000,
+        "lut_dtype": "float16",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        33.697077403465904,
+        34.10741496179253,
+        33.87797215394676,
+        33.740010251911976,
+        33.94092976270864,
+        33.96831770396481
+      ],
+      "hits": [
+        97394,
+        97394
+      ],
+      "qps": 295.08430529020814,
+      "recall": 0.97394
+    }
+  ]
+}

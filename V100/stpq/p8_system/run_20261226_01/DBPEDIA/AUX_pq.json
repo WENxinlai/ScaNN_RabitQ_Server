@@ -1,0 +1,691 @@
+{
+  "build": {
+    "metric": "inner_product",
+    "n_lists": 2000,
+    "kmeans_n_iters": 20,
+    "add_data_on_build": true,
+    "kmeans_trainset_fraction": 0.5,
+    "pq_bits": 8,
+    "pq_dim": 1536,
+    "codebook_kind": "subspace",
+    "force_random_rotation": false
+  },
+  "rows": [
+    {
+      "dataset": "DBPEDIA",
+      "method": "pq",
+      "batch": 1000,
+      "parameters": {
+        "n_probes": 4,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.033064798141519226,
+        0.032563515628377594,
+        0.03262414628018936,
+        0.03259233975162109,
+        0.032634775464733444,
+        0.03274031759550174
+      ],
+      "hits": [
+        7114,
+        7114
+      ],
+      "qps": 30577.939435638746,
+      "recall": 0.7114
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "pq",
+      "batch": 1000,
+      "parameters": {
+        "n_probes": 8,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.05987338007738193,
+        0.05990962001184622,
+        0.05991272535175085,
+        0.05960316117852926,
+        0.059768386806050934,
+        0.0595114774381121
+      ],
+      "hits": [
+        7889,
+        7889
+      ],
+      "qps": 16732.726034513827,
+      "recall": 0.7889
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "pq",
+      "batch": 1000,
+      "parameters": {
+        "n_probes": 16,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.11552109755575657,
+        0.11486989166587591,
+        0.11510711691031854,
+        0.1155523310105006,
+        0.1158326007425785,
+        0.11465470244487126
+      ],
+      "hits": [
+        8475,
+        8475
+      ],
+      "qps": 8676.316056355321,
+      "recall": 0.8475
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "pq",
+      "batch": 1000,
+      "parameters": {
+        "n_probes": 24,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.16993013738344112,
+        0.16987042470524708,
+        0.16975283746918043,
+        0.16999420089026293,
+        0.16948630815992752,
+        0.1695482231055697
+      ],
+      "hits": [
+        8746,
+        8746
+      ],
+      "qps": 5890.541187784042,
+      "recall": 0.8746
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "pq",
+      "batch": 1000,
+      "parameters": {
+        "n_probes": 32,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.22558427353700003,
+        0.22477796208113432,
+        0.22513349695752063,
+        0.22569632592300573,
+        0.2246900973841548,
+        0.22483560194571814
+      ],
+      "hits": [
+        8941,
+        8941
+      ],
+      "qps": 4442.082711376975,
+      "recall": 0.8941
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "pq",
+      "batch": 1000,
+      "parameters": {
+        "n_probes": 48,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.33494721073657274,
+        0.3356390617166956,
+        0.3352881269529462,
+        0.3278986597433686,
+        0.3296493260810773,
+        0.33506838139146566
+      ],
+      "hits": [
+        9185,
+        9185
+      ],
+      "qps": 3002.265559695967,
+      "recall": 0.9185
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "pq",
+      "batch": 1000,
+      "parameters": {
+        "n_probes": 64,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.44536474378158647,
+        0.4461745008205374,
+        0.4365157525365551,
+        0.4451972224439184,
+        0.4362756358459592,
+        0.42378389090299606
+      ],
+      "hits": [
+        9309,
+        9309
+      ],
+      "qps": 2278.499690877298,
+      "recall": 0.9309
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "pq",
+      "batch": 1000,
+      "parameters": {
+        "n_probes": 96,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.6636258540675044,
+        0.6655559105177721,
+        0.6520924751336376,
+        0.6649546148255467,
+        0.6642662389203906,
+        0.6653617996101578
+      ],
+      "hits": [
+        9491,
+        9491
+      ],
+      "qps": 1509.108642831326,
+      "recall": 0.9491
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "pq",
+      "batch": 1000,
+      "parameters": {
+        "n_probes": 128,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.8827467178925872,
+        0.8842990519478917,
+        0.8823033062120279,
+        0.8841127079601089,
+        0.8836953217784563,
+        0.8839635333667198
+      ],
+      "hits": [
+        9593,
+        9593
+      ],
+      "qps": 1131.8361547329814,
+      "recall": 0.9593
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "pq",
+      "batch": 1000,
+      "parameters": {
+        "n_probes": 256,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        1.7272389559075236,
+        1.6951296587164204,
+        1.6647958705822627,
+        1.6909351168821256,
+        1.7257900837187965,
+        1.7576718237251043
+      ],
+      "hits": [
+        9749,
+        9749
+      ],
+      "qps": 584.7063328935311,
+      "recall": 0.9749
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "pq",
+      "batch": 1000,
+      "parameters": {
+        "n_probes": 512,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        3.5121524070079126,
+        3.4269760974372425,
+        3.2939152969047427,
+        3.2834546007215977,
+        3.274332720786333,
+        3.372086993108193
+      ],
+      "hits": [
+        9842,
+        9842
+      ],
+      "qps": 297.57597414676275,
+      "recall": 0.9842
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "pq",
+      "batch": 1000,
+      "parameters": {
+        "n_probes": 1024,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        6.428436473322411,
+        7.008701171105106,
+        6.357721283100545,
+        7.017018866414825,
+        6.401382339807848,
+        6.407796329818666
+      ],
+      "hits": [
+        9888,
+        9888
+      ],
+      "qps": 151.43462934959481,
+      "recall": 0.9888
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "pq",
+      "batch": 1000,
+      "parameters": {
+        "n_probes": 2000,
+        "lut_dtype": "float32",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        12.378117341858646,
+        12.443189767810205,
+        12.502876427955925,
+        12.459005106550952,
+        12.440916916665932,
+        12.50108433018128
+      ],
+      "hits": [
+        9901,
+        9901
+      ],
+      "qps": 80.29420880362065,
+      "recall": 0.9901
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "pq",
+      "batch": 1000,
+      "parameters": {
+        "n_probes": 4,
+        "lut_dtype": "float16",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.026672752884527046,
+        0.026716606070597965,
+        0.026389196515083313,
+        0.026499618776142597,
+        0.026602744435270626,
+        0.026435839012265205
+      ],
+      "hits": [
+        7114,
+        7114
+      ],
+      "qps": 37660.82166653477,
+      "recall": 0.7114
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "pq",
+      "batch": 1000,
+      "parameters": {
+        "n_probes": 8,
+        "lut_dtype": "float16",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.046495708326498665,
+        0.0465277936309576,
+        0.04599084301541249,
+        0.046873544653256737,
+        0.04721552630265554,
+        0.046846571067969
+      ],
+      "hits": [
+        7889,
+        7889
+      ],
+      "qps": 21432.399638116985,
+      "recall": 0.7889
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "pq",
+      "batch": 1000,
+      "parameters": {
+        "n_probes": 16,
+        "lut_dtype": "float16",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.08906467258930206,
+        0.08804076258093119,
+        0.09043927832196157,
+        0.0906646925335129,
+        0.08923125298072894,
+        0.08954009444763263
+      ],
+      "hits": [
+        8475,
+        8475
+      ],
+      "qps": 11173.58482851697,
+      "recall": 0.8475
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "pq",
+      "batch": 1000,
+      "parameters": {
+        "n_probes": 24,
+        "lut_dtype": "float16",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.1302550888309876,
+        0.13065635754416385,
+        0.1309508557120959,
+        0.13078432312856117,
+        0.1294845069448153,
+        0.13154889519015947
+      ],
+      "hits": [
+        8746,
+        8746
+      ],
+      "qps": 7656.185931244026,
+      "recall": 0.8746
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "pq",
+      "batch": 1000,
+      "parameters": {
+        "n_probes": 32,
+        "lut_dtype": "float16",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.17301233733693758,
+        0.17281344129393497,
+        0.17494474723935127,
+        0.17498113960027695,
+        0.1736559628819426,
+        0.17458582296967506
+      ],
+      "hits": [
+        8941,
+        8941
+      ],
+      "qps": 5747.1624868925865,
+      "recall": 0.8941
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "pq",
+      "batch": 1000,
+      "parameters": {
+        "n_probes": 48,
+        "lut_dtype": "float16",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.25708027370274067,
+        0.25856234816213447,
+        0.25760587956756353,
+        0.25791960551093024,
+        0.2588647147640586,
+        0.25865275226533413
+      ],
+      "hits": [
+        9185,
+        9185
+      ],
+      "qps": 3874.253173682322,
+      "recall": 0.9185
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "pq",
+      "batch": 1000,
+      "parameters": {
+        "n_probes": 64,
+        "lut_dtype": "float16",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.34032659356792766,
+        0.34184665108720463,
+        0.33838033117353916,
+        0.341555532378455,
+        0.3405735768998663,
+        0.3407071242108941
+      ],
+      "hits": [
+        9309,
+        9309
+      ],
+      "qps": 2936.2973098132884,
+      "recall": 0.9309
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "pq",
+      "batch": 1000,
+      "parameters": {
+        "n_probes": 96,
+        "lut_dtype": "float16",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.5036318988228837,
+        0.505406734533608,
+        0.5079026389867067,
+        0.5047692582011223,
+        0.5045749228447676,
+        0.5077617249141136
+      ],
+      "hits": [
+        9491,
+        9491
+      ],
+      "qps": 1977.556592694618,
+      "recall": 0.9491
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "pq",
+      "batch": 1000,
+      "parameters": {
+        "n_probes": 128,
+        "lut_dtype": "float16",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        0.6670833698784312,
+        0.6689581898972392,
+        0.6717409227664272,
+        0.6659021771823367,
+        0.6710050723825892,
+        0.6723846370975176
+      ],
+      "hits": [
+        9593,
+        9593
+      ],
+      "qps": 1493.6243266982672,
+      "recall": 0.9593
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "pq",
+      "batch": 1000,
+      "parameters": {
+        "n_probes": 256,
+        "lut_dtype": "float16",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        1.3204682373131316,
+        1.3139030827830236,
+        1.3195643533642094,
+        1.3236454374467332,
+        1.3246273417025805,
+        1.3218063032254577
+      ],
+      "hits": [
+        9749,
+        9749
+      ],
+      "qps": 757.1919266785417,
+      "recall": 0.9749
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "pq",
+      "batch": 1000,
+      "parameters": {
+        "n_probes": 512,
+        "lut_dtype": "float16",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        2.594131105579436,
+        2.599096341058612,
+        2.5975880281378827,
+        2.599223006827136,
+        2.6017590450743833,
+        2.5943605760112405
+      ],
+      "hits": [
+        9842,
+        9842
+      ],
+      "qps": 384.9569573508285,
+      "recall": 0.9842
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "pq",
+      "batch": 1000,
+      "parameters": {
+        "n_probes": 1024,
+        "lut_dtype": "float16",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        4.959120245650411,
+        4.973852363104622,
+        4.9605745288232965,
+        4.9745166295518475,
+        4.96504644677043,
+        5.036947665736079
+      ],
+      "hits": [
+        9888,
+        9888
+      ],
+      "qps": 200.87004933761378,
+      "recall": 0.9888
+    },
+    {
+      "dataset": "DBPEDIA",
+      "method": "pq",
+      "batch": 1000,
+      "parameters": {
+        "n_probes": 2000,
+        "lut_dtype": "float16",
+        "internal_distance_dtype": "float32",
+        "coarse_search_dtype": "float32",
+        "max_internal_batch_size": 4096
+      },
+      "times": [
+        9.843345219269395,
+        9.87410189397633,
+        9.765155200225612,
+        9.79815691585342,
+        9.83132144777725,
+        9.861374814684192
+      ],
+      "hits": [
+        9900,
+        9900
+      ],
+      "qps": 101.74068909419218,
+      "recall": 0.99
+    }
+  ]
+}
