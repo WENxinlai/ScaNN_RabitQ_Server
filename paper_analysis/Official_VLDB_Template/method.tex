@@ -11,34 +11,14 @@
 \subsection{Index Build on GPU}
 \label{sec:method-build}
 
-\sys builds the IVF index on the GPU in two stages.
-First, we partition the normalized base vectors into
-$K_c$ clusters using spherical $k$-means.
-Second, we compress the residual vectors within each
-cluster using spectrum-aware tri-tier quantization.
+\sys builds the IVF index on the GPU in two stages: first partitioning the normalized reference vectors into $K_c$ clusters via all-GPU spherical $k$-means, and then compressing the residual vectors within each cluster using Spectrum-Aware Mixed-Precision Quantization (SMQ).
+The entire build pipeline stays resident in GPU memory, avoiding host-device data transfers during iterative training and encoding.
 
 \subsubsection{GPU-Accelerated Spherical $k$-Means}
 \label{sec:method-kmeans}
 
-As discussed in Section~\ref{sec:analysis}, standard
-Euclidean $k$-means introduces a mismatch between
-IVF partitioning and cosine similarity.
-Although the input vectors are normalized, the
-centroid of each cluster $C_j$ is computed as the
-arithmetic mean
-$\mu_j = \frac{1}{|C_j|}\sum_{x \in C_j} x$.
-Its norm depends on the angular dispersion of the
-cluster, with more dispersed clusters exhibiting
-smaller centroid norms.
-Consequently, vector assignment depends on both
-the direction and magnitude of the centroids,
-which can separate semantically similar vectors
-into different partitions.
-
-To align IVF partitioning with cosine similarity,
-\sys adopts spherical $k$-means, which maximizes
-the total within-cluster cosine similarity subject
-to unit-norm centroids:
+As discussed in Section~\ref{sec:analysis}, semantic deduplication measures sample similarity by cosine similarity, whereas centroid norms in standard Euclidean $k$-means depend on intra-cluster directional dispersion, causing vector assignment to depend on both centroid direction and magnitude.
+To align partitioning with cosine similarity, \sys adopts spherical $k$-means, which maximizes the total within-cluster cosine similarity subject to unit-norm centroids:
 \begin{equation}
 \label{eq:spherical-obj}
 \max_{\substack{\{C_j,c_j\}_{j=1}^{K_c}\\
@@ -48,147 +28,35 @@ to unit-norm centroids:
 \langle x,c_j\rangle.
 \end{equation}
 
-Each iteration alternates between vector assignment
-and centroid update.
-We assign each vector to the centroid with the
-largest inner product and project each updated
-centroid onto the unit hypersphere:
-\begin{equation}
-\label{eq:spherical-update}
-a(x) = \arg\max_j \langle x,c_j\rangle,
-\qquad
-c_j \leftarrow \frac{\mu_j}{\|\mu_j\|_2}.
-\end{equation}
+Each iteration alternates between vector assignment and centroid update: assigning each vector to the centroid with the largest inner product $a(x) = \arg\max_j \langle x,c_j\rangle$, and then computing the cluster mean $\mu_j = \frac{1}{\vert{}C_j\vert{}}\sum_{x \in C_j} x$ and normalizing it to unit length to update the centroid $c_j \leftarrow \mu_j / \Vert{}\mu_j\Vert{}_2$.
+From a GPU execution perspective, these two steps exhibit distinct computational characteristics: vector assignment is essentially dense matrix multiplication between vectors and centroids followed by row-wise maximum selection, alternating between compute-bound and high-bandwidth memory-bound phases; centroid update must aggregate scattered vectors by cluster and normalize them, making it susceptible to concurrent write contention and load imbalance.
+Moreover, scanning the full reference corpus $X$ in every one of the $T$ iterations causes compute overhead to scale linearly with corpus size.
 
-Scaling spherical $k$-means to large embedding
-collections on GPUs presents three challenges.
-First, centroid assignment requires
-$O(N_{\mathrm{tr}}K_c d)$ arithmetic operations
-per iteration, where $N_{\mathrm{tr}}$ denotes
-the number of training vectors.
-Second, sequential execution of similarity
-computation and argmax reduction limits GPU
-utilization.
-Third, concurrent updates to the same centroid
-incur atomic write contention, particularly
-for large clusters.
+To address this, \sys first performs all-GPU iterative training on a randomly subsampled training set $X_{\mathrm{tr}} \subseteq X$ ($\vert{}X_{\mathrm{tr}}\vert{} = N_{\mathrm{tr}}$) to converge the centroids stably, and then executes a single assignment pass over the full reference corpus $X$ to construct the final inverted lists (Algorithm~\ref{alg:spherical-kmeans}).
+Targeting the two GPU execution bottlenecks above, we introduce two co-designed optimizations.
 
-Algorithm~\ref{alg:spherical-kmeans} summarizes our
-GPU implementation of spherical $k$-means.
-Each iteration consists of pipelined Tensor Core
-assignment, cluster-based index reordering, and
-segmented reduction followed by a fused centroid
-update.
-We detail the three optimizations below.
+\noindent\textbf{Tensor-Core-Accelerated Pipelined Assignment\\
+(\textsc{TensorCoreAssign}).}
+Given training set $X_{\mathrm{tr}} \in \mathbb{R}^{N_{\mathrm{tr}} \times d}$ and centroid matrix $C \in \mathbb{R}^{K_c \times d}$, a straightforward GPU implementation computes the full similarity matrix $S = X_{\mathrm{tr}} C^\top$ in one shot before performing row-wise argmax.
+However, materializing the full matrix $S$ requires $O(N_{\mathrm{tr}} K_c)$ temporary GPU memory (e.g., about 4\,GB in FP32 for $N_{\mathrm{tr}} = 512\text{K}$ and $K_c = 2000$), which is prohibitive on memory-bounded GPUs.
+Another common approach tiles along the sample dimension with tile size $B$ and processes tiles sequentially, yet single-stream execution forces compute-bound matrix multiplication and memory-bound argmax reduction to wait on each other, lowering hardware utilization.
 
-\noindent\textbf{Tensor Core-Accelerated Assignment.}
-The \textsc{TensorCoreAssign} routine assigns each
-vector to its maximum-inner-product centroid using
-mixed-precision Tensor Core operations.
-Centroid assignment involves dense inner-product
-computation between training vectors and centroids,
-making it well suited to Tensor Core acceleration.
-Let $X_{\mathrm{tr}} \subseteq X$ denote the
-training set and $C \in \mathbb{R}^{K_c \times d}$
-the centroid matrix.
-We convert $X_{\mathrm{tr}}$ to FP16 once before
-training and maintain an FP16 copy of the centroids
-throughout the iterations.
+To bound memory usage while eliminating operator idling, we combine mixed-precision Tensor Core matrix multiplication with a double-buffered dual-stream pipeline.
+Before training begins, we convert $X_{\mathrm{tr}}$ once into an FP16 copy $X_h$ resident in GPU memory and maintain an FP16 copy $C_h$ of the centroids across iterations, avoiding repeated format conversion in every iteration.
+During each assignment pass, we preallocate two $B \times K_c$ FP32 temporary buffers and dedicate two independent CUDA streams to matrix multiplication and argmax reduction.
+For the $b$-th sample tile $X_{h,b}$, the first stream computes the tiled similarity matrix $S_b = X_{h,b} C_h^\top$ on Tensor Cores with FP16 inputs and FP32 accumulation, substantially boosting matrix-multiplication throughput while suppressing numerical error during high-dimensional accumulation; concurrently, the second stream reads the preceding tile's buffer and completes row-wise argmax.
+The two buffers are reused alternately across tiles with CUDA event synchronization enforcing data dependencies, achieving full overlap between matrix multiplication and reduction while bounding temporary memory to $O(B K_c)$.
 
-For each tile of $B$ training vectors, we compute
-the similarity matrix
-\begin{equation}
-\label{eq:assignment-gemm}
-S_b = X_{h,b} C_h^\top,
-\end{equation}
-where $X_{h,b}$ and $C_h$ denote the FP16 input
-tile and centroid matrix, respectively.
-We invoke \texttt{cublasGemmEx} to perform matrix
-multiplication on Tensor Cores with FP16 inputs
-and FP32 accumulation.
-This mixed-precision design increases arithmetic
-throughput while limiting numerical errors during
-accumulation.
-A subsequent row-wise argmax identifies the
-centroid with the highest similarity for each
-vector.
+\noindent\textbf{Atomic-Free Cluster-Centric Segmented Update (\textsc{BuildCSR}, \textsc{SegmentedReduce}, and \textsc{FusedCentroidUpdate}).}
+In the centroid update step, two naive GPU parallel mappings exhibit clear limitations: a sample-centric mapping lets each thread accumulate a vector into its assigned centroid via global atomic additions (\texttt{atomicAdd}), where severe concurrent write contention serializes accumulation on large hot clusters; a simple cluster-centric mapping that assigns one thread block per cluster avoids atomic write contention, yet wide variation in cluster sizes turns a few large clusters into stragglers and limits GPU parallelism.
 
-\noindent\textbf{Double-Buffered Pipelining.}
-To overlap similarity computation with argmax
-reduction, \textsc{TensorCoreAssign} employs
-a double-buffered execution pipeline.
-Materializing the full similarity matrix requires
-$O(N_{\mathrm{tr}}K_c)$ memory.
-Tiling reduces this memory requirement, but a
-single-stream implementation serializes matrix
-multiplication and argmax reduction across
-successive tiles.
+We therefore adopt a cluster-reordered segmented reduction strategy.
+After each assignment pass, \textsc{BuildCSR} groups training vector indices by cluster ID into a contiguous Compressed Sparse Row (CSR) structure consisting of a sorted index array $I_{\mathrm{tr}}$ and an offset array $O_{\mathrm{tr}}$, where $I_{\mathrm{tr}}[O_{\mathrm{tr},j} : O_{\mathrm{tr},j+1}]$ contiguously stores the indices of all vectors assigned to cluster $j$.
+We then partition each cluster's index range evenly into $S$ disjoint segments, and \textsc{SegmentedReduce} assigns independent thread blocks to accumulate each segment into a private FP32 partial sum stored in buffer $P_{\mathrm{sum}}$.
+This design completely eliminates global atomic write contention while exposing intra-cluster parallelism across large clusters.
+Finally, a single fused kernel \textsc{FusedCentroidUpdate} merges the $S$ partial sums per cluster, computes the cluster means, and normalizes them to unit length (retaining the previous centroid for empty or zero-norm clusters), while writing both the updated FP32 centroids $C$ and the FP16 copy $C_h$ required for the next Tensor Core assignment in a single global memory pass, reducing kernel launch and memory traffic overhead.
 
-To overlap these operations, we preallocate two
-$B \times K_c$ FP32 buffers and dedicate separate
-CUDA streams to matrix multiplication and argmax
-reduction.
-The two buffers are reused alternately across
-tiles.
-While the first stream computes similarity scores
-for the current tile, the second stream performs
-argmax reduction on the preceding tile using
-vectorized \texttt{float4} loads.
-CUDA events enforce data dependencies between
-the two streams and prevent a buffer from being
-overwritten before its reduction completes.
-
-This design enables concurrent execution of
-matrix multiplication and argmax reduction across
-adjacent tiles while limiting the similarity
-workspace to $O(BK_c)$ memory.
-
-\noindent\textbf{Cluster-Centric Centroid Update.}
-A sample-centric implementation accumulates each
-vector into its assigned centroid using global
-atomic additions.
-When many vectors belong to the same cluster,
-concurrent writes to the same memory locations
-serialize centroid accumulation.
-
-We organize centroid updates as cluster-centric
-segmented reductions.
-After assignment, \textsc{BuildCSR} groups training
-vector indices by cluster ID into a contiguous CSR
-layout.
-The resulting structure consists of a sorted
-index array $I$ and an offset array $O$, where
-$I[O_j:O_{j+1}]$ contains the indices of all
-vectors assigned to cluster $j$.
-
-To expose parallelism within large clusters, we
-divide each cluster into eight disjoint segments.
-Each thread block independently reduces one
-segment into a private FP32 partial sum, avoiding
-atomic additions during vector accumulation.
-
-For each cluster, \textsc{SegmentedReduce} computes
-eight independent FP32 partial sums, stored in
-$U$, without atomic additions during vector
-accumulation.
-
-\textsc{FusedCentroidUpdate} then merges the partial
-sums, computes the cluster means, normalizes them
-to unit length, and writes both the FP32 centroids
-$C$ and their FP16 copies $C_h$ in a single kernel.
-Clusters with no assigned vectors or zero-norm means
-retain their previous centroids.
-The kernel writes both the FP32 centroids and
-their FP16 copies in a single pass, reducing
-global memory traffic and kernel launch overhead.
-
-After training, we assign all base vectors in $X$
-to the learned centroids using the same
-double-buffered assignment pipeline.
-We then construct the final CSR inverted lists,
-which provide the cluster membership and vector
-ordering required for subsequent residual
-quantization.
+After iterative training completes, we reuse the same double-buffered \textsc{TensorCoreAssign} pipeline to perform a single assignment pass over the full reference corpus $X$, and invoke \textsc{BuildCSR} to build the final inverted index layout $(I, O)$, directly providing the cluster membership and contiguous vector ordering required by subsequent SMQ residual quantization.
 
 \begin{algorithm}[t]
 \caption{GPU-Accelerated Spherical $k$-Means}
@@ -196,20 +64,23 @@ quantization.
 \algrenewcommand\algorithmicrequire{\textbf{Input:}}
 \algrenewcommand\algorithmicensure{\textbf{Output:}}
 \begin{algorithmic}[1]
-\Require Normalized vectors $X$, training set $X_{\mathrm{tr}}\subseteq X$,
-         cluster count $K_c$, iterations $T$
-\Ensure Centroids $C$, assignments $A$, inverted lists $(I,O)$
-\State Initialize $C$ with $K_c$ vectors from $X$
+\Require Normalized reference corpus $X$, subsampled training set $X_{\mathrm{tr}}\subseteq X$,
+         cluster count $K_c$, iterations $T$, segments per cluster $S$
+\Ensure Unit centroids $C$, full assignments $A$, CSR inverted lists $(I,O)$
+\State Initialize unit centroids $C$ by randomly sampling $K_c$ vectors from $X$
 \State $X_h\gets\mathrm{FP16}(X_{\mathrm{tr}}),\quad C_h\gets\mathrm{FP16}(C)$
 \For{$t\gets 1$ to $T$}
-    \Statex \hspace{\algorithmicindent}\textit{// Pipelined Tensor Core assignment}
+    \Statex \hspace{\algorithmicindent}\textit{// Mixed-precision Tensor Core + double-buffered assignment}
     \State $A_{\mathrm{tr}}\gets\Call{TensorCoreAssign}{X_h,C_h}$
-    \Statex \hspace{\algorithmicindent}\textit{// Cluster-centric centroid update}
-    \State $(I_{\mathrm{tr}},O_{\mathrm{tr}})\gets\Call{BuildCSR}{A_{\mathrm{tr}},K_c}$
-    \State $U\gets\Call{SegmentedReduce}{X_{\mathrm{tr}},I_{\mathrm{tr}},O_{\mathrm{tr}},8}$
-    \State $(C,C_h)\gets\Call{FusedCentroidUpdate}{U,O_{\mathrm{tr}},C}$
+    \Statex \hspace{\algorithmicindent}\textit{// Atomic-free cluster-centric segmented centroid update}
+    \State $(I_{\mathrm{tr}},O_{\mathrm{tr}})\gets\Call{BuildCSR}{A_{\mathrm{tr}},K_c}$\newline
+        \Comment{Group indices by cluster into CSR}
+    \State $P_{\mathrm{sum}}\gets\Call{SegmentedReduce}{X_{\mathrm{tr}},I_{\mathrm{tr}},O_{\mathrm{tr}},S}$\newline
+        \Comment{$S$ partial sums per cluster}
+    \State $(C,C_h)\gets\Call{FusedCentroidUpdate}{P_{\mathrm{sum}},O_{\mathrm{tr}},C}$\newline
+        \Comment{Merge, normalize, and write $C,C_h$}
 \EndFor
-\Statex \textit{// Full-corpus assignment and index construction}
+\Statex \textit{// Single-pass full-corpus assignment and final inverted list layout}
 \State $A\gets\Call{TensorCoreAssign}{\mathrm{FP16}(X),C_h}$
 \State $(I,O)\gets\Call{BuildCSR}{A,K_c}$
 \State \Return $C,A,(I,O)$
@@ -217,7 +88,7 @@ quantization.
 \end{algorithm}
 
 % TODO: Section 4.2.2
-% \subsubsection{Spectrum-Aware Tri-Tier Quantization}
+% \subsubsection{Spectrum-Aware Mixed-Precision Quantization (SMQ)}
 % \label{sec:method-quant}
 
 % TODO: Section 4.3
