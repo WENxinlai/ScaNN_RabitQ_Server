@@ -35,8 +35,7 @@ Moreover, scanning the full reference corpus $X$ in every one of the $T$ iterati
 To address this, \sys first performs all-GPU iterative training on a randomly subsampled training set $X_{\mathrm{tr}} \subseteq X$ ($\vert{}X_{\mathrm{tr}}\vert{} = N_{\mathrm{tr}}$) to converge the centroids stably, and then executes a single assignment pass over the full reference corpus $X$ to construct the final inverted lists (Algorithm~\ref{alg:spherical-kmeans}).
 Targeting the two GPU execution bottlenecks above, we introduce two co-designed optimizations.
 
-\noindent\textbf{Tensor-Core-Accelerated Pipelined Assignment\\
-(\textsc{TensorCoreAssign}).}
+\noindent\textbf{Tensor-Core-Accelerated Pipelined Assignment.}
 Given training set $X_{\mathrm{tr}} \in \mathbb{R}^{N_{\mathrm{tr}} \times d}$ and centroid matrix $C \in \mathbb{R}^{K_c \times d}$, a straightforward GPU implementation computes the full similarity matrix $S = X_{\mathrm{tr}} C^\top$ in one shot before performing row-wise argmax.
 However, materializing the full matrix $S$ requires $O(N_{\mathrm{tr}} K_c)$ temporary GPU memory (e.g., about 4\,GB in FP32 for $N_{\mathrm{tr}} = 512\text{K}$ and $K_c = 2000$), which is prohibitive on memory-bounded GPUs.
 Another common approach tiles along the sample dimension with tile size $B$ and processes tiles sequentially, yet single-stream execution forces compute-bound matrix multiplication and memory-bound argmax reduction to wait on each other, lowering hardware utilization.
@@ -47,7 +46,7 @@ During each assignment pass, we preallocate two $B \times K_c$ FP32 temporary bu
 For the $b$-th sample tile $X_{h,b}$, the first stream computes the tiled similarity matrix $S_b = X_{h,b} C_h^\top$ on Tensor Cores with FP16 inputs and FP32 accumulation, substantially boosting matrix-multiplication throughput while suppressing numerical error during high-dimensional accumulation; concurrently, the second stream reads the preceding tile's buffer and completes row-wise argmax.
 The two buffers are reused alternately across tiles with CUDA event synchronization enforcing data dependencies, achieving full overlap between matrix multiplication and reduction while bounding temporary memory to $O(B K_c)$.
 
-\noindent\textbf{Atomic-Free Cluster-Centric Segmented Update (\textsc{BuildCSR}, \textsc{SegmentedReduce}, and \textsc{FusedCentroidUpdate}).}
+\noindent\textbf{Atomic-Free Cluster-Centric Segmented Update.}
 In the centroid update step, two naive GPU parallel mappings exhibit clear limitations: a sample-centric mapping lets each thread accumulate a vector into its assigned centroid via global atomic additions (\texttt{atomicAdd}), where severe concurrent write contention serializes accumulation on large hot clusters; a simple cluster-centric mapping that assigns one thread block per cluster avoids atomic write contention, yet wide variation in cluster sizes turns a few large clusters into stragglers and limits GPU parallelism.
 
 We therefore adopt a cluster-reordered segmented reduction strategy.
@@ -72,13 +71,11 @@ After iterative training completes, we reuse the same double-buffered \textsc{Te
 \For{$t\gets 1$ to $T$}
     \Statex \hspace{\algorithmicindent}\textit{// Mixed-precision Tensor Core + double-buffered assignment}
     \State $A_{\mathrm{tr}}\gets\Call{TensorCoreAssign}{X_h,C_h}$
-    \Statex \hspace{\algorithmicindent}\textit{// Atomic-free cluster-centric segmented centroid update}
-    \State $(I_{\mathrm{tr}},O_{\mathrm{tr}})\gets\Call{BuildCSR}{A_{\mathrm{tr}},K_c}$\newline
-        \Comment{Group indices by cluster into CSR}
-    \State $P_{\mathrm{sum}}\gets\Call{SegmentedReduce}{X_{\mathrm{tr}},I_{\mathrm{tr}},O_{\mathrm{tr}},S}$\newline
-        \Comment{$S$ partial sums per cluster}
-    \State $(C,C_h)\gets\Call{FusedCentroidUpdate}{P_{\mathrm{sum}},O_{\mathrm{tr}},C}$\newline
-        \Comment{Merge, normalize, and write $C,C_h$}
+    \Statex \hspace{\algorithmicindent}\textit{// Atomic-free cluster-centric segmented update}
+    \State $(I_{\mathrm{tr}},O_{\mathrm{tr}})\gets\Call{BuildCSR}{A_{\mathrm{tr}},K_c}$
+    \Statex \hspace{\algorithmicindent}\textit{// Accumulate $S$ partial sums per cluster into $P_{\mathrm{sum}}$}
+    \State $P_{\mathrm{sum}}\gets\Call{SegmentedReduce}{X_{\mathrm{tr}},I_{\mathrm{tr}},O_{\mathrm{tr}},S}$
+    \State $(C,C_h)\gets\Call{FusedCentroidUpdate}{P_{\mathrm{sum}},O_{\mathrm{tr}},C}$
 \EndFor
 \Statex \textit{// Single-pass full-corpus assignment and final inverted list layout}
 \State $A\gets\Call{TensorCoreAssign}{\mathrm{FP16}(X),C_h}$

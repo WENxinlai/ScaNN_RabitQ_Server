@@ -38,7 +38,7 @@ $$
 
 算法 1 概括了我们在 GPU 上实现球面 $k$-means 的流程。每轮迭代先利用 Tensor Core 以流水线方式完成向量分配，再按簇重排向量索引，随后执行分段归约，并通过融合内核更新簇中心。下面详细介绍三项优化。
 
-**Tensor Core 加速的向量分配。** `TensorCoreAssign` 通过 Tensor Core 的混合精度运算，将每个向量分配给与其内积最大的簇中心。向量分配需要在训练向量与簇中心之间进行稠密的内积计算，因此非常适合利用 Tensor Core 加速。记训练集为 $X_{\mathrm{tr}} \subseteq X$，簇中心矩阵为 $C \in \mathbb{R}^{K_c \times d}$。我们在训练开始前将 $X_{\mathrm{tr}}$ 一次性转换为 FP16，并在整个迭代过程中维护一份簇中心的 FP16 副本。
+**Tensor Core 加速的流水线式向量分配。** `TensorCoreAssign` 通过 Tensor Core 的混合精度运算，将每个向量分配给与其内积最大的簇中心。向量分配需要在训练向量与簇中心之间进行稠密的内积计算，因此非常适合利用 Tensor Core 加速。记训练集为 $X_{\mathrm{tr}} \subseteq X$，簇中心矩阵为 $C \in \mathbb{R}^{K_c \times d}$。我们在训练开始前将 $X_{\mathrm{tr}}$ 一次性转换为 FP16，并在整个迭代过程中维护一份簇中心的 FP16 副本。
 
 对于每个包含 $B$ 个训练向量的数据块，我们计算其相似度矩阵
 
@@ -55,7 +55,7 @@ $$
 
 这一设计使相邻数据块的矩阵乘法和 argmax 归约能够并发执行，同时将相似度计算所需的临时显存空间控制在 $O(BK_c)$。
 
-**以簇为单位更新簇中心。** 在以样本为中心的实现中，每个向量都通过全局内存上的原子加操作累加到所属的簇中心。当大量向量属于同一个簇时，对同一内存位置的并发写入会使簇中心的累加操作串行化。
+**以簇为单位的无原子操作分段更新。** 在以样本为中心的实现中，每个向量都通过全局内存上的原子加操作累加到所属的簇中心。当大量向量属于同一个簇时，对同一内存位置的并发写入会使簇中心的累加操作串行化。
 
 我们以簇为单位组织分段归约，用于更新簇中心。向量分配完成后，`BuildCSR` 按簇 ID 对训练向量的索引进行分组，并将其连续存放为压缩稀疏行（CSR）格式。该结构由排序后的索引数组 $I$ 和偏移量数组 $O$ 组成，其中 $I[O_j:O_{j+1}]$ 包含分配给簇 $j$ 的所有向量的索引。
 
@@ -69,26 +69,25 @@ $$
 
 **算法 1　GPU 加速的球面 $k$-means**
 
-**输入**　归一化向量集合 $X$，训练集 $X_{\mathrm{tr}}\subseteq X$，簇数 $K_c$，迭代次数 $T$。
+**输入**　归一化向量集合 $X$，训练集 $X_{\mathrm{tr}}\subseteq X$，簇数 $K_c$，迭代次数 $T$，每簇分段数 $S$。
 
 **输出**　簇中心矩阵 $C$，向量分配结果 $A$，倒排列表 $(I,O)$。
 
-```text
- 1: 从 X 中选取 K_c 个向量初始化 C
+<pre><code> 1: 从 X 中选取 K_c 个向量初始化 C
  2: X_h ← FP16(X_tr),  C_h ← FP16(C)
  3: for t ← 1 to T do
-        // 流水线式 Tensor Core 向量分配
+        <i>// 流水线式 Tensor Core 向量分配</i>
  4:     A_tr ← TensorCoreAssign(X_h, C_h)
-        // 以簇为单位更新簇中心
+        <i>// 以簇为单位执行无原子操作的分段更新</i>
  5:     (I_tr, O_tr) ← BuildCSR(A_tr, K_c)
- 6:     U ← SegmentedReduce(X_tr, I_tr, O_tr, 8)
- 7:     (C, C_h) ← FusedCentroidUpdate(U, O_tr, C)
+        <i>// 每簇累加得到 S 个部分和，存入 P_sum</i>
+ 6:     P_sum ← SegmentedReduce(X_tr, I_tr, O_tr, S)
+ 7:     (C, C_h) ← FusedCentroidUpdate(P_sum, O_tr, C)
  8: end for
-    // 全库向量分配与索引构建
+    <i>// 全库向量分配与索引构建</i>
  9: A ← TensorCoreAssign(FP16(X), C_h)
 10: (I, O) ← BuildCSR(A, K_c)
-11: 返回 C, A, (I, O)
-```
+11: 返回 C, A, (I, O)</code></pre>
 
 <!-- 待办：4.2.2 频谱感知的三段式量化 -->
 <!-- 待办：4.3 在 GPU 上执行批量查询 -->
