@@ -36,12 +36,12 @@ As shown in Hitcher~\cite{zhou2026hitcher}, multiple queries probing the same in
 Furthermore, when many queries access the same inverted list concurrently, the batched inner products between these queries and the shared candidate block naturally form a regular dense matrix multiplication, providing the hardware condition to directly harness GPU Tensor Core throughput.
 
 Motivated by these observations, we present \sys, an all-GPU batch retrieval engine for incremental and cross-set semantic deduplication.
-\sys co-designs spherical partitioning, spectrum-aware mixed-precision quantization, and two-stage batch execution so that large-scale candidate filtering executes directly as low-dimensional dense Tensor Core matrix multiplications, while decoding of mid- and tail-segment codes is strictly confined to a small set of refinement candidates without storing raw FP32 vectors in GPU memory.
+\sys co-designs GPU-native spherical $k$-means, spectrum-aware mixed-precision quantization, and two-stage batch execution so that large-scale candidate filtering executes directly as low-dimensional dense Tensor Core matrix multiplications, while decoding of mid- and tail-segment codes is strictly confined to a small set of refinement candidates without storing raw FP32 vectors in GPU memory.
 Our main contributions are summarized as follows:
 
 \begin{itemize}
-    \item \textbf{GPU-Accelerated Spherical $k$-Means.}
-    We keep vector assignment, centroid updates, and normalization entirely on the GPU across spherical $k$-means iterations, eliminating host-device data transfers during training.
+    \item \textbf{GPU-Native Spherical $k$-Means.}
+    We perform vector assignment, centroid updates, and normalization on the GPU without requiring synchronization with the CPU at each iteration.
     We employ a double-buffered pipeline to overlap Tensor Core similarity computation with nearest-centroid selection, and organize cluster-wise segmented reductions to fuse partial-sum aggregation, centroid updates, and normalization into a single kernel.
 
     \item \textbf{\spaceskip=0.24em plus 0.1em minus 0.14em\relax Spectrum-Aware Mixed-Precision Quantization (\smq).}

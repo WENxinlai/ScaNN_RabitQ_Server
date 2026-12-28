@@ -11,10 +11,10 @@
 \subsection{Index Build on GPU}
 \label{sec:method-build}
 
-\sys builds the IVF index on the GPU in two stages: first partitioning the normalized reference vectors into $K_c$ clusters via all-GPU spherical $k$-means, and then compressing the residual vectors within each cluster using Spectrum-Aware Mixed-Precision Quantization (SMQ).
-The entire build pipeline stays resident in GPU memory, avoiding host-device data transfers during iterative training and encoding.
+\sys builds the IVF index on the GPU in two stages: first partitioning the normalized reference vectors into $K_c$ clusters via GPU-native spherical $k$-means, and then compressing the residual vectors within each cluster using Spectrum-Aware Mixed-Precision Quantization (SMQ).
+Vector assignment, centroid updates, and normalization run on the GPU without per-iteration CPU synchronization. Data remain in GPU memory throughout iterative training and encoding.
 
-\subsubsection{GPU-Accelerated Spherical $k$-Means}
+\subsubsection{GPU-Native Spherical $k$-Means}
 \label{sec:method-kmeans}
 
 As discussed in Section~\ref{sec:analysis}, semantic deduplication measures sample similarity by cosine similarity, whereas centroid norms in standard Euclidean $k$-means depend on intra-cluster directional dispersion, causing vector assignment to depend on both centroid direction and magnitude.
@@ -32,7 +32,7 @@ Each iteration alternates between vector assignment and centroid update: assigni
 From a GPU execution perspective, these two steps exhibit distinct computational characteristics: vector assignment is essentially dense matrix multiplication between vectors and centroids followed by row-wise maximum selection, alternating between compute-bound and high-bandwidth memory-bound phases; centroid update must aggregate scattered vectors by cluster and normalize them, making it susceptible to concurrent write contention and load imbalance.
 Moreover, scanning the full reference corpus $X$ in every one of the $T$ iterations causes compute overhead to scale linearly with corpus size.
 
-To address this, \sys first performs all-GPU iterative training on a randomly subsampled training set $X_{\mathrm{tr}} \subseteq X$ ($\vert{}X_{\mathrm{tr}}\vert{} = N_{\mathrm{tr}}$) to converge the centroids stably, and then executes a single assignment pass over the full reference corpus $X$ to construct the final inverted lists (Algorithm~\ref{alg:spherical-kmeans}).
+To address this, \sys first performs iterative training on the GPU using a randomly subsampled training set $X_{\mathrm{tr}} \subseteq X$ ($\vert{}X_{\mathrm{tr}}\vert{} = N_{\mathrm{tr}}$) to converge the centroids stably, and then executes a single assignment pass over the full reference corpus $X$ to construct the final inverted lists (Algorithm~\ref{alg:spherical-kmeans}).
 Targeting the two GPU execution bottlenecks above, we introduce two co-designed optimizations.
 
 \noindent\textbf{Tensor-Core-Accelerated Pipelined Assignment.}
@@ -58,7 +58,7 @@ Finally, a single fused kernel \textsc{FusedCentroidUpdate} merges the $S$ parti
 After iterative training completes, we reuse the same double-buffered \textsc{TensorCoreAssign} pipeline to perform a single assignment pass over the full reference corpus $X$, and invoke \textsc{BuildCSR} to build the final inverted index layout $(I, O)$, directly providing the cluster membership and contiguous vector ordering required by subsequent SMQ residual quantization.
 
 \begin{algorithm}[t]
-\caption{GPU-Accelerated Spherical $k$-Means}
+\caption{GPU-Native Spherical $k$-Means}
 \label{alg:spherical-kmeans}
 \algrenewcommand\algorithmicrequire{\textbf{Input:}}
 \algrenewcommand\algorithmicensure{\textbf{Output:}}
