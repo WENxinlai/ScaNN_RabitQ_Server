@@ -1,0 +1,37 @@
+Using /tmp/lwx_p95_20261229_01/ext as PyTorch extensions root...
+Detected CUDA files, patching ldflags
+Emitting ninja build file /tmp/lwx_p95_20261229_01/ext/stpq_p5_shared_prefix/build.ninja...
+Building extension module stpq_p5_shared_prefix...
+Using envvar MAX_JOBS (2) as the number of workers...
+ninja: no work to do.
+Loading extension module stpq_p5_shared_prefix...
+Using /tmp/lwx_p95_20261229_01/ext as PyTorch extensions root...
+Detected CUDA files, patching ldflags
+Emitting ninja build file /tmp/lwx_p95_20261229_01/ext/stpq_p4_mode_a_fp16/build.ninja...
+Building extension module stpq_p4_mode_a_fp16...
+Using envvar MAX_JOBS (2) as the number of workers...
+ninja: no work to do.
+Loading extension module stpq_p4_mode_a_fp16...
+Verified stream COHERE 3d1462f1b16e9f32f869c5b053422dbdd04e3bf6429219f53d4e87c6c71ea1f5
+Traceback (most recent call last):
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/lwx/baseline/stpq/p9_5_single_budget/query.py", line 162, in <module>
+    if __name__=='__main__':main(sys.argv[1])
+  File "/home/lwx/baseline/stpq/p9_5_single_budget/query.py", line 151, in main
+    compare(d,j,x,i,q,g,pts)
+  File "/home/lwx/baseline/stpq/p9_5_single_budget/query.py", line 106, in compare
+    res=timing(c,q,g,idx,s,pts,j==1)
+  File "/home/lwx/baseline/stpq/p9_5_single_budget/query.py", line 29, in timing
+    row,h=native_observation(c,q,g,k,indices,raw)
+  File "/home/lwx/baseline/stpq/p7_auto_split/pair.py", line 42, in native_observation
+    m=stats(np.mean(times,1))
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/numpy/_core/fromnumeric.py", line 3860, in mean
+    return _methods._mean(a, axis=axis, dtype=dtype,
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/numpy/_core/_methods.py", line 123, in _mean
+    rcount = _count_reduce_items(arr, axis, keepdims=keepdims, where=where)
+  File "/home/lwx/.conda/envs/TCR/lib/python3.10/site-packages/numpy/_core/_methods.py", line 86, in _count_reduce_items
+    items *= arr.shape[mu.normalize_axis_index(ax, arr.ndim)]
+numpy.exceptions.AxisError: axis 1 is out of bounds for array of dimension 0
