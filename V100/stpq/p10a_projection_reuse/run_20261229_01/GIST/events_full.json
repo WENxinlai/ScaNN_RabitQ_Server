@@ -1,0 +1,111 @@
+{
+  "events": [
+    {
+      "row_selection": 0.2969599962234497,
+      "allocation": 0.03891199827194214,
+      "center_gemm": 0.10956799983978271,
+      "indices": 0.6871039811521769,
+      "gather": 20.590592190623283,
+      "residual": 14.044159777462482,
+      "cross": 18.845695957541466,
+      "base_gemm": 21.33913603425026,
+      "fp16": 1.0987520264461637,
+      "head_write": 1.5800319714471698,
+      "beta": 18.627584159374237,
+      "beta_write": 0.29184000473469496,
+      "release": 0.002047999994829297
+    }
+  ],
+  "visits": [
+    {
+      "route": 0.00039888545870780945,
+      "project": 0.09761097095906734,
+      "scan": 0.004945965483784676,
+      "project_scan": 0.10255693644285202,
+      "merge": 0.011916009709239006,
+      "projection_ranges": [
+        [
+          0,
+          128,
+          990625
+        ]
+      ],
+      "projected_rows": 990625,
+      "pairs": 65127825,
+      "scans": [
+        [
+          64,
+          0,
+          256
+        ],
+        [
+          96,
+          0,
+          256
+        ],
+        [
+          128,
+          0,
+          256
+        ]
+      ],
+      "route_resets": 0,
+      "cached": false,
+      "model": 0.0020347638055682182,
+      "replay": 0.10699422098696232,
+      "window": 3,
+      "maxC": 256,
+      "h": 128,
+      "n_shapes": 6,
+      "n_replayed": 3,
+      "encoded": 85518,
+      "reused": 0,
+      "duration": 0.22420188039541245
+    }
+  ],
+  "decision": {
+    "s": [
+      64,
+      768,
+      128
+    ],
+    "bytes": 995372644,
+    "bits": 8.0,
+    "J": 1.0,
+    "Jstar": 1.0,
+    "margin": 0.01775630320246324,
+    "eligible": 3,
+    "proxy": [
+      [
+        0.0033458832565823257,
+        96,
+        128
+      ]
+    ]
+  },
+  "seconds": 0.2751628961414099,
+  "peak": {
+    "nvml_peak_mib": 8544.0,
+    "nvml_before_mib": 5026.0,
+    "nvml_extra_peak_mib": 3518.0,
+    "torch_peak_mib": 8017.99072265625,
+    "torch_before_mib": 3734.48876953125,
+    "samples": 27,
+    "interval_ms": 10,
+    "coverage": "NVML process includes native/context/pools; Torch only Torch allocations; 10ms can miss transient peaks"
+  },
+  "work": [
+    {
+      "h": 128,
+      "rows": 990625,
+      "hit": 0,
+      "calls": 31,
+      "row_cols": 126800000,
+      "fp32_diff": 0,
+      "fp16_diff": 0,
+      "max_abs": 0.0,
+      "projected": 128,
+      "kind": "full"
+    }
+  ]
+}

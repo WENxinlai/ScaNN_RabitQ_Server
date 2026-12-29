@@ -1815,3 +1815,9 @@ IVF-PQ 主日志的已测召回范围明显较低：T2I 末点约 0.9614 / 0.963
 - 负结果：v3总准备均值6.727824/6.250762/8.145963s，individual新测.359985/.520175/.678524s；individual/v3=.053507/.083218/.083296×，即v3耗时18.69/12.02/12.01倍。旧v2快速maxabs准备时间不能代表新v3。残差投影+41档选码/打包占94.58/94.00/94.14%，双beta占4.66/4.87/4.65%，当前PyTorch参考编码器需要进一步优化；本结果不能推翻或替代查询QPS结果。
 - v3常驻514.9865/763.4347/934.0027MiB，individual518.8105/771.1099/956.9364MiB。主近邻RMSE8.264945e-5/2.967092e-5/1.586539e-5，为individual的.788820/.520933/.420554；直接total-beta参考复现P0.6b（delta舍入差单列）。三集NVML采样峰值均值6246/9230/11430MiB vs native6842/10099.333/12463.333MiB。峰值含输入/context/pool，10ms采样可能漏瞬态，Torch活跃峰值另列。
 - REPORT/SUMMARY/RESULTS/AUDIT、36次TRIALS及逐块SSE/指针清单/原始NVML采样齐全。图 `LAION/QUANT_COMPARISON_V3.png`、`COHERE/QUANT_COMPARISON_V3.png`、`GIST/QUANT_COMPARISON_V3.png` 和 `QUANT_COMPARISON_V3_ALL.png`，四方法新测均值±样本SD、高对比色、两位标注，仅PNG，无历史数据拼接。
+
+## 2026-12-29 · SpectraDedup SMQ P10-A
+
+- 实验入口 `baseline/stpq/p10a_projection_reuse/`，归档 `V100/stpq/p10a_projection_reuse/run_20261229_01/`。P9.5 仍为回退，生产路径未改。
+- V100 四集 20 个冻结实例逐字段一致，30 个历史点原始 ID 一致。A4 采用校准残差与中心交叉项缓存、编码三段共享输入。DBpedia 的延迟最大宽度投影在受测实例等价，仍慢于残差缓存，直接最大宽和增量拼接有数值差异。
+- 六轮配对中，A4 对原生 individual 的完整建库耗时比为 0.673–0.765。固定分区总准备仅三集更快，DBpedia 为 1.076。Cohere 跨集去重在共同质量门槛下冷、热配对加速分别为 1.27×、3.11×。结果仅限归档硬件、形状及工作点。未启动 P10-B。

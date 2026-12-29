@@ -1,0 +1,61 @@
+\begin{table*}[t]
+\centering\small
+\caption{Encoding with precomputed transforms. Median milliseconds over six rounds on V100. Last column gives the median paired time ratio with a 95\% bootstrap interval. Native encoding writes into prepared lists.}
+\begin{tabular}{lrrrr}
+\toprule
+Dataset & A0 & A2 & N & A2/N \\
+\midrule
+DEEP & 77.2 & 43.2 & 200.1 & 0.214 [0.205, 0.217] \\
+DBpedia & 720.4 & 524.2 & 1038.9 & 0.504 [0.503, 0.505] \\
+Cohere & 279.1 & 178.1 & 478.8 & 0.371 [0.365, 0.373] \\
+GIST & 359.9 & 232.0 & 608.8 & 0.382 [0.376, 0.383] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\caption{Quantization preparation after partitioning. Median milliseconds over six rounds on V100. Last column gives the median paired time ratio with a 95\% bootstrap interval.}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Dataset & A0 & A1 & A1B & A2 & A4 & N & A4/N \\
+\midrule
+DEEP & 198.4 & 197.8 & 196.9 & 164.3 & 162.2 & 231.9 & 0.698 [0.688, 0.705] \\
+DBpedia & 1586.7 & 1418.9 & 1438.3 & 1387.0 & 1225.7 & 1139.1 & 1.076 [1.070, 1.093] \\
+Cohere & 557.0 & 557.7 & 558.8 & 457.8 & 456.1 & 530.1 & 0.862 [0.849, 0.869] \\
+GIST & 726.2 & 724.6 & 725.7 & 595.6 & 593.7 & 668.6 & 0.881 [0.875, 0.903] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\caption{Complete index construction. Median milliseconds over six rounds on V100. Last column gives the median paired time ratio with a 95\% bootstrap interval.}
+\begin{tabular}{lrrrr}
+\toprule
+Dataset & A0 & A4 & N & A4/N \\
+\midrule
+DEEP & 609.7 & 572.9 & 746.9 & 0.765 [0.757, 0.777] \\
+DBpedia & 3123.6 & 2657.3 & 3784.8 & 0.689 [0.674, 0.731] \\
+Cohere & 1337.6 & 1233.9 & 1712.5 & 0.717 [0.705, 0.728] \\
+GIST & 1634.5 & 1512.2 & 2254.6 & 0.673 [0.630, 0.709] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\caption{Frozen full-batch query points at seed 100. N denotes individual 8-bit IVF-RaBitQ. Intervals resample six paired forward and reverse rounds.}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Dataset & Target & C/R & A4 recall & N recall & A4 QPS & N QPS & A4/N QPS \\
+\midrule
+DEEP & 0.95 & 48/64 & 0.951 & 0.9567 & 485240 & 109138 & 4.45 [4.27, 4.47] \\
+DEEP & 0.97 & 64/256 & 0.9709 & 0.9709 & 308933 & 99161 & 3.12 [3.06, 3.16] \\
+DBpedia & 0.95 & 96/128 & 0.9505 & 0.9581 & 161650 & 22716 & 7.12 [7.11, 7.12] \\
+DBpedia & 0.97 & 256/128 & 0.9733 & 0.9821 & 94174 & 11228 & 8.39 [8.38, 8.42] \\
+Cohere & 0.96517 & 96/64 & 0.97418 & 0.9677 & 316852 & 53824 & 5.89 [5.88, 5.89] \\
+GIST & 0.912 & 96/128 & 0.9353 & 0.9492 & 314364 & 31071 & 10.12 [10.00, 10.31] \\
+\bottomrule
+\end{tabular}
+\end{table*}
