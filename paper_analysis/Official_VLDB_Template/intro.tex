@@ -41,8 +41,8 @@ Our main contributions are summarized as follows:
 
 \begin{itemize}
     \item \textbf{GPU-Native Spherical $k$-Means.}
-    We perform vector assignment, centroid updates, and normalization on the GPU without requiring synchronization with the CPU at each iteration.
-    We employ a double-buffered pipeline to overlap Tensor Core similarity computation with nearest-centroid selection, and organize cluster-wise segmented reductions to fuse partial-sum aggregation, centroid updates, and normalization into a single kernel.
+    We design a GPU-native spherical clustering pipeline that executes all iterative assignment and centroid update steps in GPU memory without per-iteration CPU synchronization.
+    We accelerate vector assignment with mixed-precision Tensor Cores and introduce a cluster-centric update mechanism that combines intra-cluster segmented reduction with fused spherical normalization and dual-precision centroid output, mitigating floating-point atomic write contention and cluster-size load imbalance.
 
     \item \textbf{\spaceskip=0.24em plus 0.1em minus 0.14em\relax Spectrum-Aware Mixed-Precision Quantization (\smq).}
     We introduce a hardware-aligned, unified $[16, 8, 4]$ three-tier quantization scheme that partitions PCA-ordered intra-cluster residuals into an FP16 head segment for Tensor Core coarse filtering, an 8-bit mid segment, and a 4-bit tail segment for on-demand refinement.
